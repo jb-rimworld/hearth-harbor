@@ -2,6 +2,15 @@
 
 Hearth & Harbor and Silverline (the standalone bank) are built from this repository and share one version number.
 
+## 1.2.2 (2026-11-28)
+The casino now earns money you can see.
+- The house no longer takes a float from the colony till. Until now every guest session topped the drawer up to 300 silver out of the till (that is, out of your inn income), and that silver stayed in the drawer; only what the house won above it ever came back. The drawer now holds only what guests are playing with and what the house has won or lost since the last settlement.
+- The casino settles once a night, right before the till is emptied (so the takings go into the same nightly deposit), and when a casino room closes. A winning night goes to the till as "Casino takings"; a losing night is paid from the till as "Casino loss paid from the till". A loss bigger than the till waits as house debt and is paid at the next settlement.
+- Old saves: the float in the drawer goes back to the till once when the game loads ("Casino: drawer cash returned to the till").
+- Guests bet more. The house-risk rule capped every guest bet at the minimum bet with an empty drawer and at about 1 to 3 silver with a full one, whatever the guest brought, so the house edge had almost nothing to work on. The rule now asks that one bad hour at every game of the house together stays within the reserve (3 σ, rounds per hour instead of per day). With three slot machines and the default reserve a guest may bet about 5 silver instead of 0.5 to 2.
+- "House float" is now called "House reserve". It moves no silver: it only sets how high guests may bet. The settings and the house tooltip on the Casino tab explain the new flow in all languages.
+- For contributors: new in-game suite `casino.money` plays the case through (old float returned, no till booking during play, settlement before the flush, a loss larger than the till, debt paid later).
+
 ## 1.2.1 (2026-11-27)
 - Fixes the download of 1.2.0 on Windows. Some translation files had paths longer than Windows allows (the folder and file names carried the full ids of the DLCs and mods they belong to), so Steam stopped the download with "File commit failed: staging file is missing" and left a broken mod folder without `About/About.xml`; RimSort and the game then reported the mod as invalid. The folders in `Compat/` now have short names (`Compat/Anomaly`, `Compat/Fishing`, `Compat/VCookEBakery` …) and so do the files in them (`HH_Kitchen__Anomaly.xml`). Nothing else changes: the same translations load with the same DLCs and mods. Silverline standalone gets the same short names.
 - For contributors: `tools/package.py` stops a release when any file in either package has a relative path longer than 140 characters, and `tools/i18n/split_optional.py` refuses to write one and renames the old long folders and files itself.

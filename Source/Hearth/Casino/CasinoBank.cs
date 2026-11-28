@@ -10,8 +10,11 @@ namespace Hearth.Casino
 {
     /// <summary>
     /// Money of the casino (KONZEPT 6.6, 6.14). Guests buy in with real money (Payments), play with a virtual purse and cash out.
-    /// The house account is "Venue.Account" inside a Casino venue room, else "house:casino:&lt;map&gt;". The house's surplus goes to the
-    /// colony till when the casino closes. Colonists never touch real money: they play with house chips.
+    /// The house account is "Venue.Account" inside a Casino venue room, else "house:casino:&lt;map&gt;". It holds only what guests are
+    /// playing with plus the house result since the last settlement: the house never takes a float from the colony till (1.2.2).
+    /// At midnight, right before the till is emptied, and when a casino venue closes, the result is settled with the till: winnings go
+    /// in as takings, a loss is paid from it. The "house reserve" setting moves no silver; it only sets how high guests may bet.
+    /// Colonists never touch real money: they play with house chips.
     /// </summary>
     public static class CasinoBank
     {
@@ -54,6 +57,9 @@ namespace Hearth.Casino
         }
 
         // Limits ----------------------------------------------------------------------------------------------------------
+        /// <summary>z of the house risk rule: one bad hour at every device that shares the house stays within the backing (3 σ).</summary>
+        public const double RiskZ = 3.0;
+
         /// <summary>Highest stake the device accepts from this kind of player right now (silver).</summary>
         public static double MaxStake(CompCasinoGame comp, SessionKind kind)
         {
@@ -62,20 +68,21 @@ namespace Hearth.Casino
             if (kind == SessionKind.Guest && CS.B(CS.RiskLimit))
             {
                 string account = HouseAccountFor(comp.parent, out _, out _);
-                var c = CasinoComponent.Get();
-                double cash = Math.Max(0, (Cash(account) - (c?.OutstandingAt(account) ?? Money.Zero)).Silver);
-                double perDay = Math.Max(CS.RoundsPerHour(comp.Game) * 4.0, RoundsYesterday(account, comp.Game));
-                double limit = HouseRisk.MaxBet(cash, comp.SigmaPerStake, perDay, DevicesSharing(account, comp.parent.Map));
+                double limit = HouseRisk.MaxBet(Backing(account), comp.SigmaPerStake, CS.RoundsPerHour(comp.Game), DevicesSharing(account, comp.parent.Map), RiskZ);
                 hi = Math.Min(hi, Math.Max(limit, CS.F(CS.MinBet)));
             }
             return Math.Max(hi, CS.F(CS.MinBet));
         }
 
-        static double RoundsYesterday(string account, CasinoGame g)
+        /// <summary>What stands behind the bets of a house: the reserve setting plus the house result since the last settlement
+        /// (drawer minus what guests are playing with; negative while the house is down). Never below zero.</summary>
+        public static double Backing(string account) => Math.Max(0, CS.F(CS.HouseFloat) + Result(account).Silver);
+
+        /// <summary>House result since the last settlement: drawer minus the purses of guests who are still playing.</summary>
+        public static Money Result(string account)
         {
-            var c = CasinoComponent.Get(); if (c == null) return 0;
-            int day = Find.TickManager.TicksGame / 60000;
-            return c.Rows.Where(r => r.Account == account && r.Game == (int)g && (r.Day == day || r.Day == day - 1)).Select(r => (double)r.Rounds).DefaultIfEmpty(0).Max();
+            var c = CasinoComponent.Get();
+            return Cash(account) - (c?.OutstandingAt(account) ?? Money.Zero);
         }
 
         // Guest bankroll ----------------------------------------------------------------------------------------------------
@@ -160,7 +167,7 @@ namespace Hearth.Casino
             string account = s.HouseAccount;
             if (coins > 0)
             {
-                EnsureCovered(account, returned, s.Pawn?.MapHeld ?? s.Device?.Map);
+                // the drawer may go below zero on a winning night: the settlement at midnight (or at closing) pays it from the till
                 ledger.Post(account, "world", returned, "Casino cash-out: " + s.Pawn?.LabelShortCap, allowNegative: true);
                 if (!s.VirtualMoney && s.Pawn != null && !s.Pawn.Dead)
                 {
@@ -178,45 +185,38 @@ namespace Hearth.Casino
             return returned;
         }
 
-        /// <summary>If the house drawer cannot pay, the colony till covers it first (a bad night costs the colony real income); only then the account goes negative.</summary>
-        static void EnsureCovered(string account, Money amount, Map map)
-        {
-            var l = Ledger.Current; var bal = l.Balance(account);
-            if (bal >= amount) return;
-            Money missing = amount - bal;
-            string till = Payments.ColonyTill(map);
-            Money take = Money.Min(missing, l.Balance(till));
-            if (take.IsPositive) l.Post(till, account, take, "Casino: till covers a payout", false, "casino");
-            if (l.Balance(account) < amount) HLog.Once("casino.negative:" + account, LogLevel.Info, "Casino", "House account " + account + " pays out more than it holds; it will recover from the next guests");
-        }
-
-        // Float and closing -----------------------------------------------------------------------------------------------
-        /// <summary>Top up the drawer from the till (when the till has money) so the house can pay out.</summary>
-        public static void EnsureFloat(Map map, string account)
-        {
-            var l = Ledger.Current; if (l == null || map == null) return;
-            Money target = CS.F(CS.HouseFloat) > 0 ? HSettings.GetSilver(CS.HouseFloat) : Money.Zero;
-            var bal = l.Balance(account);
-            if (bal >= target) return;
-            string till = Payments.ColonyTill(map);
-            Money take = Money.Min(target - bal, l.Balance(till));
-            if (take.IsPositive) l.Post(till, account, take, "Casino float from the till", false, "casino");
-        }
-
-        /// <summary>Moves everything above float + what guests currently play with into the colony till. Returns the amount swept.</summary>
+        // Settlement -----------------------------------------------------------------------------------------------------
+        /// <summary>Settles the house result with the colony till: winnings go to the till as takings, a loss is paid from it
+        /// (as far as the till has money; the rest stays as house debt and is paid at the next settlement). What guests are playing
+        /// with stays in the drawer. Returns the takings moved to the till (zero on a losing night).</summary>
         public static Money Sweep(HouseInfo h)
         {
             var l = Ledger.Current; var c = CasinoComponent.Get(); if (l == null || c == null) return Money.Zero;
             var map = Find.Maps.FirstOrDefault(m => m.uniqueID == h.MapId); if (map == null) return Money.Zero;
-            Money keep = HSettings.GetSilver(CS.HouseFloat) + c.OutstandingAt(h.Account);
-            Money bal = l.Balance(h.Account);
-            Money surplus = bal - keep;
-            if (!surplus.IsPositive) { h.Dirty = false; return Money.Zero; }
-            if (l.Post(h.Account, Payments.ColonyTill(map), surplus, "Casino takings (" + h.Label + ")", false, "casino")) { h.Dirty = false; h.LastSweepDay = Find.TickManager.TicksGame / 60000; return surplus; }
+            string till = Payments.ColonyTill(map);
+            int day = Find.TickManager.TicksGame / 60000;
+            Money result = Result(h.Account);
+            if (result.IsPositive)
+            {
+                if (!l.Post(h.Account, till, result, "Casino takings (" + h.Label + ")", false, "casino")) return Money.Zero;
+                h.Dirty = false; h.LastSweepDay = day;
+                return result;
+            }
+            if (result.IsNegative)
+            {
+                Money pay = Money.Min(-result, l.Balance(till));
+                if (pay.IsPositive) l.Post(till, h.Account, pay, "Casino loss paid from the till (" + h.Label + ")", false, "casino");
+                var left = Result(h.Account);
+                if (left.IsNegative) HLog.Once("casino.debt:" + h.Account + ":" + day, LogLevel.Info, "Casino", "House " + h.Account + " lost " + (-result).ToStringShort() + "; the till paid " + pay.ToStringShort() + ", the rest is paid at the next settlement");
+                h.Dirty = left.IsNegative;   // a debt the till could not pay waits for the next settlement
+                h.LastSweepDay = day;
+                return Money.Zero;
+            }
+            h.Dirty = false; h.LastSweepDay = day;
             return Money.Zero;
         }
 
-        /// <summary>Called every 250 ticks: sweeps houses whose venue is closed (or, without a venue, at midnight).</summary>
+        /// <summary>Called every 250 ticks: settles houses whose venue has closed (or, without a venue, at midnight).</summary>
         public static void ClosingCheck()
         {
             var c = CasinoComponent.Get(); if (c == null) return;
@@ -231,6 +231,31 @@ namespace Hearth.Casino
                 else closed = GenLocalDate.HourOfDay(map) == 0;
                 if (closed && now - h.LastActivityTick > 250) Guard.Run(ModuleId.Casino, "Casino.Sweep", () => Sweep(h));
             }
+        }
+
+        /// <summary>Right before the till of a map is emptied at midnight: every house of that map settles its day, so the takings
+        /// go with the same nightly deposit (and a loss is paid from the day's income). Guests who are still playing keep their purses.</summary>
+        public static void SettleBeforeFlush(Map map)
+        {
+            if (map == null || !Modules.On(ModuleId.Casino)) return;
+            var c = CasinoComponent.Get(); if (c == null) return;
+            foreach (var h in c.Houses.ToList())
+                if (h.MapId == map.uniqueID && (h.Dirty || Result(h.Account).Micro != 0)) Guard.Run(ModuleId.Casino, "Casino.Settle", () => Sweep(h));
+        }
+
+        /// <summary>Saves from before 1.2.2 kept a float of up to 300 silver from the till in the drawer. It goes back to the till once.</summary>
+        public static void ReturnOldFloat()
+        {
+            var c = CasinoComponent.Get(); var l = Ledger.Current; if (c == null || l == null || c.FloatReturned) return;
+            foreach (var h in c.Houses.ToList())
+            {
+                var map = Find.Maps.FirstOrDefault(m => m.uniqueID == h.MapId); if (map == null) continue;
+                Money free = Result(h.Account);
+                if (!free.IsPositive) continue;
+                if (l.Post(h.Account, Payments.ColonyTill(map), free, "Casino: drawer cash returned to the till (" + h.Label + ")", false, "casino"))
+                    HLog.Info("Casino", "Returned " + free.ToStringShort() + " of old house float from " + h.Account + " to the till");
+            }
+            c.FloatReturned = true;
         }
     }
 }

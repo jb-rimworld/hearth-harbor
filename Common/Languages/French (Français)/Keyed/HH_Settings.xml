@@ -107,10 +107,10 @@
   <HH.Setting.casino.guestStopLoss.Desc>Un invité quitte les tables après avoir perdu cette part de son argent de jeu.</HH.Setting.casino.guestStopLoss.Desc>
   <HH.Setting.casino.guestWinTarget>Encaissement des invités après un gain</HH.Setting.casino.guestWinTarget>
   <HH.Setting.casino.guestWinTarget.Desc>Un invité encaisse après avoir gagné cette part en plus de son argent de jeu.</HH.Setting.casino.guestWinTarget.Desc>
-  <HH.Setting.casino.houseFloat>Fonds de caisse de la maison (argent)</HH.Setting.casino.houseFloat>
-  <HH.Setting.casino.houseFloat.Desc>Liquidités que la maison garde dans son tiroir. Tout ce qu'elle gagne au-delà (plus ce que les invités jouent en ce moment) va dans la caisse de la colonie à la fermeture du casino.</HH.Setting.casino.houseFloat.Desc>
+  <HH.Setting.casino.houseFloat>Garantie de la maison (argent)</HH.Setting.casino.houseFloat>
+  <HH.Setting.casino.houseFloat.Desc>Ce que la colonie met en garantie derrière les tables. Aucun argent n'est prélevé pour cela : la garantie fixe seulement le montant des mises des clients (voir « Protéger la maison de la ruine »). Chaque nuit à minuit, et à la fermeture d'une salle de casino, la maison fait ses comptes avec la caisse de la colonie : les gains y entrent comme recettes, une nuit perdante est payée par elle.</HH.Setting.casino.houseFloat.Desc>
   <HH.Setting.casino.houseRiskLimit>Protéger la maison de la ruine</HH.Setting.casino.houseRiskLimit>
-  <HH.Setting.casino.houseRiskLimit.Desc>Plafonne chaque mise à liquidités ÷ (4 · σ · √tours par jour) : une mauvaise nuit ne peut pas ruiner la maison. Le plafond baisse quand les liquidités sont basses.</HH.Setting.casino.houseRiskLimit.Desc>
+  <HH.Setting.casino.houseRiskLimit.Desc>Plafonne chaque mise à (garantie + résultat de la maison depuis le dernier décompte) ÷ (3 · σ · √tours par heure · √jeux de la maison) : même une mauvaise heure à toutes les tables ne peut coûter plus que la garantie. Le plafond baisse tant que la maison est en perte.</HH.Setting.casino.houseRiskLimit.Desc>
   <HH.Setting.casino.howToSeen>« Mode d'emploi » déjà vu</HH.Setting.casino.howToSeen>
   <HH.Setting.casino.howToSeen.Desc>Retient que les courtes explications des jeux du Lucky Thrumbo se sont ouvertes toutes seules une fois. Désactivez-le pour qu'elles se rouvrent.</HH.Setting.casino.howToSeen.Desc>
   <HH.Setting.casino.joyGain>Multiplicateur de plaisir du jeu</HH.Setting.casino.joyGain>

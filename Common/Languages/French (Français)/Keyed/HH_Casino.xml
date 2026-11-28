@@ -10,7 +10,7 @@
   <HH.Casino.HouseOfMap>Casino de {0}</HH.Casino.HouseOfMap>
   <HH.Casino.Drawer>Tiroir : {0}</HH.Casino.Drawer>
   <HH.Casino.TodayNet>Aujourd'hui : {0}</HH.Casino.TodayNet>
-  <HH.Casino.HouseTip>Les clients jouent actuellement avec {0} d'argent. La maison garde une réserve de {1} d'argent ; tout ce qui dépasse va à la colonie jusqu'à la fermeture du casino.</HH.Casino.HouseTip>
+  <HH.Casino.HouseTip>Les clients jouent actuellement avec {0} d'argent. La maison ne garde pas d'argent à elle : chaque nuit à minuit (et à la fermeture d'une salle de casino), son résultat est réglé avec la caisse de la colonie, les gains comme recettes, une perte payée par la caisse. La garantie de {1} d'argent fixe seulement le montant des mises.</HH.Casino.HouseTip>
   <HH.Casino.Games>Jeux : gains réels contre gains prévus</HH.Casino.Games>
   <HH.Casino.ColGame>Jeu</HH.Casino.ColGame>
   <HH.Casino.ColRounds>Parties</HH.Casino.ColRounds>

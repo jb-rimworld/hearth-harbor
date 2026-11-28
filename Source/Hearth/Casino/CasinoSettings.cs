@@ -71,13 +71,13 @@ namespace Hearth.Casino
             HSettings.Bool(M, "Tables", LimitsOn, true, "Enforce table limits", "On: bets stay between the minimum and maximum bet below. Off: only the house risk rule limits bets.");
             HSettings.Float(M, "Tables", MinBet, 0.5f, 0.05f, 10f, "Minimum bet (silver)", "Smallest stake. Fractions are fine: the bet is not paid out in coins.", hardMin: 0.01f, hardMax: 1000f);
             HSettings.Float(M, "Tables", MaxBet, 25f, 1f, 200f, "Maximum bet (silver)", "Largest stake at any game while limits are enforced.", hardMin: 0.1f, hardMax: 100000f);
-            HSettings.Bool(M, "Tables", RiskLimit, true, "Protect the house from ruin", "Caps each bet at cash ÷ (4 · σ · √rounds per day): a bad night cannot break the house. The cap shrinks when the cash is low.");
+            HSettings.Bool(M, "Tables", RiskLimit, true, "Protect the house from ruin", "Caps each bet at (reserve + house result since the last settlement) ÷ (3 · σ · √rounds per hour · √games of the house): even one bad hour at every table cannot cost more than the reserve. The cap shrinks while the house is down.");
             HSettings.Bool(M, "Tables", Croupier, true, "Tables need a croupier", "Roulette, blackjack and Rimdeck only run for guests while a colonist with the Serving work type staffs the table. Slot machines never need one.");
             HSettings.Int(M, "Tables", RoundsSlot, 40, 10, 200, "Slot spins per hour", "How fast a machine spins, per in-game hour (2500 ticks, so 40 is a spin every 1 to 2 real seconds at normal speed).", hardMin: 2, hardMax: 2500);
             HSettings.Int(M, "Tables", RoundsRoulette, 10, 3, 60, "Roulette spins per hour", "Spins per in-game hour.", hardMin: 2, hardMax: 600);
             HSettings.Int(M, "Tables", RoundsBlackjack, 18, 5, 90, "Blackjack hands per hour", "Hands per in-game hour.", hardMin: 2, hardMax: 600);
             HSettings.Int(M, "Tables", RoundsPoker, 8, 3, 50, "Rimdeck hands per hour", "Hands per in-game hour.", hardMin: 2, hardMax: 600);
-            HSettings.Silver(M, "Tables", HouseFloat, 300, 0, 2000, "House float (silver)", "Cash the house keeps in its drawer. Whatever it wins above this (plus what guests currently play with) goes to the colony till when the casino closes.");
+            HSettings.Silver(M, "Tables", HouseFloat, 300, 0, 2000, "House reserve (silver)", "How much the colony stands behind the tables. No silver is taken for it: the reserve only sets how high guests may bet (see 'Protect the house from ruin'). Every midnight, and when a casino room closes, the house settles with the colony till: winnings go in as takings, a losing night is paid from it.");
 
             HSettings.Percent(M, "Guests", GuestShare, 0.25f, 0.05f, 0.6f, "Gambling budget of guests", "Share of a guest's remaining budget they bring to the tables (before personality).");
             HSettings.Percent(M, "Guests", GuestBetShare, 0.10f, 0.01f, 0.30f, "Guest bet size", "A guest stakes this share of their gambling money per round. The default is larger than in a real casino because the tables run far fewer rounds per in-game hour; hourly takings stay about the same.");

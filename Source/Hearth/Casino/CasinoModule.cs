@@ -19,6 +19,7 @@ namespace Hearth.Casino
         public override void OnDefsLoaded()
         {
             GuestActivities.Register(new CasinoGuestActivity());
+            Tills.BeforeFlush += m => Guard.Run(ModuleId.Casino, "Casino.SettleBeforeFlush", () => CasinoBank.SettleBeforeFlush(m));   // 1.2.2: takings go with the nightly deposit
             Silverline.ConsoleComms.Register(ModuleId.Casino, PlayerHouse.ThrumboComm.Instance);
             HearthTabs.Register(new HearthTabPage { Id = "casino", LabelKey = "HH.Tab.Casino", LabelEn = "Casino", Module = ModuleId.Casino, Order = 40, Draw = CasinoTab.Draw, Visible = () => CasinoTab.Any() || PlayerHouse.ThrumboCard.Available });
             Caretaker.Register(ModuleId.Casino, "Casino.DrugPolicy", Gambling.InitPolicies);
@@ -38,14 +39,15 @@ namespace Hearth.Casino
             if (ticksGame % 250 == 11) Guard.Run(ModuleId.Casino, "Casino.Closing", CasinoBank.ClosingCheck);
         }
 
-        public override void OnGameLoaded() => Guard.Run(ModuleId.Casino, "Casino.Loaded", () => { Gambling.InitPolicies(); CasinoCaretaker.RepairSessions(); });
-        public override void OnGameStarted() => Guard.Run(ModuleId.Casino, "Casino.Started", () => Gambling.InitPolicies());
+        public override void OnGameLoaded() => Guard.Run(ModuleId.Casino, "Casino.Loaded", () => { Gambling.InitPolicies(); CasinoCaretaker.RepairSessions(); CasinoBank.ReturnOldFloat(); });
+        public override void OnGameStarted() => Guard.Run(ModuleId.Casino, "Casino.Started", () => { Gambling.InitPolicies(); var c = CasinoComponent.Get(); if (c != null) c.FloatReturned = true; });
 
         public override void PrepareRemoval(List<string> report)
         {
             var c = CasinoComponent.Get(); if (c == null) return;
             int sessions = c.Sessions.Count;
             foreach (var s in c.Sessions.ToList()) CasinoEngine.EndSession(s, "module removed");
+            foreach (var h in c.Houses.ToList()) Guard.Run(ModuleId.Casino, "Casino.SettleOnRemoval", () => CasinoBank.Sweep(h));   // 1.2.2: the house result goes to the till now
             int hediffs = 0;
             foreach (var p in PawnsFinder.AllMapsAndWorld_Alive.ToList())
             {
@@ -62,10 +64,12 @@ namespace Hearth.Casino
         /// </summary>
         public override void OnSwitchedOff(List<string> report)
         {
-            var c = CasinoComponent.Get(); if (c == null || c.Sessions.Count == 0) return;
+            var c = CasinoComponent.Get(); if (c == null) return;
             int n = 0;
             foreach (var s in c.Sessions.ToList()) { CasinoEngine.EndSession(s, "module switched off"); n++; }
-            report.Add($"Casino: {n} running session(s) cashed out.");
+            // 1.2.2: settle the house result with the till now (no settlement runs while the module sleeps)
+            foreach (var h in c.Houses.ToList()) Guard.Run(ModuleId.Casino, "Casino.SettleOnSwitchOff", () => CasinoBank.Sweep(h));
+            if (n > 0) report.Add($"Casino: {n} running session(s) cashed out.");
         }
 
         public override IEnumerable<string> Diagnosis()

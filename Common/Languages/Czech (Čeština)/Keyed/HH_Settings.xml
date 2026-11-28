@@ -107,10 +107,10 @@
   <HH.Setting.casino.guestStopLoss.Desc>Host odejde od stolů, když prohraje tento podíl svých peněz na hazard.</HH.Setting.casino.guestStopLoss.Desc>
   <HH.Setting.casino.guestWinTarget>Hosté odcházejí po výhře</HH.Setting.casino.guestWinTarget>
   <HH.Setting.casino.guestWinTarget.Desc>Host si vyzvedne výhru, když k svým penězům na hazard vyhraje tento podíl navíc.</HH.Setting.casino.guestWinTarget.Desc>
-  <HH.Setting.casino.houseFloat>Pokladní rezerva domu (stříbro)</HH.Setting.casino.houseFloat>
-  <HH.Setting.casino.houseFloat.Desc>Hotovost, kterou dům drží v zásuvce. Co vyhraje nad tuto částku (plus to, s čím právě hrají hosté), jde při zavření kasina do kolonistické pokladny.</HH.Setting.casino.houseFloat.Desc>
+  <HH.Setting.casino.houseFloat>Záruka domu (stříbro)</HH.Setting.casino.houseFloat>
+  <HH.Setting.casino.houseFloat.Desc>Kolik kolonie ručí za stoly. Nic se za to nestrhává: záruka jen určuje, jak vysoko smějí hosté sázet (viz „Chránit dům před krachem“). Každou půlnoc a když se zavře místnost kasina, dům se vyúčtuje s pokladnou kolonie: výhry jdou dovnitř jako tržba, prohraná noc se z ní zaplatí.</HH.Setting.casino.houseFloat.Desc>
   <HH.Setting.casino.houseRiskLimit>Chránit dům před krachem</HH.Setting.casino.houseRiskLimit>
-  <HH.Setting.casino.houseRiskLimit.Desc>Omezí každou sázku na hotovost ÷ (4 · σ · √kola za den): jedna špatná noc dům nezlomí. Limit se zmenší, když je hotovosti málo.</HH.Setting.casino.houseRiskLimit.Desc>
+  <HH.Setting.casino.houseRiskLimit.Desc>Omezí každou sázku na (záruka + výsledek domu od posledního vyúčtování) ÷ (3 · σ · √kola za hodinu · √hry domu): ani jedna špatná hodina u všech stolů nestojí víc než záruku. Limit se zmenší, dokud je dům v minusu.</HH.Setting.casino.houseRiskLimit.Desc>
   <HH.Setting.casino.howToSeen>"Jak se hraje" už zobrazeno</HH.Setting.casino.howToSeen>
   <HH.Setting.casino.howToSeen.Desc>Pamatuje si, že se krátké vysvětlení her u The Lucky Thrumbo jednou otevřelo samo. Vypněte to, aby se otevíralo znovu.</HH.Setting.casino.howToSeen.Desc>
   <HH.Setting.casino.joyGain>Násobek radosti z hazardu</HH.Setting.casino.joyGain>

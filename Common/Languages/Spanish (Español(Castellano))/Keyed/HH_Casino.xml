@@ -10,7 +10,7 @@
   <HH.Casino.HouseOfMap>Casino de {0}</HH.Casino.HouseOfMap>
   <HH.Casino.Drawer>Caja: {0}</HH.Casino.Drawer>
   <HH.Casino.TodayNet>Hoy: {0}</HH.Casino.TodayNet>
-  <HH.Casino.HouseTip>Los huéspedes están jugando ahora mismo con {0} de plata. La casa mantiene un fondo de {1} de plata; todo lo que supere ese fondo va a la colonia hasta que cierre el casino.</HH.Casino.HouseTip>
+  <HH.Casino.HouseTip>Los huéspedes están jugando ahora mismo con {0} de plata. La casa no guarda efectivo propio: cada medianoche (y cuando cierra una sala de casino) su resultado se liquida con la caja de la colonia, las ganancias como ingresos y las pérdidas pagadas con la caja. El respaldo de {1} de plata solo fija cuánto pueden apostar los huéspedes.</HH.Casino.HouseTip>
   <HH.Casino.Games>Juegos: pago real frente a pago de diseño</HH.Casino.Games>
   <HH.Casino.ColGame>Juego</HH.Casino.ColGame>
   <HH.Casino.ColRounds>Rondas</HH.Casino.ColRounds>

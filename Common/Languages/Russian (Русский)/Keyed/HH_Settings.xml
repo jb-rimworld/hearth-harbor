@@ -107,10 +107,10 @@
   <HH.Setting.casino.guestStopLoss.Desc>Гость уходит от столов, проиграв эту долю своих игровых денег.</HH.Setting.casino.guestStopLoss.Desc>
   <HH.Setting.casino.guestWinTarget>Гости забирают выигрыш</HH.Setting.casino.guestWinTarget>
   <HH.Setting.casino.guestWinTarget.Desc>Гость забирает выигрыш, когда выиграет эту долю сверх своих игровых денег.</HH.Setting.casino.guestWinTarget.Desc>
-  <HH.Setting.casino.houseFloat>Касса дома (серебро)</HH.Setting.casino.houseFloat>
-  <HH.Setting.casino.houseFloat.Desc>Наличные, которые дом держит в ящике. Всё, что он выиграет сверх этого (плюс то, что гости сейчас ставят), уходит в общую кассу колонии, когда казино закрывается.</HH.Setting.casino.houseFloat.Desc>
+  <HH.Setting.casino.houseFloat>Гарантия заведения (серебро)</HH.Setting.casino.houseFloat>
+  <HH.Setting.casino.houseFloat.Desc>Сколько колония ручается за столы. Серебро за это не списывается: гарантия лишь задаёт, насколько крупно могут ставить гости (см. «Защита дома от разорения»). Каждую полночь и при закрытии зала казино заведение рассчитывается с кассой колонии: выигрыш идёт в неё как выручка, проигранная ночь оплачивается из неё.</HH.Setting.casino.houseFloat.Desc>
   <HH.Setting.casino.houseRiskLimit>Защита дома от разорения</HH.Setting.casino.houseRiskLimit>
-  <HH.Setting.casino.houseRiskLimit.Desc>Ограничивает каждую ставку величиной: наличные ÷ (4 · σ · √раундов в день). Плохая ночь не разорит дом. Предел сокращается, когда наличных мало.</HH.Setting.casino.houseRiskLimit.Desc>
+  <HH.Setting.casino.houseRiskLimit.Desc>Ограничивает каждую ставку величиной: (гарантия + результат заведения с последнего расчёта) ÷ (3 · σ · √раундов в час · √игр заведения). Даже плохой час за всеми столами не стоит больше гарантии. Предел снижается, пока заведение в минусе.</HH.Setting.casino.houseRiskLimit.Desc>
   <HH.Setting.casino.howToSeen>«Как играть» уже просмотрено</HH.Setting.casino.howToSeen>
   <HH.Setting.casino.howToSeen.Desc>Помнит, что короткие пояснения игр у The Lucky Thrumbo однажды открылись сами. Выключите, чтобы они открывались снова.</HH.Setting.casino.howToSeen.Desc>
   <HH.Setting.casino.joyGain>Множитель радости от игры</HH.Setting.casino.joyGain>

@@ -10,7 +10,7 @@
   <HH.Casino.HouseOfMap>{0}的赌场</HH.Casino.HouseOfMap>
   <HH.Casino.Drawer>抽屉：{0}</HH.Casino.Drawer>
   <HH.Casino.TodayNet>今日：{0}</HH.Casino.TodayNet>
-  <HH.Casino.HouseTip>宾客此刻正用 {0} 银币下注。赌场保留 {1} 银币的备用金；超出部分在赌场关门时归殖民地所有。</HH.Casino.HouseTip>
+  <HH.Casino.HouseTip>宾客此刻正用 {0} 银币下注。赌场不保留自己的现金：每天午夜（以及赌场房间关门时）其盈亏与殖民地收银台结算，赢的作为收入，输的由收银台支付。{1} 银币的担保金只决定宾客最多能下多大的注。</HH.Casino.HouseTip>
   <HH.Casino.Games>游戏：实际派彩与设计派彩对比</HH.Casino.Games>
   <HH.Casino.ColGame>游戏</HH.Casino.ColGame>
   <HH.Casino.ColRounds>局数</HH.Casino.ColRounds>

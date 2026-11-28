@@ -10,7 +10,7 @@
   <HH.Casino.HouseOfMap>Казино {0}</HH.Casino.HouseOfMap>
   <HH.Casino.Drawer>Каса: {0}</HH.Casino.Drawer>
   <HH.Casino.TodayNet>Сьогодні: {0}</HH.Casino.TodayNet>
-  <HH.Casino.HouseTip>Гості зараз грають на {0} срібла. Заклад тримає резерв {1} срібла; усе понад це йде колонії, коли казино зачиняється.</HH.Casino.HouseTip>
+  <HH.Casino.HouseTip>Гості зараз грають на {0} срібла. Власної готівки заклад не тримає: щоночі опівночі (і коли зачиняється зала казино) його результат розраховується з касою колонії — виграш як виторг, збиток оплачується з каси. Гарантія {1} срібла лише визначає, наскільки великі ставки можуть робити гості.</HH.Casino.HouseTip>
   <HH.Casino.Games>Ігри: виплати фактичні проти розрахункових</HH.Casino.Games>
   <HH.Casino.ColGame>Гра</HH.Casino.ColGame>
   <HH.Casino.ColRounds>Раундів</HH.Casino.ColRounds>

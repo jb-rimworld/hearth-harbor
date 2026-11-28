@@ -10,7 +10,7 @@
   <HH.Casino.HouseOfMap>Казино {0}</HH.Casino.HouseOfMap>
   <HH.Casino.Drawer>Касса: {0}</HH.Casino.Drawer>
   <HH.Casino.TodayNet>Сегодня: {0}</HH.Casino.TodayNet>
-  <HH.Casino.HouseTip>Сейчас гости играют на {0} серебра. Заведение держит запас {1} серебра; всё сверх него уходит колонии при закрытии казино.</HH.Casino.HouseTip>
+  <HH.Casino.HouseTip>Сейчас гости играют на {0} серебра. Своих денег заведение не держит: каждую полночь (и при закрытии зала казино) его результат рассчитывается с кассой колонии — выигрыш как выручка, убыток оплачивается из кассы. Гарантия {1} серебра лишь задаёт, насколько крупно могут ставить гости.</HH.Casino.HouseTip>
   <HH.Casino.Games>Игры: выплаты фактические и по замыслу</HH.Casino.Games>
   <HH.Casino.ColGame>Игра</HH.Casino.ColGame>
   <HH.Casino.ColRounds>Раунды</HH.Casino.ColRounds>

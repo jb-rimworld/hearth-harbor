@@ -10,7 +10,7 @@
   <HH.Casino.HouseOfMap>Kasino v {0}</HH.Casino.HouseOfMap>
   <HH.Casino.Drawer>Zásuvka: {0}</HH.Casino.Drawer>
   <HH.Casino.TodayNet>Dnes: {0}</HH.Casino.TodayNet>
-  <HH.Casino.HouseTip>Hosté právě hrají se {0} stříbra. Banka si nechává rezervu {1} stříbra; cokoli nad ni jde kolonii, až se kasino zavře.</HH.Casino.HouseTip>
+  <HH.Casino.HouseTip>Hosté právě hrají se {0} stříbra. Dům si nenechává žádnou vlastní hotovost: každou půlnoc (a když se zavře místnost kasina) se jeho výsledek vyúčtuje s pokladnou kolonie, výhry jako tržba, ztráta z pokladny. Záruka {1} stříbra jen určuje, jak vysoko smějí hosté sázet.</HH.Casino.HouseTip>
   <HH.Casino.Games>Hry: výplata ve skutečnosti oproti výplatě navržené</HH.Casino.Games>
   <HH.Casino.ColGame>Hra</HH.Casino.ColGame>
   <HH.Casino.ColRounds>Kola</HH.Casino.ColRounds>

@@ -71,12 +71,12 @@ namespace Hearth.CasinoMath
     {
         public const double Z = 4.0;
 
-        /// <summary>Highest stake: cash / (z · σ · √n · √devices), with σ per stake, n rounds per day, devices sharing the cash.</summary>
-        public static double MaxBet(double cash, double sigmaPerStake, double roundsPerDay, int devicesSharingCash)
+        /// <summary>Highest stake: cash / (z · σ · √n · √devices), with σ per stake, n rounds in the period the cash must cover, devices sharing the cash.</summary>
+        public static double MaxBet(double cash, double sigmaPerStake, double rounds, int devicesSharingCash, double z = Z)
         {
-            if (cash <= 0 || sigmaPerStake <= 0) return 0;
-            double n = Math.Max(1, roundsPerDay), d = Math.Max(1, devicesSharingCash);
-            return cash / (Z * sigmaPerStake * Math.Sqrt(n) * Math.Sqrt(d));
+            if (cash <= 0 || sigmaPerStake <= 0 || z <= 0) return 0;
+            double n = Math.Max(1, rounds), d = Math.Max(1, devicesSharingCash);
+            return cash / (z * sigmaPerStake * Math.Sqrt(n) * Math.Sqrt(d));
         }
 
         /// <summary>

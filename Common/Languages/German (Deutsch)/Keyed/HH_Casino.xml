@@ -10,7 +10,7 @@
   <HH.Casino.HouseOfMap>Casino von {0}</HH.Casino.HouseOfMap>
   <HH.Casino.Drawer>Kassenlade: {0}</HH.Casino.Drawer>
   <HH.Casino.TodayNet>Heute: {0}</HH.Casino.TodayNet>
-  <HH.Casino.HouseTip>Die Gäste spielen gerade mit {0} Silber. Das Haus behält einen Kassenbestand von {1} Silber; alles darüber geht an die Kasse der Kolonie, sobald das Casino schließt.</HH.Casino.HouseTip>
+  <HH.Casino.HouseTip>Die Gäste spielen gerade mit {0} Silber. Das Haus behält kein eigenes Bargeld: Jede Mitternacht (und wenn ein Casino-Raum schließt) wird sein Ergebnis mit der Kasse der Kolonie abgerechnet, Gewinne als Einnahmen, ein Verlust aus der Kasse bezahlt. Der Rückhalt von {1} Silber legt nur fest, wie hoch Gäste setzen dürfen.</HH.Casino.HouseTip>
   <HH.Casino.Games>Spiele: Auszahlung wie gespielt gegenüber Auszahlung wie geplant</HH.Casino.Games>
   <HH.Casino.ColGame>Spiel</HH.Casino.ColGame>
   <HH.Casino.ColRounds>Runden</HH.Casino.ColRounds>

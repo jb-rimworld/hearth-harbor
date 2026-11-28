@@ -107,10 +107,10 @@
   <HH.Setting.casino.guestStopLoss.Desc>Ein Gast verlässt die Tische, nachdem er diesen Anteil seines Spielgelds verloren hat.</HH.Setting.casino.guestStopLoss.Desc>
   <HH.Setting.casino.guestWinTarget>Gäste lassen sich nach Gewinn auszahlen</HH.Setting.casino.guestWinTarget>
   <HH.Setting.casino.guestWinTarget.Desc>Ein Gast lässt sich auszahlen, nachdem er diesen Anteil zusätzlich zu seinem Spielgeld gewonnen hat.</HH.Setting.casino.guestWinTarget.Desc>
-  <HH.Setting.casino.houseFloat>Kassenbestand des Hauses (Silber)</HH.Setting.casino.houseFloat>
-  <HH.Setting.casino.houseFloat.Desc>Bargeld, das das Haus in seiner Kassenlade behält. Was es darüber hinaus gewinnt (plus das, womit Gäste gerade spielen), geht an die Kasse der Kolonie, sobald das Casino schließt.</HH.Setting.casino.houseFloat.Desc>
+  <HH.Setting.casino.houseFloat>Rückhalt des Hauses (Silber)</HH.Setting.casino.houseFloat>
+  <HH.Setting.casino.houseFloat.Desc>Wie viel die Kolonie hinter den Spieltischen steht. Dafür wird kein Silber abgezogen: Der Rückhalt legt nur fest, wie hoch Gäste setzen dürfen (siehe „Haus vor dem Ruin schützen“). Jede Mitternacht und wenn ein Casino-Raum schließt, rechnet das Haus mit der Kasse der Kolonie ab: Gewinne kommen als Einnahmen hinein, eine verlorene Nacht wird daraus bezahlt.</HH.Setting.casino.houseFloat.Desc>
   <HH.Setting.casino.houseRiskLimit>Haus vor dem Ruin schützen</HH.Setting.casino.houseRiskLimit>
-  <HH.Setting.casino.houseRiskLimit.Desc>Begrenzt jeden Einsatz auf Bargeld ÷ (4 · σ · √Runden pro Tag): Eine schlechte Nacht kann das Haus nicht sprengen. Die Grenze sinkt, wenn das Bargeld knapp ist.</HH.Setting.casino.houseRiskLimit.Desc>
+  <HH.Setting.casino.houseRiskLimit.Desc>Begrenzt jeden Einsatz auf (Rückhalt + Ergebnis des Hauses seit der letzten Abrechnung) ÷ (3 · σ · √Runden pro Stunde · √Spiele des Hauses): Selbst eine schlechte Stunde an allen Tischen kostet nicht mehr als den Rückhalt. Die Grenze sinkt, solange das Haus im Minus ist.</HH.Setting.casino.houseRiskLimit.Desc>
   <HH.Setting.casino.howToSeen>„Spielanleitung“ schon gesehen</HH.Setting.casino.howToSeen>
   <HH.Setting.casino.howToSeen.Desc>Merkt sich, dass sich die kurzen Spielerklärungen des Lucky Thrumbo einmal von selbst geöffnet haben. Ausschalten, um sie erneut automatisch zu sehen.</HH.Setting.casino.howToSeen.Desc>
   <HH.Setting.casino.joyGain>Multiplikator für Glücksspiel-Freude</HH.Setting.casino.joyGain>

@@ -266,11 +266,22 @@ namespace Hearth
         public interface ISink { bool TryTake(Map map, Money amount, string memo); }
         public static ISink BankSink;
 
+        /// <summary>Raised for every player home map right before its till is emptied (the casino settles its day here, so its takings
+        /// go with the same deposit). Each subscriber runs on its own; one that throws is logged and skipped.</summary>
+        public static event Action<Map> BeforeFlush;
+
         public static void FlushAll()
         {
             var l = Ledger.Current; if (l == null) return;
             foreach (var map in Find.Maps.Where(m => m.IsPlayerHome))
             {
+                var before = BeforeFlush;
+                if (before != null)
+                    foreach (var d in before.GetInvocationList())
+                    {
+                        try { ((Action<Map>)d)(map); }
+                        catch (Exception e) { HLog.Error("Core", "Subscriber of Tills.BeforeFlush threw (ignored)", e); }
+                    }
                 string acc = Payments.ColonyTill(map);
                 var bal = l.Balance(acc);
                 if (bal.Micro <= 0) continue;

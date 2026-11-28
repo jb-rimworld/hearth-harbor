@@ -119,6 +119,8 @@ namespace Hearth.Casino
         public List<int> InitializedPolicies = new List<int>();
         public Dictionary<string, int> GuestSessionCount = new Dictionary<string, int>();   // not saved: guests per stay
         public int BetCounter;
+        /// <summary>1.2.2: the old house float (taken from the till before 1.2.2) went back to the till once.</summary>
+        public bool FloatReturned;
 
         public CasinoComponent(Game g) { Instance = this; }
 
@@ -174,6 +176,7 @@ namespace Hearth.Casino
             Scribe_Collections.Look(ref Houses, "houses", LookMode.Deep);
             Scribe_Collections.Look(ref InitializedPolicies, "initializedPolicies", LookMode.Value);
             Scribe_Values.Look(ref BetCounter, "betCounter");
+            Scribe_Values.Look(ref FloatReturned, "floatReturned");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 Sessions = Sessions ?? new List<GamblerSession>(); Records = Records ?? new List<GamblerRecord>();

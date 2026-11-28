@@ -107,10 +107,10 @@
   <HH.Setting.casino.guestStopLoss.Desc>Гість виходить з-за столів, програвши цю частку своїх грошей на азарт.</HH.Setting.casino.guestStopLoss.Desc>
   <HH.Setting.casino.guestWinTarget>Гості забирають виграш</HH.Setting.casino.guestWinTarget>
   <HH.Setting.casino.guestWinTarget.Desc>Гість забирає виграш, вигравши цю частку понад свої гроші на азарт.</HH.Setting.casino.guestWinTarget.Desc>
-  <HH.Setting.casino.houseFloat>Запас каси казино (срібло)</HH.Setting.casino.houseFloat>
-  <HH.Setting.casino.houseFloat.Desc>Готівка, яку казино тримає у своїй шухляді. Усе, що воно виграє понад це (плюс те, з чим зараз грають гості), переходить до колонійської каси, коли казино зачиняється.</HH.Setting.casino.houseFloat.Desc>
+  <HH.Setting.casino.houseFloat>Гарантія закладу (срібло)</HH.Setting.casino.houseFloat>
+  <HH.Setting.casino.houseFloat.Desc>Скільки колонія ручається за столи. Срібло за це не списується: гарантія лише визначає, наскільки великі ставки можуть робити гості (див. «Захист казино від банкрутства»). Щоночі опівночі та коли зачиняється зала казино, заклад розраховується з касою колонії: виграш іде туди як виторг, програна ніч оплачується з неї.</HH.Setting.casino.houseFloat.Desc>
   <HH.Setting.casino.houseRiskLimit>Захист казино від банкрутства</HH.Setting.casino.houseRiskLimit>
-  <HH.Setting.casino.houseRiskLimit.Desc>Обмежує кожну ставку значенням: готівка ÷ (4 · σ · √раундів на день). Погана ніч не зруйнує казино. Ліміт зменшується, коли готівки мало.</HH.Setting.casino.houseRiskLimit.Desc>
+  <HH.Setting.casino.houseRiskLimit.Desc>Обмежує кожну ставку значенням: (гарантія + результат закладу від останнього розрахунку) ÷ (3 · σ · √раундів на годину · √ігор закладу). Навіть погана година за всіма столами не коштує більше за гарантію. Ліміт зменшується, поки заклад у мінусі.</HH.Setting.casino.houseRiskLimit.Desc>
   <HH.Setting.casino.howToSeen>«Як грати» вже бачили</HH.Setting.casino.howToSeen>
   <HH.Setting.casino.howToSeen.Desc>Пам'ятає, що короткі пояснення ігор у Lucky Thrumbo раз уже відкрились самі. Вимкніть, щоб вони відкривались знову.</HH.Setting.casino.howToSeen.Desc>
   <HH.Setting.casino.joyGain>Множник радості від азартних ігор</HH.Setting.casino.joyGain>

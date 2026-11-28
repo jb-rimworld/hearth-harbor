@@ -10,7 +10,7 @@
   <HH.Casino.HouseOfMap>{0}のカジノ</HH.Casino.HouseOfMap>
   <HH.Casino.Drawer>引き出し: {0}</HH.Casino.Drawer>
   <HH.Casino.TodayNet>本日: {0}</HH.Casino.TodayNet>
-  <HH.Casino.HouseTip>今、客は {0} 銀で遊んでいます。店は {1} 銀の手元資金（フロート）を持ち、それを超える分は閉店までコロニーに渡されます。</HH.Casino.HouseTip>
+  <HH.Casino.HouseTip>今、客は {0} 銀で遊んでいます。店は自前の現金を持ちません。毎晩0時（とカジノの部屋が閉まるとき）に収支をコロニーのレジと精算し、勝ち分は売上に、負け分はレジから支払います。{1} 銀の保証額は客がどこまで賭けられるかを決めるだけです。</HH.Casino.HouseTip>
   <HH.Casino.Games>ゲーム: 実際の払い戻し率と設計上の払い戻し率</HH.Casino.Games>
   <HH.Casino.ColGame>ゲーム</HH.Casino.ColGame>
   <HH.Casino.ColRounds>回数</HH.Casino.ColRounds>

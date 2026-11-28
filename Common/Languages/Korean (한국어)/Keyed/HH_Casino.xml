@@ -10,7 +10,7 @@
   <HH.Casino.HouseOfMap>{0}의 카지노</HH.Casino.HouseOfMap>
   <HH.Casino.Drawer>금고: {0}</HH.Casino.Drawer>
   <HH.Casino.TodayNet>오늘: {0}</HH.Casino.TodayNet>
-  <HH.Casino.HouseTip>지금 손님들이 {0} 은화를 걸고 있습니다. 하우스는 {1} 은화의 시재금을 보유하며, 그 이상은 카지노가 문을 닫을 때까지 식민지 금고로 들어갑니다.</HH.Casino.HouseTip>
+  <HH.Casino.HouseTip>지금 손님들이 {0} 은화를 걸고 있습니다. 하우스는 자기 현금을 두지 않습니다: 매일 자정(과 카지노 방이 문을 닫을 때) 손익을 식민지 금고와 정산하여, 딴 돈은 수입으로, 손실은 금고에서 지불합니다. {1} 은화의 보증액은 손님이 얼마나 크게 걸 수 있는지만 정합니다.</HH.Casino.HouseTip>
   <HH.Casino.Games>게임: 실제 지급률 대 설계 지급률</HH.Casino.Games>
   <HH.Casino.ColGame>게임</HH.Casino.ColGame>
   <HH.Casino.ColRounds>라운드</HH.Casino.ColRounds>

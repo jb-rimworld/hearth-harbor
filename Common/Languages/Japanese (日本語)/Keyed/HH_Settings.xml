@@ -107,10 +107,10 @@
   <HH.Setting.casino.guestStopLoss.Desc>客は、賭け用の所持金のこの割合を負けたら卓を離れます。</HH.Setting.casino.guestStopLoss.Desc>
   <HH.Setting.casino.guestWinTarget>勝った後に客が換金する</HH.Setting.casino.guestWinTarget>
   <HH.Setting.casino.guestWinTarget.Desc>客は、賭け用の所持金に上乗せしてこの割合の利益を得たら換金します。</HH.Setting.casino.guestWinTarget.Desc>
-  <HH.Setting.casino.houseFloat>店の準備金（銀）</HH.Setting.casino.houseFloat>
-  <HH.Setting.casino.houseFloat.Desc>店の金庫に残しておく現金。これを超えて店が稼いだ分（と客が現在賭けている額）は、カジノ閉店時に入植地の金庫へ入ります。</HH.Setting.casino.houseFloat.Desc>
+  <HH.Setting.casino.houseFloat>店の保証額（銀）</HH.Setting.casino.houseFloat>
+  <HH.Setting.casino.houseFloat.Desc>コロニーがテーブルの後ろ盾として保証する額です。そのために銀が引き落とされることはありません。保証額は客がどこまで賭けられるかを決めるだけです（「店を破産から守る」を参照）。毎晩0時と、カジノの部屋が閉まるときに、店はコロニーのレジと精算します。勝ち分は売上として入り、負けた夜はレジから支払われます。</HH.Setting.casino.houseFloat.Desc>
   <HH.Setting.casino.houseRiskLimit>店を破産から守る</HH.Setting.casino.houseRiskLimit>
-  <HH.Setting.casino.houseRiskLimit.Desc>各賭け金の上限は 現金 ÷ (4 · σ · √1日の回転数) です。悪い夜があっても店は潰れません。現金が少なくなると上限も下がります。</HH.Setting.casino.houseRiskLimit.Desc>
+  <HH.Setting.casino.houseRiskLimit.Desc>各賭け金の上限は (保証額 + 前回の精算以降の店の収支) ÷ (3 · σ · √1時間の回転数 · √店のゲーム数) です。すべてのテーブルで同時に悪い1時間があっても、保証額を超えて失うことはありません。店が赤字の間は上限が下がります。</HH.Setting.casino.houseRiskLimit.Desc>
   <HH.Setting.casino.howToSeen>「遊び方」は見た済み</HH.Setting.casino.howToSeen>
   <HH.Setting.casino.howToSeen.Desc>The Lucky Thrumbo の短いゲーム説明が一度自動で開いたことを記録します。オフにすると、再び開くようになります。</HH.Setting.casino.howToSeen.Desc>
   <HH.Setting.casino.joyGain>賭博の喜び倍率</HH.Setting.casino.joyGain>

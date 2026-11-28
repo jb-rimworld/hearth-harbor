@@ -107,10 +107,10 @@
   <HH.Setting.casino.guestStopLoss.Desc>Um hóspede deixa as mesas depois de perder esta parcela do seu dinheiro para jogo.</HH.Setting.casino.guestStopLoss.Desc>
   <HH.Setting.casino.guestWinTarget>Hóspedes recolhem após ganhar</HH.Setting.casino.guestWinTarget>
   <HH.Setting.casino.guestWinTarget.Desc>Um hóspede recolhe os ganhos depois de ganhar esta parcela além do seu dinheiro para jogo.</HH.Setting.casino.guestWinTarget.Desc>
-  <HH.Setting.casino.houseFloat>Fundo de caixa da casa (prata)</HH.Setting.casino.houseFloat>
-  <HH.Setting.casino.houseFloat.Desc>Dinheiro que a casa mantém na gaveta. O que ela ganhar acima disso (mais o que os hóspedes jogam no momento) vai para o caixa da colônia quando o cassino fecha.</HH.Setting.casino.houseFloat.Desc>
+  <HH.Setting.casino.houseFloat>Garantia da casa (prata)</HH.Setting.casino.houseFloat>
+  <HH.Setting.casino.houseFloat.Desc>Quanto a colônia garante por trás das mesas. Nenhuma prata é retirada para isso: a garantia só define quanto os hóspedes podem apostar (veja "Proteger a casa da ruína"). Toda meia-noite, e quando uma sala de cassino fecha, a casa acerta as contas com o caixa da colônia: os ganhos entram como receita e uma noite de prejuízo é paga por ele.</HH.Setting.casino.houseFloat.Desc>
   <HH.Setting.casino.houseRiskLimit>Proteger a casa da ruína</HH.Setting.casino.houseRiskLimit>
-  <HH.Setting.casino.houseRiskLimit.Desc>Limita cada aposta a caixa ÷ (4 · σ · √rodadas por dia): uma noite ruim não pode quebrar a casa. O limite diminui quando o caixa está baixo.</HH.Setting.casino.houseRiskLimit.Desc>
+  <HH.Setting.casino.houseRiskLimit.Desc>Limita cada aposta a (garantia + resultado da casa desde o último acerto) ÷ (3 · σ · √rodadas por hora · √jogos da casa): nem uma hora ruim em todas as mesas pode custar mais que a garantia. O limite diminui enquanto a casa está no prejuízo.</HH.Setting.casino.houseRiskLimit.Desc>
   <HH.Setting.casino.howToSeen>"Como jogar" já visto</HH.Setting.casino.howToSeen>
   <HH.Setting.casino.howToSeen.Desc>Lembra que as explicações curtas dos jogos do Lucky Thrumbo abriram uma vez sozinhas. Desative para que voltem a abrir.</HH.Setting.casino.howToSeen.Desc>
   <HH.Setting.casino.joyGain>Multiplicador de alegria no jogo</HH.Setting.casino.joyGain>

@@ -10,7 +10,7 @@
   <HH.Casino.HouseOfMap>Cassino de {0}</HH.Casino.HouseOfMap>
   <HH.Casino.Drawer>Gaveta: {0}</HH.Casino.Drawer>
   <HH.Casino.TodayNet>Hoje: {0}</HH.Casino.TodayNet>
-  <HH.Casino.HouseTip>Hóspedes estão jogando com {0} de prata agora. A casa mantém um fundo de {1} de prata; o que exceder vai para a colônia até o cassino fechar.</HH.Casino.HouseTip>
+  <HH.Casino.HouseTip>Hóspedes estão jogando com {0} de prata agora. A casa não guarda dinheiro próprio: toda meia-noite (e quando uma sala de cassino fecha) o resultado é acertado com o caixa da colônia, ganhos como receita, prejuízo pago pelo caixa. A garantia de {1} de prata só define quanto os hóspedes podem apostar.</HH.Casino.HouseTip>
   <HH.Casino.Games>Jogos: pagamento real comparado ao pagamento projetado</HH.Casino.Games>
   <HH.Casino.ColGame>Jogo</HH.Casino.ColGame>
   <HH.Casino.ColRounds>Rodadas</HH.Casino.ColRounds>

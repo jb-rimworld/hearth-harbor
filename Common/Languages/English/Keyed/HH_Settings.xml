@@ -108,10 +108,10 @@
   <HH.Setting.casino.guestStopLoss.Desc>A guest leaves the tables after losing this share of their gambling money.</HH.Setting.casino.guestStopLoss.Desc>
   <HH.Setting.casino.guestWinTarget>Guests cash out after winning</HH.Setting.casino.guestWinTarget>
   <HH.Setting.casino.guestWinTarget.Desc>A guest cashes out after winning this share on top of their gambling money.</HH.Setting.casino.guestWinTarget.Desc>
-  <HH.Setting.casino.houseFloat>House float (silver)</HH.Setting.casino.houseFloat>
-  <HH.Setting.casino.houseFloat.Desc>Cash the house keeps in its drawer. Whatever it wins above this (plus what guests currently play with) goes to the colony till when the casino closes.</HH.Setting.casino.houseFloat.Desc>
+  <HH.Setting.casino.houseFloat>House reserve (silver)</HH.Setting.casino.houseFloat>
+  <HH.Setting.casino.houseFloat.Desc>How much the colony stands behind the tables. No silver is taken for it: the reserve only sets how high guests may bet (see 'Protect the house from ruin'). Every midnight, and when a casino room closes, the house settles with the colony till: winnings go in as takings, a losing night is paid from it.</HH.Setting.casino.houseFloat.Desc>
   <HH.Setting.casino.houseRiskLimit>Protect the house from ruin</HH.Setting.casino.houseRiskLimit>
-  <HH.Setting.casino.houseRiskLimit.Desc>Caps each bet at cash ÷ (4 · σ · √rounds per day): a bad night cannot break the house. The cap shrinks when the cash is low.</HH.Setting.casino.houseRiskLimit.Desc>
+  <HH.Setting.casino.houseRiskLimit.Desc>Caps each bet at (reserve + house result since the last settlement) ÷ (3 · σ · √rounds per hour · √games of the house): even one bad hour at every table cannot cost more than the reserve. The cap shrinks while the house is down.</HH.Setting.casino.houseRiskLimit.Desc>
   <HH.Setting.casino.howToSeen>"How to play" already seen</HH.Setting.casino.howToSeen>
   <HH.Setting.casino.howToSeen.Desc>Remembers that the short game explanations of the Lucky Thrumbo opened once by themselves. Turn it off to see them open again.</HH.Setting.casino.howToSeen.Desc>
   <HH.Setting.casino.joyGain>Gambling joy multiplier</HH.Setting.casino.joyGain>

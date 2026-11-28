@@ -107,10 +107,10 @@
   <HH.Setting.casino.guestStopLoss.Desc>访客输掉其赌博资金的这一比例后离开牌桌。</HH.Setting.casino.guestStopLoss.Desc>
   <HH.Setting.casino.guestWinTarget>访客赢够后兑现离场</HH.Setting.casino.guestWinTarget>
   <HH.Setting.casino.guestWinTarget.Desc>访客在其赌博资金之上赢得这一比例后兑现离场。</HH.Setting.casino.guestWinTarget.Desc>
-  <HH.Setting.casino.houseFloat>庄家备用金（银币）</HH.Setting.casino.houseFloat>
-  <HH.Setting.casino.houseFloat.Desc>庄家抽屉里保留的现金。超过此数额的赢利（加上访客当前正在用来下注的钱）会在赌场关门时转入殖民地钱箱。</HH.Setting.casino.houseFloat.Desc>
+  <HH.Setting.casino.houseFloat>赌场担保金（银）</HH.Setting.casino.houseFloat>
+  <HH.Setting.casino.houseFloat.Desc>殖民地为赌桌提供的担保额度。不会为此扣除任何银币：担保金只决定宾客最多能下多大的注（见“保护庄家不致破产”）。每天午夜以及赌场房间关门时，赌场与殖民地收银台结算一次：赢的钱作为收入存入，输掉的一夜由收银台支付。</HH.Setting.casino.houseFloat.Desc>
   <HH.Setting.casino.houseRiskLimit>保护庄家不致破产</HH.Setting.casino.houseRiskLimit>
-  <HH.Setting.casino.houseRiskLimit.Desc>每次下注上限为 现金 ÷ (4 · σ · √每日轮数)：糟糕的一夜不会让庄家破产。现金不足时上限会收紧。</HH.Setting.casino.houseRiskLimit.Desc>
+  <HH.Setting.casino.houseRiskLimit.Desc>每次下注上限为 (担保金 + 自上次结算以来的赌场盈亏) ÷ (3 · σ · √每小时轮数 · √赌场游戏数)：即使所有赌桌同时经历糟糕的一小时，损失也不会超过担保金。赌场亏损期间上限会收紧。</HH.Setting.casino.houseRiskLimit.Desc>
   <HH.Setting.casino.howToSeen>已看过“玩法说明”</HH.Setting.casino.howToSeen>
   <HH.Setting.casino.howToSeen.Desc>记住 The Lucky Thrumbo 的简短游戏说明已自行打开过一次。关闭此项可让它们再次弹出。</HH.Setting.casino.howToSeen.Desc>
   <HH.Setting.casino.joyGain>赌博愉悦倍率</HH.Setting.casino.joyGain>

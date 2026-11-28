@@ -36,7 +36,6 @@ namespace Hearth.Casino
                 string account = CasinoBank.HouseAccountFor(comp.parent, out var venue, out string label);
                 var bank = CasinoBank.Bankroll(pawn, info, comp.parent.Map);
                 if (bank < HSettings.GetSilver(CS.GuestMinBuyIn)) { failure = "bankroll too small"; return null; }
-                CasinoBank.EnsureFloat(comp.parent.Map, account);
                 s.HouseAccount = account; s.Chips = CasinoBank.HasCage(comp.parent.Map);
                 if (!CasinoBank.TryBuyIn(s, bank, account)) { failure = "buy-in refused"; return null; }
                 s.BuyIn = bank; s.Purse = bank;

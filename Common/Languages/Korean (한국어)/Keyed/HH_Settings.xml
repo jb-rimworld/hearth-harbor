@@ -107,10 +107,10 @@
   <HH.Setting.casino.guestStopLoss.Desc>손님은 도박 자금의 이 비율만큼 잃으면 테이블을 떠난다.</HH.Setting.casino.guestStopLoss.Desc>
   <HH.Setting.casino.guestWinTarget>승리 후 손님 정산</HH.Setting.casino.guestWinTarget>
   <HH.Setting.casino.guestWinTarget.Desc>손님은 도박 자금 위로 이 비율만큼 따면 정산하고 떠난다.</HH.Setting.casino.guestWinTarget.Desc>
-  <HH.Setting.casino.houseFloat>하우스 시재금 (은화)</HH.Setting.casino.houseFloat>
-  <HH.Setting.casino.houseFloat.Desc>하우스 서랍에 보관하는 현금. 그 이상으로 번 돈(지금 손님이 걸고 있는 돈 포함)은 카지노가 문을 닫을 때 식민지 금고로 들어간다.</HH.Setting.casino.houseFloat.Desc>
+  <HH.Setting.casino.houseFloat>하우스 보증액 (은화)</HH.Setting.casino.houseFloat>
+  <HH.Setting.casino.houseFloat.Desc>식민지가 테이블 뒤에서 보증하는 금액. 이를 위해 은화를 빼 가지 않는다: 보증액은 손님이 얼마나 크게 걸 수 있는지만 정한다('하우스 파산 방지' 참고). 매일 자정과 카지노 방이 문을 닫을 때 하우스는 식민지 금고와 정산한다: 딴 돈은 수입으로 들어가고, 잃은 밤은 금고에서 지불한다.</HH.Setting.casino.houseFloat.Desc>
   <HH.Setting.casino.houseRiskLimit>하우스 파산 방지</HH.Setting.casino.houseRiskLimit>
-  <HH.Setting.casino.houseRiskLimit.Desc>각 건 금액을 현금 ÷ (4 · σ · √하루 라운드 수)로 제한한다: 나쁜 밤에도 하우스가 무너지지 않는다. 현금이 적으면 한도도 줄어든다.</HH.Setting.casino.houseRiskLimit.Desc>
+  <HH.Setting.casino.houseRiskLimit.Desc>각 건 금액을 (보증액 + 마지막 정산 이후 하우스 손익) ÷ (3 · σ · √시간당 라운드 수 · √하우스 게임 수)로 제한한다: 모든 테이블에서 동시에 나쁜 한 시간이 와도 보증액 이상을 잃지 않는다. 하우스가 적자인 동안 한도가 줄어든다.</HH.Setting.casino.houseRiskLimit.Desc>
   <HH.Setting.casino.howToSeen>"게임 방법" 이미 확인함</HH.Setting.casino.howToSeen>
   <HH.Setting.casino.howToSeen.Desc>The Lucky Thrumbo의 짧은 게임 설명이 한 번 저절로 열렸음을 기억한다. 끄면 다시 열린다.</HH.Setting.casino.howToSeen.Desc>
   <HH.Setting.casino.joyGain>도박 기쁨 배수</HH.Setting.casino.joyGain>
