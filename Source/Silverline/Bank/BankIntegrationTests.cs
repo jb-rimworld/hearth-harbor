@@ -372,7 +372,7 @@ namespace Silverline
             foreach (var rot in new[] { Rot4.South, Rot4.East, Rot4.North, Rot4.West })
             {
                 var cell = t.FreeCellNearCenter(25);
-                var b = ThingMaker.MakeThing(safe, ThingDefOf.Steel);
+                var b = ThingMaker.MakeThing(safe, safe.MadeFromStuff ? ThingDefOf.Steel : null);
                 b.SetFaction(Faction.OfPlayer);
                 GenSpawn.Spawn(b, cell, map, rot);
                 var ic = ((Building)b).InteractionCell;
