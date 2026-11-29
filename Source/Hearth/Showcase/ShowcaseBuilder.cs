@@ -243,7 +243,7 @@ namespace Hearth.Showcase
             Lamp(19, 20); Lamp(28, 15); Pot(20, 20); Pot(27, 20); Pot(22, 16); Pot(24, 16);
 
             // ---- bank
-            Put("SL_BankCounter", 33, 18, Rot4.South, null, true); Put("SL_ATM", 40, 17, Rot4.East, null, true); Put("SL_NightSafe", 40, 19, Rot4.North);   // not rotatable: always north
+            Put("SL_BankCounter", 33, 18, Rot4.South, null, true); Put("SL_ATM", 40, 17, Rot4.East, null, true); Put("SL_NightSafe", 40, 19, Rot4.North);   // rotatable since 1.3.0
             Put("Armchair", 31, 16, Rot4.North); Put("Armchair", 32, 16, Rot4.North); Put("Armchair", 37, 16, Rot4.North);
             Lamp(30, 20); Lamp(40, 15); Pot(30, 15); Pot(38, 15); Pot(31, 20); Pot(39, 20);
 

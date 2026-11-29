@@ -99,7 +99,7 @@
     <modExtensions><li Class="Hearth.Underworld.UwGateExtension"><minContent>Standard</minContent></li></modExtensions>
   </ThingDef>
 
-  <!-- Smuggler's dock: night landing pad. -->
+  <!-- Smuggler's dock: night landing pad. 1.3.0: rotatable; docks and plans from older saves (always North then) are turned once to South, the view the old art showed (CompSmugglerDock, LegacyWorkSideExtension). -->
   <ThingDef ParentName="BuildingBase">
     <defName>HH_SmugglerDock</defName>
     <label>smuggler's dock</label>
@@ -130,7 +130,7 @@
     <uiOrder>930</uiOrder>
     <placeWorkers><li>Hearth.Underworld.PlaceWorker_UnderworldGate</li></placeWorkers>
     <comps><li Class="Hearth.Underworld.CompProperties_SmugglerDock" /><li Class="Hearth.Underworld.CompProperties_UwFacility" /></comps>
-    <modExtensions><li Class="Hearth.Underworld.UwGateExtension"><minContent>Standard</minContent></li></modExtensions>
+    <modExtensions><li Class="Hearth.Underworld.UwGateExtension"><minContent>Standard</minContent></li><li Class="Hearth.LegacyWorkSideExtension" /></modExtensions>
   </ThingDef>
 
   <!-- Hunting ground marker. -->

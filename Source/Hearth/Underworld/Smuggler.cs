@@ -85,6 +85,26 @@ namespace Hearth.Underworld
     /// <summary>The dock's inspect line (next landing or the waiting boat) and the buy / send-away buttons of an open offer.</summary>
     public class CompSmugglerDock : ThingComp
     {
+        /// <summary>False only for a dock from a save before 1.3.0 (when it was not rotatable and always stood North): turned once to South, the view the old single image showed.</summary>
+        bool sideChecked;
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            if (!respawningAfterLoad) sideChecked = true;
+        }
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref sideChecked, "hhSideChecked");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && !sideChecked)
+            {
+                sideChecked = true;
+                if (!parent.Spawned && parent.ParentHolder == null && parent.Position.IsValid) CompFlipWorkSide.ApplyLegacyTurn(parent);
+            }
+        }
+
         public override string CompInspectStringExtra() => parent.Spawned ? FacilityStatus.DockLine(parent.Map) : null;
 
         public override IEnumerable<Gizmo> CompGetGizmosExtra()

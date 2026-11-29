@@ -384,6 +384,18 @@ namespace Silverline
             }
             var dock = DefDatabase<ThingDef>.GetNamedSilentFail("HH_SmugglerDock");
             if (dock != null) t.Check(dock.rotatable && dock.graphicData.graphicClass == typeof(Graphic_Multi) && dock.graphic.MatAt(Rot4.East) != BaseContent.BadMat && dock.graphic.MatAt(Rot4.North) != BaseContent.BadMat, "smuggler's dock: rotatable with its own north and east art");
+            if (dock != null)
+            {
+                // F6: docks (and plans) of saves from before 1.3.0 always stood North; they are turned once to South, the view the old single image showed
+                t.Check(dock.HasModExtension<LegacyWorkSideExtension>(), "smuggler's dock: saves from before 1.3.0 are turned once");
+                t.Check(dock.blueprintDef != null && dock.blueprintDef.comps != null && dock.blueprintDef.comps.Any(c => c is CompProperties_LegacyWorkSidePlan), "smuggler's dock: old blueprints are turned once too");
+                var old = ThingMaker.MakeThing(dock, dock.MadeFromStuff ? GenStuff.DefaultStuffFor(dock) : null);
+                var oc = map.Center; old.Position = oc; old.Rotation = Rot4.North;
+                var r0 = GenAdj.OccupiedRect(oc, Rot4.North, dock.size);
+                CompFlipWorkSide.ApplyLegacyTurn(old);
+                t.Check(old.Rotation == Rot4.South && GenAdj.OccupiedRect(old.Position, old.Rotation, dock.size) == r0, "smuggler's dock: an old dock (North) is turned to South on the same cells");
+                old.Destroy();
+            }
             var altar = DefDatabase<ThingDef>.GetNamedSilentFail("HH_GuestAltar");
             if (altar != null) t.Check(altar.rotatable && !altar.graphicData.drawRotated, "guest altar: rotatable, the upright sprite is not spun");
             else t.Note("no Ideology: guest altar not loaded");
