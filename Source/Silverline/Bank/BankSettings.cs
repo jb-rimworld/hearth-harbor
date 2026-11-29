@@ -5,6 +5,8 @@ using Verse;
 namespace Silverline
 {
     public enum BankResearchMode { Full = 0, Off = 1 }
+    /// <summary>How trade payments use the account: Off = vanilla (only coins count), Ask = confirmation when the account is needed, Auto = silently top up.</summary>
+    public enum BankTradePayMode { Off = 0, Ask = 1, Auto = 2 }
 
     /// <summary>All tunable numbers of the bank (rule 4). Difficulty anchors from KONZEPT 9.2: Comped … Standard Room … Why are you hurting yourself?</summary>
     public static class BankSettings
@@ -32,6 +34,14 @@ namespace Silverline
                 "Once an account exists, the tills of your businesses are emptied into the account at midnight instead of leaving silver on the floor.");
             HSettings.Bool(B, "Account", "bank.tradeDeposit", false, "Auto-deposit trade silver",
                 "Off by default, so selling to a trader still hands you coins you can spend at once. With this on (and direct deposit on), silver you receive from traders and trade ships is moved into the account right after the deal (at the direct deposit fee). Caravans are not affected.");
+            // 1.3.0: trade pays from the account (the missing silver is taken from the account when a deal is accepted)
+            HSettings.Enum(B, "Trade", "bank.tradePay", BankTradePayMode.Auto, "Pay trades from the account",
+                "When a deal costs more silver than the colony can put on the table (at the beacon, in storage or in the caravan), the missing silver is taken from your bank account when you press Accept. Physical silver is always used first. Off: vanilla, only coins count. Ask first: you confirm each time the account is needed. Automatically: it just happens and a message tells you. Without an account nothing changes.");
+            HSettings.Silver(B, "Trade", "bank.tradeReserve", 0, 0, 5000, "Keep in the account when trading", "A trade never takes the account below this amount (loan instalments and insurance premiums still need money).");
+            HSettings.Percent(B, "Trade", "bank.tradePayFee", 0.005f, 0f, 0.05f, "Fee for paying trades from the account",
+                "Fee on the part of a deal that is paid from the account, multiplied by the Bank fee level. 0 = free.", hardMin: 0f, hardMax: 1f);
+            HSettings.Bool(B, "Trade", "bank.tradePayCaravans", true, "Also pay caravan trades from the account", "Caravans and negotiators away from home may pay from the account as well (it is only a transfer, no map needed). Off: caravans need real silver in the packs.");
+            HSettings.Bool(B, "Trade", "bank.tradePayRansom", true, "Pay ransoms and AI core requests from the account", "Ransom demands and the AI core request to a faction may use the account when the beacon does not hold enough silver. Physical silver is used first.");
             HSettings.Percent(B, "Fees", "bank.feeFactor", 1.0f, 0f, 3f, "Bank fee level", "Multiplies all fees of your bank. 0 % = no fees at all.", hardMin: 0f, hardMax: 10f);
             HSettings.Percent(B, "Fees", "bank.directDepositFee", 0.005f, 0f, 0.05f,
                 "Fee for direct deposit", "Fee on money that is routed straight into the account (till takings). 0 to 100 %.", hardMin: 0f, hardMax: 1f);

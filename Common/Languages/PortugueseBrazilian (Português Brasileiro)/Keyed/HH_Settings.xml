@@ -545,4 +545,18 @@
   <HH.Setting.underworld.pit.scoreLimit.Desc>Combates com um hóspede, colono ou escravo são lutados por pontos: um lutador perde quando o dano que teria sofrido chega a esta quantidade de pontos vezes a sua escala de saúde. Ninguém se fere.</HH.Setting.underworld.pit.scoreLimit.Desc>
   <HH.Setting.underworld.smuggler.offerHours>Horas que o barco de um contrabandista espera</HH.Setting.underworld.smuggler.offerHours>
   <HH.Setting.underworld.smuggler.offerHours.Desc>Um barco ao qual você não responder neste tempo vai embora. Nada mais acontece.</HH.Setting.underworld.smuggler.offerHours.Desc>
+  <HH.Enum.BankTradePayMode.Ask>Perguntar antes</HH.Enum.BankTradePayMode.Ask>
+  <HH.Enum.BankTradePayMode.Auto>Automaticamente</HH.Enum.BankTradePayMode.Auto>
+  <HH.Enum.BankTradePayMode.Off>Desligado</HH.Enum.BankTradePayMode.Off>
+  <HH.Setting.bank.tradePay>Pagar o comércio pela conta</HH.Setting.bank.tradePay>
+  <HH.Setting.bank.tradePay.Desc>Quando um negócio custa mais prata do que a colônia consegue pôr sobre a mesa (no farol, no armazém ou na caravana), a prata que falta é tirada da sua conta bancária ao clicar em Aceitar. A prata física é sempre usada primeiro. Desligado: como no jogo base, só contam as moedas. Perguntar antes: você confirma toda vez que a conta for necessária. Automaticamente: acontece sozinho e uma mensagem avisa. Sem conta, nada muda.</HH.Setting.bank.tradePay.Desc>
+  <HH.Setting.bank.tradePayCaravans>Pagar também o comércio de caravanas pela conta</HH.Setting.bank.tradePayCaravans>
+  <HH.Setting.bank.tradePayCaravans.Desc>Caravanas e negociadores longe de casa também podem pagar pela conta (é só uma transferência, não precisa de mapa). Desligado: caravanas precisam de prata de verdade nas mochilas.</HH.Setting.bank.tradePayCaravans.Desc>
+  <HH.Setting.bank.tradePayFee>Taxa para pagar o comércio pela conta</HH.Setting.bank.tradePayFee>
+  <HH.Setting.bank.tradePayFee.Desc>Taxa sobre a parte de um negócio paga pela conta, multiplicada pelo nível de taxas do banco. 0 = grátis.</HH.Setting.bank.tradePayFee.Desc>
+  <HH.Setting.bank.tradePayRansom>Pagar resgates e pedidos de núcleo de IA pela conta</HH.Setting.bank.tradePayRansom>
+  <HH.Setting.bank.tradePayRansom.Desc>Exigências de resgate e o pedido de núcleo de IA a uma facção podem usar a conta quando o farol não tem prata suficiente. A prata física é usada primeiro.</HH.Setting.bank.tradePayRansom.Desc>
+  <HH.Setting.bank.tradeReserve>Manter na conta ao negociar</HH.Setting.bank.tradeReserve>
+  <HH.Setting.bank.tradeReserve.Desc>Um negócio nunca deixa a conta abaixo desse valor (parcelas de empréstimo e prêmios de seguro ainda precisam de dinheiro).</HH.Setting.bank.tradeReserve.Desc>
+  <HH.SettingCat.Trade>Comércio</HH.SettingCat.Trade>
 </LanguageData>

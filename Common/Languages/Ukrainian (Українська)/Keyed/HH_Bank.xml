@@ -276,4 +276,11 @@
   <HH.Bank.Building.DirectState>Прямий внесок: {0}</HH.Bank.Building.DirectState>
   <HH.Bank.Building.OpenSettings>Відкрити налаштування (Банк)</HH.Bank.Building.OpenSettings>
   <HH.Bank.Building.OpenSettingsDesc>Це параметр вашого банку, який змінюється лише в налаштуваннях моду (Банк &gt; Рахунок). Натисніть, щоб відкрити їх.</HH.Bank.Building.OpenSettingsDesc>
+  <HH.Bank.Memo.RansomPay>Срібло, надіслане на викуп або запит, оплачено з рахунку</HH.Bank.Memo.RansomPay>
+  <HH.Bank.Memo.TradePay>Торгівля: срібло оплачено з рахунку</HH.Bank.Memo.TradePay>
+  <HH.Bank.Memo.TradePayFee>Комісія: оплата угоди</HH.Bank.Memo.TradePayFee>
+  <HH.Bank.Memo.TradeRefund>Торгівля: невикористане срібло повернено</HH.Bank.Memo.TradeRefund>
+  <HH.Bank.Msg.TradePaid>Оплачено {0} срібла за угоду з вашого рахунку в {1} (комісія {2}).</HH.Bank.Msg.TradePaid>
+  <HH.Bank.Trade.Ask>Ця угода коштує на {0} срібла більше, ніж у вас є. Оплатити з рахунку в {1}? Комісія {2}, залишок після оплати {3}.</HH.Bank.Trade.Ask>
+  <HH.Bank.Trade.HintTip>Ваш рахунок у {0} може внести в цю угоду до {1} срібла після натискання «Прийняти» (баланс {2}, комісія {3} %, залишається на рахунку: {4}). Монети на столі завжди використовуються першими. Змінюється в налаштуваннях моду (Банк &gt; Торгівля).</HH.Bank.Trade.HintTip>
 </LanguageData>

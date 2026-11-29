@@ -108,15 +108,15 @@
     <category>Building</category>
     <graphicData>
       <texPath>Things/HH/Underworld/SmugglerDock</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(3,3)</drawSize>
     </graphicData>
-    <uiIconPath>Things/HH/Underworld/SmugglerDock</uiIconPath>
     <altitudeLayer>FloorEmplacement</altitudeLayer>
     <passability>Standable</passability>
     <fillPercent>0</fillPercent>
     <size>(3,3)</size>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>South</defaultPlacingRot>
     <canOverlapZones>false</canOverlapZones>
     <statBases>
       <MaxHitPoints>300</MaxHitPoints>

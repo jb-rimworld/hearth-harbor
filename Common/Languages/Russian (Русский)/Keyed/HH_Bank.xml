@@ -276,4 +276,11 @@
   <HH.Bank.Building.DirectState>Прямое зачисление: {0}</HH.Bank.Building.DirectState>
   <HH.Bank.Building.OpenSettings>Открыть настройки (банк)</HH.Bank.Building.OpenSettings>
   <HH.Bank.Building.OpenSettingsDesc>Это параметр вашего банка, он меняется только в настройках мода (Банк &gt; Счёт). Нажмите, чтобы открыть их.</HH.Bank.Building.OpenSettingsDesc>
+  <HH.Bank.Memo.RansomPay>Серебро, отправленное на выкуп или запрос, оплачено со счёта</HH.Bank.Memo.RansomPay>
+  <HH.Bank.Memo.TradePay>Торговля: серебро оплачено со счёта</HH.Bank.Memo.TradePay>
+  <HH.Bank.Memo.TradePayFee>Комиссия: оплата сделки</HH.Bank.Memo.TradePayFee>
+  <HH.Bank.Memo.TradeRefund>Торговля: неиспользованное серебро возвращено</HH.Bank.Memo.TradeRefund>
+  <HH.Bank.Msg.TradePaid>Оплачено {0} серебра за сделку с вашего счёта в {1} (комиссия {2}).</HH.Bank.Msg.TradePaid>
+  <HH.Bank.Trade.Ask>Эта сделка стоит на {0} серебра больше, чем у вас есть. Оплатить со счёта в {1}? Комиссия {2}, остаток после оплаты {3}.</HH.Bank.Trade.Ask>
+  <HH.Bank.Trade.HintTip>Ваш счёт в {0} может внести в эту сделку до {1} серебра при нажатии «Принять» (баланс {2}, комиссия {3} %, остаётся на счёте: {4}). Монеты на столе всегда используются первыми. Меняется в настройках мода (Банк &gt; Торговля).</HH.Bank.Trade.HintTip>
 </LanguageData>

@@ -136,10 +136,17 @@ def organclinic(view, cells, masked):
 
 
 # ------------------------------------------------------------------ smuggler dock (3x3 pad)
-@tex("Things/HH/Underworld/SmugglerDock", "single", (3, 3), doc="Bare landing pad with hazard corners, a shaded lamp and mooring bollards, 3x3")
+@tex("Things/HH/Underworld/SmugglerDock", "multi", (3, 3), doc="Bare landing pad with hazard corners, a shaded lamp and mooring bollards, 3x3; the lamp, bollards and rope move around the pad with the rotation, the lamp stays upright")
 def smuggerdock(view, cells, masked):
     c = canvas_for_(cells, "south", masked)
     W = c.W
+
+    def at(x, y):
+        # a point of the south drawing, carried to this view (the pad is turned, the upright props are drawn afterwards)
+        if view == "east": return (W - y, x)
+        if view == "north": return (W - x, W - y)
+        return (x, y)
+
     c.rect(8, 8, W - 16, W - 16, "#3a3e47", r=16, sw=4.4)
     c.rect(22, 22, W - 44, W - 44, "#4a4f5a", r=10, sw=0, hl=False, sh=False)
     c.raw('<circle cx="%s" cy="%s" r="62" fill="none" stroke="#e0b44a" stroke-width="5" stroke-dasharray="20 12"/>' % (W / 2, W / 2))
@@ -148,21 +155,23 @@ def smuggerdock(view, cells, masked):
         for i in range(3):
             d = i * 16
             c.poly([(x + sx * d, y + sy * (d + 12)), (x + sx * (d + 12), y + sy * d), (x + sx * (d + 22), y + sy * d), (x + sx * d, y + sy * (d + 22))], "#e0b44a" if i % 2 == 0 else "#2a2a2e", sw=0, hl=False)
-    for (x, y) in ((W / 2 - 40, W - 30), (W / 2 + 40, W - 30)):
-        c.circle(x, y, 9, P["iron"], sw=3.2)
-        c.circle(x, y, 4, P["dsteel"], sw=0, hl=False, sh=False)
     for (x, y) in ((50, 56), (W - 46, 120), (70, W - 48), (W - 60, W - 70)):
-        c.dot(x, y, 2.4, "#6e7380")
+        c.dot(*at(x, y), 2.4, "#6e7380")
     for k in (1, 2):
         c.line(22, 22 + k * (W - 44) / 3, W - 22, 22 + k * (W - 44) / 3, "#3a3e47", w=2.4)
         c.line(22 + k * (W - 44) / 3, 22, 22 + k * (W - 44) / 3, W - 22, "#3a3e47", w=2.4)
-    # shaded lamp on a short post, top-right
-    lx, ly = W - 44, 44
+    # mooring bollards and the coiled rope sit on one side of the pad
+    for (x, y) in ((W / 2 - 40, W - 30), (W / 2 + 40, W - 30)):
+        bx, by = at(x, y)
+        c.circle(bx, by, 9, P["iron"], sw=3.2)
+        c.circle(bx, by, 4, P["dsteel"], sw=0, hl=False, sh=False)
+    rx, ry = at(48, W - 44)
+    c.circle(rx, ry, 16, "#b79a62", sw=3.2, hl=False, sh=False)
+    c.circle(rx, ry, 8, "#4a4f5a", sw=2.4, hl=False, sh=False)
+    # shaded lamp on a short post in one corner: the lamp itself stays upright in every view
+    lx, ly = at(W - 44, 44)
     c.glow(lx, ly + 10, 70, "#ffbf5a", .5)
     c.rect(lx - 3, ly, 6, 40, P["iron"], r=2, sw=2.8, hl=False, sh=False)
     c.poly([(lx - 20, ly + 6), (lx - 8, ly - 18), (lx + 8, ly - 18), (lx + 20, ly + 6)], "#2c5a45", sw=3.4, hl=False)
     c.dot(lx, ly + 8, 5, "#ffe9a8")
-    # coiled rope
-    c.circle(48, W - 44, 16, "#b79a62", sw=3.2, hl=False, sh=False)
-    c.circle(48, W - 44, 8, "#4a4f5a", sw=2.4, hl=False, sh=False)
     return c

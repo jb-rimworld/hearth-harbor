@@ -77,9 +77,8 @@ def bankcounter(view, cells, masked):
     return c
 
 
-@tex("Things/HH/Bank/NightSafe", "single", (1, 1), doc="Night safe: steel safe with dial and deposit chute, 1x1 (def uses a single texture)")
+@tex("Things/HH/Bank/NightSafe", "multi", (1, 1), doc="Night safe: steel safe with dial and deposit chute, 1x1; south/east/north views, the dial faces the rotation")
 def nightsafe(view, cells, masked):
-    view = "south"
     c = canvas_for_(cells, view, masked)
     body = P["dsteel"]
     face = cabinet(c, view, body, cap=24, margin=8, side_accent=dark(body, .15))
@@ -99,9 +98,17 @@ def nightsafe(view, cells, masked):
             c.circle(cx + math.cos(math.radians(a)) * 30, cy + math.sin(math.radians(a)) * 30, 2.2, P["steel"], sw=0, hl=False, sh=False)
         c.circle(x + w - 10, y + 10, 4.2, EM, sw=1.6, hl=False, sh=False)
         c.rect(x + 2, y + h * .48 - 10, 6, 20, P["steel"], r=2, sw=2, hl=False, sh=False)
-    else:
+    elif view == "north":
+        # the back: plain plate with two hinges
         for i in range(4):
             c.line(x + 6, y + 14 + i * 20, x + w - 6, y + 14 + i * 20, dark(body, .35), w=2.6)
+        for hy in (y + 20, y + h - 30):
+            c.rect(x + 4, hy, 10, 14, P["iron"], r=2, sw=2, hl=False, sh=False)
+    else:
+        # the side: bolted plate and the hinge column
+        for i in range(4):
+            c.line(x + 6, y + 14 + i * 20, x + w - 6, y + 14 + i * 20, dark(body, .35), w=2.6)
+        c.rect(x + 4, y + h * .48 - 14, 8, 28, P["steel"], r=2, sw=2, hl=False, sh=False)
     return c
 
 

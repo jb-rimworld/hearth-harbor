@@ -545,4 +545,18 @@
   <HH.Setting.underworld.pit.scoreLimit.Desc>Zápasy s hostem, kolonistou nebo otrokem se bojují o body: bojovník prohrává, když poškození, které by utrpěl, dosáhne tolikanásobku jeho zdravotní míry. Nikdo se nezraní.</HH.Setting.underworld.pit.scoreLimit.Desc>
   <HH.Setting.underworld.smuggler.offerHours>Hodiny, po které loď pašeráka čeká</HH.Setting.underworld.smuggler.offerHours>
   <HH.Setting.underworld.smuggler.offerHours.Desc>Loď, které do této doby neodpovíte, odpluje. Nic dalšího se nestane.</HH.Setting.underworld.smuggler.offerHours.Desc>
+  <HH.Enum.BankTradePayMode.Ask>Nejdřív se zeptat</HH.Enum.BankTradePayMode.Ask>
+  <HH.Enum.BankTradePayMode.Auto>Automaticky</HH.Enum.BankTradePayMode.Auto>
+  <HH.Enum.BankTradePayMode.Off>Vypnuto</HH.Enum.BankTradePayMode.Off>
+  <HH.Setting.bank.tradePay>Platit obchody z účtu</HH.Setting.bank.tradePay>
+  <HH.Setting.bank.tradePay.Desc>Když obchod stojí víc stříbra, než kolonie dokáže vyložit na stůl (u majáku, ve skladu nebo v karavaně), chybějící stříbro se po stisknutí Přijmout vezme z vašeho bankovního účtu. Skutečné stříbro se vždy použije první. Vypnuto: jako v základní hře, počítají se jen mince. Nejdřív se zeptat: pokaždé, když je účet potřeba, potvrdíte. Automaticky: stane se to samo a zpráva vás upozorní. Bez účtu se nic nemění.</HH.Setting.bank.tradePay.Desc>
+  <HH.Setting.bank.tradePayCaravans>Platit z účtu i obchody karavan</HH.Setting.bank.tradePayCaravans>
+  <HH.Setting.bank.tradePayCaravans.Desc>Karavany a vyjednavači daleko od domova mohou také platit z účtu (je to jen převod, mapa není potřeba). Vypnuto: karavany potřebují skutečné stříbro v zavazadlech.</HH.Setting.bank.tradePayCaravans.Desc>
+  <HH.Setting.bank.tradePayFee>Poplatek za platbu obchodů z účtu</HH.Setting.bank.tradePayFee>
+  <HH.Setting.bank.tradePayFee.Desc>Poplatek z části obchodu placené z účtu, vynásobený úrovní bankovních poplatků. 0 = zdarma.</HH.Setting.bank.tradePayFee.Desc>
+  <HH.Setting.bank.tradePayRansom>Platit výkupné a žádosti o jádro AI z účtu</HH.Setting.bank.tradePayRansom>
+  <HH.Setting.bank.tradePayRansom.Desc>Požadavky na výkupné a žádost o jádro AI u frakce mohou použít účet, když maják nemá dost stříbra. Skutečné stříbro se použije první.</HH.Setting.bank.tradePayRansom.Desc>
+  <HH.Setting.bank.tradeReserve>Ponechat na účtu při obchodování</HH.Setting.bank.tradeReserve>
+  <HH.Setting.bank.tradeReserve.Desc>Obchod nikdy nesníží účet pod tuto částku (splátky půjček a pojistné stále potřebují peníze).</HH.Setting.bank.tradeReserve.Desc>
+  <HH.SettingCat.Trade>Obchod</HH.SettingCat.Trade>
 </LanguageData>

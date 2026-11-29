@@ -276,4 +276,11 @@
   <HH.Bank.Building.DirectState>直接入金: {0}</HH.Bank.Building.DirectState>
   <HH.Bank.Building.OpenSettings>設定を開く（銀行）</HH.Bank.Building.OpenSettings>
   <HH.Bank.Building.OpenSettingsDesc>これは銀行の項目で、Mod設定（銀行 &gt; 口座）でのみ変更できます。クリックすると開きます。</HH.Bank.Building.OpenSettingsDesc>
+  <HH.Bank.Memo.RansomPay>身代金や依頼のために発送した銀を、口座から支払い</HH.Bank.Memo.RansomPay>
+  <HH.Bank.Memo.TradePay>取引：銀を口座から支払い</HH.Bank.Memo.TradePay>
+  <HH.Bank.Memo.TradePayFee>手数料：取引の支払い</HH.Bank.Memo.TradePayFee>
+  <HH.Bank.Memo.TradeRefund>取引：使われなかった銀を返金</HH.Bank.Memo.TradeRefund>
+  <HH.Bank.Msg.TradePaid>{1}のあなたの口座から、取引のために銀 {0} を支払いました（手数料 {2}）。</HH.Bank.Msg.TradePaid>
+  <HH.Bank.Trade.Ask>この取引は手持ちより銀 {0} 多く必要です。{1}の口座から支払いますか？ 手数料 {2}、支払い後の残高 {3}。</HH.Bank.Trade.Ask>
+  <HH.Bank.Trade.HintTip>「承諾」を押すと、{0}のあなたの口座からこの取引に最大 銀 {1} を支払えます（残高 {2}、手数料 {3} %、口座に残す額：{4}）。テーブル上のコインが常に先に使われます。変更はModの設定（銀行 &gt; 取引）で行います。</HH.Bank.Trade.HintTip>
 </LanguageData>

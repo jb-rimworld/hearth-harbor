@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using Hearth;
 using Hearth.Insurance;
 using Hearth.Testing;
@@ -158,6 +159,234 @@ namespace Silverline
                 Find.WorldPawns.PassToWorld(away, PawnDiscardDecideMode.Discard);
             }
             finally { TradeSession.Close(); TradeSession.playerNegotiator = null; c.TestReset(true); HSettings.Reset(HSettings.Find("bank.tradeDeposit")); if (!trader.Destroyed) trader.Destroy(); }
+        }
+    }
+
+    /// <summary>1.3.0: trades pay from the account (visiting trader and orbital ship; caravans only as far as the gate; ransom and AI core launch).</summary>
+    public sealed class BankTradePaySuite : HearthTestSuite
+    {
+        public override string Name => "bank.tradepay";
+        public override ModuleId Module => ModuleId.Bank;
+        public override int MaxTicks => 4000;
+
+        sealed class ThrowingTradeable : Tradeable { public override void ResolveTrade() { throw new InvalidOperationException("test: deal broke"); } }
+
+        static readonly string[] Keys = { "bank.tradePay", "bank.tradeReserve", "bank.tradePayFee", "bank.tradePayCaravans", "bank.tradePayRansom", "bank.feeFactor", "bank.tradeDeposit" };
+
+        static void AddSteel(ThingOwner owner, int stacks) { for (int i = 0; i < stacks; i++) { var s = ThingMaker.MakeThing(ThingDefOf.Steel); s.stackCount = Math.Max(1, ThingDefOf.Steel.stackLimit); owner.TryAdd(s, false); } }
+        static int Silver(IEnumerable<Thing> things) => things.Where(x => x.def == ThingDefOf.Silver).Sum(x => x.stackCount);
+
+        /// <summary>Puts a steel row of about <paramref name="cost"/> silver into the deal; returns the row.</summary>
+        static Tradeable Buy(TradeDeal d, int cost)
+        {
+            var row = d.AllTradeables.First(x => x.ThingDef == ThingDefOf.Steel && x.CountHeldBy(Transactor.Trader) > 0);
+            float price = row.GetPriceFor(TradeAction.PlayerBuys);
+            int n = Math.Min(row.CountHeldBy(Transactor.Trader), Math.Max(1, (int)Math.Ceiling(cost / Math.Max(0.01f, price))));
+            row.ForceToSource(n); d.UpdateCurrencyCount(); return row;
+        }
+
+        public override IEnumerable<int> Run(TestContext t)
+        {
+            var c = BT.C; var map = t.Map;
+            var colonist = map.mapPawns.FreeColonistsSpawned.FirstOrDefault();
+            if (colonist == null) { t.Note("no colonist"); yield break; }
+            var visitorKind = DefDatabase<TraderKindDef>.AllDefsListForReading.FirstOrDefault(d => !d.orbital && d.defName.StartsWith("Visitor")) ?? DefDatabase<TraderKindDef>.AllDefsListForReading.First(d => !d.orbital);
+            var orbitalKind = DefDatabase<TraderKindDef>.AllDefsListForReading.First(d => d.orbital);
+            foreach (var k in Keys) HSettings.Reset(HSettings.Find(k));
+            t.Check(HSettings.GetInt("bank.tradePay") == (int)BankTradePayMode.Auto, "trade pays from the account by default (automatic)");
+            t.Check(HSettings.Get("bank.tradePayFee") == 0.005f && HSettings.GetSilver("bank.tradeReserve") == Money.Zero && HSettings.GetBool("bank.tradePayCaravans") && HSettings.GetBool("bank.tradePayRansom"), "defaults: fee 0.5 %, reserve 0, caravans on, ransom on");
+            var trader = PawnGenerator.GeneratePawn(PawnKindDefOf.Villager, null);
+            GenSpawn.Spawn(trader, t.FreeCellNearCenter(), map);
+            trader.trader = new Pawn_TraderTracker(trader); trader.trader.traderKind = visitorKind;
+            TradeShip ship = null; Thing beacon = null; Pawn awayPawn = null;
+            var errors0 = HLog.ErrorCount;
+            TradeDeal NewDeal(ITrader who) { TradeSession.trader = who; TradeSession.playerNegotiator = colonist; TradeSession.giftMode = false; TradeSession.deal = new TradeDeal(); return TradeSession.deal; }
+            void Fresh(int silverOnMap, double bank)
+            {
+                BT.ClearStockpileSilver(t); if (silverOnMap > 0) BT.AddSilver(t, silverOnMap);
+                c.TestReset(true); if (bank > 0) BT.Fund(Money.FromSilver(bank));
+                foreach (var th in trader.inventory.innerContainer.Where(x => x.def == ThingDefOf.Silver).ToList()) th.Destroy();
+                if (trader.inventory.innerContainer.Where(x => x.def == ThingDefOf.Steel).Sum(x => x.stackCount) < 1500) AddSteel(trader.inventory.innerContainer, 20);
+                BankTradePay.TestLastTopUp = null; BankTradePay.TestAfterTopUp = null; BankTradePay.TestAsk = 0; BankTradePay.TestAskShown = 0;
+            }
+            bool TopUpClean() { var tu = BankTradePay.TestLastTopUp; return tu != null && tu.Things.All(x => x.Destroyed || x.holdingOwner != null) ; }
+            try
+            {
+                // ---- automatic, visiting trader: 100 silver on the table, the rest from the account
+                Fresh(100, 10000); HSettings.Set("bank.tradePay", 2f); HSettings.Set("bank.tradePayFee", 0.005f);
+                var d = NewDeal(trader); var row = Buy(d, 900); var cur = d.CurrencyTradeable;
+                int cost = cur.CountToTransferToDestination, held = cur.CountHeldBy(Transactor.Colony);
+                t.Check(held == 100 && cost > 100, $"deal set up: costs {cost}, the table holds {held}");
+                int shortfall = cost - held; var fee = TransferMath.TradeFee(shortfall, 0.005);
+                var b0 = BankApi.ColonyBalance; var led0 = BT.LedgerSum; var fees0 = c.TotalFees;
+                t.Check(BankTradePay.ShortfallNow(cur) == shortfall, "shortfall seen by the planner: " + BankTradePay.ShortfallNow(cur));
+                bool ok = d.TryExecute(out bool traded);
+                t.Check(ok && traded, "the deal went through");
+                t.Check(BankApi.ColonyBalance == b0 - Money.FromSilver(shortfall) - fee, $"account paid exactly the missing {shortfall} silver plus fee {fee}: {b0.ToStringFull()} -> {BankApi.ColonyBalance.ToStringFull()}");
+                t.Check(c.TotalFees == fees0 + fee, "the fee is counted in the bank's fees");
+                t.Check(BT.MapSilver(map) == 0, "the 100 silver on the table were used first and are gone: " + BT.MapSilver(map));
+                t.Check(Silver(trader.inventory.innerContainer) == cost, $"the trader holds the full price: {Silver(trader.inventory.innerContainer)} of {cost}");
+                t.Check(BT.LedgerSum == led0, "ledger balanced");
+                t.Check(TopUpClean(), "no short-lived silver left alive");
+
+                // ---- silver on the table covers it: the account is not touched
+                Fresh(5000, 10000); d = NewDeal(trader); Buy(d, 900);
+                var b1 = BankApi.ColonyBalance; ok = d.TryExecute(out traded);
+                t.Check(ok && traded && BankApi.ColonyBalance == b1 && BankTradePay.TestLastTopUp == null, "enough coins on the table: the account stays untouched");
+
+                // ---- fee level 0: no fee
+                Fresh(0, 10000); HSettings.Set("bank.feeFactor", 0f); d = NewDeal(trader); Buy(d, 700); cur = d.CurrencyTradeable; cost = cur.CountToTransferToDestination;
+                var b2 = BankApi.ColonyBalance; var fees2 = c.TotalFees; ok = d.TryExecute(out traded);
+                t.Check(ok && traded && BankApi.ColonyBalance == b2 - Money.FromSilver(cost) && c.TotalFees == fees2, "bank fee level 0: the whole price, no fee (" + cost + ")");
+                HSettings.Reset(HSettings.Find("bank.feeFactor"));
+
+                // ---- planner cases (the vanilla refusal needs a trade window, so these only ask the planner)
+                Fresh(0, 300); d = NewDeal(trader); Buy(d, 900); var bb = BankApi.ColonyBalance; var ledb = BT.LedgerSum;
+                t.Check(BankTradePay.Before(d, out bool blk) == null && !blk && BankApi.ColonyBalance == bb && BT.LedgerSum == ledb, "account too small even with the account: nothing taken");
+                Fresh(0, 1000); HSettings.Set("bank.tradeReserve", 800f); d = NewDeal(trader); Buy(d, 900);
+                t.Check(c.TradeSpendable() <= 200 && c.TradeSpendable() > 150, "reserve 800 of 1000: at most " + c.TradeSpendable() + " can be spent");
+                bb = BankApi.ColonyBalance; t.Check(BankTradePay.Before(d, out blk) == null && BankApi.ColonyBalance == bb, "the reserve blocks a 900 deal");
+                HSettings.Reset(HSettings.Find("bank.tradeReserve"));
+                Fresh(0, 10000); HSettings.Set("bank.tradePay", 0f); d = NewDeal(trader); Buy(d, 900); bb = BankApi.ColonyBalance;
+                t.Check(BankTradePay.Before(d, out blk) == null && BankApi.ColonyBalance == bb, "mode Off: vanilla, the account is not used");
+                HSettings.Set("bank.tradePay", 2f); c.TestReset(false); d = NewDeal(trader); Buy(d, 900);
+                t.Check(BankTradePay.Mode == BankTradePayMode.Off && BankTradePay.Before(d, out blk) == null, "no account: no effect");
+                var trap = new ThrowingTradeable(); trap.thingsTrader.Add(ThingMaker.MakeThing(ThingDefOf.Steel));
+
+                // ---- refund after a failure: vanilla throws after the top-up
+                Fresh(100, 10000); d = NewDeal(trader); Buy(d, 900); d.AllTradeables.Insert(0, trap);
+                var b3 = BankApi.ColonyBalance; var led3 = BT.LedgerSum; var fees3 = c.TotalFees; int steel3 = trader.inventory.innerContainer.Where(x => x.def == ThingDefOf.Steel).Sum(x => x.stackCount);
+                bool threw = false; try { d.TryExecute(out traded); } catch (InvalidOperationException) { threw = true; }
+                t.Check(threw, "the broken deal threw (the finalizer does not swallow errors)");
+                t.Check(BankApi.ColonyBalance == b3 && c.TotalFees == fees3 && BT.LedgerSum == led3, "everything the deal took was booked back, fee included: " + BankApi.ColonyBalance.ToStringFull());
+                t.Check(TopUpClean() || BankTradePay.TestLastTopUp != null && BankTradePay.TestLastTopUp.Things.All(x => x.Destroyed), "the unused silver Things are destroyed");
+                t.Check(BT.MapSilver(map) == 100 && Silver(trader.inventory.innerContainer) == 0, "nothing else moved");
+                TradeSession.deal = null;
+
+                // ---- the count shrinks after the top-up: only what is used stays paid
+                Fresh(100, 10000); d = NewDeal(trader); row = Buy(d, 1200);
+                BankTradePay.TestAfterTopUp = dl => { float price = row.GetPriceFor(TradeAction.PlayerBuys); row.ForceToSource(Math.Max(1, (int)Math.Ceiling(500 / price))); };
+                var b4 = BankApi.ColonyBalance; var led4 = BT.LedgerSum; ok = d.TryExecute(out traded);
+                int paid4 = Silver(trader.inventory.innerContainer) - 100;
+                t.Check(ok && traded && paid4 > 0 && paid4 < 700, "the shrunk deal went through, paid from the account: " + paid4);
+                t.Check(BT.Near((b4 - BankApi.ColonyBalance).Silver, paid4 + TransferMath.TradeFee(paid4, 0.005).Silver, 0.002), "only the used silver and its fee were charged: " + (b4 - BankApi.ColonyBalance).ToStringFull());
+                t.Check(BT.LedgerSum == led4 && TopUpClean(), "ledger balanced, nothing left alive");
+
+                // ---- ask mode
+                Fresh(100, 10000); HSettings.Set("bank.tradePay", 1f); d = NewDeal(trader); Buy(d, 900);
+                var b5 = BankApi.ColonyBalance; BankTradePay.TestAsk = 2;
+                ok = d.TryExecute(out traded);
+                t.Check(!ok && !traded && BankTradePay.TestAskShown == 1 && BankApi.ColonyBalance == b5 && Silver(trader.inventory.innerContainer) == 0, "ask, answer no: the question was shown once and nothing moved");
+                BankTradePay.TestAsk = 1; ok = d.TryExecute(out traded);
+                t.Check(!ok && BankTradePay.TestAskShown == 2 && BankApi.ColonyBalance < b5 && Silver(trader.inventory.innerContainer) > 100, "ask, answer yes: the deal ran once from the answer: " + BankApi.ColonyBalance.ToStringFull());
+                var b6 = BankApi.ColonyBalance; BankTradePay.TestAsk = 0;
+                HSettings.Set("bank.tradePay", 2f);
+
+                // ---- caravan gate: a negotiator without a home map
+                Fresh(0, 10000); d = NewDeal(trader); Buy(d, 900);
+                var away = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
+                Find.WorldPawns.PassToWorld(away, PawnDiscardDecideMode.KeepForever);
+                awayPawn = away;
+                TradeSession.playerNegotiator = away;
+                t.Check(away.IsWorldPawn(), "the away negotiator is a world pawn");
+                t.Check(BankTradePay.Eligible(d, out _), "negotiator away from home: allowed by default");
+                HSettings.Set("bank.tradePayCaravans", 0f);
+                t.Check(!BankTradePay.Eligible(d, out _) && BankTradePay.Before(d, out blk) == null, "caravans off: no top-up away from home");
+                TradeSession.playerNegotiator = colonist; t.Check(BankTradePay.Eligible(d, out _), "caravans off does not affect the home colony");
+                HSettings.Reset(HSettings.Find("bank.tradePayCaravans"));
+                TradeSession.giftMode = true; t.Check(!BankTradePay.Eligible(d, out _), "gift mode: never"); TradeSession.giftMode = false;
+                TradeSession.deal = null; TradeSession.Close();
+
+                // ---- orbital trade ship: no silver anywhere, everything comes from the account
+                Fresh(0, 10000); ship = new TradeShip(orbitalKind); map.passingShipManager.AddShip(ship); for (int i = 0; i < 20; i++) { var st = ThingMaker.MakeThing(ThingDefOf.Steel); st.stackCount = 75; ship.GiveSoldThingToTrader(st, 75, colonist); }
+                d = NewDeal(ship); Buy(d, 800); cur = d.CurrencyTradeable; cost = cur.CountToTransferToDestination;
+                var b7 = BankApi.ColonyBalance; var led7 = BT.LedgerSum; var fee7 = TransferMath.TradeFee(cost, 0.005);
+                t.Check(cost > 0 && cur.CountHeldBy(Transactor.Colony) == 0, "orbital deal: costs " + cost + ", the colony holds no silver");
+                ok = d.TryExecute(out traded);
+                t.Check(ok && traded && BankApi.ColonyBalance == b7 - Money.FromSilver(cost) - fee7, "orbital: the whole price came from the account: " + (b7 - BankApi.ColonyBalance).ToStringFull());
+                t.Check(Silver(ship.Goods) == cost, "the ship's stock holds the silver: " + Silver(ship.Goods) + " of " + cost);
+                t.Check(BT.LedgerSum == led7 && TopUpClean(), "ledger balanced, nothing left alive");
+                TradeSession.deal = null; TradeSession.Close();
+
+                // ---- ransom and AI core: silver launched from the beacon
+                Fresh(0, 10000);
+                var beaconDef = DefDatabase<ThingDef>.GetNamedSilentFail("OrbitalTradeBeacon");
+                if (beaconDef != null)
+                {
+                    beacon = ThingMaker.MakeThing(beaconDef); beacon.SetFaction(Faction.OfPlayer);
+                    var bc = t.FreeCellNearCenter(30); GenSpawn.Spawn(beacon, bc, map);
+                    var pw = beacon.TryGetComp<CompPowerTrader>(); if (pw != null) pw.PowerOn = true;
+                    yield return 1;
+                    t.Check(Building_OrbitalTradeBeacon.AllPowered(map).Any(), "test beacon is powered");
+                    int ground = 0;
+                    var sc = GenAdj.CellsAdjacent8Way(beacon).FirstOrDefault(x => x.InBounds(map) && x.Standable(map));
+                    var coins = ThingMaker.MakeThing(ThingDefOf.Silver); coins.stackCount = 200; GenSpawn.Spawn(coins, sc, map); ground = 200;
+                    t.Check(BankTradePay.BeaconSilver(map) == ground, "beacon silver counted: " + BankTradePay.BeaconSilver(map));
+                    t.Check(!TradeUtility.ColonyHasEnoughSilver(map, 500) || HSettings.GetBool("bank.tradePayRansom"), "sanity");
+                    HSettings.Set("bank.tradePayRansom", 0f); t.Check(!TradeUtility.ColonyHasEnoughSilver(map, 500), "ransom setting off: 200 on the beacon are not enough for 500");
+                    HSettings.Set("bank.tradePayRansom", 1f); t.Check(TradeUtility.ColonyHasEnoughSilver(map, 500), "ransom setting on: beacon plus account cover 500");
+                    var b8 = BankApi.ColonyBalance; var led8 = BT.LedgerSum; int e8 = HLog.ErrorCount;
+                    TradeUtility.LaunchSilver(map, 500);
+                    var expect = b8 - Money.FromSilver(300) - TransferMath.TradeFee(300, 0.005);
+                    t.Check(BankApi.ColonyBalance == expect, "ransom: 300 missing silver from the account plus fee: " + BankApi.ColonyBalance.ToStringFull());
+                    t.Check(!coins.Spawned && BankTradePay.BeaconSilver(map) == 0, "the beacon silver was launched first");
+                    t.Check(BT.LedgerSum == led8 && HLog.ErrorCount == e8, "ledger balanced, no error in the log");
+                    var b9 = BankApi.ColonyBalance; HSettings.Set("bank.tradePayRansom", 0f);
+                    int sendable = (int)AccessTools.Method(typeof(FactionDialogMaker), "AmountSendableSilver").Invoke(null, new object[] { map });
+                    t.Check(sendable == 0, "AI core check, setting off: only physical silver counts");
+                    HSettings.Set("bank.tradePayRansom", 1f);
+                    sendable = (int)AccessTools.Method(typeof(FactionDialogMaker), "AmountSendableSilver").Invoke(null, new object[] { map });
+                    t.Check(sendable == c.TradeSpendable() && sendable > 1500, "AI core check counts the account: " + sendable);
+                    t.Check(BankApi.ColonyBalance == b9, "asking does not charge");
+                }
+                else t.Note("no OrbitalTradeBeacon def: ransom part skipped");
+                t.Check(HLog.ErrorCount == errors0 + 0 || HLog.ErrorCount - errors0 <= 0, "no red errors from the whole suite: " + (HLog.ErrorCount - errors0));
+            }
+            finally
+            {
+                TradeSession.deal = null; TradeSession.Close(); TradeSession.playerNegotiator = null;
+                BankTradePay.TestAsk = 0; BankTradePay.TestAfterTopUp = null;
+                if (ship != null) map.passingShipManager.RemoveShip(ship);
+                foreach (var sf in map.listerThings.AllThings.OfType<Skyfaller>().ToList()) sf.Destroy();
+                if (beacon != null && !beacon.Destroyed) beacon.Destroy();
+                BT.ClearStockpileSilver(t); c.TestReset(true);
+                foreach (var k in Keys) HSettings.Reset(HSettings.Find(k));
+                if (awayPawn != null) { Find.WorldPawns.RemovePawn(awayPawn); if (!awayPawn.Destroyed) awayPawn.Destroy(); }
+                if (!trader.Destroyed) trader.Destroy();
+            }
+        }
+    }
+
+    /// <summary>1.3.0: the night safe, the smuggler's dock and the guest altar can be turned (and look right when they are).</summary>
+    public sealed class BankRotateSuite : HearthTestSuite
+    {
+        public override string Name => "bank.rotate";
+        public override ModuleId Module => ModuleId.Bank;
+        public override int MaxTicks => 1500;
+        public override IEnumerable<int> Run(TestContext t)
+        {
+            var map = t.Map;
+            var safe = DefDatabase<ThingDef>.GetNamed("SL_NightSafe");
+            t.Check(safe.rotatable && safe.graphicData.graphicClass == typeof(Graphic_Multi) && safe.defaultPlacingRot == Rot4.South && safe.interactionCellOffset == new IntVec3(0, 0, 1), "night safe: rotatable, three views, front faces the rotation, worker in front");
+            t.Check(safe.HasModExtension<LegacyWorkSideExtension>() && safe.comps.Any(c => c is CompProperties_FlipWorkSide), "night safe: saves from before 1.3.0 are turned once");
+            foreach (var rot in new[] { Rot4.South, Rot4.East, Rot4.North, Rot4.West })
+            {
+                var cell = t.FreeCellNearCenter(25);
+                var b = ThingMaker.MakeThing(safe, ThingDefOf.Steel);
+                b.SetFaction(Faction.OfPlayer);
+                GenSpawn.Spawn(b, cell, map, rot);
+                var ic = ((Building)b).InteractionCell;
+                var expect = cell + rot.FacingCell;
+                t.Check(b.Rotation == rot && ic == expect, $"night safe turned {rot}: worker cell {ic} is in front ({expect})");
+                t.Check(b.Graphic.MatAt(rot) != null && b.Graphic.MatAt(rot) != BaseContent.BadMat, $"night safe {rot}: art exists");
+                b.Destroy();
+                yield return 1;
+            }
+            var dock = DefDatabase<ThingDef>.GetNamedSilentFail("HH_SmugglerDock");
+            if (dock != null) t.Check(dock.rotatable && dock.graphicData.graphicClass == typeof(Graphic_Multi) && dock.graphic.MatAt(Rot4.East) != BaseContent.BadMat && dock.graphic.MatAt(Rot4.North) != BaseContent.BadMat, "smuggler's dock: rotatable with its own north and east art");
+            var altar = DefDatabase<ThingDef>.GetNamedSilentFail("HH_GuestAltar");
+            if (altar != null) t.Check(altar.rotatable && !altar.graphicData.drawRotated, "guest altar: rotatable, the upright sprite is not spun");
+            else t.Note("no Ideology: guest altar not loaded");
         }
     }
 }

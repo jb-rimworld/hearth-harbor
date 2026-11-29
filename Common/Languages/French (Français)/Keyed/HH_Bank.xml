@@ -276,4 +276,11 @@ Détermine votre niveau de fortune. Les plafonds de crédit ne comptent que {6} 
   <HH.Bank.Building.DirectState>Dépôt direct : {0}</HH.Bank.Building.DirectState>
   <HH.Bank.Building.OpenSettings>Ouvrir les paramètres (Banque)</HH.Bank.Building.OpenSettings>
   <HH.Bank.Building.OpenSettingsDesc>Ceci est un élément de votre banque, modifiable uniquement dans les paramètres du mod (Banque &gt; Compte). Cliquez pour les ouvrir.</HH.Bank.Building.OpenSettingsDesc>
+  <HH.Bank.Memo.RansomPay>Argent envoyé pour une rançon ou une demande, payé depuis le compte</HH.Bank.Memo.RansomPay>
+  <HH.Bank.Memo.TradePay>Échange : argent payé depuis le compte</HH.Bank.Memo.TradePay>
+  <HH.Bank.Memo.TradePayFee>Frais : paiement d'un échange</HH.Bank.Memo.TradePayFee>
+  <HH.Bank.Memo.TradeRefund>Échange : argent inutilisé recrédité</HH.Bank.Memo.TradeRefund>
+  <HH.Bank.Msg.TradePaid>{0} d'argent payés pour l'échange depuis votre compte chez {1} (frais {2}).</HH.Bank.Msg.TradePaid>
+  <HH.Bank.Trade.Ask>Cet échange coûte {0} d'argent de plus que ce que vous avez. Payer depuis votre compte chez {1} ? Frais {2}, solde ensuite {3}.</HH.Bank.Trade.Ask>
+  <HH.Bank.Trade.HintTip>Votre compte chez {0} peut verser jusqu'à {1} d'argent dans cet échange quand vous appuyez sur Accepter (solde {2}, frais {3} %, gardé sur le compte : {4}). Les pièces sur la table sont toujours utilisées en premier. À modifier dans les options du mod (Banque &gt; Échanges).</HH.Bank.Trade.HintTip>
 </LanguageData>

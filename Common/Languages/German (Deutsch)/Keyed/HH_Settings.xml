@@ -545,4 +545,18 @@
   <HH.Setting.underworld.pit.scoreLimit.Desc>Kämpfe mit einem Gast, Kolonisten oder Sklaven gehen um Punkte: Ein Kämpfer verliert, wenn der Schaden, den er genommen hätte, so viele Punkte mal seine Gesundheitsskala erreicht. Niemand wird verletzt.</HH.Setting.underworld.pit.scoreLimit.Desc>
   <HH.Setting.underworld.smuggler.offerHours>Stunden, die das Boot eines Schmugglers wartet</HH.Setting.underworld.smuggler.offerHours>
   <HH.Setting.underworld.smuggler.offerHours.Desc>Ein Boot, dem du in dieser Zeit nicht antwortest, fährt ab; sonst passiert nichts.</HH.Setting.underworld.smuggler.offerHours.Desc>
+  <HH.Enum.BankTradePayMode.Ask>Erst fragen</HH.Enum.BankTradePayMode.Ask>
+  <HH.Enum.BankTradePayMode.Auto>Automatisch</HH.Enum.BankTradePayMode.Auto>
+  <HH.Enum.BankTradePayMode.Off>Aus</HH.Enum.BankTradePayMode.Off>
+  <HH.Setting.bank.tradePay>Handel vom Konto bezahlen</HH.Setting.bank.tradePay>
+  <HH.Setting.bank.tradePay.Desc>Kostet ein Handel mehr Silber, als die Kolonie auf den Tisch legen kann (am Leuchtfeuer, im Lager oder in der Karawane), wird das fehlende Silber beim Annehmen von deinem Bankkonto genommen. Echtes Silber wird immer zuerst verwendet. Aus: wie im Original, nur Münzen zählen. Erst fragen: du bestätigst jedes Mal, wenn das Konto gebraucht wird. Automatisch: es passiert einfach und eine Meldung sagt es dir. Ohne Konto ändert sich nichts.</HH.Setting.bank.tradePay.Desc>
+  <HH.Setting.bank.tradePayCaravans>Auch Karawanenhandel vom Konto bezahlen</HH.Setting.bank.tradePayCaravans>
+  <HH.Setting.bank.tradePayCaravans.Desc>Karawanen und Verhandler fern der Heimat dürfen ebenfalls vom Konto bezahlen (es ist nur eine Überweisung, keine Karte nötig). Aus: Karawanen brauchen echtes Silber im Gepäck.</HH.Setting.bank.tradePayCaravans.Desc>
+  <HH.Setting.bank.tradePayFee>Gebühr für Handelszahlungen vom Konto</HH.Setting.bank.tradePayFee>
+  <HH.Setting.bank.tradePayFee.Desc>Gebühr auf den Teil eines Handels, der vom Konto bezahlt wird, multipliziert mit der Bankgebühren-Stufe. 0 = kostenlos.</HH.Setting.bank.tradePayFee.Desc>
+  <HH.Setting.bank.tradePayRansom>Lösegeld und KI-Kern-Anfragen vom Konto bezahlen</HH.Setting.bank.tradePayRansom>
+  <HH.Setting.bank.tradePayRansom.Desc>Lösegeldforderungen und die KI-Kern-Anfrage an eine Fraktion dürfen das Konto nutzen, wenn das Leuchtfeuer nicht genug Silber hält. Echtes Silber wird zuerst verwendet.</HH.Setting.bank.tradePayRansom.Desc>
+  <HH.Setting.bank.tradeReserve>Beim Handel im Konto lassen</HH.Setting.bank.tradeReserve>
+  <HH.Setting.bank.tradeReserve.Desc>Ein Handel nimmt dem Konto nie mehr als bis zu diesem Betrag (Kreditraten und Versicherungsprämien brauchen weiter Geld).</HH.Setting.bank.tradeReserve.Desc>
+  <HH.SettingCat.Trade>Handel</HH.SettingCat.Trade>
 </LanguageData>

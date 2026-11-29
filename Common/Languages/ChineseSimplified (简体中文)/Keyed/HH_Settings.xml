@@ -545,4 +545,18 @@
   <HH.Setting.underworld.pit.scoreLimit.Desc>与访客、殖民者或奴隶的比赛按点数决胜：当一方本会受到的伤害达到这个点数乘以其健康系数时，该方落败。没有人受伤。</HH.Setting.underworld.pit.scoreLimit.Desc>
   <HH.Setting.underworld.smuggler.offerHours>走私船等待的小时数</HH.Setting.underworld.smuggler.offerHours>
   <HH.Setting.underworld.smuggler.offerHours.Desc>在此时限内没有回应，船就会离开；不会发生别的事。</HH.Setting.underworld.smuggler.offerHours.Desc>
+  <HH.Enum.BankTradePayMode.Ask>先询问</HH.Enum.BankTradePayMode.Ask>
+  <HH.Enum.BankTradePayMode.Auto>自动</HH.Enum.BankTradePayMode.Auto>
+  <HH.Enum.BankTradePayMode.Off>关闭</HH.Enum.BankTradePayMode.Off>
+  <HH.Setting.bank.tradePay>用账户支付交易</HH.Setting.bank.tradePay>
+  <HH.Setting.bank.tradePay.Desc>当一笔交易需要的银币多于殖民地能摆上桌的数量（在信标处、仓库中或商队里）时，点击“接受”会从你的银行账户扣除缺少的银币。实物银币总是优先使用。关闭：与原版相同，只计算硬币。先询问：每次需要用到账户时由你确认。自动：直接完成，并用消息告知你。没有账户则没有任何变化。</HH.Setting.bank.tradePay.Desc>
+  <HH.Setting.bank.tradePayCaravans>商队交易也用账户支付</HH.Setting.bank.tradePayCaravans>
+  <HH.Setting.bank.tradePayCaravans.Desc>商队和远离家园的谈判者也可以用账户支付（这只是转账，不需要地图）。关闭：商队的行囊中需要真正的银币。</HH.Setting.bank.tradePayCaravans.Desc>
+  <HH.Setting.bank.tradePayFee>用账户支付交易的手续费</HH.Setting.bank.tradePayFee>
+  <HH.Setting.bank.tradePayFee.Desc>对由账户支付的那部分交易收取的手续费，再乘以银行费用水平。0 = 免费。</HH.Setting.bank.tradePayFee.Desc>
+  <HH.Setting.bank.tradePayRansom>用账户支付赎金和 AI 核心请求</HH.Setting.bank.tradePayRansom>
+  <HH.Setting.bank.tradePayRansom.Desc>当信标处的银币不足时，赎金要求和向派系提出的 AI 核心请求可以使用账户。实物银币优先使用。</HH.Setting.bank.tradePayRansom.Desc>
+  <HH.Setting.bank.tradeReserve>交易时在账户中保留</HH.Setting.bank.tradeReserve>
+  <HH.Setting.bank.tradeReserve.Desc>交易绝不会使账户低于此金额（贷款分期和保险费仍然需要钱）。</HH.Setting.bank.tradeReserve.Desc>
+  <HH.SettingCat.Trade>交易</HH.SettingCat.Trade>
 </LanguageData>

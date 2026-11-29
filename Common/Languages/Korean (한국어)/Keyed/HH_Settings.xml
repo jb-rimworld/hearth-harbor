@@ -545,4 +545,18 @@
   <HH.Setting.underworld.pit.scoreLimit.Desc>손님, 식민지 주민, 노예와의 대결은 점수로 겨룹니다: 받았을 피해가 이 점수에 건강 배율을 곱한 값에 이르면 패배합니다. 아무도 다치지 않습니다.</HH.Setting.underworld.pit.scoreLimit.Desc>
   <HH.Setting.underworld.smuggler.offerHours>밀수선이 기다리는 시간(시간)</HH.Setting.underworld.smuggler.offerHours>
   <HH.Setting.underworld.smuggler.offerHours.Desc>이 시간 안에 답하지 않은 배는 떠나며, 다른 일은 일어나지 않습니다.</HH.Setting.underworld.smuggler.offerHours.Desc>
+  <HH.Enum.BankTradePayMode.Ask>먼저 묻기</HH.Enum.BankTradePayMode.Ask>
+  <HH.Enum.BankTradePayMode.Auto>자동</HH.Enum.BankTradePayMode.Auto>
+  <HH.Enum.BankTradePayMode.Off>끔</HH.Enum.BankTradePayMode.Off>
+  <HH.Setting.bank.tradePay>계좌에서 거래 대금 지불</HH.Setting.bank.tradePay>
+  <HH.Setting.bank.tradePay.Desc>거래에 필요한 은화가 식민지가 탁자에 올릴 수 있는 양(신호기, 창고, 대상)보다 많으면 '수락'을 누를 때 부족분이 은행 계좌에서 빠져나갑니다. 실물 은화가 항상 먼저 쓰입니다. 끔: 바닐라와 같고 동전만 셉니다. 먼저 묻기: 계좌가 필요할 때마다 확인합니다. 자동: 그냥 처리되고 메시지로 알려 줍니다. 계좌가 없으면 아무것도 바뀌지 않습니다.</HH.Setting.bank.tradePay.Desc>
+  <HH.Setting.bank.tradePayCaravans>대상(캐러밴) 거래도 계좌에서 지불</HH.Setting.bank.tradePayCaravans>
+  <HH.Setting.bank.tradePayCaravans.Desc>대상과 고향을 떠난 협상가도 계좌에서 지불할 수 있습니다 (송금일 뿐이라 지도가 필요 없습니다). 끔: 대상은 짐에 실제 은화가 있어야 합니다.</HH.Setting.bank.tradePayCaravans.Desc>
+  <HH.Setting.bank.tradePayFee>계좌에서 거래 대금을 낼 때의 수수료</HH.Setting.bank.tradePayFee>
+  <HH.Setting.bank.tradePayFee.Desc>계좌에서 지불되는 거래 부분에 붙는 수수료이며 은행 수수료 수준이 곱해집니다. 0 = 무료.</HH.Setting.bank.tradePayFee.Desc>
+  <HH.Setting.bank.tradePayRansom>몸값과 AI 코어 요청도 계좌에서 지불</HH.Setting.bank.tradePayRansom>
+  <HH.Setting.bank.tradePayRansom.Desc>신호기에 은화가 모자랄 때 몸값 요구와 세력에 대한 AI 코어 요청이 계좌를 쓸 수 있습니다. 실물 은화가 먼저 쓰입니다.</HH.Setting.bank.tradePayRansom.Desc>
+  <HH.Setting.bank.tradeReserve>거래 시 계좌에 남겨 둘 금액</HH.Setting.bank.tradeReserve>
+  <HH.Setting.bank.tradeReserve.Desc>거래로 계좌가 이 금액 아래로 내려가는 일은 없습니다 (대출 상환금과 보험료에도 돈이 필요합니다).</HH.Setting.bank.tradeReserve.Desc>
+  <HH.SettingCat.Trade>거래</HH.SettingCat.Trade>
 </LanguageData>

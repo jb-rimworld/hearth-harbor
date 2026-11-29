@@ -276,4 +276,11 @@ Bestimmt deine Vermögensstufe. Kreditlimits zählen nur {6} % der Geldanlagen (
   <HH.Bank.Building.DirectState>Direkteinzahlung: {0}</HH.Bank.Building.DirectState>
   <HH.Bank.Building.OpenSettings>Einstellungen öffnen (Bank)</HH.Bank.Building.OpenSettings>
   <HH.Bank.Building.OpenSettingsDesc>Das ist eine Bedingung deiner Bank und wird nur in den Mod-Einstellungen geändert (Bank &gt; Konto). Klicke, um sie zu öffnen.</HH.Bank.Building.OpenSettingsDesc>
+  <HH.Bank.Memo.RansomPay>Für ein Lösegeld oder eine Anfrage gestartetes Silber, vom Konto bezahlt</HH.Bank.Memo.RansomPay>
+  <HH.Bank.Memo.TradePay>Handel: Silber vom Konto bezahlt</HH.Bank.Memo.TradePay>
+  <HH.Bank.Memo.TradePayFee>Gebühr: Handelszahlung</HH.Bank.Memo.TradePayFee>
+  <HH.Bank.Memo.TradeRefund>Handel: nicht verbrauchtes Silber zurückgebucht</HH.Bank.Memo.TradeRefund>
+  <HH.Bank.Msg.TradePaid>{0} Silber für den Handel von deinem Konto bei {1} bezahlt (Gebühr {2}).</HH.Bank.Msg.TradePaid>
+  <HH.Bank.Trade.Ask>Dieser Handel kostet {0} Silber mehr, als du hast. Vom Konto bei {1} bezahlen? Gebühr {2}, Kontostand danach {3}.</HH.Bank.Trade.Ask>
+  <HH.Bank.Trade.HintTip>Dein Konto bei {0} kann bis zu {1} Silber in diesen Handel einzahlen, wenn du auf Annehmen drückst (Kontostand {2}, Gebühr {3} %, im Konto behalten: {4}). Münzen auf dem Tisch werden immer zuerst genommen. Ändern in den Mod-Einstellungen (Bank &gt; Handel).</HH.Bank.Trade.HintTip>
 </LanguageData>

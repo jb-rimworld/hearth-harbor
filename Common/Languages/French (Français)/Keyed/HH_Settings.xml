@@ -545,4 +545,18 @@
   <HH.Setting.underworld.pit.scoreLimit.Desc>Les combats avec un invité, un colon ou un esclave se jouent aux points : un combattant perd quand les dégâts qu'il aurait subis atteignent ce nombre de points multiplié par son échelle de santé. Personne n'est blessé.</HH.Setting.underworld.pit.scoreLimit.Desc>
   <HH.Setting.underworld.smuggler.offerHours>Heures d'attente du bateau d'un contrebandier</HH.Setting.underworld.smuggler.offerHours>
   <HH.Setting.underworld.smuggler.offerHours.Desc>Un bateau auquel vous ne répondez pas dans ce délai repart ; rien d'autre ne se passe.</HH.Setting.underworld.smuggler.offerHours.Desc>
+  <HH.Enum.BankTradePayMode.Ask>Demander d'abord</HH.Enum.BankTradePayMode.Ask>
+  <HH.Enum.BankTradePayMode.Auto>Automatiquement</HH.Enum.BankTradePayMode.Auto>
+  <HH.Enum.BankTradePayMode.Off>Désactivé</HH.Enum.BankTradePayMode.Off>
+  <HH.Setting.bank.tradePay>Payer les échanges depuis le compte</HH.Setting.bank.tradePay>
+  <HH.Setting.bank.tradePay.Desc>Quand un échange coûte plus d'argent que la colonie ne peut en poser sur la table (à la balise, en stockage ou dans la caravane), l'argent manquant est prélevé sur votre compte bancaire quand vous appuyez sur Accepter. L'argent physique est toujours utilisé en premier. Désactivé : comme dans le jeu de base, seules les pièces comptent. Demander d'abord : vous confirmez à chaque fois que le compte est nécessaire. Automatiquement : cela se fait tout seul et un message vous prévient. Sans compte, rien ne change.</HH.Setting.bank.tradePay.Desc>
+  <HH.Setting.bank.tradePayCaravans>Payer aussi les échanges de caravane depuis le compte</HH.Setting.bank.tradePayCaravans>
+  <HH.Setting.bank.tradePayCaravans.Desc>Les caravanes et les négociateurs loin de chez eux peuvent aussi payer depuis le compte (ce n'est qu'un virement, aucune carte nécessaire). Désactivé : les caravanes ont besoin de vrai argent dans leurs sacs.</HH.Setting.bank.tradePayCaravans.Desc>
+  <HH.Setting.bank.tradePayFee>Frais de paiement des échanges depuis le compte</HH.Setting.bank.tradePayFee>
+  <HH.Setting.bank.tradePayFee.Desc>Frais sur la part d'un échange payée depuis le compte, multipliés par le niveau des frais bancaires. 0 = gratuit.</HH.Setting.bank.tradePayFee.Desc>
+  <HH.Setting.bank.tradePayRansom>Payer rançons et demandes de noyau d'IA depuis le compte</HH.Setting.bank.tradePayRansom>
+  <HH.Setting.bank.tradePayRansom.Desc>Les demandes de rançon et la demande de noyau d'IA à une faction peuvent utiliser le compte quand la balise ne contient pas assez d'argent. L'argent physique est utilisé en premier.</HH.Setting.bank.tradePayRansom.Desc>
+  <HH.Setting.bank.tradeReserve>À garder sur le compte pendant un échange</HH.Setting.bank.tradeReserve>
+  <HH.Setting.bank.tradeReserve.Desc>Un échange ne fait jamais descendre le compte sous ce montant (les mensualités de prêt et les primes d'assurance ont encore besoin d'argent).</HH.Setting.bank.tradeReserve.Desc>
+  <HH.SettingCat.Trade>Échanges</HH.SettingCat.Trade>
 </LanguageData>

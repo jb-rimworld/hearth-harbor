@@ -276,4 +276,11 @@
   <HH.Bank.Building.DirectState>직접 입금: {0}</HH.Bank.Building.DirectState>
   <HH.Bank.Building.OpenSettings>설정 열기 (은행)</HH.Bank.Building.OpenSettings>
   <HH.Bank.Building.OpenSettingsDesc>이 항목은 은행 설정이며 모드 설정에서만 바꿀 수 있습니다 (은행 &gt; 계좌). 클릭하면 설정이 열립니다.</HH.Bank.Building.OpenSettingsDesc>
+  <HH.Bank.Memo.RansomPay>몸값이나 요청을 위해 보낸 은화, 계좌에서 지불</HH.Bank.Memo.RansomPay>
+  <HH.Bank.Memo.TradePay>거래: 은화를 계좌에서 지불</HH.Bank.Memo.TradePay>
+  <HH.Bank.Memo.TradePayFee>수수료: 거래 지불</HH.Bank.Memo.TradePayFee>
+  <HH.Bank.Memo.TradeRefund>거래: 쓰지 않은 은화 반환</HH.Bank.Memo.TradeRefund>
+  <HH.Bank.Msg.TradePaid>{1}의 계좌에서 거래 대금으로 은화 {0}을(를) 지불했습니다 (수수료 {2}).</HH.Bank.Msg.TradePaid>
+  <HH.Bank.Trade.Ask>이 거래는 가진 것보다 은화 {0}이(가) 더 필요합니다. {1}의 계좌에서 지불할까요? 수수료 {2}, 지불 후 잔액 {3}.</HH.Bank.Trade.Ask>
+  <HH.Bank.Trade.HintTip>'수락'을 누르면 {0}의 계좌에서 이 거래에 최대 은화 {1}을(를) 지불할 수 있습니다 (잔액 {2}, 수수료 {3} %, 계좌에 남겨 둘 금액: {4}). 탁자 위의 동전이 항상 먼저 쓰입니다. 모드 설정(은행 &gt; 거래)에서 바꿉니다.</HH.Bank.Trade.HintTip>
 </LanguageData>

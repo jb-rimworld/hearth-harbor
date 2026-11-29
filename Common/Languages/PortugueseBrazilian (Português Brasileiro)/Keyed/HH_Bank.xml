@@ -277,4 +277,11 @@ Define a sua faixa de patrimônio. Os limites de crédito contam só {6} % dos i
   <HH.Bank.Building.DirectState>Depósito direto: {0}</HH.Bank.Building.DirectState>
   <HH.Bank.Building.OpenSettings>Abrir configurações (Banco)</HH.Bank.Building.OpenSettings>
   <HH.Bank.Building.OpenSettingsDesc>Este é um termo do seu banco e só é alterado nas configurações do mod (Banco &gt; Conta). Clique para abri-las.</HH.Bank.Building.OpenSettingsDesc>
+  <HH.Bank.Memo.RansomPay>Prata enviada para um resgate ou pedido, paga pela conta</HH.Bank.Memo.RansomPay>
+  <HH.Bank.Memo.TradePay>Comércio: prata paga pela conta</HH.Bank.Memo.TradePay>
+  <HH.Bank.Memo.TradePayFee>Taxa: pagamento de comércio</HH.Bank.Memo.TradePayFee>
+  <HH.Bank.Memo.TradeRefund>Comércio: prata não usada devolvida</HH.Bank.Memo.TradeRefund>
+  <HH.Bank.Msg.TradePaid>Pagou {0} de prata pelo negócio da sua conta no {1} (taxa {2}).</HH.Bank.Msg.TradePaid>
+  <HH.Bank.Trade.Ask>Este negócio custa {0} de prata a mais do que você tem. Pagar pela sua conta no {1}? Taxa {2}, saldo depois {3}.</HH.Bank.Trade.Ask>
+  <HH.Bank.Trade.HintTip>Sua conta no {0} pode pagar até {1} de prata neste negócio quando você clicar em Aceitar (saldo {2}, taxa {3} %, mantido na conta: {4}). As moedas sobre a mesa são sempre usadas primeiro. Altere nas configurações do mod (Banco &gt; Comércio).</HH.Bank.Trade.HintTip>
 </LanguageData>

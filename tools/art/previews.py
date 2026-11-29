@@ -296,7 +296,7 @@ def silverline():
     # machines standing at the wall
     put(im, sprite("Things/HH/Bank/ATM"), 980, 190)
     put(im, sprite("Things/HH/Bank/ATM"), 1100, 190)
-    put(im, sprite("Things/HH/Bank/NightSafe"), 860, 190)
+    put(im, sprite("Things/HH/Bank/NightSafe", "south"), 860, 190)
     put(im, deco(d_plant, 1, 1), 30, 220)
     put(im, deco(d_plant, 1, 1), 1160, 296)
     # rug and queue posts

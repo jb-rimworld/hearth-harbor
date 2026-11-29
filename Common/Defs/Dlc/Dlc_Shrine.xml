@@ -12,6 +12,8 @@
       <texPath>Things/HH/Dlc/GuestAltar</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
+      <!-- 1.3.0: the altar stays upright when it is turned (only the praying side moves) -->
+      <drawRotated>false</drawRotated>
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>

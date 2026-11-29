@@ -545,4 +545,18 @@
   <HH.Setting.underworld.pit.scoreLimit.Desc>Бої з гостем, колоністом або рабом ідуть на очки: боєць програє, коли шкода, яку він отримав би, сягає цього числа очок, помноженого на його шкалу здоров'я. Ніхто не поранений.</HH.Setting.underworld.pit.scoreLimit.Desc>
   <HH.Setting.underworld.smuggler.offerHours>Годин очікування човна контрабандистів</HH.Setting.underworld.smuggler.offerHours>
   <HH.Setting.underworld.smuggler.offerHours.Desc>Човен, на який ви не відповіли за цей час, відпливає; більше нічого не відбувається.</HH.Setting.underworld.smuggler.offerHours.Desc>
+  <HH.Enum.BankTradePayMode.Ask>Спершу питати</HH.Enum.BankTradePayMode.Ask>
+  <HH.Enum.BankTradePayMode.Auto>Автоматично</HH.Enum.BankTradePayMode.Auto>
+  <HH.Enum.BankTradePayMode.Off>Вимк.</HH.Enum.BankTradePayMode.Off>
+  <HH.Setting.bank.tradePay>Оплачувати угоди з рахунку</HH.Setting.bank.tradePay>
+  <HH.Setting.bank.tradePay.Desc>Якщо угода коштує більше срібла, ніж колонія може викласти на стіл (біля маяка, на складі чи в каравані), бракуюче срібло знімається з вашого банківського рахунку після натискання «Прийняти». Справжнє срібло завжди використовується першим. Вимк.: як у звичайній грі, враховуються лише монети. Спершу питати: ви підтверджуєте щоразу, коли потрібен рахунок. Автоматично: усе відбувається саме, а повідомлення вас сповіщає. Без рахунку нічого не змінюється.</HH.Setting.bank.tradePay.Desc>
+  <HH.Setting.bank.tradePayCaravans>Оплачувати з рахунку й торгівлю караванів</HH.Setting.bank.tradePayCaravans>
+  <HH.Setting.bank.tradePayCaravans.Desc>Каравани та перемовники далеко від дому теж можуть платити з рахунку (це лише переказ, карта не потрібна). Вимк.: караванам потрібне справжнє срібло в поклажі.</HH.Setting.bank.tradePayCaravans.Desc>
+  <HH.Setting.bank.tradePayFee>Комісія за оплату угод з рахунку</HH.Setting.bank.tradePayFee>
+  <HH.Setting.bank.tradePayFee.Desc>Комісія на частину угоди, оплачену з рахунку, помножена на рівень банківських комісій. 0 = безкоштовно.</HH.Setting.bank.tradePayFee.Desc>
+  <HH.Setting.bank.tradePayRansom>Оплачувати викупи та запити ядра ШІ з рахунку</HH.Setting.bank.tradePayRansom>
+  <HH.Setting.bank.tradePayRansom.Desc>Вимоги викупу та запит ядра ШІ до фракції можуть використовувати рахунок, коли на маяку не вистачає срібла. Справжнє срібло використовується першим.</HH.Setting.bank.tradePayRansom.Desc>
+  <HH.Setting.bank.tradeReserve>Залишати на рахунку під час торгівлі</HH.Setting.bank.tradeReserve>
+  <HH.Setting.bank.tradeReserve.Desc>Угода ніколи не опустить рахунок нижче цієї суми (платежі за кредитами та страхові внески все одно потребують грошей).</HH.Setting.bank.tradeReserve.Desc>
+  <HH.SettingCat.Trade>Торгівля</HH.SettingCat.Trade>
 </LanguageData>

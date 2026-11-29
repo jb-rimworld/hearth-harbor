@@ -281,6 +281,36 @@ public class TransferMathTests
         Assert.Equal(0, TransferMath.ClampToCoins(double.NaN));
         Assert.Equal(1234, TransferMath.ClampToCoins(1234.9));
     }
+    [Theory]
+    [InlineData(10000, 0, 0.0, 10000)] [InlineData(10000, 500, 0.0, 9500)] [InlineData(1000, 800, 0.0, 200)] [InlineData(500, 800, 0.0, 0)] [InlineData(0, 0, 0.0, 0)]
+    [InlineData(1005, 0, 0.005, 1000)] [InlineData(10000, 0, 0.03, 9708)] [InlineData(100, 0, 0.5, 66)] [InlineData(-50, 0, 0.0, 0)]
+    public void SpendableCoinsKeepsTheReserve(double balance, double reserve, double fee, int expect)
+        => Assert.Equal(expect, TransferMath.SpendableCoins(Money.FromSilver(balance), Money.FromSilver(reserve), fee));
+
+    [Fact] public void SpendableCoinsNeverExceedsBalanceMinusReserve()
+    {
+        foreach (double bal in new[] { 0.01, 1, 7.5, 99.99, 1000, 123456.78 })
+            foreach (double res in new[] { 0, 3, 500 })
+                foreach (double fee in new[] { 0, 0.005, 0.03, 0.05, 1.0 })
+                {
+                    int c = TransferMath.SpendableCoins(Money.FromSilver(bal), Money.FromSilver(res), fee);
+                    var avail = Money.FromSilver(bal) - Money.FromSilver(res);
+                    Assert.True(c >= 0);
+                    Assert.True(Money.FromSilver(c) + TransferMath.TradeFee(c, fee) <= (avail.Micro > 0 ? avail : Money.Zero), $"{bal}/{res}/{fee}: {c}");
+                    if (c < int.MaxValue && avail.Micro > 0)   // one more coin would not fit
+                        Assert.True(Money.FromSilver(c + 1) + TransferMath.TradeFee(c + 1, fee) > avail, $"{bal}/{res}/{fee}: {c} is not the maximum");
+                }
+    }
+    [Fact] public void SpendableCoinsClampsToInt()
+    {
+        Assert.Equal(int.MaxValue, TransferMath.SpendableCoins(Money.FromSilver(3_000_000_000.0), Money.Zero, 0));
+        Assert.Equal(10, TransferMath.SpendableCoins(Money.FromSilver(10), Money.Zero, double.NaN));   // NaN fee = no fee
+    }
+    [Fact] public void TradeFeeIsZeroForNothingOrNegativeRates()
+    {
+        Assert.Equal(Money.Zero, TransferMath.TradeFee(0, 0.05)); Assert.Equal(Money.Zero, TransferMath.TradeFee(100, -1)); Assert.Equal(Money.Zero, TransferMath.TradeFee(100, double.NaN));
+        Assert.Equal(Money.FromSilver(3), TransferMath.TradeFee(600, 0.005));
+    }
     [Fact] public void SnapAndWholePercent()
     {
         Assert.Equal(0.37, TransferMath.SnapPercent(0.3712), 9);

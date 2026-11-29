@@ -276,4 +276,11 @@ Určuje tvou úroveň bohatství. Úvěrové limity počítají jen {6} % invest
   <HH.Bank.Building.DirectState>Přímý vklad: {0}</HH.Bank.Building.DirectState>
   <HH.Bank.Building.OpenSettings>Otevřít nastavení (Banka)</HH.Bank.Building.OpenSettings>
   <HH.Bank.Building.OpenSettingsDesc>Toto je položka vaší banky a mění se jen v nastavení modu (Banka &gt; Účet). Kliknutím je otevřete.</HH.Bank.Building.OpenSettingsDesc>
+  <HH.Bank.Memo.RansomPay>Stříbro odeslané na výkupné nebo žádost, zaplaceno z účtu</HH.Bank.Memo.RansomPay>
+  <HH.Bank.Memo.TradePay>Obchod: stříbro zaplacené z účtu</HH.Bank.Memo.TradePay>
+  <HH.Bank.Memo.TradePayFee>Poplatek: platba za obchod</HH.Bank.Memo.TradePayFee>
+  <HH.Bank.Memo.TradeRefund>Obchod: nepoužité stříbro vráceno</HH.Bank.Memo.TradeRefund>
+  <HH.Bank.Msg.TradePaid>Za obchod zaplaceno {0} stříbra z vašeho účtu u {1} (poplatek {2}).</HH.Bank.Msg.TradePaid>
+  <HH.Bank.Trade.Ask>Tento obchod stojí o {0} stříbra víc, než máte. Zaplatit z účtu u {1}? Poplatek {2}, zůstatek potom {3}.</HH.Bank.Trade.Ask>
+  <HH.Bank.Trade.HintTip>Váš účet u {0} může do tohoto obchodu vložit až {1} stříbra, když stisknete Přijmout (zůstatek {2}, poplatek {3} %, ponecháno na účtu: {4}). Mince na stole se použijí vždy první. Mění se v nastavení modu (Banka &gt; Obchod).</HH.Bank.Trade.HintTip>
 </LanguageData>

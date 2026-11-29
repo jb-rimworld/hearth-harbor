@@ -276,4 +276,11 @@
   <HH.Bank.Building.DirectState>直接存款：{0}</HH.Bank.Building.DirectState>
   <HH.Bank.Building.OpenSettings>打开设置（银行）</HH.Bank.Building.OpenSettings>
   <HH.Bank.Building.OpenSettingsDesc>这是银行的条款，只能在模组设置中修改（银行 &gt; 账户）。点击即可打开。</HH.Bank.Building.OpenSettingsDesc>
+  <HH.Bank.Memo.RansomPay>为赎金或请求发出的银币，已从账户支付</HH.Bank.Memo.RansomPay>
+  <HH.Bank.Memo.TradePay>交易：银币从账户支付</HH.Bank.Memo.TradePay>
+  <HH.Bank.Memo.TradePayFee>手续费：交易付款</HH.Bank.Memo.TradePayFee>
+  <HH.Bank.Memo.TradeRefund>交易：未用完的银币已退回</HH.Bank.Memo.TradeRefund>
+  <HH.Bank.Msg.TradePaid>已从你在{1}的账户为这笔交易支付 {0} 银币（手续费 {2}）。</HH.Bank.Msg.TradePaid>
+  <HH.Bank.Trade.Ask>这笔交易需要比你手头多 {0} 银币。从你在{1}的账户支付吗？手续费 {2}，支付后余额 {3}。</HH.Bank.Trade.Ask>
+  <HH.Bank.Trade.HintTip>点击“接受”时，你在{0}的账户最多可向这笔交易支付 {1} 银币（余额 {2}，手续费 {3} %，账户中保留：{4}）。桌上的硬币总是优先使用。可在模组设置（银行 &gt; 交易）中更改。</HH.Bank.Trade.HintTip>
 </LanguageData>

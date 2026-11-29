@@ -276,4 +276,11 @@ Fija tu nivel de riqueza. Los límites de crédito cuentan solo el {6} % de las 
   <HH.Bank.Building.DirectState>Ingreso directo: {0}</HH.Bank.Building.DirectState>
   <HH.Bank.Building.OpenSettings>Abrir ajustes (Banco)</HH.Bank.Building.OpenSettings>
   <HH.Bank.Building.OpenSettingsDesc>Es un término de tu banco y solo se cambia en los ajustes del mod (Banco &gt; Cuenta). Haz clic para abrirlos.</HH.Bank.Building.OpenSettingsDesc>
+  <HH.Bank.Memo.RansomPay>Plata enviada para un rescate o una petición, pagada desde la cuenta</HH.Bank.Memo.RansomPay>
+  <HH.Bank.Memo.TradePay>Comercio: plata pagada desde la cuenta</HH.Bank.Memo.TradePay>
+  <HH.Bank.Memo.TradePayFee>Comisión: pago de comercio</HH.Bank.Memo.TradePayFee>
+  <HH.Bank.Memo.TradeRefund>Comercio: plata sin usar devuelta</HH.Bank.Memo.TradeRefund>
+  <HH.Bank.Msg.TradePaid>Pagaste {0} de plata por el trato desde tu cuenta en {1} (comisión {2}).</HH.Bank.Msg.TradePaid>
+  <HH.Bank.Trade.Ask>Este trato cuesta {0} de plata más de la que tienes. ¿Pagarlo desde tu cuenta en {1}? Comisión {2}, saldo después {3}.</HH.Bank.Trade.Ask>
+  <HH.Bank.Trade.HintTip>Tu cuenta en {0} puede pagar hasta {1} de plata en este trato cuando pulses Aceptar (saldo {2}, comisión {3} %, reservado en la cuenta: {4}). Las monedas sobre la mesa se usan siempre primero. Se cambia en los ajustes del mod (Banco &gt; Comercio).</HH.Bank.Trade.HintTip>
 </LanguageData>
