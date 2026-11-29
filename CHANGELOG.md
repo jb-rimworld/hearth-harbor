@@ -2,6 +2,16 @@
 
 Hearth & Harbor and Silverline (the standalone bank) are built from this repository and share one version number.
 
+## 1.3.0 (2026-11-29)
+Trades pay from the bank account, and three buildings turn properly.
+- When you accept a trade and the silver on the table is not enough, the missing silver is taken from your bank account. Physical silver is always used first. Without an account nothing changes. The trade window shows "+N" for what the account could add, and unused coins are booked back when a deal fails.
+- New settings under Bank > Trade: "Pay trades from the account" (Off, Ask first or Automatically; default Automatically), "Keep in the account when trading" (reserve, default 0), "Fee for paying trades from the account" (default 0.5 %, multiplied by the Bank fee level, 0 = free), "Also pay caravan trades from the account" (default on) and "Pay ransoms and AI core requests from the account" (default on).
+- Ransom demands and the AI core request to a faction may use the account when the trade beacon does not hold enough silver.
+- The night safe can be turned. It has its own art for all four directions with the dial facing the way it is turned. Existing night safes keep their old worker side.
+- The smuggler's dock can be turned (three views, the lamp moves around the pad and stays upright). Docks and plans from older saves are turned once to the south, which is how they looked before.
+- The guest altar no longer spins its upright picture when you turn it.
+- New texts in all 11 languages. For contributors: new in-game suites `bank.tradepay` and `bank.rotate`, unit tests for `TransferMath.SpendableCoins`.
+
 ## 1.2.2 (2026-11-28)
 The casino now earns money you can see.
 - The house no longer takes a float from the colony till. Until now every guest session topped the drawer up to 300 silver out of the till (that is, out of your inn income), and that silver stayed in the drawer; only what the house won above it ever came back. The drawer now holds only what guests are playing with and what the house has won or lost since the last settlement.

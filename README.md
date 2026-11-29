@@ -14,7 +14,7 @@ is a setting.
 | Wellness | hot tub, sauna, massage, day passes |
 | City Life | cinema, salon, gallery, park, taxi stand, bodyguards |
 | Underworld | on; nothing happens until you build it. Back rooms, fight pit (bouts with guests and colonists are scored, nobody gets hurt), fence, drug lounge, smuggling, gangs, Whispers and scandals; the Underworld tab shows what each part is doing |
-| Silverline | six banks, interest, loans, 17 investments, a lottery, twelve insurance policies |
+| Silverline | six banks, interest, loans, 17 investments, a lottery, twelve insurance policies; trades can be paid from the account (Off, Ask first or Automatically; reserve, fee, caravans, ransoms) |
 | AI flavour | optional, off until you opt in: Ottoline answers bank questions, AI guest reviews, market headlines and insurance letters through a small relay (no key needed) |
 | DLC extras | Royalty, Ideology and Biotech content, plus 14 traits |
 
