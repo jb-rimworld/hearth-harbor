@@ -9,6 +9,7 @@ Output (next to the repo, never inside it):
                               its content folders load only when Hearth & Harbor is NOT active (IfModNotActive; an always-loaded stub texture keeps it non-empty), so with both
                               active every type exists exactly once.
 Checks: identical SHA-256 of the shared DLLs and shared files in both packages; no Source/, no test harness in the DLLs;
+no .github, github-only README block or ko-fi.com/jbmods in any shipped file (README is stripped in the copy);
 no packaged file with a relative path longer than MAX_REL characters (1.2.1: on Windows the Workshop download of 1.2.0 failed on
 translation paths of up to 326 characters and left a mod folder without About.xml).
 """
@@ -31,6 +32,125 @@ MAX_REL = 140
 BANK_TEX = ["UI/HH/Bank", "UI/HH/Insurance", "UI/HH/Finance", "Things/HH/Bank", "UI/HH/Core"]
 
 
+GH_START, GH_END = "<!-- github-only:start", "<!-- github-only:end -->"
+TEXT_EXT = {".md", ".markdown", ".txt", ".xml", ".yml", ".yaml", ".json", ".html", ".htm", ".bbcode", ".cfg", ".ini", ".csv", ".url", ".svg", ".rtf"}
+MAX_TEXT, MAX_DLL = 2 * 1024 * 1024, 30 * 1024 * 1024
+DONATION_ERR = ("ko-fi.com/jbmods", "mods.jberger.de/kofi", "github-only:start", "github-only:end")
+DONATION_WARN = ("patreon.com", "paypal.me", "buymeacoffee.com", "github.com/sponsors", "liberapay.com")
+
+
+def _split_lines(text: str):
+    return re.findall(r"[^\r\n]*(?:\r\n|\n|\r)|[^\r\n]+", text)
+
+
+def _eol(line: str) -> str:
+    return line[len(line.rstrip("\r\n")):]
+
+
+def strip_github_only(text: str, name: str) -> str:
+    """str -> str. No marker: returned unchanged. Else every start..end block is cut (blank lines around it collapse to one blank
+    line, none at the top), the line-ending style is kept and the result ends with exactly one line ending.
+    Raises ValueError on start without end, end without start or a second start before an end."""
+    lines = _split_lines(text)
+    blocks, open_at = [], None
+    for i, l in enumerate(lines):
+        s = l.strip()
+        if l.lstrip().startswith(GH_START):
+            if open_at is not None:
+                raise ValueError(f"{name}: second '{GH_START}' before '{GH_END}'")
+            open_at = i
+        elif s == GH_END:
+            if open_at is None:
+                raise ValueError(f"{name}: '{GH_END}' without a start marker")
+            blocks.append((open_at, i)); open_at = None
+    if open_at is not None:
+        raise ValueError(f"{name}: '{GH_START}' without '{GH_END}'")
+    if not blocks:
+        return text
+    nl = next((_eol(l) for l in lines if _eol(l)), "\n")
+    out, pos = [], 0
+    for a, b in blocks:
+        seg = lines[pos:a]
+        while out == [] and seg and not seg[0].strip():   # nothing kept yet: no leading blank line
+            seg = seg[1:]
+        if out:
+            while seg and not seg[0].strip():
+                seg = seg[1:]
+        while seg and not seg[-1].strip():
+            seg = seg[:-1]
+        if out and seg:
+            out.append(_eol(out[-1]) or nl)
+        out += seg
+        pos = b + 1
+    seg = lines[pos:]
+    while seg and not seg[0].strip():
+        seg = seg[1:]
+    while seg and not seg[-1].strip():
+        seg = seg[:-1]
+    if out and seg:
+        out.append(_eol(out[-1]) or nl)
+    out += seg
+    if not out:
+        return ""
+    if not _eol(out[-1]):
+        out[-1] += nl
+    return "".join(out)
+
+
+def ship_readme(src: Path, dst: Path):
+    """Writes the shipped copy of the repo README (bytes identical when it has no marker); raises ValueError on a broken block."""
+    raw = src.read_bytes()
+    text = raw.decode("utf-8")
+    stripped = strip_github_only(text, src.name)
+    dst.write_bytes(raw if stripped is text else stripped.encode("utf-8"))
+
+
+def _decode_text(data: bytes) -> str:
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return data.decode("utf-16", errors="replace")
+    return data.decode("utf-8", errors="replace")
+
+
+def check_no_donation(pkgs):
+    """Ludeon EULA: no donation ads in a Workshop upload. Returns the list of error strings (empty = clean); warnings are printed."""
+    errs = []
+    for pkg in pkgs:
+        for f in sorted(pkg.rglob("*")):
+            rel = f.relative_to(pkg)
+            tag = f"{pkg.name}/{rel.as_posix()}"
+            if f.is_dir():
+                if f.name.lower() in (".github", ".git"):
+                    errs.append(f"{tag}: {f.name} directory must not be shipped")
+                continue
+            if f.suffix.lower() == ".dll":
+                if f.stat().st_size <= MAX_DLL:
+                    data = f.read_bytes().lower()   # ASCII letters only, so it folds case in ASCII and in UTF-16LE alike
+                    if b"ko-fi.com" in data or "ko-fi.com".encode("utf-16-le") in data:
+                        errs.append(f"{tag}: donation link compiled into a DLL ({f.name}): never inside the game")
+                continue
+            if (f.suffix and f.suffix.lower() not in TEXT_EXT) or f.stat().st_size > MAX_TEXT:
+                continue
+            txt = _decode_text(f.read_bytes()).lower()
+            hit = False
+            for bad in DONATION_ERR:
+                if bad in txt:
+                    hit = True
+                    errs.append(f"{tag}: contains '{bad}' (donation link in a shipped file, Ludeon EULA)")
+            if not hit and "ko-fi.com" in txt:
+                print(f"WARNING {tag}: mentions ko-fi.com (fine for credits, check it is not our own appeal)")
+            for host in DONATION_WARN:
+                if host in txt:
+                    print(f"WARNING {tag}: mentions {host} (fine for credits, check it is not our own appeal)")
+    return errs
+
+
+def drop_packages(why: str):
+    """C1: deletes the two package folders this run wrote (only MAIN and BANK) and exits non-zero."""
+    for p in (MAIN, BANK):
+        shutil.rmtree(p, ignore_errors=True)
+    sys.exit(f"{why}\nDeleted {MAIN} and {BANK} (nothing tainted is left behind).")
+
+
 def sh(cmd):
     print("$", cmd)
     subprocess.run(cmd, shell=True, check=True, cwd=R)
@@ -51,14 +171,24 @@ def main():
     if OUT.exists():
         shutil.rmtree(MAIN, ignore_errors=True); shutil.rmtree(BANK, ignore_errors=True)
     OUT.mkdir(exist_ok=True)
+    try:
+        build_all()
+    except ValueError as e:   # broken github-only block in the README
+        drop_packages(f"README strip failed: {e}")
+
+
+def build_all():
 
     # ---- main mod
     for d in ["About", "Common", "Compat"] + VERSIONS:   # Compat: translations of optional content, see tools/i18n/split_optional.py
         if (R / d).exists():
-            shutil.copytree(R / d, MAIN / d, ignore=shutil.ignore_patterns("*.pdb", ".DS_Store", "Silverline_*"))
+            shutil.copytree(R / d, MAIN / d, ignore=shutil.ignore_patterns("*.pdb", ".DS_Store", ".github", ".git", "Silverline_*"))
     for f in ["LoadFolders.xml", "LICENSE", "README.md", "CHANGELOG.md", "AGENTS.md", "CREDITS.md"]:
         if (R / f).exists():
-            shutil.copy2(R / f, MAIN / f)
+            if f == "README.md":
+                ship_readme(R / f, MAIN / f)   # copy only: the repo README keeps its GitHub-only Support block
+            else:
+                shutil.copy2(R / f, MAIN / f)
 
     # ---- standalone bank
     (BANK / "About").mkdir(parents=True)
@@ -176,6 +306,11 @@ def main():
     shutil.copy2(R / "LICENSE", BANK / "LICENSE"); shutil.copy2(R / "CREDITS.md", BANK / "CREDITS.md")
     if (R / "CHANGELOG.md").exists():
         shutil.copy2(R / "CHANGELOG.md", BANK / "CHANGELOG.md")
+
+    # ---- no donation links / .github in anything shipped (hard requirement, Ludeon EULA)
+    errs = check_no_donation((MAIN, BANK))
+    if errs:
+        drop_packages("Donation check failed:\n" + "\n".join("  " + e for e in errs[:20]))
 
     # ---- byte identity
     bad = []
