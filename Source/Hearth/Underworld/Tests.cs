@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -124,12 +125,29 @@ namespace Hearth.Underworld
 
     public sealed class UwHiddenSuite : HearthTestSuite
     {
+        /// <summary>What the research tab would draw of the Hospitality tab: all its projects through the visible-list filter.</summary>
+        static List<ResearchProjectDef> TabProjects()
+        {
+            var all = DefDatabase<ResearchProjectDef>.AllDefsListForReading.Where(r => r.tab != null && r.tab.defName == "HH_Hospitality").ToList();
+            var args = new object[] { all };
+            AccessTools.Method(typeof(Hearth.ResearchVisibleFilter), "Postfix").Invoke(null, args);
+            return (List<ResearchProjectDef>)args[0];
+        }
+
         public override string Name => "underworld.hidden";
         public override ModuleId Module => ModuleId.Underworld;
         public override IEnumerable<int> Run(TestContext t)
         {
             var map = t.Map; var f = UwKit.Friendly();
+            // GitHub #1: the research tab must not draw hidden underworld projects as "(unknown)" boxes
+            UwKit.Begin(ContentIntensity.Standard);
+            var tabStd = TabProjects();
+            t.Check(tabStd.Contains(UwDefs.ResHunt), "Standard: the hunt is in the research tab");
+            t.Check(!tabStd.Any(r => r.defName == "HH_Underworld_1" || r.defName == "HH_Underworld_Discovery"), "Standard: old kept-for-saves projects are not in the tab");
+            t.Check(!tabStd.Contains(UwDefs.ResClinic), "Standard: black clinic (Dark) is not in the tab");
+            t.Check(!tabStd.Any(Hearth.ResearchVisibleFilter.HiddenByUs), "Standard: no project hidden by our gates left in the tab");
             UwKit.Begin(ContentIntensity.Cozy);
+            t.Check(!TabProjects().Any(UwDefs.GatedResearch.Contains), "Cozy: no underworld project in the research tab");
             t.Check(DefDatabase<ResearchProjectDef>.GetNamedSilentFail("HH_Underworld_1") != null && UwDefs.BackRoomDoor != null, "defs present (HH_Underworld_1 kept for old saves)");
             t.Check(!Underworld.Visible && !Underworld.Unlocked, "Cozy: underworld not visible");
             t.Check(UwDefs.ResHunt.IsHidden && UwDefs.ResClinic.IsHidden, "Cozy: research hidden");

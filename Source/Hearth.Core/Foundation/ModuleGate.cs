@@ -304,28 +304,64 @@ namespace Hearth
         }
     }
 
-    /// <summary>The research tab draws only the projects of its visible list: projects of a module that is off are left out (no "unknown" boxes).</summary>
+    /// <summary>
+    /// The research tab draws only the projects of its visible list. Vanilla keeps hidden projects in it and draws them as "(unknown)" boxes,
+    /// so every project our own gates hide is left out: projects of a module that is off, and those a module hides itself
+    /// (<see cref="ResearchVisibleFilter.RegisterHider"/>, e.g. the underworld by content level). Vanilla's own hiding (hiddenPrerequisites) stays as it is.
+    /// </summary>
     [HarmonyPatch]
-    static class ResearchVisibleFilter
+    public static class ResearchVisibleFilter
     {
+        static readonly List<Func<ResearchProjectDef, bool>> hiders = new List<Func<ResearchProjectDef, bool>>();
+        static readonly HashSet<int> hiderLogged = new HashSet<int>();
         static List<ResearchProjectDef> source, filtered;
+        static int sourceCount = -1;
+        static readonly List<int> hiddenNow = new List<int>(), hiddenLast = new List<int>();
         static int version, filteredVersion = -1;
         internal static void Invalidate() => version++;
+
+        /// <summary>A module's own rule "this project is hidden by me right now". Cheap: asked for every visible project each time the tab draws.</summary>
+        public static void RegisterHider(Func<ResearchProjectDef, bool> hides) { if (hides != null && !hiders.Contains(hides)) hiders.Add(hides); version++; }
+
+        /// <summary>Hidden by one of our gates (not by vanilla).</summary>
+        public static bool HiddenByUs(ResearchProjectDef p)
+        {
+            if (p == null) return false;
+            if (ModuleGate.IsOff(p)) return true;
+            for (int i = 0; i < hiders.Count; i++)
+            {
+                try { if (hiders[i](p)) return true; }
+                catch (Exception e) { if (hiderLogged.Add(i)) HLog.Warn("Core", "Research tab: a hide rule threw (ignored, logged once): " + e.Message); }
+            }
+            return false;
+        }
 
         static bool Prepare() => AccessTools.PropertyGetter(typeof(MainTabWindow_Research), "VisibleResearchProjects") != null;
         static MethodBase TargetMethod() => AccessTools.PropertyGetter(typeof(MainTabWindow_Research), "VisibleResearchProjects");
 
         static void Postfix(ref List<ResearchProjectDef> __result)
         {
-            if (__result == null || ModuleGate.GatedResearch.Count == 0) return;
-            if (!ReferenceEquals(__result, source) || filteredVersion != version)
+            if (__result == null || (ModuleGate.GatedResearch.Count == 0 && hiders.Count == 0)) return;
+            // which projects are hidden right now (the content level or a module can change at any time): a few hash lookups per project
+            hiddenNow.Clear();
+            // a project that is being researched stays in the tree (a content level switched mid-research must not make it vanish)
+            var current = Current.Game?.researchManager?.GetProject();
+            for (int i = 0; i < __result.Count; i++) { var p = __result[i]; if (p != current && HiddenByUs(p)) hiddenNow.Add(i); }
+            if (hiddenNow.Count == 0) return;
+            bool same = ReferenceEquals(__result, source) && sourceCount == __result.Count && filteredVersion == version && hiddenNow.Count == hiddenLast.Count;
+            for (int i = 0; same && i < hiddenNow.Count; i++) same = hiddenNow[i] == hiddenLast[i];
+            if (!same)
             {
-                source = __result; filteredVersion = version;
-                bool any = false;
-                for (int i = 0; i < __result.Count && !any; i++) any = ModuleGate.IsOff(__result[i]);
-                filtered = any ? __result.Where(p => !ModuleGate.IsOff(p)).ToList() : null;
+                source = __result; sourceCount = __result.Count; filteredVersion = version;
+                hiddenLast.Clear(); hiddenLast.AddRange(hiddenNow);
+                filtered = new List<ResearchProjectDef>(__result.Count - hiddenNow.Count);
+                for (int i = 0, h = 0; i < __result.Count; i++)
+                {
+                    if (h < hiddenNow.Count && hiddenNow[h] == i) { h++; continue; }
+                    filtered.Add(__result[i]);
+                }
             }
-            if (filtered != null) __result = filtered;
+            __result = filtered;
         }
     }
 

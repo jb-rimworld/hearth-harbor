@@ -2,6 +2,10 @@
 
 Hearth & Harbor and Silverline (the standalone bank) are built from this repository and share one version number.
 
+## 1.3.1 (2026-12-02)
+- The research tab no longer shows empty "(unknown)" boxes in the Hospitality tab. They were underworld projects that are hidden on purpose: two old ones kept only so older saves still load, and the black clinic while the content level is below Dark. Hidden projects of a module that is switched off or of the underworld gate are now left out of the tree completely. Thanks to chrysillis for the report with screenshot and diagnosis text (GitHub #1).
+- For contributors: the visible-list filter of the research tab (`ResearchVisibleFilter`) takes extra rules from modules (`RegisterHider`); new checks in `underworld.hidden`. `tools/placeholder_textures.py` no longer makes placeholders for vanilla icons under `UI/Designators/`, `UI/Buttons/` and `UI/Widgets/`.
+
 ## 1.3.0 (2026-11-29)
 Trades pay from the bank account, and three buildings turn properly.
 - When you accept a trade and the silver on the table is not enough, the missing silver is taken from your bank account. Physical silver is always used first. Without an account nothing changes. The trade window shows "+N" for what the account could add, and unused coins are booked back when a deal fails.

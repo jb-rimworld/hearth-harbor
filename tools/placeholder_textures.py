@@ -39,7 +39,7 @@ def draw(path: Path, label: str, size=128, seed=0):
     w = d.textlength(ini, font=font); d.text(((size - w) / 2, size / 2 - 20), ini, font=font, fill=(250, 240, 220, 255))
     im.save(path)
 for tp, gc in sorted(need.items()):
-    if tp.startswith(("Things/Building/", "Things/Item/", "UI/Commands/", "UI/Icons/", "Things/Pawn/", "Things/Mote")) and not tp.startswith(("Things/HH", "UI/HH")):
+    if tp.startswith(("Things/Building/", "Things/Item/", "UI/Commands/", "UI/Icons/", "UI/Designators/", "UI/Buttons/", "UI/Widgets/", "Things/Pawn/", "Things/Mote")) and not tp.startswith(("Things/HH", "UI/HH")):
         continue  # vanilla textures
     # a prefix built by string concatenation in C# ("UI/HH/Bank/" + name) is a folder, not a texture: nothing to make
     if tp.endswith("/") or not tp.split("/")[-1].strip():

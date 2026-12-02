@@ -42,8 +42,14 @@ namespace Hearth.Underworld
             foreach (var d in new[] { BackRoomDoor, FightPit, FenceCounter, SmugglerDock, HuntingGround, OrganClinic }) if (d != null) Facilities.Add(d);
             foreach (var r in DefDatabase<ResearchProjectDef>.AllDefs) if (r.GetModExtension<UwGateExtension>() != null) GatedResearch.Add(r);
             foreach (var d in DefDatabase<ThingDef>.AllDefs) if (d.GetModExtension<UwGateExtension>() != null) GatedBuildings.Add(d);
+            // the research tab leaves hidden underworld projects out instead of drawing "(unknown)" boxes (GitHub #1)
+            Hearth.ResearchVisibleFilter.RegisterHider(ResearchHidden);
             HLog.Info("Underworld", $"Defs: {GatedBuildings.Count} gated buildings, {GatedResearch.Count} gated research projects, door={(BackRoomDoor != null)}, pit={(FightPit != null)}, fence={(FenceCounter != null)}");
         }
+
+        /// <summary>An underworld project the gate hides right now (kept-for-old-saves projects always, the others by content level).</summary>
+        public static bool ResearchHidden(ResearchProjectDef r) =>
+            r != null && GatedResearch.Count != 0 && GatedResearch.Contains(r) && !Open(r.GetModExtension<UwGateExtension>());
 
         /// <summary>Does the gate extension of a def let it show/work right now? Module on, content not Cozy and at least minContent (needsDiscovery is ignored since 1.2.0).</summary>
         public static bool Open(UwGateExtension e)
