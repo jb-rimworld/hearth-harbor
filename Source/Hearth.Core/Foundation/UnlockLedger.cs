@@ -128,6 +128,7 @@ namespace Hearth
             int t = Find.TickManager.TicksGame;
             // counters such as renown stars or days with an account change without an Add: a slow look as well
             if (t % 250 != 113) return;
+            UnlockLadder.Sample();
             if (!dirty && t % 2500 != 113) return;
             dirty = false;
             Guard.Run(ModuleId.Core, "UnlockLadder.Evaluate", () => UnlockLadder.Evaluate());

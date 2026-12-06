@@ -50,6 +50,8 @@ namespace Hearth.Kitchen
             if (!d.IsAvailable) return ("HH.Kitchen.Cookbook.NoRecipe".TranslateOr("No recipe: {0}")).Replace("{0}", d.unavailableReason ?? "?");
             if (DishKnowledge.IsKnown(d)) return null;
             var r = DishKnowledge.LevelResearch(d.level);
+            string w = r != null && Unlocks.EffectiveMode != CoreResearchMode.Full ? Unlocks.Why(r) : null;
+            if (w != null) return ("HH.Kitchen.Cookbook.UnknownHintUnlock".TranslateOr("Not learned yet. It opens when {0}, or find a recipe book.")).Replace("{0}", w);
             string how = r != null ? r.LabelCap.ToString() : "?";
             return ("HH.Kitchen.Cookbook.UnknownHint".TranslateOr("Not learned yet. Research {0}, or find a recipe book.")).Replace("{0}", how);
         }

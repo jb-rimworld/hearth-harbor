@@ -152,7 +152,7 @@ namespace Hearth.Underworld
             var hg = new FacilityInfo { Id = HuntId, BuildDef = UwDefs.HuntingGround, Allowed = open && Underworld.Allows(UwFeature.HuntAnimals), Last = Last(HuntId, "Hunt.Status.Last") };
             CompHuntingGround ground = null;
             if (UwDefs.HuntingGround != null) foreach (var t in map.listerThings.ThingsOfDef(UwDefs.HuntingGround)) if (t.Faction == Faction.OfPlayer && t is ThingWithComps tw && tw.GetComp<CompHuntingGround>() is CompHuntingGround cg) { ground = cg; if (cg.Valid) break; }
-            if (ground == null) { hg.State = FacilityState.NotBuilt; hg.Line = UwDefs.ResHunt != null && !Unlocks.IsOpen(UwDefs.ResHunt) ? UwPay.T("Hunt.Status.NotBuilt", Hunts.MinCells) : UwPay.T("Hunt.Status.NotBuiltResearched", Hunts.MinCells, Hunts.MaxCells); }
+            if (ground == null) { hg.State = FacilityState.NotBuilt; hg.Line = UwDefs.ResHunt != null && !Unlocks.IsOpen(UwDefs.ResHunt) ? (LockedWhy(UwDefs.ResHunt) ?? UwPay.T("Hunt.Status.NotBuilt", Hunts.MinCells)) : UwPay.T("Hunt.Status.NotBuiltResearched", Hunts.MinCells, Hunts.MaxCells); }
             else if (Hunts.Running(map)) { hg.State = FacilityState.Working; hg.Line = UwPay.T("Hunt.Running"); }
             else { hg.State = FacilityState.Waiting; hg.Line = ground.ReasonLine() ?? UwPay.T("Hunt.Next", In(c.NextHuntTick)); }
             if (ground != null && ground.Valid && c.NextHuntTick >= 0) hg.Next = UwPay.T("Hunt.Next", In(c.NextHuntTick));
@@ -161,11 +161,14 @@ namespace Hearth.Underworld
             // organ clinic
             var oc = new FacilityInfo { Id = ClinicId, BuildDef = UwDefs.OrganClinic, Allowed = open && Underworld.Allows(UwFeature.OrganClinic), Last = Last(ClinicId, "Organ.Status.Last") };
             bool clinic = UwDefs.OrganClinic != null && map.listerThings.ThingsOfDef(UwDefs.OrganClinic).Count > 0;
-            if (!clinic) { oc.State = FacilityState.NotBuilt; oc.Line = UwDefs.ResClinic != null && !Unlocks.IsOpen(UwDefs.ResClinic) ? UwPay.T("Organ.Status.NotBuilt") : UwPay.T("Organ.Status.NotBuiltResearched"); }
+            if (!clinic) { oc.State = FacilityState.NotBuilt; oc.Line = UwDefs.ResClinic != null && !Unlocks.IsOpen(UwDefs.ResClinic) ? (LockedWhy(UwDefs.ResClinic) ?? UwPay.T("Organ.Status.NotBuilt")) : UwPay.T("Organ.Status.NotBuiltResearched"); }
             else { oc.State = oc.Last != null ? FacilityState.Working : FacilityState.Waiting; oc.Line = UwPay.T("Organ.Status.Waiting"); }
             rows.Add(oc);
             return rows;
         }
+
+        /// <summary>Outside Full mode the project is hidden: the unlock reason (ladder step or tech level); null in Full mode.</summary>
+        static string LockedWhy(ResearchProjectDef p) => Unlocks.EffectiveMode == CoreResearchMode.Full ? null : Unlocks.Why(p);
 
         /// <summary>Members of a gang visit on the map (not the Inn's shady guests).</summary>
         internal static int GangHere(Map map)

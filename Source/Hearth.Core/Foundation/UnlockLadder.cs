@@ -119,6 +119,12 @@ namespace Hearth
         /// <summary>Seeders for old saves (1.4.0 migration): each module adds what it knows (guests served, bank turnover) to the ledger.</summary>
         public static readonly List<Action> Seeders = new List<Action>();
 
+        /// <summary>Samplers: modules record counters that only exist as a current value (renown stars peak). Run on the ledger's slow tick in EVERY mode, before any Guests check.</summary>
+        public static readonly List<Action> Samplers = new List<Action>();
+
+        /// <summary>Runs every sampler (guarded).</summary>
+        public static void Sample() { foreach (var a in Samplers) Guard.Run(ModuleId.Core, "UnlockLadder.Sampler", a); }
+
         public static IReadOnlyList<UnlockStep> Steps => steps;
         public static UnlockStep Get(string id) => id != null && byId.TryGetValue(id, out var s) ? s : null;
         public static UnlockStep StepOf(ResearchProjectDef p) => p != null && byProject.TryGetValue(p.defName, out var s) ? s : null;

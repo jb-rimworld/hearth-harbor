@@ -53,7 +53,12 @@ namespace Silverline
         {
             why = null;
             if (!hasAccount) { why = L.T("Reason.NoAccount", "There is no account yet."); return false; }
-            if (!LoansUnlocked) { why = L.T("Reason.LoansResearch", "Loans need the research project \"consumer credit\"."); return false; }
+            if (!LoansUnlocked)
+            {
+                // outside Full mode the project is hidden: say what opens it (ladder step or tech level)
+                string w = SLDefOf.SL_Credit != null && Unlocks.EffectiveMode != CoreResearchMode.Full ? Unlocks.Why(SLDefOf.SL_Credit) : null;
+                why = w ?? L.T("Reason.LoansResearch", "Loans need the research project \"consumer credit\"."); return false;
+            }
             if (Bank != null && Bank.loansNeedTitle && !AnyTitleHolder()) { why = L.T("Reason.Title", "{0} only lends to holders of a royal title.", Bank.Name); return false; }
             if (loans.Any(l => l.InArrears)) { why = L.T("Reason.Arrears", "You are behind on a payment. Nobody lends to you until that is settled."); return false; }
             if (AvailableCreditSilver() < MinLoanCoins) { why = L.T("Reason.NoCredit", "Your credit limit is used up ({0} silver left).", (int)AvailableCreditSilver()); return false; }

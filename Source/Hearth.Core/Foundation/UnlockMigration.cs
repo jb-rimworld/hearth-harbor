@@ -39,15 +39,22 @@ namespace Hearth
             if (hooked) return;
             hooked = true;
             HearthGame.ProfileUpgraded += from => Guard.Run(ModuleId.Core, "UnlockMigration.Upgrade", () => Upgrade(from, letter: true));
-            Guard.Run(ModuleId.Core, "UnlockMigration.Template", () => ConsolidateMode(HearthMod.Template.Store));
+            Guard.Run(ModuleId.Core, "UnlockMigration.Template", () => ConsolidateMode(HearthMod.Template.Store, removeLegacy: true));
         }
 
         /// <summary>The shared old switch "No research gating" on and no mode chosen: the mode becomes Tech level. Returns true when it wrote.</summary>
-        public static bool ConsolidateMode(HearthSettingsStore st)
+        public static bool ConsolidateMode(HearthSettingsStore st, bool removeLegacy = false)
         {
-            if (st == null || st.Has(CoreSettings.ResearchModeKey)) return false;
-            if (!(st.TryGet(LegacyNoGating, out float v) && v >= 0.5f)) return false;
+            if (st == null) return false;
+            bool legacyOn = st.TryGet(LegacyNoGating, out float v) && v >= 0.5f;
+            if (st.Has(CoreSettings.ResearchModeKey) || !legacyOn)
+            {
+                // template: the old key must not outlive its consolidation, or resetting the mode would be undone on the next launch
+                if (removeLegacy && st.Has(LegacyNoGating)) st.Remove(LegacyNoGating);
+                return false;
+            }
             st.Set(CoreSettings.ResearchModeKey, (float)CoreResearchMode.Off);
+            if (removeLegacy) st.Remove(LegacyNoGating);
             HLog.Info("Core", "Old switch 'No research gating' found: unlock mode set to Tech level");
             return true;
         }
@@ -145,6 +152,8 @@ namespace Hearth
                     : "HH.Unlock.Migration.PaceNew".TranslateOr("Pace: now {0}. Fewer guests arrive at once; Busy is the pace of 1.3.", paceName));
             }
             if (modeKept) sb.AppendLine("HH.Unlock.Migration.ModeKept".TranslateOr("Unlock mode: {0} (your setting, kept).", modeName));
+            else if (Unlocks.Mode == CoreResearchMode.Guests && Unlocks.EffectiveMode != CoreResearchMode.Guests)
+                sb.AppendLine("HH.Unlock.Migration.ModeGuestsFallback".TranslateOr("Unlock mode: Guests. Right now it works like Tech level because {0}; whatever fits your colony's tech level is open.", Unlocks.FallbackReason() ?? "?"));
             else if (Unlocks.Mode == CoreResearchMode.Guests)
                 sb.AppendLine("HH.Unlock.Migration.ModeGuests".TranslateOr("Unlock mode: now Guests. Hosting guests opens buildings step by step, within your colony's tech level; nothing of Hearth & Harbor needs research any more."));
             else

@@ -31,6 +31,14 @@ namespace Silverline
             return r == null || Unlocks.IsOpen(r);   // research def not present (standalone/early build): do not lock the player out
         }
 
+        /// <summary>Outside Full mode: the unlock reason of the project (ladder step or tech level); null in Full mode (the research texts apply).</summary>
+        static string ResearchWhy(string defName)
+        {
+            if (Unlocks.EffectiveMode == CoreResearchMode.Full) return null;
+            var r = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(defName);
+            return r == null ? null : Unlocks.Why(r);
+        }
+
         public static bool BaseUnlocked => ResearchDone("SL_Insurance");
         public static bool ActuarialUnlocked => ResearchDone("SL_Actuarial");
 
@@ -39,9 +47,9 @@ namespace Silverline
             reason = null;
             if (def.needsActuarial || tier == CoverTier.Premium)
             {
-                if (!ActuarialUnlocked) { reason = Ins.T("Locked.Actuarial"); return false; }
+                if (!ActuarialUnlocked) { reason = ResearchWhy("SL_Actuarial") ?? Ins.T("Locked.Actuarial"); return false; }
             }
-            if (!BaseUnlocked) { reason = Ins.T("Locked.Insurance"); return false; }
+            if (!BaseUnlocked) { reason = ResearchWhy("SL_Insurance") ?? Ins.T("Locked.Insurance"); return false; }
             return true;
         }
 

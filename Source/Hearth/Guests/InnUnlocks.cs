@@ -47,6 +47,7 @@ namespace Hearth.Guests
             uw.GateWhy = () => "HH.Unlock.Gate.Underworld".TranslateOr("the underworld is switched off or hidden by the content level");
 
             UnlockLadder.Seeders.Add(Seed);
+            if (!UnlockLadder.Samplers.Contains(SamplePeak)) UnlockLadder.Samplers.Add(SamplePeak);
             HLog.Info("Inn", "Guests unlock mode ready: " + UnlockLadder.Steps.Count + " steps");
         }
 
@@ -101,6 +102,9 @@ namespace Hearth.Guests
             if (map == null) return UnlockLedger.Get(Overnight) + 0.5f * UnlockLedger.Get(DayVisitors);
             return UnlockLedger.GetOnMap(Overnight, map) + 0.5f * UnlockLedger.GetOnMap(DayVisitors, map);
         }
+
+        /// <summary>Records the renown-star peak (called from the ledger's slow tick in every mode).</summary>
+        public static void SamplePeak() { StarsPeak(); }
 
         /// <summary>The highest renown stars this colony reached (falling renown does not take a step back).</summary>
         public static float StarsPeak()

@@ -147,6 +147,15 @@ namespace Hearth.Guests
                     t.Check(Unlocks.Count(InnUnlocks.Stars) == 2f, "2 stars at renown 25");
                     reg.Renown = 5f;
                     t.Check(Unlocks.Count(InnUnlocks.Stars) == 2f, "falling renown keeps the peak (2 stars)");
+                    // fix 1 (review 1b): the peak is sampled on the ledger's slow tick, without anybody reading the counter, in every mode
+                    t.Check(UnlockLadder.Samplers.Contains(InnUnlocks.SamplePeak), "the star peak is registered as a sampler");
+                    var modeBefore = Unlocks.Mode;
+                    P.SetMode(CoreResearchMode.Off);
+                    reg.Renown = 65f;   // 4 stars
+                    UnlockLadder.Sample();
+                    reg.Renown = 5f;
+                    t.Check(UnlockLedger.Get(InnUnlocks.PeakStars) >= 4f, "review 1b: peak recorded by the sampler without a read, in Tech level mode (" + UnlockLedger.Get(InnUnlocks.PeakStars) + ")");
+                    P.SetMode(modeBefore);
                 }
 
                 // ---- a chain at once: M2-M4 (+ underworld) in one letter ----
@@ -452,6 +461,27 @@ namespace Hearth.Guests
                 t.Check(UnlockMigration.ConsolidateMode(tpl) && tpl.TryGet(CoreSettings.ResearchModeKey, out float tm) && tm == 1f, "template: old switch on → Tech level");
                 var tpl2 = new HearthSettingsStore(); tpl2.Set(UnlockMigration.LegacyNoGating, 1f); tpl2.Set(CoreSettings.ResearchModeKey, 2f);
                 t.Check(!UnlockMigration.ConsolidateMode(tpl2) && tpl2.TryGet(CoreSettings.ResearchModeKey, out float tm2) && tm2 == 2f, "template: a chosen mode wins over the old switch");
+                // fix 5 (review 1b): the template drops the old switch, so a reset of the mode is not undone on the next launch
+                var tpl3 = new HearthSettingsStore(); tpl3.Set(UnlockMigration.LegacyNoGating, 1f);
+                t.Check(UnlockMigration.ConsolidateMode(tpl3, removeLegacy: true) && !tpl3.Has(UnlockMigration.LegacyNoGating) && tpl3.Has(CoreSettings.ResearchModeKey), "review 1b: template consolidation removes the old key");
+                tpl3.Remove(CoreSettings.ResearchModeKey);   // the player resets the mode
+                t.Check(!UnlockMigration.ConsolidateMode(tpl3, removeLegacy: true) && !tpl3.Has(CoreSettings.ResearchModeKey), "review 1b: a reset mode stays reset at the next launch");
+                var tpl4 = new HearthSettingsStore(); tpl4.Set(UnlockMigration.LegacyNoGating, 1f);
+                UnlockMigration.ConsolidateMode(tpl4);
+                t.Check(tpl4.Has(UnlockMigration.LegacyNoGating), "profile path keeps the old key (FinishLegacyOff reads it)");
+                // fix 6: the letter says so when Guests works like Tech level
+                if (reg != null)
+                {
+                    var prof = HearthProfile.Current; bool innWas = prof.ModuleOn(ModuleId.Inn);
+                    try
+                    {
+                        Fresh(); prof.SetModule(ModuleId.Inn, false); ModuleGate.Poll();
+                        UnlockMigration.Upgrade(1, letter: true);
+                        string fb = UnlockMigration.LastLetterText ?? "";
+                        t.Check(Unlocks.Mode == CoreResearchMode.Guests && Unlocks.EffectiveMode != CoreResearchMode.Guests && fb.Contains("works like Tech level") && fb.Contains(Unlocks.FallbackReason() ?? "?") && !fb.Contains("opens buildings step by step"), "review 1b: fallback letter names the reason: " + Unlocks.FallbackReason());
+                    }
+                    finally { prof.SetModule(ModuleId.Inn, innWas); ModuleGate.Poll(); }
+                }
                 t.Check(HSettings.Find(UnlockMigration.LegacyBank) == null && HSettings.Find(UnlockMigration.LegacyCity) == null && HSettings.Find(UnlockMigration.LegacyInsurance) == null && HSettings.Find(UnlockMigration.LegacyNoGating) == null, "the four old switches are no longer settings");
             }
             finally

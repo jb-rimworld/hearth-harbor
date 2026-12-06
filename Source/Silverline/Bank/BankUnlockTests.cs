@@ -4,6 +4,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Hearth;
+using Hearth.Insurance;
 using Hearth.Testing;
 using RimWorld;
 using Verse;
@@ -52,13 +53,18 @@ namespace Silverline
                 t.Check(!Unlocks.IsOpen(banking) && !c.LoansUnlocked, "nothing earned: Banking closed, no loans");
                 t.Check(Unlocks.Count(BankUnlocks.Days) == 0f && Unlocks.Count(BankUnlocks.Turnover) == 0f, "no account: 0 days, 0 turnover");
 
+                // review 1b: lock reasons name the unlock step, not a hidden research project
+                c.OpenAccount(SL_BankDef.Default, true);
+                t.Check(!c.CanBorrow(out string loanWhy) && !loanWhy.Contains("research project") && loanWhy == Unlocks.Why(credit), "review 1b: loan lock reason is the unlock reason: " + loanWhy);
+                var pol = InsurancePricing.AllPolicies.FirstOrDefault();
+                if (pol != null) t.Check(!InsurancePricing.TierUnlocked(pol, CoverTier.Premium, out string insWhy) && !insWhy.Contains("research project") && insWhy == Unlocks.Why(act), "review 1b: insurance lock reason is the unlock reason: " + insWhy);
+
                 // B1 comes with the inn's First regulars
                 UnlockLadder.EarnChain(BankUnlocks.InnFirstStep);
                 var got = UnlockLadder.Evaluate().Select(s => s.Id).ToList();
                 t.Check(got.Contains(BankUnlocks.B1) && Unlocks.IsOpen(banking) && !Unlocks.IsOpen(branches), "B1 with First regulars: Banking open, Branches not yet");
 
                 // turnover: posts into or out of the colony's account
-                c.OpenAccount(SL_BankDef.Default, true);
                 BT.Fund(Money.FromSilver(600));
                 Ledger.Current.Post(BankGameComp.Colony, "world", Money.FromSilver(450), "unlock test");
                 t.Check(UnlockKitS.Near(UnlockLedger.Get(BankUnlocks.Turnover), 1050f), "turnover counts deposits and withdrawals: " + UnlockLedger.Get(BankUnlocks.Turnover));
