@@ -295,8 +295,12 @@ namespace Hearth.Guests
         public BedPriceMode Mode = BedPriceMode.Auto;
         public int Beds, Cells, Furniture;
         public string RoomName;
+        /// <summary>1.4.0: product of the registered price factors (attraction beds …) and their labels for the breakdown.</summary>
+        public float ExtraMult = 1f;
+        public List<string> ExtraLabels;
         public string Breakdown => $"{ClassLabel} · {OccupancyLabel} ×{Occupancy:0.00} · {QualityLabel} ×{QualityMult:0.00}" + (Math.Abs(StarMult - 1f) > 0.001f ? $" · {GuestRegistry.StarsText()} ×{StarMult:0.00}" : "")
                                    + (Math.Abs(SlotMult - 1f) > 0.001f ? " · " + "HH.Inn.Occupancy.DoubleBed".TranslateOr("double bed") + $" ×{SlotMult:0.00}" : "")
+                                   + (ExtraLabels != null && ExtraLabels.Count > 0 ? " · " + string.Join(" · ", ExtraLabels) : "")
                                    + (Mode != BedPriceMode.Auto ? " · " + CompHH_GuestBed.PriceModeLabel(Mode) : "");
     }
 
@@ -381,11 +385,75 @@ namespace Hearth.Guests
             foreach (var t in room.ContainedAndAdjacentThings)
             {
                 if (!(t is Building) || t.GetRoom() != room) continue;
-                string n = t.def.defName;
-                if (n.IndexOf("Toilet", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("Shower", StringComparison.OrdinalIgnoreCase) >= 0
-                    || n.IndexOf("Bath", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("Tub", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+                if (IsBathFixture(t)) return true;
             }
             return false;
+        }
+
+        static readonly Dictionary<ThingDef, bool> bathFixture = new Dictionary<ThingDef, bool>();
+
+        /// <summary>
+        /// 1.4.0 (DBH fix): a toilet, shower or bathtub of a bath mod. Dubs Bad Hygiene fixtures derive from Building_AssignableFixture and say what
+        /// they are through their <c>fixture</c> member (Toilet / Bath; basins and the bath mat do not count - the old name check counted "BathMat").
+        /// Without that member a name check is the fallback (Toilet, Shower, Tub, or a name ending in Bath). Cached per def.
+        /// </summary>
+        public static bool IsBathFixture(Thing t)
+        {
+            var d = t?.def; if (d == null) return false;
+            if (bathFixture.TryGetValue(d, out bool known)) return known;
+            bool res;
+            object v = null;
+            try
+            {
+                var type = t.GetType();
+                var prop = HarmonyLib.AccessTools.Property(type, "fixture");
+                if (prop != null && prop.GetIndexParameters().Length == 0) v = prop.GetValue(t, null);
+                else { var f = HarmonyLib.AccessTools.Field(type, "fixture"); if (f != null) v = f.GetValue(t); }
+            }
+            catch (Exception e) { HLog.Once("inn.bathFixture." + d.defName, LogLevel.Debug, "Inn", "Could not read the fixture type of " + d.defName + ": " + e.Message); v = null; }
+            if (v != null && v.GetType().IsEnum)
+            {
+                string n = v.ToString();
+                res = n == "Toilet" || n == "Bath";
+            }
+            else
+            {
+                string n = d.defName;
+                res = n.IndexOf("Toilet", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("Shower", StringComparison.OrdinalIgnoreCase) >= 0
+                      || n.IndexOf("Tub", StringComparison.OrdinalIgnoreCase) >= 0 || n.EndsWith("Bath", StringComparison.OrdinalIgnoreCase);
+            }
+            bathFixture[d] = res;
+            return res;
+        }
+
+        // ---- 1.4.0 price factors (attraction beds; other packages may add their own) ----
+        static readonly List<(string id, Func<Building_Bed, BedQuote, float> f, Func<Building_Bed, string> label)> priceFactors = new List<(string, Func<Building_Bed, BedQuote, float>, Func<Building_Bed, string>)>();
+
+        /// <summary>
+        /// Registers a factor on the night price of guest beds (1 = no change). <paramref name="label"/> gives the breakdown text ("treehouse ×1.30");
+        /// it is only shown when the factor is not 1. Replaces a factor with the same id. A throwing factor counts as 1.
+        /// </summary>
+        public static void RegisterPriceFactor(string id, Func<Building_Bed, BedQuote, float> factor, Func<Building_Bed, string> label = null)
+        {
+            if (id.NullOrEmpty() || factor == null) return;
+            priceFactors.RemoveAll(x => x.id == id);
+            priceFactors.Add((id, factor, label));
+        }
+
+        static float ExtraFactors(Building_Bed bed, BedQuote q)
+        {
+            float m = 1f;
+            foreach (var pf in priceFactors)
+            {
+                float f = 1f;
+                try { f = pf.f(bed, q); } catch (Exception e) { HLog.Once("inn.priceFactor." + pf.id, LogLevel.Warn, "Inn", "Bed price factor " + pf.id + " failed: " + e.Message); f = 1f; }
+                if (float.IsNaN(f) || float.IsInfinity(f) || f <= 0f || Math.Abs(f - 1f) < 0.0001f) continue;
+                m *= f;
+                string l = null;
+                try { l = pf.label?.Invoke(bed); } catch { l = null; }
+                (q.ExtraLabels ?? (q.ExtraLabels = new List<string>())).Add((l.NullOrEmpty() ? pf.id : l) + $" ×{f:0.00}");
+            }
+            return m;
         }
 
         public static float RoomScore(Room room) => room == null ? 0f : Evaluate(room).Score;
@@ -398,12 +466,18 @@ namespace Hearth.Guests
             var rc = Evaluate(room);
             var q = new BedQuote { RoomScore = rc.Score, Beds = Math.Max(1, rc.Beds), Cells = rc.Cells, Furniture = rc.Furniture };
             var cls = Classes[Classes.Length - 1];
+            // 1.4.0: an attraction bed (treehouse, igloo) is its own room class and is not judged as "outdoors"
+            var attr = Hearth.Attractions.AttractionBeds.Of(bed.def);
+            bool outdoors = rc.Outdoors && !(attr != null && attr.ignoreOutdoors);
+            if (attr != null && rc.Outdoors && attr.ignoreOutdoors) { q.RoomScore = Math.Max(rc.Score, attr.roomScore); q.Beds = 1; }
             if (!rc.Outdoors)
                 foreach (var k in Classes)
                     if (rc.Score >= k.minScore && rc.Furniture >= k.minFurniture && rc.Cells >= k.minCells) { cls = k; break; }
             q.ClassKey = cls.key; q.ClassMult = cls.mult;
             q.ClassLabel = ("HH.Inn.RoomClass." + cls.key).TranslateOr(cls.label);
-            if (rc.Outdoors) { q.Occupancy = 0.72f; q.OccupancyLabel = "HH.Inn.Occupancy.Hallway".TranslateOr("hallway"); }
+            if (attr != null) { q.ClassKey = attr.classKey; q.ClassMult = attr.classMult; q.ClassLabel = ("HH.Inn.RoomClass." + attr.classKey).TranslateOr(attr.classLabel); }
+            if (outdoors) { q.Occupancy = 0.72f; q.OccupancyLabel = "HH.Inn.Occupancy.Hallway".TranslateOr("hallway"); }
+            else if (attr != null && rc.Outdoors) { q.Occupancy = 1.35f; q.OccupancyLabel = "HH.Inn.Occupancy.Single".TranslateOr("single"); }
             else if (q.Beds >= 3) { q.Occupancy = 0.85f; q.OccupancyLabel = "HH.Inn.Occupancy.Dorm".TranslateOr("dorm"); }
             else if (q.Beds == 2 || rc.Cells < 9) { q.Occupancy = 1.10f; q.OccupancyLabel = "HH.Inn.Occupancy.TwoBed".TranslateOr("two-bed"); }
             else { q.Occupancy = 1.35f; q.OccupancyLabel = "HH.Inn.Occupancy.Single".TranslateOr("single"); }
@@ -413,7 +487,8 @@ namespace Hearth.Guests
             q.Slots = Math.Max(1, bed.SleepingSlotsCount);
             q.SlotMult = SlotFactor(q.Slots);
             float baseP = HSettings.Get(InnSettings.PriceBase);
-            float raw = baseP * q.ClassMult * q.Occupancy * q.QualityMult * q.StarMult * q.SlotMult;
+            q.ExtraMult = priceFactors.Count > 0 ? ExtraFactors(bed, q) : 1f;
+            float raw = baseP * q.ClassMult * q.Occupancy * q.QualityMult * q.StarMult * q.SlotMult * q.ExtraMult;
             float rounded = Math.Max(5f, (float)Math.Round(raw / 5f) * 5f);
             q.Mode = GuestBeds.Comp(bed)?.PriceMode ?? BedPriceMode.Auto;
             if (q.Mode == BedPriceMode.Free) rounded = 0f;
@@ -426,6 +501,13 @@ namespace Hearth.Guests
         }
 
         public static void ClearCache() => cache.Clear();
+
+        /// <summary>Registers the built-in factor of attraction beds (static: runs once when pricing is first used).</summary>
+        static GuestBedPricing()
+        {
+            RegisterPriceFactor("attraction", (bed, q) => Hearth.Attractions.AttractionBeds.Of(bed.def)?.priceFactor ?? 1f,
+                bed => "HH.Inn.Price.AttractionBed".TranslateOr("attraction"));
+        }
 
         /// <summary>
         /// F03: what a bed with this many sleeping slots earns compared with a single bed: 1 + (f − 1)·(slots − 1), f = setting "Double bed price factor"

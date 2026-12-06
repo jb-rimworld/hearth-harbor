@@ -275,6 +275,9 @@
   <HH.Inn.WingStatus.RoomOpen>room open or unroofed</HH.Inn.WingStatus.RoomOpen>
   <HH.Setting.inn.arrivalNotice>Announce arrivals</HH.Setting.inn.arrivalNotice>
   <HH.Setting.inn.arrivalNotice.Desc>A short letter for your first groups, a quiet message afterwards.</HH.Setting.inn.arrivalNotice.Desc>
+  <!-- Attraction beds (1.4.0): own room class and the price factor in the breakdown -->
+  <HH.Inn.RoomClass.Unusual>unusual stay</HH.Inn.RoomClass.Unusual>
+  <HH.Inn.Price.AttractionBed>attraction</HH.Inn.Price.AttractionBed>
   <!-- Pace (1.4.0, core.pace is registered with the Inn module) -->
   <HH.Setting.core.pace>Pace</HH.Setting.core.pace>
   <HH.Setting.core.pace.Desc>How busy your inn gets. Relaxed: fewer and smaller overnight groups, spaced out, quieter letters, calmer day trade and underworld. Standard: in between. Busy: the 1.3.1 overnight pace. Custom: only the sliders below count. Visitors and traders sent by the storyteller are not affected.</HH.Setting.core.pace.Desc>

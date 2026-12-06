@@ -29,6 +29,13 @@ namespace Hearth
         /// <summary>Wealth level 1–100 (5.3).</summary>
         public int Wealth = 30;
         public bool PaysDigital;
+        /// <summary>1.4.0: why the guest came (day tourists; null = no particular purpose, e.g. overnight guests and vanilla visitors). Saved by the Inn.</summary>
+        public VisitPurposeDef Purpose;
+        /// <summary>1.4.0: the one thing the group came for, an <see cref="IDayDraw.Id"/> (= the attraction's activity id), or null. Saved by the Inn.</summary>
+        public string Focus;
+        /// <summary>Tick at which the focus was done (<see cref="GuestApi.FocusDone"/>), -1 = not yet.</summary>
+        public int FocusDoneTick = -1;
+        public bool FocusIsDone => FocusDoneTick >= 0;
         public readonly List<string> Events = new List<string>();
         /// <summary>Wealth level from which a guest counts as a VIP (bodyguards, noble treatment).</summary>
         public const int VipWealth = 60;
@@ -173,6 +180,29 @@ namespace Hearth
             var rec = gi as Hearth.Guests.GuestRecord;
             if (rec != null && rec.PaysDigital) { Ledger.Current?.Post("world", rec.Account, gap, "Infinite money: card funds of " + guest.LabelShort); return; }
             Hearth.Guests.GuestRegistry.GiveSilver(guest, gap);
+        }
+
+        /// <summary>Raised once per guest when its focus (or purpose) is done: argument the guest and its info. The day-tourist package lets the group
+        /// leave within 2-4 h on it.</summary>
+        public static event Action<Pawn, GuestInfo> FocusCompleted;
+
+        /// <summary>
+        /// Marks the guest's focus as done (an attraction visit or the purpose's main activity finished). Idempotent: only the first call counts
+        /// and raises <see cref="FocusCompleted"/>. Returns true when it was the first call. Safe for guests without a focus (marks the purpose done).
+        /// </summary>
+        public static bool FocusDone(Pawn guest)
+        {
+            var gi = Info(guest);
+            if (gi == null || gi.FocusDoneTick >= 0) return false;
+            gi.FocusDoneTick = Find.TickManager.TicksGame;
+            var h = FocusCompleted;
+            if (h != null)
+                foreach (var d in h.GetInvocationList())
+                {
+                    try { ((Action<Pawn, GuestInfo>)d)(guest, gi); }
+                    catch (Exception e) { HLog.Error("Core", "FocusCompleted handler failed", e); }
+                }
+            return true;
         }
 
         /// <summary>Money left that the guest is willing to spend this stay.</summary>

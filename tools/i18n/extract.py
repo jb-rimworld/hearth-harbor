@@ -26,6 +26,10 @@ TYPE_FIELDS = {
     "Silverline.AssetDef": {"tagline"},
     "Silverline.SL_ClauseDef": {"text"},
     "Silverline.SL_PolicyDef": {"coversText", "benefitBare", "benefitGood", "benefitPremium"},
+    # 1.4.0: new def types. Today they carry only label/description (FIELDS); a new text field of them goes here.
+    "Hearth.VisitPurposeDef": set(),
+    "Hearth.Attractions.AttractionDef": set(),
+    "Hearth.Attractions.MapTraitDef": set(),
 }
 
 # Texts inside lists of a def. The game injects them by position (DefInjected path <defName>.<list>.<n>.<field>, checked against

@@ -19,6 +19,9 @@ namespace Hearth.Guests
         public int ArrivalTick;
         public int Nights;
         public int Postponed;
+        /// <summary>1.4.0: why a day group comes and what it came for (an IDayDraw id); chosen by the day-tourist package at planning, null = none.</summary>
+        public VisitPurposeDef Purpose;
+        public string Focus;
         /// <summary>Return visit (5.14): these world pawns come back instead of new ones.</summary>
         public List<Pawn> Returning = new List<Pawn>();
         public bool IsReturn => Returning != null && Returning.Count > 0;
@@ -50,6 +53,8 @@ namespace Hearth.Guests
             Scribe_Values.Look(ref ArrivalTick, "arrival");
             Scribe_Values.Look(ref Nights, "nights");
             Scribe_Values.Look(ref Postponed, "postponed");
+            Scribe_Defs.Look(ref Purpose, "purpose");
+            Scribe_Values.Look(ref Focus, "focus");
             Scribe_Collections.Look(ref Returning, "returning", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { Returning = Returning ?? new List<Pawn>(); Returning.RemoveAll(p => p == null); }
         }
@@ -544,7 +549,7 @@ namespace Hearth.Guests
                 if (room <= 0) { why = $"already {DayVisitorsPresent()} day visitors here (pace allows {Pace.DayMaxPresent})"; return ArriveResult.Closed; }
                 size = Math.Min(size, room);
             }
-            var req = new GuestArrivalRequest { Faction = f, Size = size, Kind = g.Kind, Nights = g.Nights };
+            var req = new GuestArrivalRequest { Faction = f, Size = size, Kind = g.Kind, Nights = g.Nights, Purpose = g.Purpose, Focus = g.Focus };
             if (g.IsReturn)
             {
                 if (f != g.Faction) { why = "a return visit is the same people or nobody"; return ArriveResult.Refused; }

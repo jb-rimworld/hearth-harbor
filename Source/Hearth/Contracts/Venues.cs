@@ -27,6 +27,8 @@ namespace Hearth
         public Color color = new Color(0.85f, 0.5f, 0.25f);
         /// <summary>Grammar for business names of this type (F33): a RulePackDef with an <c>r_name</c> rule. Null = signs show the type label.</summary>
         public RulePackDef nameRules;
+        /// <summary>1.4.0: the visit purpose this venue type serves for day tourists (null = none, e.g. lounges).</summary>
+        public VisitPurposeDef purpose;
 
         public override void ResolveReferences()
         {
@@ -288,6 +290,8 @@ namespace Hearth
         public static Func<Venue, string> ReadySummaryHook;
 
         public static IEnumerable<Venue> OfType(Map map, VenueTypeDef type) => All(map).Where(v => v.Type == type);
+        /// <summary>1.4.0: the venues of the map whose type serves this visit purpose.</summary>
+        public static IEnumerable<Venue> ByPurpose(Map map, VisitPurposeDef purpose) => purpose == null ? Enumerable.Empty<Venue>() : All(map).Where(v => v.Type?.purpose == purpose);
         public static Venue At(IntVec3 cell, Map map)
         {
             var room = cell.GetRoom(map);

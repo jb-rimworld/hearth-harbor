@@ -19,6 +19,12 @@ P = dict(
     glass="#9fc9d4", flame="#f2a03a", flame_l="#f7d66a", coal="#3a2420", leaf="#5d8a47", tomato="#c8402f",
     egg="#f4ecd4", yolk="#e8a62f", bread="#c58a45", bread_d="#9a6330", meat="#8e4a3a", meat_l="#b5604b", fish="#e58a78",
     rice="#f3eedd", noodle="#e6c777", broth="#b9763a", cream2="#f6f0dc", choc="#5a3524", cherry="#b3262c",
+    # 1.4.0 attractions (PLAN §1.6): shore, snow, heat, wild and canvas
+    sand="#e2c98f", sand_d="#bf9f62", sea="#2f7f8f", sea_l="#4fa7b1", foam="#e8f3ef",
+    snow="#eef2f4", snow_d="#c9d4db", ice="#a9d3e0", ice_d="#7fb0c2",
+    lava="#d9482b", ember="#f28a2e", basalt="#3b3433",
+    jungle="#3f7a3a", jungle_d="#2c5a2a", moss="#6f8f45",
+    canvas_a="#e9e4d4", canvas_b="#c8372f",
 )
 
 

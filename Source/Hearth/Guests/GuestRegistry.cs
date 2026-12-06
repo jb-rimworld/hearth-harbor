@@ -90,7 +90,7 @@ namespace Hearth.Guests
             var rng = JRand.Stream("inn.guest");
             var r = new GuestRecord
             {
-                Pawn = p, PawnId = p.thingIDNumber, GroupId = g.Id, MapId = map.uniqueID, Kind = g.Kind,
+                Pawn = p, PawnId = p.thingIDNumber, GroupId = g.Id, MapId = map.uniqueID, Kind = g.Kind, Purpose = g.Purpose, Focus = g.Focus,
                 ArrivedTick = Find.TickManager.TicksGame, PlannedLeaveTick = plannedLeaveTick, NightsPlanned = g.Kind == StayKind.Overnight ? nights : 0,
             };
             r.Wealth = GuestEconomy.RollWealth(p, g.Faction, Renown, rng);

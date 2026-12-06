@@ -5,6 +5,7 @@
 
   <Hearth.VenueTypeDef>
     <defName>HH_Venue_Tavern</defName>
+    <purpose>HH_Purpose_Dine</purpose>
     <label>tavern</label>
     <description>A room where guests buy a drink and drink it on the spot. Stock the room with beer or other drinks on a shelf or in a stockpile; a bartender behind the sign or counter keeps it open. Drinks in the room are reserved for customers unless the sign says otherwise.</description>
     <module>ShopsFood</module>
@@ -87,6 +88,7 @@
 
   <Hearth.VenueTypeDef>
     <defName>HH_Venue_Shop</defName>
+    <purpose>HH_Purpose_Shop</purpose>
     <label>shop</label>
     <description>A room where guests buy goods. Everything stored on shelves and in stockpiles inside the room is for sale, at market value times the sign's price factor. Without a shopkeeper the shop runs as self-service at a small discount.</description>
     <module>ShopsFood</module>
@@ -145,6 +147,7 @@
 
   <Hearth.VenueTypeDef>
     <defName>HH_Venue_Restaurant</defName>
+    <purpose>HH_Purpose_Dine</purpose>
     <label>restaurant</label>
     <description>A room where guests sit down and eat. Tables, a kitchen and a waiter make it a restaurant; guests pay for the plates and meals on its shelves and tables. Cooking is done by the kitchen; stale plates are not for sale.</description>
     <module>ShopsFood</module>
@@ -227,6 +230,7 @@
 
   <Hearth.VenueTypeDef>
     <defName>HH_Venue_Casino</defName>
+    <purpose>HH_Purpose_Casino</purpose>
     <label>casino</label>
     <description>A room of card tables, slot machines and croupiers. Guests stake their silver on games of chance; the house keeps a small, honest edge.</description>
     <module>Casino</module>
@@ -295,6 +299,7 @@
 
   <Hearth.VenueTypeDef>
     <defName>HH_Venue_Spa</defName>
+    <purpose>HH_Purpose_Spa</purpose>
     <label>spa</label>
     <description>A quiet room for baths, steam and rest. An attendant keeps the towels warm; guests pay by the visit.</description>
     <module>Wellness</module>
@@ -409,6 +414,7 @@
   <!-- Guest chapel (KONZEPT 6.9). Needs Ideology (the guest altar is an Ideology building). Always module Core: the Dlc module has no module switch of its own. -->
   <Hearth.VenueTypeDef MayRequire="Ludeon.RimWorld.Ideology">
     <defName>HH_Venue_Chapel</defName>
+    <purpose>HH_Purpose_Culture</purpose>
     <label>guest chapel</label>
     <description>A quiet room with a guest altar where visitors of every faith come to pray. Guests pay nothing but leave calmer; a chapel with a handsome altar and a few pews is a good neighbour for an inn. Always open during the day, no staff needed.</description>
     <module>Core</module>

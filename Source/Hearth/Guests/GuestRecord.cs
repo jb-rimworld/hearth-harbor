@@ -121,6 +121,9 @@ namespace Hearth.Guests
             Scribe_Values.Look(ref WingId, "wing");
             Scribe_Values.Look(ref Wealth, "wealth", 30);
             Scribe_Values.Look(ref PaysDigital, "digital");
+            Scribe_Defs.Look(ref Purpose, "purpose");
+            Scribe_Values.Look(ref Focus, "focus");
+            Scribe_Values.Look(ref FocusDoneTick, "focusDone", -1);
             MoneyLook(ref Budget, "budget");
             MoneyLook(ref Spent, "spent");
             MoneyLook(ref StartBudget, "startBudget");
@@ -196,6 +199,9 @@ namespace Hearth.Guests
         public bool Reported;
         public bool ByPod;
         public string LeaveReason;
+        /// <summary>1.4.0: why the group came and what it came for (IDayDraw id); null = none.</summary>
+        public VisitPurposeDef Purpose;
+        public string Focus;
         // report material collected at settlement (survives members leaving the map)
         public int GoodwillTotal;
         public float RenownDelta;
@@ -215,6 +221,8 @@ namespace Hearth.Guests
             Scribe_Values.Look(ref Reported, "reported");
             Scribe_Values.Look(ref ByPod, "byPod");
             Scribe_Values.Look(ref LeaveReason, "leaveReason");
+            Scribe_Defs.Look(ref Purpose, "purpose");
+            Scribe_Values.Look(ref Focus, "focus");
             Scribe_Values.Look(ref GoodwillTotal, "goodwillTotal");
             Scribe_Values.Look(ref RenownDelta, "renownDelta");
             Scribe_Values.Look(ref MeanSurplus, "meanSurplus");

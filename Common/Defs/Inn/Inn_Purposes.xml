@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Why a day group comes (1.4.0, PLAN §1.3/§6.3). Wave 1 defines all purposes; the day-tourist package (rate formula, stake, focus)
+       and attr-core/arcade read them. Outdoors belongs to the attractions, Arcade to the arcade package. -->
+  <Hearth.VisitPurposeDef>
+    <defName>HH_Purpose_Casino</defName>
+    <label>casino night</label>
+    <description>Came to play at the tables and machines.</description>
+    <module>Casino</module>
+    <baseWeight>1</baseWeight>
+    <stayHoursMin>3</stayHoursMin>
+    <stayHoursMax>6</stayHoursMax>
+    <budgetDays>0.6</budgetDays>
+    <wealthBias>8</wealthBias>
+    <doneCategories><li>casino</li></doneCategories>
+    <activityIds><li>casino.*</li></activityIds>
+    <color>(0.80, 0.25, 0.30)</color>
+  </Hearth.VisitPurposeDef>
+  <Hearth.VisitPurposeDef>
+    <defName>HH_Purpose_Dine</defName>
+    <label>a good meal</label>
+    <description>Came to eat out: tavern, restaurant, fine dining.</description>
+    <module>ShopsFood</module>
+    <baseWeight>1.2</baseWeight>
+    <stayHoursMin>2</stayHoursMin>
+    <stayHoursMax>4</stayHoursMax>
+    <budgetDays>0.25</budgetDays>
+    <doneCategories><li>food</li></doneCategories>
+    <activityIds><li>kitchen.eat</li><li>venues.drink</li></activityIds>
+    <color>(0.85, 0.55, 0.25)</color>
+  </Hearth.VisitPurposeDef>
+  <Hearth.VisitPurposeDef>
+    <defName>HH_Purpose_Shop</defName>
+    <label>shopping</label>
+    <description>Came to browse the shops and the market.</description>
+    <module>ShopsFood</module>
+    <baseWeight>1</baseWeight>
+    <stayHoursMin>2</stayHoursMin>
+    <stayHoursMax>4</stayHoursMax>
+    <budgetDays>0.35</budgetDays>
+    <doneCategories><li>shop</li></doneCategories>
+    <activityIds><li>venues.shop</li><li>venues.vending</li></activityIds>
+    <color>(0.55, 0.70, 0.35)</color>
+  </Hearth.VisitPurposeDef>
+  <Hearth.VisitPurposeDef>
+    <defName>HH_Purpose_Spa</defName>
+    <label>a spa day</label>
+    <description>Came to soak, sweat and be pampered.</description>
+    <module>Wellness</module>
+    <baseWeight>0.8</baseWeight>
+    <stayHoursMin>3</stayHoursMin>
+    <stayHoursMax>6</stayHoursMax>
+    <budgetDays>0.35</budgetDays>
+    <wealthBias>5</wealthBias>
+    <doneCategories><li>spa</li></doneCategories>
+    <activityIds><li>wellness.*</li></activityIds>
+    <color>(0.40, 0.70, 0.80)</color>
+  </Hearth.VisitPurposeDef>
+  <Hearth.VisitPurposeDef>
+    <defName>HH_Purpose_Culture</defName>
+    <label>culture</label>
+    <description>Came for the cinema, the gallery, the salon or the chapel.</description>
+    <module>CityLife</module>
+    <baseWeight>0.9</baseWeight>
+    <stayHoursMin>2</stayHoursMin>
+    <stayHoursMax>5</stayHoursMax>
+    <budgetDays>0.3</budgetDays>
+    <doneCategories><li>cinema</li><li>gallery</li><li>salon</li></doneCategories>
+    <activityIds><li>city.cinema</li><li>city.gallery</li><li>city.salon</li><li>dlc.pray</li></activityIds>
+    <color>(0.60, 0.45, 0.80)</color>
+  </Hearth.VisitPurposeDef>
+  <Hearth.VisitPurposeDef>
+    <defName>HH_Purpose_City</defName>
+    <label>a day in town</label>
+    <description>Came to stroll through town: park, taxi rides, a bit of everything.</description>
+    <module>CityLife</module>
+    <baseWeight>0.6</baseWeight>
+    <stayHoursMin>2</stayHoursMin>
+    <stayHoursMax>5</stayHoursMax>
+    <budgetDays>0.25</budgetDays>
+    <needsVenue>false</needsVenue>
+    <doneCategories><li>taxi</li></doneCategories>
+    <activityIds><li>city.park</li></activityIds>
+    <color>(0.55, 0.60, 0.65)</color>
+  </Hearth.VisitPurposeDef>
+  <Hearth.VisitPurposeDef>
+    <defName>HH_Purpose_Outdoors</defName>
+    <label>the outdoors</label>
+    <description>Came for a sight of your map: beach, overlook, hot spring and the like.</description>
+    <module>Attractions</module>
+    <baseWeight>1</baseWeight>
+    <stayHoursMin>3</stayHoursMin>
+    <stayHoursMax>6</stayHoursMax>
+    <budgetDays>0.25</budgetDays>
+    <needsVenue>false</needsVenue>
+    <doneCategories><li>attraction</li></doneCategories>
+    <activityIds><li>attr.*</li></activityIds>
+    <color>(0.35, 0.65, 0.45)</color>
+  </Hearth.VisitPurposeDef>
+  <Hearth.VisitPurposeDef>
+    <defName>HH_Purpose_Arcade</defName>
+    <label>the arcade</label>
+    <description>Came to play the machines of your arcade.</description>
+    <module>CityLife</module>
+    <baseWeight>0.8</baseWeight>
+    <stayHoursMin>2</stayHoursMin>
+    <stayHoursMax>4</stayHoursMax>
+    <budgetDays>0.25</budgetDays>
+    <doneCategories><li>arcade</li></doneCategories>
+    <activityIds><li>city.arcade*</li></activityIds>
+    <color>(0.90, 0.45, 0.75)</color>
+  </Hearth.VisitPurposeDef>
+</Defs>

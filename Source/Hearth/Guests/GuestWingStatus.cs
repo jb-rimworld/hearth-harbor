@@ -89,10 +89,11 @@ namespace Hearth.Guests
             rep.Items.Add(resto);
 
             // Bathroom only with a bath mod (12.11)
-            if (ModsConfig.IsActive("Dubwise.DubsBadHygiene"))
+            // 1.4.0: DBH Lite counts too, and only real fixtures (toilet, shower, bath) count, not basins or bath mats
+            if (GuestBedPricing.BathModActive)
             {
                 var bath = new Item { Key = "bathroom", Label = "HH.Inn.WingStatus.Bathroom".TranslateOr("Bathroom") };
-                bool any = map.listerBuildings.allBuildingsColonist.Any(b => wing[b.Position] && (b.def.defName.IndexOf("Toilet", System.StringComparison.OrdinalIgnoreCase) >= 0 || b.def.defName.IndexOf("Shower", System.StringComparison.OrdinalIgnoreCase) >= 0));
+                bool any = map.listerBuildings.allBuildingsColonist.Any(b => wing[b.Position] && GuestBedPricing.IsBathFixture(b));
                 bath.State = any ? State.Ok : State.Missing; bath.Why = any ? null : "HH.Inn.WingStatus.Missing".TranslateOr("missing");
                 rep.Items.Add(bath);
             }
