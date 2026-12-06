@@ -24,6 +24,8 @@ namespace Hearth.City.Tests
             t.Check(ArcadeDefs.Cabinet != null && ArcadeDefs.Pinball != null, "own cabinet and pinball table exist");
             t.Check(DefDatabase<JobDef>.GetNamedSilentFail("HH_ArcadePlay")?.driverClass != null, "play job with a driver");
             t.Check(GuestActivities.All.Any(a => a.Id == "city.arcade"), "activity city.arcade registered");
+            var draws = DayDraws.All.Where(d => d.Purpose == ArcadeDefs.Purpose).ToList();
+            t.Check(draws.Count == 1 && draws[0].Id == "venue:HH_Venue_Arcade", "exactly one day draw for the arcade purpose, the venue draw of the day-tour package: " + string.Join(",", draws.Select(d => d.Id)));
             t.Check(ArcadeRules.IsMachine(ArcadeDefs.Cabinet) && ArcadeRules.IsMachine(ArcadeDefs.Pinball), "own machines are recognised");
             var bill = DefDatabase<ThingDef>.GetNamedSilentFail("BilliardsTable");
             t.Check(bill != null && ArcadeRules.IsMachine(bill), "vanilla billiards table is recognised by the generic rule");

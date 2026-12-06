@@ -249,36 +249,6 @@ namespace Hearth.City
         }
     }
 
-    /// <summary>The arcade as a reason for day visitors to come (HH_Purpose_Arcade).</summary>
-    public sealed class ArcadeDraw : IDayDraw
-    {
-        public string Id => "city.arcade";
-        public ModuleId Module => ModuleId.CityLife;
-        public VisitPurposeDef Purpose => ArcadeDefs.Purpose;
-
-        ArcadeSpot Best(Map map)
-        {
-            ArcadeSpot best = null; int n = -1;
-            foreach (var s in ArcadeScan.Spots(map))
-            {
-                if (!CityAccess.Level1 || !ArcadeScan.IsOpen(s) || !ArcadeScan.Ready(s)) continue;
-                int c = s.Machines.Count(m => ArcadeScan.Usable(m, null));
-                if (c > n) { n = c; best = s; }
-            }
-            return best;
-        }
-
-        public float Quality(Map map) { var s = Best(map); return s == null ? 0f : Mathf.Clamp01((float)(ArcadeScan.Quality(s) - 0.8) / 0.4f * 0.7f + 0.3f); }
-        public float Capacity(Map map) { var s = Best(map); return s == null ? 0f : Mathf.Min(0.5f, 0.15f + 0.04f * s.Machines.Count); }
-        public bool OpenSoon(Map map)
-        {
-            var s = Best(map); if (s == null) return false;
-            int h = GenLocalDate.HourOfDay(map);
-            return s.Venue.Comp.IsOpenAt((h + 1) % 24) || s.Venue.Comp.IsOpenAt(h);
-        }
-        public float Weight(Map map) => HSettings.Get(ArcadeSettings.Weight);
-    }
-
     /// <summary>While set, the joy givers of play buildings only see buildings in this room (the arcade or spa activity asks a giver for a machine in its venue).</summary>
     public static class ArcadeFilter
     {
@@ -296,7 +266,6 @@ namespace Hearth.City
         {
             ArcadeRules.Rebuild();
             GuestActivities.Register(new ArcadeActivity());
-            DayDraws.Register(new ArcadeDraw());
             PaidRooms.Register(new ArcadePaidRoom());
             PaidRooms.Register(new Hearth.Wellness.SpaPaidRoom());
             HLog.Info("Arcade", $"Arcade ready: {ArcadeRules.Count} play building(s) recognised ({string.Join(", ", ArcadeRules.FoundPerSource.OrderBy(x => x.Key).Select(x => x.Key + " " + x.Value))})");
