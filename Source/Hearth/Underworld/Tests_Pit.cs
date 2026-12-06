@@ -702,7 +702,7 @@ namespace Hearth.Underworld
                 var kind = gs[0]; var plain = gs[1]; var shady = gs[2];
                 foreach (var g in gs) PitKit.Put(g, CellFinder.RandomClosewalkCellNear(outside, map, 2));
                 if (!kind.story.traits.HasTrait(TraitDefOf.Kind)) kind.story.traits.GainTrait(new Trait(TraitDefOf.Kind));
-                foreach (var tr in plain.story.traits.allTraits.Where(x => x.def == TraitDefOf.Bloodlust || x.def == TraitDefOf.Brawler).ToList()) plain.story.traits.RemoveTrait(tr);
+                foreach (var tr in plain.story.traits.allTraits.Where(x => x.def == TraitDefOf.Bloodlust || x.def == TraitDefOf.Brawler || x.def == TraitDefOf.Kind).ToList()) plain.story.traits.RemoveTrait(tr);
                 plain.skills.GetSkill(SkillDefOf.Melee).Level = 2;
                 Underworld.MarkShady(shady); shady.skills.GetSkill(SkillDefOf.Melee).Level = 0;
                 foreach (var g in gs) g.jobs.StopAll();

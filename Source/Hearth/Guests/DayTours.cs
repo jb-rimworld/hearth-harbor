@@ -141,13 +141,38 @@ namespace Hearth.Guests
     /// <summary>Optional on an <see cref="IDayDraw"/>: where a group arriving for it heads first (a cell near the attraction or venue).</summary>
     public interface IDayDrawSpot { bool Spot(Map map, out IntVec3 cell); }
 
+    /// <summary>Optional on an <see cref="IDayDraw"/>: the activities (<see cref="IGuestActivity.Id"/>) a group does there; the exact focus gets the purpose boost on those (an attraction's id is its activity id).</summary>
+    public interface IDayDrawActivities { bool ServesActivity(string activityId); }
+
     // ============================================================================================ venue draws
 
     /// <summary>One draw per venue type that serves a purpose; its strength is the sum over the ready venues of that type on the map.</summary>
-    public sealed class VenueDayDraw : IDayDraw, IDayDrawStrength, IDayDrawHours, IDayDrawSpot
+    public sealed class VenueDayDraw : IDayDraw, IDayDrawActivities, IDayDrawStrength, IDayDrawHours, IDayDrawSpot
     {
         public readonly VenueTypeDef Type;
         public VenueDayDraw(VenueTypeDef t) { Type = t; }
+
+        /// <summary>The activities the guests of this venue type do there (focus boost). A type of another mod that is not listed counts for every activity of its purpose.</summary>
+        public bool ServesActivity(string activityId)
+        {
+            string[] ids;
+            switch (Type.defName)
+            {
+                case "HH_Venue_Casino": ids = new[] { "casino.*" }; break;
+                case "HH_Venue_Spa": ids = new[] { "wellness.*" }; break;
+                case "HH_Venue_Shop": ids = new[] { "venues.shop", "venues.vending" }; break;
+                case "HH_Venue_Tavern": ids = new[] { "venues.drink", "kitchen.eat" }; break;
+                case "HH_Venue_Restaurant": ids = new[] { "kitchen.eat" }; break;
+                case "HH_Venue_Cinema": ids = new[] { "city.cinema" }; break;
+                case "HH_Venue_Gallery": ids = new[] { "city.gallery" }; break;
+                case "HH_Venue_Salon": ids = new[] { "city.salon" }; break;
+                case "HH_Venue_Chapel": ids = new[] { "dlc.pray" }; break;
+                default: return Purpose != null && Purpose.Serves(activityId);
+            }
+            foreach (var a in ids)
+                if (a.EndsWith("*") ? activityId.StartsWith(a.Substring(0, a.Length - 1), StringComparison.Ordinal) : a == activityId) return true;
+            return false;
+        }
         public const string Prefix = "venue:";
         public string Id => Prefix + Type.defName;
         public ModuleId Module => Type.module;
@@ -388,24 +413,30 @@ namespace Hearth.Guests
             return pick.el[pick.el.Count - 1];
         }
 
-        /// <summary>The draw of a group: its focus when that still exists, else the best open draw of its purpose.</summary>
-        public static IDayDraw FocusOf(Map map, VisitPurposeDef p, string focus)
+        /// <summary>The draw of a group: its focus while that is alive (strength above 0 on this map and open with at least <paramref name="minLeft"/> hours left), else the best open
+        /// draw of its purpose, else (nothing open now) the strongest one. <paramref name="minLeft"/> = float.MinValue ignores the hours (planning a later arrival).</summary>
+        public static IDayDraw FocusOf(Map map, VisitPurposeDef p, string focus, float minLeft = 0.0001f)
         {
             if (!focus.NullOrEmpty())
             {
                 var d = DayDraws.Find(focus);
-                if (d != null && Modules.On(d.Module) && d.Purpose == p) return d;
+                if (d != null && Modules.On(d.Module) && d.Purpose == p && StrengthOf(d, map) > 0f && (minLeft <= float.MinValue || HoursLeft(d, map) >= minLeft)) return d;
             }
-            IDayDraw best = null; float bs = 0f;
-            foreach (var d in DayDraws.ByPurpose(p)) { float s = StrengthOf(d, map); if (s > bs) { bs = s; best = d; } }
-            return best;
+            IDayDraw best = null, any = null; float bs = 0f, ba = 0f;
+            foreach (var d in DayDraws.ByPurpose(p))
+            {
+                float s = StrengthOf(d, map); if (s <= 0f) continue;
+                if (s > ba) { ba = s; any = d; }
+                if (s > bs && (minLeft <= float.MinValue || HoursLeft(d, map) >= minLeft)) { bs = s; best = d; }
+            }
+            return best ?? any;
         }
 
-        /// <summary>Can a group of this purpose arrive now: its focus is open and has time left. <paramref name="why"/>: "closed" or "nothing".</summary>
+        /// <summary>Can a group of this purpose arrive now: its focus (or another draw of the purpose) is open and has time left. <paramref name="why"/>: "closed" or "nothing".</summary>
         public static bool CanArrive(Map map, VisitPurposeDef p, string focus, out string why)
         {
             why = null;
-            var d = FocusOf(map, p, focus);
+            var d = FocusOf(map, p, focus, DayTourMath.MinOpenAtArrival);
             if (d == null || StrengthOf(d, map) <= 0f) { why = "closed"; return false; }
             if (HoursLeft(d, map) < DayTourMath.MinOpenAtArrival) { why = "closed"; return false; }
             return true;
@@ -571,12 +602,20 @@ namespace Hearth.Guests
             var rec = info as GuestRecord;
             if (!info.FocusIsDone)
             {
-                if (serves) return !info.Focus.NullOrEmpty() && info.Focus == a.Id ? HSettings.Get(DaySettings.PurposeBoost) : 1f;
+                if (serves) return IsFocusActivity(info.Focus, a) ? HSettings.Get(DaySettings.PurposeBoost) : 1f;
                 return rec != null && rec.Shady ? 0.4f : 0f;
             }
             if (serves) return 0.5f;
             if (rec != null && rec.SecondaryDone) return 0f;
             return info.Budget >= Money.FromSilver(3) ? 1f : 0f;
+        }
+
+        /// <summary>True when the activity is what the focus draw offers: an attraction's id is the activity id, a venue draw says which activities its venue type serves.</summary>
+        public static bool IsFocusActivity(string focus, IGuestActivity a)
+        {
+            if (focus.NullOrEmpty() || a == null) return false;
+            if (focus == a.Id) return true;
+            return DayDraws.Find(focus) is IDayDrawActivities m && m.ServesActivity(a.Id);
         }
 
         /// <summary>The "Day tourists" section of the guest overview: today and yesterday with the skipped counts.</summary>
@@ -630,12 +669,12 @@ namespace Hearth.Guests
             => outcome == "bad" || g.LeaveReason == "hostile" || g.RenownDelta <= -1f || g.GoodwillTotal >= 10 || reg.Members(g).Any(r => r.Vip);
 
         // ---------------------------------------------------------------------------- the daily message
-        /// <summary>At 22:00 (once per day, when day groups came) one quiet message with the numbers of the day.</summary>
-        public static void DailyMessage(GuestRegistry reg, Map map)
+        /// <summary>At local midnight (once per day, when day groups came or were turned away) one quiet message with the numbers of the day that just ended.</summary>
+        public static void DailyMessage(GuestRegistry reg, Map map, DayDigest d = null)
         {
-            var d = reg.DigestToday;
+            d = d ?? reg.DigestToday;
             if (d == null || d.Groups == 0 && d.Skipped == 0) return;
-            string text = "HH.Inn.Day.Message".TranslateOr("Day tourists today: {0}")
+            string text = "HH.Inn.Day.Message".TranslateOr("Day tourists yesterday: {0}")
                 .Replace("{0}", d.Groups > 0 ? d.Summary() : "HH.Inn.Day.NoneCame".TranslateOr("none got what they came for"));
             if (!d.Best.NullOrEmpty() && d.Groups > 0) text += ". " + "HH.Inn.Day.Best".TranslateOr("Best spender: {0}").Replace("{0}", d.Best);
             string sk = d.SkippedLine(); if (sk != null) text += ". " + sk;
