@@ -18,7 +18,7 @@ namespace Hearth.Guests
         /// <summary>Renown raised by day groups on <see cref="DayRenownDay"/> (the per-day cap).</summary>
         public float DayRenownToday;
         public int DayRenownDay = -1;
-        int digestSentDay = -1;
+        internal int digestSentDay = -1;
 
         void ExposeDay()
         {
@@ -31,25 +31,31 @@ namespace Hearth.Guests
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { DigestToday = DigestToday ?? new DayDigest(); DigestYesterday = DigestYesterday ?? new DayDigest(); }
         }
 
-        /// <summary>Rolls the digest over at midnight and sends the daily message at 22:00.</summary>
-        void DigestTick()
+        /// <summary>The local calendar day (consecutive across years: 60 days a year) the digest is keyed on; rolls over at local midnight, not at the tick-day boundary.</summary>
+        internal static int DigestDayKey(Map map) => GenLocalDate.Year(map) * 60 + GenLocalDate.DayOfYear(map);
+
+        /// <summary>Rolls the digest over at local midnight: yesterday is always replaced (an empty day shows as empty) and the message for the day that ended goes out then,
+        /// so groups that left between 22:00 and midnight are in it.</summary>
+        internal void RollDigest(Map map)
         {
-            int day = GenDate.DaysPassed;
             if (DigestToday == null) DigestToday = new DayDigest();
-            if (DigestToday.Day != day)
+            if (map == null) return;
+            int day = DigestDayKey(map);
+            if (DigestToday.Day < 0) { DigestToday.Day = day; return; }
+            if (DigestToday.Day == day) return;
+            var ended = DigestToday;
+            DigestYesterday = ended;
+            DigestToday = new DayDigest { Day = day };
+            if ((ended.Groups > 0 || ended.Skipped > 0) && day - ended.Day <= 1 && digestSentDay != ended.Day)
             {
-                if (DigestToday.Groups > 0 || DigestToday.Skipped > 0) DigestYesterday = DigestToday;
-                DigestToday = new DayDigest { Day = day };
-            }
-            var map = Find.AnyPlayerHomeMap; if (map == null) return;
-            if (digestSentDay != day && GenLocalDate.HourOfDay(map) >= 22)
-            {
-                digestSentDay = day;
-                if (HSettings.GetEnum<DayReportMode>(DaySettings.ReportMode) == DayReportMode.Digest) DayTours.DailyMessage(this, map);
+                digestSentDay = ended.Day;
+                if (HSettings.GetEnum<DayReportMode>(DaySettings.ReportMode) == DayReportMode.Digest) DayTours.DailyMessage(this, map, ended);
             }
         }
 
-        public void NoteDaySkipped(string kind) { if (DigestToday == null) DigestToday = new DayDigest(); DigestToday.NoteSkipped(kind); }
+        void DigestTick() => RollDigest(Find.AnyPlayerHomeMap);
+
+        public void NoteDaySkipped(string kind) { RollDigest(Find.AnyPlayerHomeMap); DigestToday.NoteSkipped(kind); }
 
         /// <summary>Day groups change renown by a share of an overnight group's (setting, 35 %) and together by at most +2 a day (setting); losses are damped by the share only.</summary>
         internal float DampDayRenown(float dR)
@@ -72,6 +78,19 @@ namespace Hearth.Guests
             if (r.Purpose == null || r.Kind != StayKind.DayVisitor || r.FocusIsDone || category.NullOrEmpty()) return;
             var cats = r.Purpose.doneCategories;
             if (cats != null && cats.Contains(category) && r.Pawn != null) GuestApi.FocusDone(r.Pawn);
+        }
+
+        /// <summary>The documented contract of <see cref="VisitPurposeDef.activityIds"/>: when the activity job a day tourist took for its purpose has ended and cost nothing, it was a free
+        /// activity and the focus is done. A job that is still running, or that ended at once (it did not start), counts for nothing; one that charged is handled by <see cref="NoteSpentForPurpose"/>.</summary>
+        internal void CheckFreeActivity(GuestRecord r, int now)
+        {
+            if (r.FreeJob == null) return;
+            var p = r.Pawn;
+            if (r.Settled || r.FocusIsDone || r.Purpose == null || p == null || p.Dead || p.Destroyed) { r.FreeJob = null; return; }
+            if (p.CurJob == r.FreeJob) return;
+            bool free = r.Spent.Micro == r.FreeJobSpentMicro && now - r.FreeJobStart >= 60;
+            r.FreeJob = null;
+            if (free) GuestApi.FocusDone(p);
         }
 
         static bool IsPurposeDay(GuestRecord r) => r.Kind == StayKind.DayVisitor && r.Purpose != null;
@@ -97,7 +116,8 @@ namespace Hearth.Guests
                 else if (done > 0 && now >= firstDone + 2500 * 4) return "done";
                 if (done == 0 && broke && now - g.ArrivedTick > 1250) { NoteDaySkipped("expensive"); return "spent"; }
             }
-            // never got to do what they came for: nothing open, nothing free, nothing they can pay (digest: closed / full / too expensive)
+            // never got to do what they came for: nothing open, nothing free, nothing they can pay (digest: closed / full / too expensive);
+            // a group that leaves earlier (a short stay, closing time) is looked at when it departs (FinishGroupNumbers)
             if (done == 0 && now - g.ArrivedTick > 2500 * 3)
             {
                 NoteDaySkipped(WhySkipped(g, live, map));
@@ -106,8 +126,9 @@ namespace Hearth.Guests
             return null;
         }
 
-        string WhySkipped(GuestGroup g, List<GuestRecord> live, Map map)
+        internal string WhySkipped(GuestGroup g, List<GuestRecord> live, Map map)
         {
+            if (map == null) return "closed";
             var d = DayModel.FocusOf(map, g.Purpose, g.Focus);
             if (d == null || DayModel.HoursLeft(d, map) <= 0f || !d.OpenSoon(map)) return "closed";
             if (live.All(r => r.Budget < Money.FromSilver(Math.Max(6, DayStake.FloorSilver(g.Purpose) * 0.25f)))) return "expensive";

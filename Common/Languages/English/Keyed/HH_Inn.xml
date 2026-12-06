@@ -367,7 +367,7 @@
   <HH.Inn.Day.Done>Did what they came for ({0}).</HH.Inn.Day.Done>
   <HH.Inn.Day.FirstLetter>Your first day tourists have arrived: {0} from {1}. They came only for {2} and will go home within a few hours. Day tourists come for your open venues and attractions; the more and the better they are, the more of them come. You will not be told about every group: one summary message a day tells you how it went. Close or open a venue to steer who comes.</HH.Inn.Day.FirstLetter>
   <HH.Inn.Day.FirstLetterLabel>Day tourists</HH.Inn.Day.FirstLetterLabel>
-  <HH.Inn.Day.Message>Day tourists today: {0}</HH.Inn.Day.Message>
+  <HH.Inn.Day.Message>Day tourists yesterday: {0}</HH.Inn.Day.Message>
   <HH.Inn.Day.NoneCame>none got what they came for</HH.Inn.Day.NoneCame>
   <HH.Inn.Day.OpenOverview>Details: Guests page, Day tourists.</HH.Inn.Day.OpenOverview>
   <HH.Inn.Day.Section>Day tourists</HH.Inn.Day.Section>

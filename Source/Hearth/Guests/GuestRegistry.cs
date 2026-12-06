@@ -426,6 +426,7 @@ namespace Hearth.Guests
             var p = r.Pawn;
             if (p == null || p.Dead || p.Destroyed || !p.Spawned) return;
             var mood = p.needs?.mood;
+            if (r.FreeJob != null) CheckFreeActivity(r, Find.TickManager.TicksGame);
             if (mood != null && r.Phase != GuestPhase.Leaving) { r.MoodSum += mood.CurLevel; r.MoodSamples++; if (r.ArrivalMood < 0) r.ArrivalMood = mood.CurLevel; }
             Recompute(r);
         }
@@ -625,9 +626,12 @@ namespace Hearth.Guests
             foreach (var r in members) g.ReportLines.Add(DepartureReport.GuestLine(r));
             if (g.Kind == StayKind.DayVisitor)
             {
-                if (DigestToday == null) DigestToday = new DayDigest();
-                if (DigestToday.Day < 0) DigestToday.Day = GenDate.DaysPassed;
-                DigestToday.NoteGroup(g, members.Count);
+                RollDigest(Find.AnyPlayerHomeMap);
+                // a group counts as served when somebody did what they came for or spent something; one that left empty-handed is a skip (once: the 'nothing'/'spent' leaves
+                // noted theirs already, a short stay or closing time is noticed here)
+                if (members.Any(m => m.FocusIsDone) || g.SpentTotal.Micro > 0) DigestToday.NoteGroup(g, members.Count);
+                else if (g.Purpose != null && (g.LeaveReason == "planned" || g.LeaveReason == "closing"))
+                    DigestToday.NoteSkipped(WhySkipped(g, members, Find.Maps.FirstOrDefault(m => m.uniqueID == g.MapId)));
             }
         }
 

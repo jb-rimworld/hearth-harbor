@@ -19,6 +19,8 @@ namespace Hearth.Guests
         public int ArrivalTick;
         public int Nights;
         public int Postponed;
+        /// <summary>1.4.0: the digest already noted why this group was turned away (once per planned group).</summary>
+        public bool SkipNoted;
         /// <summary>1.4.0: why a day group comes and what it came for (an IDayDraw id); chosen by the day-tourist package at planning, null = none.</summary>
         public VisitPurposeDef Purpose;
         public string Focus;
@@ -54,6 +56,7 @@ namespace Hearth.Guests
             Scribe_Values.Look(ref ArrivalTick, "arrival");
             Scribe_Values.Look(ref Nights, "nights");
             Scribe_Values.Look(ref Postponed, "postponed");
+            Scribe_Values.Look(ref SkipNoted, "skipNoted");
             Scribe_Defs.Look(ref Purpose, "purpose");
             Scribe_Values.Look(ref Focus, "focus");
             Scribe_Collections.Look(ref Returning, "returning", LookMode.Reference);
@@ -139,6 +142,8 @@ namespace Hearth.Guests
         /// <summary>Pretends nobody has come for this many ticks (the plan woke up and the last arrival lies that far back).</summary>
         /// <summary>Tests: plans both streams afresh from now (forecast horizons and pending candidates reset).</summary>
         internal void TopUpForTests(bool night, bool day) { int now = Find.TickManager.TicksGame; planHorizon = dayPlanHorizon = now; nextCandidate = dayNextCandidate = -1; TopUp(now, night, day); }
+        internal PlannedGroup PlanFirstForTests(StayKind kind) => PlanFirstGroup(Find.TickManager.TicksGame, 1f, kind, JRand.Stream("v140fx.first"));
+        internal void HandleDueForTests(PlannedGroup g) => HandleDue(g, Find.TickManager.TicksGame);
         internal void MakeQuietForTests(int ticks) { int now = Find.TickManager.TicksGame; lastArrivalTick = now - ticks; activeSince = now - ticks; }
 #endif
 
@@ -165,7 +170,7 @@ namespace Hearth.Guests
             if (kind == StayKind.DayVisitor && purpose != null)
             {
                 g.Purpose = purpose; g.Focus = focus;
-                var d = DayModel.FocusOf(map, purpose, focus);
+                var d = DayModel.FocusOf(map, purpose, focus, float.MinValue);
                 if (d != null && DayModel.Window(d, map, out float lo, out float hi)) { g.ArrivalTick = AlignToWindow(tick, lo, hi, null); forecast.Add(g); return g; }
             }
             g.ArrivalTick = AlignToHours(tick, kind, false);
@@ -219,8 +224,7 @@ namespace Hearth.Guests
                 float d = (float)rng.Range(HSettings.Get(InnSettings.FirstGuestMinDays), Math.Max(HSettings.Get(InnSettings.FirstGuestMinDays), HSettings.Get(InnSettings.FirstGuestMaxDays)));
                 d *= Pace.FirstGuest;   // 1.4.0: Relaxed ×2, Standard ×1.5, Busy/Custom ×1
                 var kind = night ? StayKind.Overnight : StayKind.DayVisitor;
-                var first = Plan(now + (int)(d * 60000), kind, rng);
-                if (first != null) { first.ArrivalTick = Math.Max(now + 2500, AlignToHours(first.ArrivalTick, kind, true)); forecast.Add(first); Counters.Planned++; }
+                var first = PlanFirstGroup(now, d, kind, rng);
                 planHorizon = now + (int)(d * 60000);
                 dayPlanHorizon = planHorizon;   // day visitors do not come before the first guests either
                 HLog.Info("Inn", $"First guests planned for {map}: {first?.Describe(map)}");
@@ -237,20 +241,49 @@ namespace Hearth.Guests
                 var g = forecast[i];
                 if (g.ArrivalTick > now) continue;
                 forecast.RemoveAt(i);
-                var res = TryArrive(g, out string why);
-                if (res == ArriveResult.Arrived) { Counters.Arrived++; lastArrivalTick = now; Diag($"arrived: {g.Describe(map)}"); continue; }
-                if (res == ArriveResult.Moot) { Diag($"moot: {g.Describe(map)} ({why})"); continue; }
-                if (res == ArriveResult.NoBed) Counters.WaitingForBed++;
-                if (++g.Postponed <= 3)
-                {
-                    Counters.Postponed++;
-                    g.ArrivalTick = AlignToHours(now + 2500 * 8, g.Kind, false);
-                    forecast.Add(g);
-                    Diag($"postponed ({why}): {g.Describe(map)}");
-                }
-                else { Counters.Dropped++; Diag($"dropped after 3 postponements ({why}): {g.Describe(map)}"); HLog.Debug("Inn", "Planned group dropped after 3 postponements: " + g.Describe(map)); GuestReturns.Unpin(g.Returning); }
+                HandleDue(g, now);
             }
             if (DiagLog != null && now % 2500 < 250) Diag($"state: beds {GuestBeds.CountOn(map)} free {GuestBeds.FreeOn(map).Count}, rate {RatePerDay(night, day):0.00}/day, forecast {forecast.Count}, last candidate {(planHorizon - now) / 60000f:0.0} d, candidates {CandidateFactions().Count}, {Counters.Line()}");
+        }
+
+        /// <summary>The very first group of a house: overnight in the afternoon, or (no guest bed) a day group that comes for something, like every other day group.</summary>
+        PlannedGroup PlanFirstGroup(int now, float days, StayKind kind, RngStream rng)
+        {
+            var first = Plan(now + (int)(days * 60000), kind, rng);
+            if (first != null && kind == StayKind.DayVisitor)
+            {
+                // 1.4.0: the first day group comes for something too (the old purposeless tourist could not gamble); nothing open long enough = no first group, the plan tops up later
+                var fc = DayModel.Choose(map, rng);
+                if (fc == null) { first = null; Counters.ThinnedOut++; }
+                else { first.Purpose = fc.Purpose; first.Focus = fc.Focus; first.ArrivalTick = Math.Max(now + 2500, AlignToWindow(first.ArrivalTick, fc.Lo, fc.Hi, rng)); forecast.Add(first); Counters.Planned++; }
+            }
+            else if (first != null) { first.ArrivalTick = Math.Max(now + 2500, AlignToHours(first.ArrivalTick, kind, true)); forecast.Add(first); Counters.Planned++; }
+            return first;
+        }
+
+        /// <summary>A planned group is due: it arrives, or is postponed (at most 3 times) and then dropped.</summary>
+        void HandleDue(PlannedGroup g, int now)
+        {
+            var res = TryArrive(g, out string why);
+            if (res == ArriveResult.Arrived) { Counters.Arrived++; lastArrivalTick = now; Diag($"arrived: {g.Describe(map)}"); return; }
+            if (res == ArriveResult.Moot) { Diag($"moot: {g.Describe(map)} ({why})"); return; }
+            if (res == ArriveResult.NoBed) Counters.WaitingForBed++;
+            if (++g.Postponed <= 3)
+            {
+                Counters.Postponed++;
+                // 1.4.0: a purpose group looks for a live draw again and waits for its hours (not for the union of all venues)
+                var live = g.Kind == StayKind.DayVisitor && g.Purpose != null ? DayModel.FocusOf(map, g.Purpose, g.Focus, float.MinValue) : null;
+                if (live != null && DayModel.Window(live, map, out float plo, out float phi)) { g.Focus = live.Id; g.ArrivalTick = AlignToWindow(now + 2500 * 8, plo, phi, null); }
+                else g.ArrivalTick = AlignToHours(now + 2500 * 8, g.Kind, false);
+                forecast.Add(g);
+                Diag($"postponed ({why}): {g.Describe(map)}");
+            }
+            else
+            {
+                Counters.Dropped++; Diag($"dropped after 3 postponements ({why}): {g.Describe(map)}"); HLog.Debug("Inn", "Planned group dropped after 3 postponements: " + g.Describe(map)); GuestReturns.Unpin(g.Returning);
+                // the digest hears of a turned-away group once, when it is dropped (not on every attempt)
+                if (!g.SkipNoted && lastSkip != null) { g.SkipNoted = true; GuestRegistry.Instance?.NoteDaySkipped(lastSkip); }
+            }
         }
 
         /// <summary>Renown curve: 0 → 0.9, 25 → 0.95, 50 → 1.0, 75 → 1.4, 100 → 1.8. The low end is nearly flat on purpose: a new house with a free bed
@@ -559,10 +592,12 @@ namespace Hearth.Guests
 
         enum ArriveResult { Arrived, NoBed, Closed, Refused, Moot }
 
+        string lastSkip;   // "closed" / "full" when the last TryArrive turned a day group away (noted in the digest only if it is dropped)
+
         /// <summary>Fires the planned group. <paramref name="why"/> says what stopped it; Moot = nothing more to do (return visit with nobody left).</summary>
         ArriveResult TryArrive(PlannedGroup g, out string why)
         {
-            why = null;
+            why = null; lastSkip = null;
             var f = g.Faction;
             var door = GuestRegistry.Instance?.Door;
             if (door != null && !door.KindOk(g.Kind)) { why = "door policy refuses " + g.Kind; return ArriveResult.Refused; }
@@ -582,11 +617,11 @@ namespace Hearth.Guests
             else
             {
                 float h = GenLocalDate.HourFloat(map);
-                var reg0 = GuestRegistry.Instance;
                 if (g.Purpose != null)
                 {
                     // 1.4.0: it is the focus (or another draw of the purpose) that must be open, with time left
-                    if (!DayModel.CanArrive(map, g.Purpose, g.Focus, out string cw)) { why = $"{g.Purpose.defName}: nothing of it is open now ({h:0.0} h)"; reg0?.NoteDaySkipped("closed"); return ArriveResult.Closed; }
+                    if (!DayModel.CanArrive(map, g.Purpose, g.Focus, out string cw)) { why = $"{g.Purpose.defName}: nothing of it is open now ({h:0.0} h)"; lastSkip = "closed"; return ArriveResult.Closed; }
+                    var live = DayModel.FocusOf(map, g.Purpose, g.Focus, DayTourMath.MinOpenAtArrival); if (live != null) g.Focus = live.Id;   // a closed or removed focus: another draw of the purpose
                 }
                 else
                 {
@@ -596,7 +631,7 @@ namespace Hearth.Guests
                 }
                 // 1.4.0: the most day visitors at once by pace (Relaxed 6, Standard 9, Busy 12, Custom inn.dayMaxPresent)
                 int room = Pace.DayMaxPresent - DayVisitorsPresent();
-                if (room <= 0) { why = $"already {DayVisitorsPresent()} day visitors here (pace allows {Pace.DayMaxPresent})"; reg0?.NoteDaySkipped("full"); return ArriveResult.Closed; }
+                if (room <= 0) { why = $"already {DayVisitorsPresent()} day visitors here (pace allows {Pace.DayMaxPresent})"; lastSkip = "full"; return ArriveResult.Closed; }
                 size = Math.Min(size, room);
             }
             var req = new GuestArrivalRequest { Faction = f, Size = size, Kind = g.Kind, Nights = g.Nights, Purpose = g.Purpose, Focus = g.Focus };

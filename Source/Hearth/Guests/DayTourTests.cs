@@ -8,6 +8,7 @@ using Hearth.ShopsFood;
 using Hearth.Testing;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace Hearth.Guests
 {
@@ -217,7 +218,7 @@ namespace Hearth.Guests
                 int now = Find.TickManager.TicksGame;
                 t.Check(reg.DayLeaveReason(g, members, map, now) == null, "a fresh group stays");
                 // nobody did anything for 3 hours: leaves with "nothing" and the digest counts why
-                int skipped0 = reg.DigestToday.Skipped;
+                reg.RollDigest(map); int skipped0 = reg.DigestToday.Skipped;
                 g.ArrivedTick = now - 2500 * 4;
                 string why = reg.DayLeaveReason(g, members, map, now);
                 t.Check(why == "nothing" && reg.DigestToday.Skipped == skipped0 + 1, "nothing to do after 3 h: reason 'nothing', counted as skipped");
@@ -250,6 +251,149 @@ namespace Hearth.Guests
                 t.Check(DayTours.LetterWorthy(reg, quiet, "bad"), "a bad stay is letter-worthy");
             }
             finally { InnIntKit.ClearAll(map); MapComponent_HH_GuestScheduler.SuspendedForTests = false; }
+        }
+    }
+
+    /// <summary>A guest activity of the tests: only an id.</summary>
+    sealed class V140fxActivity : IGuestActivity
+    {
+        public string Id { get; set; }
+        public ModuleId Module => ModuleId.Inn;
+        public float Desire(Pawn guest, GuestInfo info) => 1f;
+        public Job TryGiveJob(Pawn guest, GuestInfo info) => null;
+    }
+
+    /// <summary>Review fixes of the day tourists (v140 fixdt): live focus, served/skip counts, local-day digest, focus boost, short stays, first day group, free activities.</summary>
+    public sealed class DayTourFixSuite : HearthTestSuite
+    {
+        public override string Name => "inn.daytour.fix";
+        public override ModuleId Module => ModuleId.Inn;
+        public override int MaxTicks => 4000;
+        public override IEnumerable<int> Run(TestContext t)
+        {
+            var map = t.Map; var reg = GuestRegistry.Instance;
+            var sch = map.GetComponent<MapComponent_HH_GuestScheduler>();
+            MapComponent_HH_GuestScheduler.SuspendedForTests = true;
+            InnIntKit.ClearAll(map);
+            V140dtDraw.Remove();
+            var culture = DefDatabase<VisitPurposeDef>.GetNamed("HH_Purpose_Culture");
+            var cityP = DefDatabase<VisitPurposeDef>.GetNamed("HH_Purpose_City");
+            var shopP = DefDatabase<VisitPurposeDef>.GetNamed("HH_Purpose_Shop");
+            float h = GenLocalDate.HourFloat(map);
+            var saved0 = reg.DigestToday; var savedY0 = reg.DigestYesterday; int sent0 = reg.digestSentDay;
+            try
+            {
+                // ---- 1: FocusOf accepts a live focus only
+                var x = V140dtDraw.Add("x", "HH_Purpose_Culture"); var y = V140dtDraw.Add("y", "HH_Purpose_Culture", 0.5f);
+                x.Lo = y.Lo = h - 1f; x.Hi = y.Hi = h + 6f; DayModel.Invalidate(null);
+                t.Check(DayModel.FocusOf(map, culture, x.Id) == x, "a live focus is kept");
+                x.Str = 0f; DayModel.Invalidate(null);
+                t.Check(DayModel.FocusOf(map, culture, x.Id) == y, "a dead focus (no strength) gives way to the open draw of the purpose");
+                string why;
+                t.Check(DayModel.CanArrive(map, culture, x.Id, out why), "a group whose focus is gone still arrives for the other draw of its purpose");
+                t.Check(DayModel.StayTicks(map, culture, x.Id, 1f) > 2500 && DayModel.HoursLeft(DayModel.FocusOf(map, culture, x.Id), map) > 5f, "its stay follows the live draw, not the dead one (not forced to 1 h)");
+                x.Str = 1f; x.Lo = h + 3f; x.Hi = h + 9f; DayModel.Invalidate(null);
+                t.Check(DayModel.FocusOf(map, culture, x.Id) == y, "a focus that is closed now gives way to the draw that is open");
+                t.Check(DayModel.FocusOf(map, culture, x.Id, float.MinValue) == x, "planning a later arrival keeps the named focus (hours ignored)");
+                y.Str = 0f; DayModel.Invalidate(null);
+                t.Check(!DayModel.CanArrive(map, culture, x.Id, out why) && why == "closed", "nothing open: closed");
+
+                // ---- 2/5: served and skipped counts
+                var f = InnTestKit.GuestFaction(map);
+                reg.RollDigest(map);
+                reg.DigestToday = new DayDigest { Day = GuestRegistry.DigestDayKey(map) };
+                V140dtDraw.Remove();
+                var g1 = GuestArrival.TryFire(map, new GuestArrivalRequest { Faction = f, Size = 1, Kind = StayKind.DayVisitor, Purpose = shopP, Silent = true, ForceBudget = Money.FromSilver(100) });
+                var g2 = GuestArrival.TryFire(map, new GuestArrivalRequest { Faction = f, Size = 1, Kind = StayKind.DayVisitor, Purpose = shopP, Silent = true, ForceBudget = Money.FromSilver(100) });
+                t.Check(g1 != null && g2 != null, "two day groups arrived");
+                if (g1 != null && g2 != null)
+                {
+                    reg.DepartGroup(g1, "planned");   // short stay, nothing done
+                    t.Check(reg.DigestToday.Groups == 0 && reg.DigestToday.Skipped == 1, $"a short stay that did nothing is a skip, not a served group ({reg.DigestToday.Groups}/{reg.DigestToday.Skipped})");
+                    GuestApi.FocusDone(reg.Members(g2).First().Pawn);
+                    reg.DepartGroup(g2, "planned");
+                    t.Check(reg.DigestToday.Groups == 1 && reg.DigestToday.Skipped == 1, "a group that did what it came for is served");
+                }
+                // a planned group turned away is noted once, however many times it is tried
+                var dead = V140dtDraw.Add("dead", "HH_Purpose_Culture", 0f); dead.Lo = h - 1f; dead.Hi = h + 6f; DayModel.Invalidate(null);
+                int sk0 = reg.DigestToday.Skipped;
+                var pg = sch.AddPlannedForTests(f, 1, StayKind.DayVisitor, 0, Find.TickManager.TicksGame);
+                pg.Purpose = culture; pg.Focus = dead.Id;
+                for (int i = 0; i < 4; i++) { sch.HandleDueForTests(pg); pg.ArrivalTick = Find.TickManager.TicksGame; }
+                t.Check(reg.DigestToday.Skipped == sk0 + 1 && pg.SkipNoted, $"four failed attempts, one skip ({reg.DigestToday.Skipped - sk0})");
+                sch.ClearForecastForTests();
+                // a postponed purpose group waits for its focus' hours
+                var wx = V140dtDraw.Add("wx", "HH_Purpose_Culture"); wx.Lo = h + 3f; wx.Hi = h + 9f; DayModel.Invalidate(null);
+                var pw = sch.AddPlannedForTests(f, 1, StayKind.DayVisitor, 0, Find.TickManager.TicksGame);
+                pw.Purpose = culture; pw.Focus = dead.Id;
+                sch.HandleDueForTests(pw);
+                float hourAt = GenDate.HourFloat((long)(Find.TickManager.TicksAbs + (pw.ArrivalTick - Find.TickManager.TicksGame)), Find.WorldGrid.LongLatOf(map.Tile).x);
+                t.Check(pw.Focus == wx.Id && DayTourMath.HoursLeft(wx.Lo, wx.Hi, hourAt) >= DayTourMath.MinOpenHours - 0.1f, $"postponed: focus re-picked ({pw.Focus}) and aligned to its window (hour {hourAt:0.0}, window {wx.Lo:0.0}-{wx.Hi:0.0})");
+                sch.ClearForecastForTests();
+
+                // ---- 3: the digest rolls over on the local day, yesterday is always replaced, the message is for the day that ended
+                int key = GuestRegistry.DigestDayKey(map);
+                t.Check(key == GenLocalDate.Year(map) * 60 + GenLocalDate.DayOfYear(map), "digest day = local calendar day");
+                reg.digestSentDay = -1;
+                reg.DigestToday = new DayDigest { Day = key - 1, Groups = 2, SkippedClosed = 1 };
+                reg.DigestYesterday = new DayDigest { Day = key - 2, Groups = 9 };
+                reg.RollDigest(map);
+                t.Check(reg.DigestYesterday.Groups == 2 && reg.DigestYesterday.Day == key - 1 && reg.DigestToday.Day == key && reg.DigestToday.Groups == 0, "rollover: today becomes yesterday");
+                t.Check(HSettings.GetEnum<DayReportMode>(DaySettings.ReportMode) != DayReportMode.Digest || reg.digestSentDay == key - 1, "the daily message went out at the rollover, for the day that ended");
+                reg.DigestToday = new DayDigest { Day = key - 1 };
+                reg.RollDigest(map);
+                t.Check(reg.DigestYesterday.Groups == 0 && reg.DigestYesterday.Skipped == 0 && reg.DigestYesterday.Day == key - 1, "an empty day still replaces yesterday");
+                reg.RollDigest(map);
+                t.Check(reg.DigestToday.Day == key, "no second rollover within the day");
+
+                // ---- 4: the exact focus boosts its own activities
+                V140dtDraw.Remove();
+                var g3 = GuestArrival.TryFire(map, new GuestArrivalRequest { Faction = f, Size = 1, Kind = StayKind.DayVisitor, Purpose = culture, Focus = "venue:HH_Venue_Cinema", Silent = true, ForceBudget = Money.FromSilver(100) });
+                if (g3 != null)
+                {
+                    var r = reg.Members(g3).First();
+                    float boost = HSettings.Get(DaySettings.PurposeBoost);
+                    t.Check(Math.Abs(DayTours.PurposeFactor(new V140fxActivity { Id = "city.cinema" }, r) - boost) < 0.001f && boost > 1f, "a cinema focus boosts the cinema activity");
+                    t.Check(Math.Abs(DayTours.PurposeFactor(new V140fxActivity { Id = "city.gallery" }, r) - 1f) < 0.001f, "and not the gallery, which only serves the same purpose");
+                    t.Check(Math.Abs(DayTours.PurposeFactor(new V140fxActivity { Id = "venues.shop" }, r)) < 0.001f, "other purposes stay at 0");
+                    r.Focus = "venue:HH_Venue_Casino";
+                    t.Check(DayTours.IsFocusActivity("venue:HH_Venue_Casino", new V140fxActivity { Id = "casino.play" }), "casino focus matches casino.play");
+                }
+                else t.Check(false, "a culture group arrived");
+
+                // ---- 6: the first day-only group has a purpose
+                var fx = V140dtDraw.Add("first", "HH_Purpose_Culture"); fx.Lo = h - 1f; fx.Hi = h + 8f; DayModel.Invalidate(null);
+                var first = sch.PlanFirstForTests(StayKind.DayVisitor);
+                t.Check(first != null && first.Purpose == culture && first.Focus == fx.Id, "the first day group is planned through the day model (purpose " + first?.Purpose?.defName + ")");
+                if (first != null)
+                {
+                    float ha = GenDate.HourFloat((long)(Find.TickManager.TicksAbs + (first.ArrivalTick - Find.TickManager.TicksGame)), Find.WorldGrid.LongLatOf(map.Tile).x);
+                    t.Check(DayTourMath.HoursLeft(fx.Lo, fx.Hi, ha) >= DayTourMath.MinOpenHours - 0.1f, $"and arrives in its focus' hours (hour {ha:0.0}, window {fx.Lo:0.0}-{fx.Hi:0.0})");
+                }
+                sch.ClearForecastForTests();
+
+                // ---- 7: a free activity of the purpose marks the focus done
+                var g4 = GuestArrival.TryFire(map, new GuestArrivalRequest { Faction = f, Size = 1, Kind = StayKind.DayVisitor, Purpose = cityP, Silent = true, ForceBudget = Money.FromSilver(100) });
+                if (g4 != null)
+                {
+                    var r = reg.Members(g4).First(); int now = Find.TickManager.TicksGame;
+                    Func<int, long, Verse.AI.Job> arm = (age, spentMicro) => { var j = JobMaker.MakeJob(JobDefOf.Wait, 60); r.FreeJob = j; r.FreeJobActivity = "city.park"; r.FreeJobStart = now - age; r.FreeJobSpentMicro = spentMicro; return j; };
+                    arm(10, r.Spent.Micro); reg.CheckFreeActivity(r, now);
+                    t.Check(!r.FocusIsDone && r.FreeJob == null, "an activity that ended at once counts for nothing");
+                    arm(300, r.Spent.Micro - 1000); reg.CheckFreeActivity(r, now);
+                    t.Check(!r.FocusIsDone, "an activity that cost money is left to the payment categories");
+                    arm(300, r.Spent.Micro); reg.CheckFreeActivity(r, now);
+                    t.Check(r.FocusIsDone, "a free activity of the purpose that ended marks the focus done");
+                }
+                else t.Check(false, "a city group arrived");
+            }
+            finally
+            {
+                reg.DigestToday = saved0 ?? new DayDigest(); reg.DigestYesterday = savedY0 ?? new DayDigest(); reg.digestSentDay = sent0;
+                V140dtDraw.Remove(); sch.ClearForecastForTests(); InnIntKit.ClearAll(map);
+                MapComponent_HH_GuestScheduler.SuspendedForTests = false;
+            }
+            yield break;
         }
     }
 }

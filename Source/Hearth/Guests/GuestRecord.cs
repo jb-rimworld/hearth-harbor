@@ -64,6 +64,8 @@ namespace Hearth.Guests
         public bool Returner;
         /// <summary>1.4.0: a day tourist's one opportunistic stop after its focus is done has been used.</summary>
         public bool SecondaryDone;
+        /// <summary>1.4.0 (not saved): the activity job of the guest's purpose that is running, when it started and what the guest had spent then; when it ends without spending, it was free and counts as the purpose done.</summary>
+        public Verse.AI.Job FreeJob; public string FreeJobActivity; public int FreeJobStart; public long FreeJobSpentMicro;
         /// <summary>Label of the gift left on leaving, if any.</summary>
         public string Gift;
         public int GoodwillPoints;
