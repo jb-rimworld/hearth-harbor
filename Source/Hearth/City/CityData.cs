@@ -49,7 +49,9 @@ namespace Hearth.City
         Dictionary<string, int> counts = new Dictionary<string, int>();
         public List<BodyguardContract> Contracts = new List<BodyguardContract>();
         public int LastMovieNightTick = -99999;
-        List<string> tk1, tk2, tk3; List<int> tv1, tv3; List<long> tv2;
+        /// <summary>1.4.0: the owner's "Paid for guests" switch per building (thing id -> on/off), only where it differs from the default (arcade, spa tubs, venue restrooms).</summary>
+        public Dictionary<int, bool> PaidOverrides = new Dictionary<int, bool>();
+        List<string> tk1, tk2, tk3; List<int> tv1, tv3; List<long> tv2; List<int> pk; List<bool> pv;
 
         public CityGameComponent(Game game) { }
 
@@ -93,12 +95,14 @@ namespace Hearth.City
             Scribe_Collections.Look(ref counts, "counts", LookMode.Value, LookMode.Value, ref tk3, ref tv3);
             Scribe_Collections.Look(ref Contracts, "contracts", LookMode.Deep);
             Scribe_Values.Look(ref LastMovieNightTick, "lastMovieNightTick", -99999);
+            Scribe_Collections.Look(ref PaidOverrides, "paidOverrides", LookMode.Value, LookMode.Value, ref pk, ref pv);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (lastVisit == null) lastVisit = new Dictionary<string, int>();
                 if (revenue == null) revenue = new Dictionary<string, long>();
                 if (counts == null) counts = new Dictionary<string, int>();
                 if (Contracts == null) Contracts = new List<BodyguardContract>();
+                if (PaidOverrides == null) PaidOverrides = new Dictionary<int, bool>();
                 Contracts.RemoveAll(c => c == null || c.Guest == null);
             }
         }

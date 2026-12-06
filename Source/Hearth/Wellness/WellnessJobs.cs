@@ -351,6 +351,29 @@ namespace Hearth.Wellness
                         into.Add(new Offer { Venue = v, Facility = t, Kind = c.Kind, Price = pass ? Money.Zero : price });
                     }
                 }
+                if (HSettings.Find(Hearth.City.ArcadeSettings.ForeignTubs) != null && HSettings.GetBool(Hearth.City.ArcadeSettings.ForeignTubs)) CollectForeign(guest, info, map, v, into);
+            }
+        }
+
+        /// <summary>1.4.0: hot tubs, pools and saunas of other mods (Dubs Bad Hygiene, Entertaining Ideas ...) in a Spa venue count as spa facilities.</summary>
+        static void CollectForeign(Pawn guest, GuestInfo info, Map map, Venue v, List<Offer> into)
+        {
+            foreach (var pi in Hearth.City.ArcadeRules.All)
+            {
+                if (pi.Class != Hearth.City.PlayClass.Tub) continue;
+                int taken = 0;   // a pool is many tiles: two offers per kind and spa are enough
+                foreach (var t in map.listerThings.ThingsOfDef(pi.Def))
+                {
+                    if (taken >= 2) break;
+                    if (t.Faction != Faction.OfPlayer || t.GetRoom() != v.Room || !Hearth.City.ArcadeScan.Usable(t, guest)) continue;
+                    var kind = SpaForeign.KindOf(pi);
+                    var price = SpaForeign.PriceOf(t, pi);
+                    var state = WellnessState.Current;
+                    bool pass = state != null && state.HasPass(guest, v.Sign.thingIDNumber);
+                    if (!pass && info.Budget < price) continue;
+                    into.Add(new Offer { Venue = v, Facility = t, Kind = kind, Price = pass ? Money.Zero : price });
+                    taken++;
+                }
             }
         }
 
@@ -374,10 +397,52 @@ namespace Hearth.Wellness
             while (offers.Count > 0)
             {
                 var o = offers.RandomElement(); offers.Remove(o);
-                var job = WellnessStaff.MakeUseJob(guest, o.Facility);
+                var job = o.Facility.TryGetComp<CompWellnessFacility>() != null ? WellnessStaff.MakeUseJob(guest, o.Facility) : Hearth.City.ArcadeActivity.JobFor(guest, o.Facility, o.Venue);
                 if (job != null) return job;
             }
             return null;
+        }
+    }
+
+    /// <summary>Foreign tubs in a spa: which wellness kind they count as and what a session costs.</summary>
+    public static class SpaForeign
+    {
+        public static WellnessKind KindOf(Hearth.City.PlayInfo pi) => pi.Def.defName.IndexOf("Sauna", StringComparison.OrdinalIgnoreCase) >= 0 ? WellnessKind.Sauna : WellnessKind.HotTub;
+
+        /// <summary>A comfort item of a spa class (massage chair, hammock, aquarium) is a lighter pastime than a soak: half price.</summary>
+        static double Mult(Hearth.City.PlayInfo pi)
+        {
+            string n = pi.Def.defName;
+            return n == "EI_MassageChair" || n == "EI_Hammock" || n == "EI_Aquarium" ? 0.5 : 1.0;
+        }
+
+        public static Money PriceOf(Thing t, Hearth.City.PlayInfo pi) => WellnessBilling.Price(t, KindOf(pi)) * Mult(pi);
+    }
+
+    /// <summary>Paid room of the spa for foreign tubs, pools and saunas: the spa's own prices and day pass, booked as spa revenue.</summary>
+    public sealed class SpaPaidRoom : Hearth.City.IPaidRoom
+    {
+        public string Id => "spa";
+
+        public bool Applies(Venue v, Thing machine) => v != null && WellnessBilling.IsSpaVenueType(v.Type) && Hearth.City.ArcadeRules.IsTub(machine?.def)
+            && HSettings.Find(Hearth.City.ArcadeSettings.ForeignTubs) != null && HSettings.GetBool(Hearth.City.ArcadeSettings.ForeignTubs);
+
+        public bool TryQuote(Pawn guest, Thing machine, Venue v, out Money price, out string category, out string memo)
+        {
+            category = "spa"; memo = "Spa: " + machine.def.label; price = Money.Zero;
+            var pi = Hearth.City.ArcadeRules.Info(machine.def); if (pi == null) return false;
+            var state = WellnessState.Current;
+            if (guest != null && state != null && v?.Sign != null && state.HasPass(guest, v.Sign.thingIDNumber)) return false;   // a day pass covers it
+            price = SpaForeign.PriceOf(machine, pi);
+            return price.Micro > 0;
+        }
+
+        public void Charged(Pawn guest, Thing machine, Venue v, Money price)
+        {
+            var state = WellnessState.Current;
+            var pi = Hearth.City.ArcadeRules.Info(machine.def);
+            if (state != null) { state.revenueMicro += price.Micro; if (pi != null) state.RecordSession(guest, SpaForeign.KindOf(pi)); }
+            Venues.NoteServed(WellnessBilling.AttendantIn(machine));
         }
     }
 }

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Arcade.Paid>Paid for guests</HH.Arcade.Paid>
+  <HH.Arcade.PaidDesc>Guests pay to use this. On by default inside an arcade (or a spa, for tubs); off elsewhere. Colonists never pay.</HH.Arcade.PaidDesc>
+  <HH.Arcade.NotWorking>{0} not working (power or switched off)</HH.Arcade.NotWorking>
+  <HH.Dbh.CannotPay>Costs {0} silver.</HH.Dbh.CannotPay>
+  <HH.Dbh.Snippet.Paid.0>Paid {0} silver to use the toilet. I will mention it.</HH.Dbh.Snippet.Paid.0>
+  <HH.Dbh.Snippet.Paid.1>A pay toilet. {0} silver. I have seen everything now.</HH.Dbh.Snippet.Paid.1>
+  <HH.Dbh.Snippet.Paid.2>The facilities cost {0} silver. Clean, though.</HH.Dbh.Snippet.Paid.2>
+  <HH.Dbh.Snippet.Broke.0>Could not afford the restroom. Some things should be free.</HH.Dbh.Snippet.Broke.0>
+  <HH.Dbh.Snippet.Broke.1>Out of coin and in urgent need. The attendant looked away. Thank you.</HH.Dbh.Snippet.Broke.1>
+  <HH.Setting.city.arcadeBasePrice>Arcade price per play</HH.Setting.city.arcadeBasePrice>
+  <HH.Setting.city.arcadeBasePrice.Desc>What a guest pays for one play on a game machine (before the machine's quality and power factor and the venue's price factor). The automatic price stays between 2 and 30 silver.</HH.Setting.city.arcadeBasePrice.Desc>
+  <HH.Setting.city.arcadeMediaPrice>Arcade price: screens and socials</HH.Setting.city.arcadeMediaPrice>
+  <HH.Setting.city.arcadeMediaPrice.Desc>Base price for televisions, karaoke and other social or screen machines.</HH.Setting.city.arcadeMediaPrice.Desc>
+  <HH.Setting.city.arcadeCulturePrice>Arcade price: music and calm</HH.Setting.city.arcadeCulturePrice>
+  <HH.Setting.city.arcadeCulturePrice.Desc>Base price for pianos, orreries and other calm or cultured pastimes.</HH.Setting.city.arcadeCulturePrice.Desc>
+  <HH.Setting.city.arcadeSelfService>Arcade self-service discount</HH.Setting.city.arcadeSelfService>
+  <HH.Setting.city.arcadeSelfService.Desc>Price reduction when no colonist with the Serving work type is in the arcade room.</HH.Setting.city.arcadeSelfService.Desc>
+  <HH.Setting.city.arcadeMinMachines>Machines needed</HH.Setting.city.arcadeMinMachines>
+  <HH.Setting.city.arcadeMinMachines.Desc>A room counts as an arcade when it holds at least this many play buildings.</HH.Setting.city.arcadeMinMachines.Desc>
+  <HH.Setting.city.arcadeCooldownHours>Hours between arcade visits per guest</HH.Setting.city.arcadeCooldownHours>
+  <HH.Setting.city.arcadeCooldownHours.Desc>A guest starts at most one arcade session in this time.</HH.Setting.city.arcadeCooldownHours.Desc>
+  <HH.Setting.city.arcadeWeight>Guest interest in the arcade</HH.Setting.city.arcadeWeight>
+  <HH.Setting.city.arcadeWeight.Desc>How strongly guests want the arcade compared to other activities. 0 = never.</HH.Setting.city.arcadeWeight.Desc>
+  <HH.Setting.city.arcadeOnlyPaid>Unpaid guests keep off paid machines</HH.Setting.city.arcadeOnlyPaid>
+  <HH.Setting.city.arcadeOnlyPaid.Desc>A guest who cannot pay for a machine in a paid room does not use it for free.</HH.Setting.city.arcadeOnlyPaid.Desc>
+  <HH.Setting.city.arcadeAttendantBonus>Attendant bonus</HH.Setting.city.arcadeAttendantBonus>
+  <HH.Setting.city.arcadeAttendantBonus.Desc>A colonist with the Serving work type in the arcade room (the attendant) removes the self-service discount and adds this share to a guest's satisfaction gain.</HH.Setting.city.arcadeAttendantBonus.Desc>
+  <HH.Setting.wellness.includeForeignTubs>Foreign tubs, pools and saunas count in a Spa</HH.Setting.wellness.includeForeignTubs>
+  <HH.Setting.wellness.includeForeignTubs.Desc>Hot tubs, pools and saunas from other mods (Dubs Bad Hygiene, Entertaining Ideas ...) inside a Spa venue are offered to guests and priced like the spa's own facilities.</HH.Setting.wellness.includeForeignTubs.Desc>
+  <HH.Setting.compat.dbh.feeToilet>Toilet fee</HH.Setting.compat.dbh.feeToilet>
+  <HH.Setting.compat.dbh.feeToilet.Desc>What a guest pays for one toilet visit (0 = free). Needs Dubs Bad Hygiene.</HH.Setting.compat.dbh.feeToilet.Desc>
+  <HH.Setting.compat.dbh.feeShower>Shower fee</HH.Setting.compat.dbh.feeShower>
+  <HH.Setting.compat.dbh.feeShower.Desc>What a guest pays for one shower (0 = free).</HH.Setting.compat.dbh.feeShower.Desc>
+  <HH.Setting.compat.dbh.feeBath>Bath fee</HH.Setting.compat.dbh.feeBath>
+  <HH.Setting.compat.dbh.feeBath.Desc>What a guest pays for one bath (0 = free).</HH.Setting.compat.dbh.feeBath.Desc>
+  <HH.Setting.compat.dbh.feeScope>Where the fees apply</HH.Setting.compat.dbh.feeScope>
+  <HH.Setting.compat.dbh.feeScope.Desc>Venue rooms only: fixtures in a venue room, or in a small bathroom whose door opens into one. Bathrooms of guest rooms stay free (they are in the room price). All public: every fixture outside a bedroom. Off: no fees. A building's own 'Paid for guests' switch overrides this.</HH.Setting.compat.dbh.feeScope.Desc>
+  <HH.Setting.compat.dbh.refuseWhenBroke>Guests who cannot pay look elsewhere</HH.Setting.compat.dbh.refuseWhenBroke>
+  <HH.Setting.compat.dbh.refuseWhenBroke.Desc>A guest without the money does not use a paid fixture. Someone in urgent need uses it anyway, free and unhappy.</HH.Setting.compat.dbh.refuseWhenBroke.Desc>
+  <HH.Setting.compat.dbh.guestNodes>Guests use toilets and showers</HH.Setting.compat.dbh.guestNodes>
+  <HH.Setting.compat.dbh.guestNodes.Desc>Adds the Dubs Bad Hygiene toilet and washing behaviour to what a staying guest does (otherwise guests ignore the plumbing).</HH.Setting.compat.dbh.guestNodes.Desc>
+</LanguageData>

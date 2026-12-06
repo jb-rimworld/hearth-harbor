@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Arcade (1.4.0): a self-service venue full of game machines. Guests pay per play through the joy hook (ArcadePay). -->
+
+  <JoyKindDef>
+    <defName>HH_Arcade</defName>
+    <label>arcade games</label>
+  </JoyKindDef>
+
+  <Hearth.VenueTypeDef>
+    <defName>HH_Venue_Arcade</defName>
+    <purpose>HH_Purpose_Arcade</purpose>
+    <label>arcade</label>
+    <description>A room of blinking machines. Guests drop coins into cabinets, pinball tables and whatever other mods bring to the party, and play until they run out of luck or silver. No staff needed; a colonist with the Serving work type around keeps the prices up and the guests happy.</description>
+    <module>CityLife</module>
+    <defaultOpenHour>12</defaultOpenHour>
+    <defaultCloseHour>2</defaultCloseHour>
+    <iconPath>UI/HH/City/Type_Arcade</iconPath>
+    <needsStaff>false</needsStaff>
+    <staffWorkType>HH_Serving</staffWorkType>
+    <priceFactor>1</priceFactor>
+    <researchPrerequisite>HH_CityLife_1</researchPrerequisite>
+    <nameRules>HH_VenueNames_Arcade</nameRules>
+    <color>(0.90,0.45,0.75)</color>
+    <modExtensions>
+      <li Class="Hearth.VenueSetupExtension">
+        <requirements>
+          <li>
+            <id>machines</id>
+            <label>game machines</label>
+            <hint>Arcade cabinets, pinball tables, televisions, pianos: anything from the joy list that guests can play. The City Life setting 'Machines needed' sets how many.</hint>
+            <check>Custom</check>
+            <worker>Hearth.City.ArcadeMachinesCheck</worker>
+            <build><li>HH_ArcadeCabinet</li><li>HH_PinballTable</li></build>
+          </li>
+          <li>
+            <id>power</id>
+            <label>power for the machines</label>
+            <hint>Electric machines need power. Without it they stay dark.</hint>
+            <check>Power</check>
+            <things><li>HH_ArcadeCabinet</li><li>HH_PinballTable</li></things>
+            <required>false</required>
+          </li>
+          <li>
+            <id>seats</id>
+            <label>somewhere to sit</label>
+            <hint>A bench or stool for the guests waiting for a turn.</hint>
+            <check>Seats</check>
+            <required>false</required>
+            <build><li>Stool</li><li>DiningChair</li><li>Couch</li></build>
+          </li>
+          <li>
+            <id>lamp</id>
+            <label>a lamp</label>
+            <hint>Neon looks good, but guests also like to see their feet.</hint>
+            <check>Things</check>
+            <required>false</required>
+            <things><li>StandingLamp</li><li>TorchLamp</li></things>
+          </li>
+        </requirements>
+      </li>
+    </modExtensions>
+  </Hearth.VenueTypeDef>
+
+  <RulePackDef>
+    <defName>HH_VenueNames_Arcade</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name(p=3)->[neon] Arcade</li>
+        <li>r_name(p=3)->The [adj] Token</li>
+        <li>r_name(p=2)->[owner]'s Game Hall</li>
+        <li>r_name->Insert Coin</li>
+        <li>r_name->The [adj] Joystick</li>
+        <li>r_name->[neon] Pinball Parlour</li>
+        <li>neon->Neon</li>
+        <li>neon->Pixel</li>
+        <li>neon->Turbo</li>
+        <li>neon->Lucky</li>
+        <li>neon->Bonus</li>
+        <li>neon->Mega</li>
+        <li>neon->Golden</li>
+        <li>adj->Rusty</li>
+        <li>adj->Flashing</li>
+        <li>adj->Last</li>
+        <li>adj->Extra</li>
+        <li>adj->Bent</li>
+        <li>adj->Loud</li>
+        <li>adj->Final</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ===== Arcade cabinet (placeholder art until the wave-3 textures) ===== -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_ArcadeCabinet</defName>
+    <label>arcade cabinet</label>
+    <description>A tall cabinet with a glowing screen, two sticks and a coin slot that has seen better decades. Colonists play it for fun; guests pay per game. Needs power.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/City/ArcadeCabinet</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <shadowData>
+        <volume>(0.6, 0.4, 0.4)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <tickerType>Never</tickerType>
+    <rotatable>true</rotatable>
+    <size>(1,1)</size>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <hasInteractionCell>true</hasInteractionCell>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <socialPropernessMatters>false</socialPropernessMatters>
+    <fillPercent>0.45</fillPercent>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <statBases>
+      <WorkToBuild>6500</WorkToBuild>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>45</Mass>
+      <Flammability>0.7</Flammability>
+      <Beauty>1</Beauty>
+      <JoyGainFactor>1.2</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Steel>55</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <pathCost>42</pathCost>
+    <passability>PassThroughOnly</passability>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <building>
+      <joyKind>HH_Arcade</joyKind>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>90</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+    </comps>
+    <constructEffect>ConstructMetal</constructEffect>
+    <designationCategory>HH_Hospitality</designationCategory>
+    <designatorDropdown>HH_Group_City</designatorDropdown>
+    <uiOrder>310</uiOrder>
+    <researchPrerequisites>
+      <li>HH_CityLife_1</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+  </ThingDef>
+
+  <!-- ===== Pinball table ===== -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_PinballTable</defName>
+    <label>pinball table</label>
+    <description>A heavy table with flippers, bumpers and a glass lid. Louder than it needs to be. Colonists play it for fun; guests pay per game. Needs power.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/City/PinballTable</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,2)</drawSize>
+      <shadowData>
+        <volume>(0.7, 0.4, 1.7)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <tickerType>Never</tickerType>
+    <rotatable>true</rotatable>
+    <size>(1,2)</size>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <hasInteractionCell>true</hasInteractionCell>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <socialPropernessMatters>false</socialPropernessMatters>
+    <fillPercent>0.45</fillPercent>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <statBases>
+      <WorkToBuild>7500</WorkToBuild>
+      <MaxHitPoints>140</MaxHitPoints>
+      <Mass>60</Mass>
+      <Flammability>0.7</Flammability>
+      <Beauty>1</Beauty>
+      <JoyGainFactor>1.1</JoyGainFactor>
+    </statBases>
+    <costList>
+      <Steel>70</Steel>
+      <WoodLog>20</WoodLog>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <pathCost>42</pathCost>
+    <passability>PassThroughOnly</passability>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <building>
+      <joyKind>HH_Arcade</joyKind>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>60</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+    </comps>
+    <constructEffect>ConstructMetal</constructEffect>
+    <designationCategory>HH_Hospitality</designationCategory>
+    <designatorDropdown>HH_Group_City</designatorDropdown>
+    <uiOrder>311</uiOrder>
+    <researchPrerequisites>
+      <li>HH_CityLife_1</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+  </ThingDef>
+
+  <JobDef>
+    <defName>HH_ArcadePlay</defName>
+    <driverClass>Hearth.City.JobDriver_HHArcadePlay</driverClass>
+    <reportString>playing a game machine.</reportString>
+    <joyDuration>2500</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyKind>HH_Arcade</joyKind>
+    <joyGainRate>1.0</joyGainRate>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>HH_ArcadeJoy</defName>
+    <giverClass>Hearth.City.JoyGiver_HHArcade</giverClass>
+    <baseChance>2.5</baseChance>
+    <thingDefs>
+      <li>HH_ArcadeCabinet</li>
+      <li>HH_PinballTable</li>
+    </thingDefs>
+    <jobDef>HH_ArcadePlay</jobDef>
+    <joyKind>HH_Arcade</joyKind>
+    <requiredCapacities>
+      <li>Sight</li>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <ThoughtDef>
+    <defName>HH_EnjoyedArcade</defName>
+    <durationDays>0.8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>played in an arcade</label>
+        <description>High score on the third try. Nobody was there to see it, but I know.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

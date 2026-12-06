@@ -121,12 +121,33 @@ namespace Hearth.Guests
             "JoyGiver_WatchBuilding", "JoyGiver_Skygaze", "JoyGiver_ViewArt", "JoyGiver_VisitGrave", "JoyGiver_Meditate",
         };
 
-        protected override bool JoyGiverAllowed(JoyGiverDef def)
+        static bool OldAllowed(JoyGiverDef def)
         {
             if (def?.giverClass == null) return false;
             for (var t = def.giverClass; t != null && t != typeof(object); t = t.BaseType)
                 if (allowedWorkers.Contains(t.Name)) return true;
             return false;
+        }
+
+        /// <summary>The old class whitelist, widened (1.4.0) to every joy giver that sends a guest to a play building (arcades, foreign recreation mods); those are held to ArcadeRules.GuestJoyJobOk.</summary>
+        protected override bool JoyGiverAllowed(JoyGiverDef def)
+        {
+            if (def?.giverClass == null) return false;
+            if (OldAllowed(def)) return true;
+            return Hearth.City.ArcadeRules.IsPlayGiver(def);
+        }
+
+        static bool IsBroadened(Job j)
+        {
+            var b = Hearth.City.ArcadeRules.TargetBuilding(j); if (b == null) return false;
+            bool any = false;
+            foreach (var g in DefDatabase<JoyGiverDef>.AllDefsListForReading)
+            {
+                if (g.jobDef != j.def || g.thingDefs == null || !g.thingDefs.Contains(b.def)) continue;
+                any = true;
+                if (OldAllowed(g)) return false;
+            }
+            return any;
         }
 
         protected override Job TryGiveJob(Pawn pawn)
@@ -138,6 +159,7 @@ namespace Hearth.Guests
             Job j = null;
             try { j = base.TryGiveJob(pawn); }
             catch (Exception e) { HLog.Once("inn.joy." + e.GetType().Name, LogLevel.Warn, "Inn", "Guest joy giver failed: " + e.Message); }
+            if (j != null && !Hearth.City.ArcadeRules.GuestJoyJobOk(pawn, j, IsBroadened(j))) return null;
             return j;
         }
     }

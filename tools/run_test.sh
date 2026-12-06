@@ -2,6 +2,9 @@
 # In-game test run (RimWorld 1.7, isolated profile, never touches Julius' own game).
 # Usage: tools/run_test.sh <suites|all> [label] [extra packageIds ...]
 #   env MODDIR=<path to a HearthHarbor checkout> (default: this repo), TIMEOUT=seconds (default 900), BUILD=0 to skip the build
+#   env EXTRA_MOD_DIRS="<dir> <dir> ..." other mods (folders with About/About.xml, e.g. Workshop copies from ~/Library/Caches/RimlingModCompat)
+#       linked into the game's Mods folder as _hh_x<slot>_<n> for this run only (removed again on exit); pass their packageIds as the extra
+#       arguments, in load order (e.g. framework before the mod that needs it). Never copies anything into the real profile.
 # Save/load runs (tools/run_saveload.sh drives these; any of them adds the test-only probe mod tools/probe):
 #   LOAD=<dir>/<name>.rws  copy that save (and every file next to it) into the test profile and load it at start instead of -quicktest
 #                          (vanilla dev-mode "autostart" save); suites see HH_TEST_LOAD=<name>
@@ -37,7 +40,8 @@ for i in $(seq 1 720); do
   sleep 5
 done
 [ -z "$slot" ] && { echo "no free test slot"; exit 3; }
-trap "rm -f '$GM/_hh_slot$slot' '$GM/_hh_probe$slot'; rmdir $S/lock$slot 2>/dev/null" EXIT
+trap "rm -f '$GM/_hh_slot$slot' '$GM/_hh_probe$slot' '$GM'/_hh_x${slot}_*; rmdir $S/lock$slot 2>/dev/null" EXIT
+xi=0; for xd in ${EXTRA_MOD_DIRS:-}; do xi=$((xi+1)); ln -sfn "$xd" "$GM/_hh_x${slot}_$xi"; done
 SD=$S/slot$slot; rm -rf $SD/mod; mkdir -p $SD/mod
 rsync -a --delete --exclude Source --exclude .git --exclude tools --exclude docs --exclude _scratch "$MODDIR/" $SD/mod/
 sed -i '' "s#<packageId>juliusberger00.hearthharbor</packageId>#<packageId>juliusberger00.hearthharbor.slot$slot</packageId>#" $SD/mod/About/About.xml
