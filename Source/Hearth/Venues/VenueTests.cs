@@ -373,7 +373,7 @@ namespace Hearth.ShopsFood
             {
                 bool open = Hearth.Underworld.UwDefs.Open(gatedLounge.GetModExtension<Hearth.Underworld.UwGateExtension>());
                 var menu = wall.TryGetComp<CompVenueSignHH>().SelectableTypes().ToList();
-                t.Check(menu.Contains(gatedLounge) == (open && (gatedLounge.researchPrerequisite == null || gatedLounge.researchPrerequisite.IsFinished) && Modules.On(gatedLounge.module)), "drug lounge is offered only while the underworld gate is open: gate " + open);
+                t.Check(menu.Contains(gatedLounge) == (open && (gatedLounge.researchPrerequisite == null || Unlocks.IsOpen(gatedLounge.researchPrerequisite)) && Modules.On(gatedLounge.module)), "drug lounge is offered only while the underworld gate is open: gate " + open);
             }
 
             // --- windows and selection overlays draw without errors (any exception shows up as a red error in the log)

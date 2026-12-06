@@ -60,27 +60,21 @@ namespace Hearth.Testing
                 }
             t.Check(DishKnowledgeLevelOk(), "kitchen levels 2-4 are Innkeeping, Gastronomy, Fine dining");
 
-            // the shared research mode
+            // the shared unlock mode (1.4.0: nothing is finished any more, the resolver answers instead)
             t.Check(HSettings.Find("core.researchMode") != null, "core.researchMode is registered");
-            var mgr = Find.ResearchManager;
-            var progress = Traverse.Create(mgr).Field("progress").GetValue<Dictionary<ResearchProjectDef, float>>();
-            var before = new Dictionary<ResearchProjectDef, float>();
-            foreach (var p in projects) before[p] = progress.TryGetValue(p, out var v) ? v : 0f;
             var wasOpen = projects.Where(p => !p.IsFinished && p.defName != "HH_Cooking_L1").ToList();
             float oldMode = HSettings.Get("core.researchMode");
             HSettings.Set("core.researchMode", 0f);
-            t.Check(!CoreSettings.ResearchOff && ResearchGate.Apply() == 0, "mode Full finishes nothing");
+            t.Check(!CoreSettings.ResearchOff && Unlocks.Mode == CoreResearchMode.Full && ResearchGate.Apply() == 0, "mode Research is read and finishes nothing");
+            t.Check(wasOpen.All(p => !Unlocks.IsOpen(p)), "mode Research: unfinished projects stay closed");
             HSettings.Set("core.researchMode", 2f);
-            t.Check(!CoreSettings.ResearchOff && Unlocks.Mode == CoreResearchMode.Guests && ResearchGate.Apply() == 0, "mode Guests (1.4.0) is read and finishes nothing");
+            t.Check(!CoreSettings.ResearchOff && Unlocks.Mode == CoreResearchMode.Guests && ResearchGate.Apply() == 0, "mode Guests is read and finishes nothing");
             HSettings.Set("core.researchMode", 1f);
-            t.Check(CoreSettings.ResearchOff, "mode Off is read");
-            ResearchGate.Apply();
-            t.Check(projects.All(p => p.IsFinished), "mode Off: every project of the trees is finished (1.2.0: the underworld's too)");
-            t.Check(DishKnowledge_Unlocked(4), "mode Off: kitchen level 4 known");
-            // restore the state so later suites see the research as before
+            t.Check(CoreSettings.ResearchOff && ResearchGate.Apply() == 0, "mode Tech level is read and finishes nothing");
+            var techOpen = wasOpen.Where(p => ColonyTech.Allows(ColonyTech.Of(p))).ToList();
+            t.Check(techOpen.All(p => Unlocks.IsOpen(p)), "mode Tech level: " + techOpen.Count + " project(s) within the colony's tech level open");
+            t.Check(wasOpen.All(p => !p.IsFinished), "mode Tech level: nothing finished (" + wasOpen.Count + " projects still unfinished)");
             HSettings.Set("core.researchMode", oldMode);
-            foreach (var p in projects) { if (before[p] <= 0f) progress.Remove(p); else progress[p] = before[p]; }
-            t.Check(wasOpen.All(p => !p.IsFinished), "state restored (" + wasOpen.Count + " projects open again)");
             yield return 1;
         }
 

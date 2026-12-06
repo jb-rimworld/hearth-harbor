@@ -452,5 +452,69 @@ namespace Hearth.SaveLoad
             Facts.ReportErrors(t, "modules back on", true);
         }
     }
+    /// <summary>
+    /// 1.4.0 migration of a real 1.3.1 save (tools/fixtures/hh131_roundtrip.rws.gz, built by 1.3.1's saveload.build): the profile is raised to
+    /// version 2, unset pace and unlock mode take the new defaults, the ledger is seeded so nothing is locked again, exactly ONE letter says
+    /// so, the facts of the save are unchanged, and a day runs cleanly.
+    /// </summary>
+    public sealed class SaveMigrationSuite : HearthTestSuite
+    {
+        public override string Name => "saveload.migration";
+        public override bool ExplicitOnly => true;
+        public override bool KeepsLoadedGame => true;
+        public override int MaxTicks => 80000;
+
+        static bool MigrationLetter(Letter l) => l.Label.ToString() == "HH.Unlock.Migration.Title".TranslateOr("{0} 1.4", "Hearth & Harbor");
+        static bool UnlockLetter(Letter l) => l.def == LetterDefOf.PositiveEvent && (UnlockLadder.Steps.Any(s => l.Label.ToString() == "HH.Unlock.Letter.Title".TranslateOr("Unlocked: {0}", s.Label)) || l.Label.ToString().EndsWith("steps unlocked"));
+
+        public override IEnumerable<int> Run(TestContext t)
+        {
+            string save = SaveLoadKit.LoadedSave;
+            t.Check(save != null, "this game was loaded from a save: " + save);
+            if (save == null) yield break;
+            var prof = HearthProfile.Current;
+            t.Check(HearthGame.LoadedProfileVersion == 1, "the save had profile version 1 (1.3.1): " + HearthGame.LoadedProfileVersion);
+            t.Check(prof.ProfileVersion == HearthProfile.CurrentVersion, "profile raised to version " + prof.ProfileVersion);
+            t.Check(UnlockMigration.LastReport != null && UnlockMigration.LastReport.StartsWith("from 1"), "migration ran: " + UnlockMigration.LastReport);
+            t.Check(Unlocks.Mode == CoreResearchMode.Guests && !prof.Store.Has(CoreSettings.ResearchModeKey), "unset unlock mode: new default Guests");
+            t.Check(Pace.Current == CorePace.Relaxed && !prof.Store.Has(Pace.Key), "unset pace: new default Relaxed");
+            t.Check(Unlocks.EffectiveMode == CoreResearchMode.Guests, "Guests in effect");
+            var l = UnlockLedger.Current;
+            t.Check(l != null && l.Seeded, "ledger seeded");
+            var ours = DefDatabase<ResearchProjectDef>.AllDefs.Where(ResearchGate.IsOurs).ToList();
+            t.Note("finished research of ours in the save: " + string.Join(", ", ours.Where(p => p.IsFinished).Select(p => p.defName)));
+            var standing = UnlockGating.StandingBuildables();
+            var notEarned = UnlockLadder.Steps.Where(s => !s.Earned && s.Projects.Any(p => (p.IsFinished && p.defName != "HH_Cooking_L1") || UnlockGating.BuildablesOf(p).Any(standing.Contains))).Select(s => s.Id).ToList();
+            t.Check(notEarned.Count == 0, "every step with finished research or a standing building is earned: missing " + string.Join(",", notEarned));
+            t.Check(UnlockLedger.Earned.Count() >= 4, "steps seeded: " + string.Join(", ", UnlockLedger.Earned) + " (" + UnlockMigration.LastReport + ")");
+            var reopened = ours.Where(p => p.IsFinished && !Unlocks.IsOpen(p)).Select(p => p.defName).ToList();
+            t.Check(reopened.Count == 0, "finished research stays open: " + string.Join(", ", reopened));
+            var standingClosed = standing.Where(d => UnlockGating.IsOurs(d) && !ModuleGate.IsOff(d) && !d.IsResearchFinished).Select(d => d.defName).ToList();
+            t.Check(standingClosed.Count == 0, "every kind of building of ours that stands stays buildable (" + standing.Count(UnlockGating.IsOurs) + " kinds): " + string.Join(", ", standingClosed));
+            foreach (var p in ours.Where(p => !ResearchVisibleFilter.HiddenByGates(p) && !Unlocks.IsOpen(p))) t.Note("waits for the ladder (the save never had it): " + p.defName + " – " + Unlocks.Why(p));
+            var reg = GuestRegistry.Instance;
+            int settledNight = reg?.Records.Count(r => r.Settled && r.Overnight && r.CheckedIn && !r.SentAway) ?? 0;
+            t.Check(UnlockLedger.Get("overnightGuests") == settledNight, "overnight guests seeded only from settled stays (" + settledNight + "), never from GuestsHosted (" + reg?.GuestsHosted + ")");
+            t.Check(UnlockLedger.Earned.All(UnlockLedger.IsAnnounced), "every seeded step counts as announced");
+            var letters = Find.LetterStack.LettersListForReading;
+            t.Check(letters.Count(MigrationLetter) == 1, "exactly ONE migration letter: " + letters.Count(MigrationLetter));
+            t.Check(letters.Count(UnlockLetter) == 0, "no unlock letters for what the colony already had");
+            t.Check(Find.ResearchManager.GetProject() == null || !Unlocks.HidesProject(Find.ResearchManager.GetProject()), "no hidden project of ours is being researched");
+            Facts.CompareAfterLoad(t, save, null, "1.3.1 fact kept: ");
+            Facts.ReportErrors(t, "loading the 1.3.1 save", true);
+
+            int errs0 = Facts.OurErrors;
+            yield return 60000;
+            t.Check(Facts.OurErrors == errs0, "a day after the migration without Hearth & Harbor errors: " + (Facts.OurErrors - errs0));
+            int nightNow = reg?.Records.Count(r => r.Settled && r.Overnight && r.CheckedIn && !r.SentAway && !r.Pawn.DestroyedOrNull() && !r.Pawn.Dead) ?? 0;
+            t.Note("a day later: " + UnlockLedger.Get("overnightGuests") + " overnight guests, " + UnlockLedger.Get("dayVisitors") + " day visitors counted, " + nightNow + " overnight stays settled in the register");
+            if (nightNow > settledNight) t.Check(UnlockLedger.Get("overnightGuests") > 0f, "guests who left after the migration are counted");
+            t.Check(Find.LetterStack.LettersListForReading.Count(MigrationLetter) <= 1 && Find.LetterStack.LettersListForReading.Count(UnlockLetter) == 0, "still one migration letter and no unlock letter after a day");
+            t.Check(prof.ProfileVersion == HearthProfile.CurrentVersion && UnlockLedger.Current.Seeded, "still migrated");
+            t.Check(Ledger.Current.SumAll() == 0, "ledger balanced");
+            t.Check(Guard.Paused.Count() == 0, "no module paused: " + string.Join(", ", Guard.PauseReasons));
+            Facts.ReportErrors(t, "a day after the migration", true);
+        }
+    }
 }
 #endif

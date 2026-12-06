@@ -68,7 +68,7 @@ namespace Silverline
         {
             var c = BankGameComp.Current; var map = t.Map;
             GalShotS.Init();
-            HearthProfile.Current.Tier = 3f; HSettings.Set("bank.researchMode", 1f); BankCaretaker.CheckResearchOff();
+            HearthProfile.Current.Tier = 3f; BT.FinishResearch();
             c.TestReset(false);
             BT.Jump(60000 * 45); yield return 1; yield return 60;
             c.OpenAccount(SL_BankDef.Default, true);

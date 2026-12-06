@@ -56,6 +56,9 @@ namespace Hearth.Guests
             string fl = "HH.Inn.Tab.Forecast".TranslateOr("Expected arrivals") + ": " + forecast;
             float fh = Text.CalcHeight(fl, w);
             Widgets.Label(new Rect(r.x, y, w, fh), fl); y += fh;
+            // 1.4.0: where the player looks anyway, the next step of the Guests unlock mode
+            string unlock = UnlockLadder.NextLine();
+            if (unlock != null) { float uh = Text.CalcHeight(unlock, w); Widgets.Label(new Rect(r.x, y, w, uh), unlock); y += uh; }
             GUI.color = Color.white;
             return y - r.y + 4f;
         }

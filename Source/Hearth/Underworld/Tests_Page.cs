@@ -48,7 +48,7 @@ namespace Hearth.Underworld
                 t.Check(UwBuild.DesignatorFor(d, out string w) != null, d.defName + " can be built from the page without research (" + w + ")");
             if (!UwDefs.ResHunt.IsFinished)
             {
-                t.Check(UwBuild.DesignatorFor(UwDefs.HuntingGround, out string why) == null && why == UwPay.T("Page.Build.Research", UwDefs.ResHunt.LabelCap.ToString()), "hunting ground: Build is disabled with the research it needs (" + why + ")");
+                t.Check(UwBuild.DesignatorFor(UwDefs.HuntingGround, out string why) == null && why != null && why == Unlocks.Why(UwDefs.HuntingGround) && why.Contains(UwDefs.ResHunt.LabelCap.ToString()), "hunting ground: Build is disabled with the research it needs (" + why + ")");
             }
             else t.Note("the hunt is researched in this game: research reason not checked");
             var huntRow = rows.First(r => r.Id == FacilityStatus.HuntId);

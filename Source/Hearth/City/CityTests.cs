@@ -106,11 +106,12 @@ namespace Hearth.City.Tests
             return testSignDef = clone;
         }
 
-        /// <summary>Sets research mode to off so City Life is fully available for the tests.</summary>
+        /// <summary>Finishes both City Life projects so City Life is fully available for the tests (1.4.0: the old switch city.researchMode is gone;
+        /// finished research opens in every unlock mode).</summary>
         public static void ResearchOff()
         {
-            HSettings.Set(CitySettings.ResearchMode, (float)CityResearchMode.Off);
-            CityAccess.AutoFinishResearch();
+            foreach (var p in new[] { CityDefs.Research1, CityDefs.Research2 })
+                if (p != null && !p.IsFinished) Find.ResearchManager.FinishProject(p, false, null, false);
         }
 
         public static List<Pawn> Visitors(Map map, int count, IntVec3 at)
@@ -236,7 +237,7 @@ namespace Hearth.City.Tests
             }
 
             // text keys
-            foreach (var k in new[] { "HH.Tab.City", "HH.City.ScreenIdle", "HH.City.ScreenShowing", "HH.City.MovieNightLabel", "HH.City.NewHaircut", "HH.City.TaxiFree", "HH.City.Film.0", "HH.City.Film.7", "HH.Enum.CityResearchMode.Off" })
+            foreach (var k in new[] { "HH.Tab.City", "HH.City.ScreenIdle", "HH.City.ScreenShowing", "HH.City.MovieNightLabel", "HH.City.NewHaircut", "HH.City.TaxiFree", "HH.City.Film.0", "HH.City.Film.7" })
                 t.Check(k.CanTranslate(), "key " + k);
 
             // settings
@@ -267,13 +268,10 @@ namespace Hearth.City.Tests
             t.Check(pr > 0.9 && pp < 0.1, $"buy chance: rich at reference {pr:0.00}, poor at 2.5x price {pp:0.00}");
             t.Check(CityPricing.BuyChance(null, poor, Money.Zero, p12, "t") == 1.0, "free is always bought");
 
-            // research off finishes everything quietly and opens level 2
+            // finished research opens level 2 (1.4.0: in every unlock mode, through Unlocks)
             CityTestKit.ResearchOff();
-            t.Check(CityDefs.Research1.IsFinished && CityDefs.Research2.IsFinished, "research mode off finishes both City Life projects");
-            t.Check(CityAccess.Level1 && CityAccess.Level2 && CityAccess.TaxiOn, "everything available with research off");
-            HSettings.Set(CitySettings.ResearchMode, (float)CityResearchMode.Full);
-            t.Check(!CityAccess.ResearchOff, "research mode full again");
-            CityTestKit.ResearchOff();
+            t.Check(CityDefs.Research1.IsFinished && CityDefs.Research2.IsFinished, "both City Life projects finished");
+            t.Check(CityAccess.Level1 && CityAccess.Level2 && CityAccess.TaxiOn, "everything available with the research finished");
             yield return 5;
 
             // module plumbing: diagnosis lines, removal report, caretaker checks, save data round trip of the contract

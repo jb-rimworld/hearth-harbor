@@ -43,7 +43,7 @@ namespace Silverline
             if (InsuranceComponent.ThreatNow(Map)) HLog.Warn("InsTest", "threat still on after reset: targets " + string.Join(", ", Map.attackTargetsCache.TargetsHostileToColony.Select(x => (x?.Thing?.def.defName ?? "?") + "/" + x?.Thing?.Faction?.Name + "/downed " + ((x?.Thing as Pawn)?.Downed) + "/spawned " + x?.Thing?.Spawned)) + "; hostile " + GenHostility.AnyHostileActiveThreatToPlayer(Map) + ", large fire " + Map.fireWatcher.LargeFireDangerPresent + ", fires " + Map.listerThings.ThingsOfDef(ThingDefOf.Fire).Count);
             BankGameComp.Current?.TestReset(false);   // no account unless a test opens one: premiums then come from the till
             var c = Comp; c.contracts.Clear(); c.claims.Clear(); c.opportunities.Clear(); c.nextOppId = 1; InsuranceStatus.Reset(); c.debt = 0; c.firstPolicyTick = -1; c.lastFiledLetterDay = -1; c.lastUpsellTick = -9999999; c.lastDeathTick = -9999999; c.log.Clear();
-            Set(InsSettings.RequireResearch, 0); Set(InsSettings.ClaimsAttitude, 0f); Set(InsSettings.WaitingDays, 5); Set(InsSettings.AssessmentDays, 0); Set(InsSettings.BillingDays, 5);
+            Set(CoreSettings.ResearchModeKey, (float)CoreResearchMode.Off); Set(InsSettings.ClaimsAttitude, 0f); Set(InsSettings.WaitingDays, 5); Set(InsSettings.AssessmentDays, 0); Set(InsSettings.BillingDays, 5);
             Set(InsSettings.TrickUpsell, (float)TrickMode.Off);
             Set(InsSettings.ClaimModeKey, (float)ClaimMode.Automatic);      // the existing suites expect claims at the moment of damage; the form mode has its own suite
             Set(InsSettings.ChangeFee, 0); Set(InsSettings.ChangeLimit, 0); Set(InsSettings.ChangeWaitingDays, 3);
@@ -256,12 +256,12 @@ namespace Silverline
             finally { BankGameComp.Current.TestReset(false); }
 
             // --- gates ----------------------------------------------------------------------------------------------------------------------------------------
-            InsTest.Set(InsSettings.RequireResearch, 1);
+            InsTest.Set(CoreSettings.ResearchModeKey, (float)CoreResearchMode.Full);   // 1.4.0: the shared unlock mode replaced insurance.requireResearch
             var actuarial = DefDatabase<ResearchProjectDef>.GetNamedSilentFail("SL_Actuarial");
             if (actuarial != null && !actuarial.IsFinished) t.Check(!InsurancePricing.TierUnlocked(InsTest.Def("SL_LimbByLimb"), CoverTier.Premium, out _), "Premium locked without SL_Actuarial");
             else t.Note("research defs SL_Insurance/SL_Actuarial not present (bank agent): gates open");
-            InsTest.Set(InsSettings.RequireResearch, 0);
-            t.Check(InsurancePricing.TierUnlocked(InsTest.Def("SL_LimbByLimb"), CoverTier.Premium, out _), "everything unlocked with the research switch off");
+            InsTest.Set(CoreSettings.ResearchModeKey, (float)CoreResearchMode.Off);
+            t.Check(InsurancePricing.TierUnlocked(InsTest.Def("SL_LimbByLimb"), CoverTier.Premium, out _), "everything unlocked in the Tech level mode (industrial colony)");
 
             // threat blocks signing
             string err = comp.CanSign(InsTest.Def("SL_BlightBeGone"), CoverTier.BareMinimum, null);

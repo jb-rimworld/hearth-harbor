@@ -78,6 +78,16 @@ namespace Silverline
         public static void Jump(int ticks) => Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + ticks);
         public static bool Near(double a, double b, double tol) => Math.Abs(a - b) <= tol;
         public static int Errors0;
+
+        /// <summary>Finishes the bank's research (1.4.0: the old switch bank.researchMode is gone; finished research opens in every unlock mode).</summary>
+        public static void FinishResearch()
+        {
+            foreach (var n in new[] { "SL_Banking", "SL_Branches", "SL_Credit" })
+            {
+                var p = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(n);
+                if (p != null && !p.IsFinished) Find.ResearchManager.FinishProject(p, false, null, false);
+            }
+        }
     }
 
     public sealed class BankAccountSuite : HearthTestSuite
@@ -300,8 +310,7 @@ namespace Silverline
         {
             var c = BT.C; var led = Ledger.Current;
             var profile = HearthProfile.Current; float oldTier = profile.Tier;
-            int oldMode = HSettings.GetInt("bank.researchMode");
-            HSettings.Set("bank.researchMode", 1f); BankCaretaker.CheckResearchOff();
+            BT.FinishResearch();
             profile.Tier = 3f;
             Collections.TestMode = true; Collections.TestLog.Clear();
             c.TestReset(true);
@@ -398,7 +407,7 @@ namespace Silverline
             t.Check(BankCaretaker.CheckLoanLedger() == 1 && BankCaretaker.CheckLoanLedger() == 0, "caretaker repairs a corrupted loan account once");
             Collections.TestMode = false;
             c.TestReset(true);
-            profile.Tier = oldTier; HSettings.Set("bank.researchMode", oldMode);
+            profile.Tier = oldTier;
         }
     }
 
@@ -423,7 +432,7 @@ namespace Silverline
             t.Check(agency.RelationKindWith(Faction.OfPlayer) != FactionRelationKind.Hostile, "housekeeping calms the agency down once its people are gone");
             // the friendly visit lowers the mood of colonists standing near the collectors
             var colonist = map.mapPawns.FreeColonistsSpawned.First();
-            HearthProfile.Current.Tier = 3f; HSettings.Set("bank.researchMode", 1f); BankCaretaker.CheckResearchOff();
+            HearthProfile.Current.Tier = 3f; BT.FinishResearch();
             BT.Fund(Money.FromSilver(3000)); c.TryTakeLoan(100, 30, out _, out var lv);
             var visitors = Collections.SpawnVisitors(c, map, lv);
             t.Check(visitors.Count == 2 && c.Collectors.Count == 2, "two visitors spawned");
@@ -437,7 +446,7 @@ namespace Silverline
             var z = BT.Stockpile(t); var cell = z.Cells.First();
             var gold = ThingMaker.MakeThing(ThingDefOf.Gold); gold.stackCount = 200; GenSpawn.Spawn(gold, cell, map);
             BT.Fund(Money.FromSilver(2000));
-            HearthProfile.Current.Tier = 3f; HSettings.Set("bank.researchMode", 1f); BankCaretaker.CheckResearchOff();
+            HearthProfile.Current.Tier = 3f; BT.FinishResearch();
             c.TryTakeLoan(150, 30, out string why, out var loan);
             double value = gold.MarketValue * 200;
             double target = FinanceMath.SeizureValue(loan.Balance.Silver);
@@ -580,8 +589,8 @@ namespace Silverline
         public override IEnumerable<int> Run(TestContext t)
         {
             var c = BT.C; var map = t.Map; var profile = HearthProfile.Current;
-            int oldMode = HSettings.GetInt("bank.researchMode"); float oldTier = profile.Tier; var oldContent = profile.Content;
-            HSettings.Set("bank.researchMode", 1f); BankCaretaker.CheckResearchOff(); profile.Tier = 3f;
+            float oldTier = profile.Tier; var oldContent = profile.Content;
+            BT.FinishResearch(); profile.Tier = 3f;
             var black = DefDatabase<SL_BankDef>.GetNamed("SL_BlackLedger");
             profile.Content = ContentIntensity.Cozy;
             t.Check(!black.Available, "The Black Ledger stays hidden while the underworld is hidden (Cozy)");
@@ -647,7 +656,7 @@ namespace Silverline
             c.DailyStep(day + 4);
             t.Check(!c.Loans.Any(l => l.Bailout), "Silverline Mutual does not bail anyone out");
             c.TestReset(true);
-            profile.Content = oldContent; profile.Tier = oldTier; HSettings.Set("bank.researchMode", oldMode);
+            profile.Content = oldContent; profile.Tier = oldTier;
             HSettings.Reset(HSettings.Find("bank.profit"));
             yield return 1;
         }
@@ -722,7 +731,7 @@ namespace Silverline
         public override IEnumerable<int> Run(TestContext t)
         {
             var c = BT.C; var map = t.Map;
-            var profile = HearthProfile.Current; profile.Tier = 3f; HSettings.Set("bank.researchMode", 1f); BankCaretaker.CheckResearchOff();
+            var profile = HearthProfile.Current; profile.Tier = 3f; BT.FinishResearch();
             c.TestReset(false);
             BT.Jump(60000 * 45); yield return 1; yield return 60;
             string dir = Path.Combine(GenFilePaths.ConfigFolderPath, "..", "bank_shots"); Directory.CreateDirectory(dir);
@@ -771,7 +780,7 @@ namespace Silverline
         {
             var c = BT.C; var map = t.Map;
             c.TestReset(true); BT.Fund(Money.FromSilver(3000));
-            HearthProfile.Current.Tier = 3f; HSettings.Set("bank.researchMode", 1f); BankCaretaker.CheckResearchOff();
+            HearthProfile.Current.Tier = 3f; BT.FinishResearch();
             c.TryTakeLoan(200, 30, out _, out var loan);
             loan.Stage = 2; loan.ArrearsMicro = 123456; loan.OverdueSinceTick = 777;
             var pt = new PendingTransfer { Kind = TransferKind.Withdraw, Micro = 4200000, DueTick = 999, MapId = map.uniqueID, Cell = new IntVec3(3, 0, 4), Memo = "m" };
@@ -814,7 +823,7 @@ namespace Silverline
         {
             var c = BT.C; var map = t.Map;
             c.TestReset(true); Collections.TestMode = false;
-            HearthProfile.Current.Tier = 3f; HSettings.Set("bank.researchMode", 1f); BankCaretaker.CheckResearchOff();
+            HearthProfile.Current.Tier = 3f; BT.FinishResearch();
             BT.Fund(Money.FromSilver(3000)); c.TryTakeLoan(100, 30, out _, out var loan);
             var agency = Collections.Agency;
             t.Check(agency != null && agency.temporary, "the agency is a temporary faction (vanilla removes it when idle)");
@@ -925,8 +934,8 @@ namespace Silverline
         public override IEnumerable<int> Run(TestContext t)
         {
             var c = BT.C; var map = t.Map;
-            HearthProfile.Current.Tier = 3f; HSettings.Set("bank.researchMode", 1f); BankCaretaker.CheckResearchOff();
-            HSettings.Set(InsSettings.RequireResearch, 0f);
+            HearthProfile.Current.Tier = 3f; BT.FinishResearch();
+            foreach (var n in new[] { "SL_Insurance", "SL_Actuarial" }) { var rp = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(n); if (rp != null && !rp.IsFinished) Find.ResearchManager.FinishProject(rp, false, null, false); }
             c.TestReset(true, "SL_Mutual");
             BT.Fund(Money.FromSilver(2461.36));
             c.TryTakeLoan(300, 60, out _, out _);
