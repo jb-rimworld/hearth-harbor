@@ -28,8 +28,8 @@ TYPE_FIELDS = {
     "Silverline.SL_PolicyDef": {"coversText", "benefitBare", "benefitGood", "benefitPremium"},
     # 1.4.0: new def types. Today they carry only label/description (FIELDS); a new text field of them goes here.
     "Hearth.VisitPurposeDef": set(),
-    "Hearth.Attractions.AttractionDef": set(),
-    "Hearth.Attractions.MapTraitDef": set(),
+    "Hearth.Attractions.AttractionDef": {"pitch"},
+    "Hearth.Attractions.MapTraitDef": {"evidence"},
 }
 
 # Texts inside lists of a def. The game injects them by position (DefInjected path <defName>.<list>.<n>.<field>, checked against
@@ -51,6 +51,7 @@ NESTED = (
     ({"Silverline.SL_ClaimFormDef"}, "fields/li", ("label", "description"), None),
     ({"Silverline.SL_ClaimFormDef"}, "fields/li/options/li", ("label",), None),
     ({"Silverline.SL_BankDef"}, "perks/li", None, None),
+    ({"Hearth.Attractions.AttractionDef"}, "staff", ("label",), None),   # 1.4.0: "lifeguard"
 )
 
 

@@ -30,7 +30,7 @@ namespace Hearth.Testing
                 string c = d.designationCategory.defName;
                 bool bank = d.defName.StartsWith("SL_");
                 if (d.defName == "HH_FrontDesk" && c == "Furniture") { t.Note("HH_FrontDesk is still in Furniture: the Inn defs should move it to HH_Hospitality"); continue; }
-                t.Check(bank ? c == "HH_Bank" : (c == "HH_Hospitality" || c == "Production"), d.defName + " is in tab " + c);
+                t.Check(bank ? c == "HH_Bank" : (c == "HH_Hospitality" || c == "Production" || (c == "HH_Attractions" && d.defName.StartsWith("HH_Attr_"))), d.defName + " is in tab " + c);
             }
             t.Check(ours.Where(d => d.defName.StartsWith("HH_Station_")).All(d => d.designationCategory?.defName == "Production"), "kitchen stations stay in Production");
             foreach (var g in new[] { "HH_Group_Casino", "HH_Group_Wellness", "HH_Group_City", "HH_Group_Underworld" })

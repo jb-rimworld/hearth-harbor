@@ -1,5 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- 1.4.0 Attractions, theme Snow: AttractionDefs and their buildings (the wave 3 content agent for Snow owns this file).
-       The folder Attractions belongs to the Attractions module (ModuleGate): everything here hides while the module is off. -->
+  <!-- 1.4.0 Attractions, theme Snow: AttractionDefs and their buildings (the wave 3 content agent for Snow owns this file; the attractions core
+       package put the sample(s) here). The folder Attractions belongs to the Attractions module (ModuleGate): everything here hides while the
+       module is off. How to add one: docs/AUTHORING_ATTRACTIONS.md. -->
+
+  <!-- ===== #15 Snowball field (sample) ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_SnowballField</defName>
+    <label>snowball field</label>
+    <description>A low wall of packed snow and a scoreboard: everything a snowball fight needs. Guests run, duck and throw while snow lies on the ground; colonists join in for free. Offered on maps with snowy winters, open while there is snow.</description>
+    <pitch>Snowball fights while snow lies on the ground.</pitch>
+    <theme>Snow</theme>
+    <tier>B</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>10</order>
+    <offeredWhen><li>HH_Trait_WinterSnow</li></offeredWhen>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_SnowFort</li>
+      <li>HH_Attr_Scoreboard</li>
+    </buildings>
+    <site><radius>7</radius></site>
+    <openWhen>
+      <minOutdoorTemp>-30</minOutdoorTemp>
+      <needsTrait><li>HH_Trait_SnowNow</li></needsTrait>
+    </openWhen>
+    <visit>
+      <mode>Wander</mode>
+      <ticks>1200~2000</ticks>
+      <capacity>8</capacity>
+      <stops>5</stops>
+      <stopTicks>120~240</stopTicks>
+      <satisfaction>0.05</satisfaction>
+      <scenery>0.01</scenery>
+      <faceCore>false</faceCore>
+      <throwFleck>HH_Snowball</throwFleck>
+      <group>true</group>
+      <hungerNudge>0.05</hungerNudge>
+    </visit>
+    <price><silver>5</silver></price>
+    <desire>0.6</desire>
+    <dayTripWeight>1</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_SnowFort</defName>
+    <label>snow fort wall</label>
+    <description>A low curved wall of packed snow on a wooden frame, just high enough to duck behind. The core of a snowball field.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/SnowFort</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>25</costStuffCount>
+    <statBases><WorkToBuild>800</WorkToBuild><MaxHitPoints>80</MaxHitPoints><Flammability>0.3</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Snow</designatorDropdown>
+    <uiOrder>100</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_Scoreboard</defName>
+    <label>scoreboard</label>
+    <description>A chalk scoreboard on a post for the snowball field (place it near the snow fort). The walk around the field passes it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/Scoreboard</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>20</costStuffCount>
+    <statBases><WorkToBuild>400</WorkToBuild><MaxHitPoints>50</MaxHitPoints><Flammability>0.8</Flammability><Beauty>1</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Snow</designatorDropdown>
+    <uiOrder>101</uiOrder>
+  </ThingDef>
 </Defs>

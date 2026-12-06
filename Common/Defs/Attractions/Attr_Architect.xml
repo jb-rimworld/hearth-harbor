@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 1.4.0 Attractions engine (attractions core package): architect tab, theme dropdowns, the generic visit/staff jobs, colonist recreation,
+       theme thoughts, the bed comfort hediff, flecks and the core terrain rules. Content of the themes lives in Attr_<Theme>.xml. -->
+
+  <DesignationCategoryDef>
+    <defName>HH_Attractions</defName>
+    <label>Attractions</label>
+    <description>Sights that fit this map: beach stands, swim areas, snowball fields, overlooks and more. Only attractions your map suits are shown; the tab hides while none is unlocked.</description>
+    <order>94</order>
+    <specialDesignatorClasses>
+      <li>Designator_Cancel</li>
+      <li>Designator_Deconstruct</li>
+    </specialDesignatorClasses>
+  </DesignationCategoryDef>
+
+  <!-- one dropdown per theme -->
+  <DesignatorDropdownGroupDef>
+    <defName>HH_AttrGroup_Shore</defName>
+    <label>shore</label>
+    <description>Beach stands, swim areas, piers: attractions by the water.</description>
+    <iconSource>Placed</iconSource>
+    <useGridMenu>true</useGridMenu>
+  </DesignatorDropdownGroupDef>
+  <DesignatorDropdownGroupDef>
+    <defName>HH_AttrGroup_Snow</defName>
+    <label>snow</label>
+    <description>Snowball fields, igloos, slopes: attractions for cold maps.</description>
+    <iconSource>Placed</iconSource>
+    <useGridMenu>true</useGridMenu>
+  </DesignatorDropdownGroupDef>
+  <DesignatorDropdownGroupDef>
+    <defName>HH_AttrGroup_Wild</defName>
+    <label>wild</label>
+    <description>Trails, hides, field stations: attractions in nature.</description>
+    <iconSource>Placed</iconSource>
+    <useGridMenu>true</useGridMenu>
+  </DesignatorDropdownGroupDef>
+  <DesignatorDropdownGroupDef>
+    <defName>HH_AttrGroup_Heat</defName>
+    <label>heat</label>
+    <description>Dunes, oases, hot springs and lava: attractions for hot ground.</description>
+    <iconSource>Placed</iconSource>
+    <useGridMenu>true</useGridMenu>
+  </DesignatorDropdownGroupDef>
+  <DesignatorDropdownGroupDef>
+    <defName>HH_AttrGroup_Underground</defName>
+    <label>underground</label>
+    <description>Cave and ruin tours.</description>
+    <iconSource>Placed</iconSource>
+    <useGridMenu>true</useGridMenu>
+  </DesignatorDropdownGroupDef>
+  <DesignatorDropdownGroupDef>
+    <defName>HH_AttrGroup_Everywhere</defName>
+    <label>everywhere</label>
+    <description>Overlooks, picnic grounds, fire rings: attractions for any map.</description>
+    <iconSource>Placed</iconSource>
+    <useGridMenu>true</useGridMenu>
+  </DesignatorDropdownGroupDef>
+
+  <!-- ===== Jobs ===== -->
+  <JoyKindDef>
+    <defName>HH_Attraction</defName>
+    <label>sightseeing trip</label>
+    <needsThing>true</needsThing>
+  </JoyKindDef>
+
+  <JobDef>
+    <defName>HH_AttractionVisit</defName>
+    <driverClass>Hearth.Attractions.JobDriver_AttractionVisit</driverClass>
+    <reportString>visiting an attraction.</reportString>
+    <joyDuration>2000</joyDuration>
+    <joyMaxParticipants>8</joyMaxParticipants>
+    <joyKind>HH_Attraction</joyKind>
+    <joyGainRate>1</joyGainRate>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>HH_AttractionStaff</defName>
+    <driverClass>Hearth.Attractions.JobDriver_AttractionStaff</driverClass>
+    <reportString>on duty at TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>HH_AttractionJoy</defName>
+    <giverClass>Hearth.Attractions.JoyGiver_Attraction</giverClass>
+    <baseChance>1.2</baseChance>
+    <jobDef>HH_AttractionVisit</jobDef>
+    <joyKind>HH_Attraction</joyKind>
+    <requiredCapacities>
+      <li>Moving</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <WorkGiverDef>
+    <defName>HH_AttractionStaffWork</defName>
+    <label>staff an attraction</label>
+    <giverClass>Hearth.Attractions.WorkGiver_AttractionStaff</giverClass>
+    <workType>HH_Hosting</workType>
+    <priorityInType>40</priorityInType>
+    <verb>staff</verb>
+    <gerund>staffing</gerund>
+    <scanThings>true</scanThings>
+    <requiredCapacities>
+      <li>Moving</li>
+      <li>Sight</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- ===== Thoughts (guests and colonists, PLAN §6.4 delight) ===== -->
+  <ThoughtDef Name="HH_AttrEnjoyedBase" Abstract="True">
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+  </ThoughtDef>
+  <ThoughtDef ParentName="HH_AttrEnjoyedBase">
+    <defName>HH_Attr_EnjoyedShore</defName>
+    <stages><li><label>enjoyed our beach</label><description>Sand between my toes, sun on my face. We have a proper beach here.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="HH_AttrEnjoyedBase">
+    <defName>HH_Attr_EnjoyedSnow</defName>
+    <stages><li><label>fun in the snow</label><description>Cold cheeks, wet mittens and a perfect hit right on the hat. Worth it.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="HH_AttrEnjoyedBase">
+    <defName>HH_Attr_EnjoyedWild</defName>
+    <stages><li><label>enjoyed the wild</label><description>Birds, leaves and nobody asking me for anything. The wild out there is beautiful.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="HH_AttrEnjoyedBase">
+    <defName>HH_Attr_EnjoyedHeat</defName>
+    <stages><li><label>enjoyed the hot spot</label><description>Hot ground, warm water, a sky that shimmers. Strange and wonderful.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="HH_AttrEnjoyedBase">
+    <defName>HH_Attr_EnjoyedUnderground</defName>
+    <stages><li><label>explored the depths</label><description>Lantern light on old stone. I saw places few people ever see.</description><baseMoodEffect>4</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="HH_AttrEnjoyedBase">
+    <defName>HH_Attr_EnjoyedEverywhere</defName>
+    <stages><li><label>enjoyed the view</label><description>I stood still for a while and just looked. This place has its moments.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="HH_AttrEnjoyedBase">
+    <defName>HH_Attr_VacationPhoto</defName>
+    <durationDays>2</durationDays>
+    <stages><li><label>vacation photo</label><description>Click! That one goes on the wall back home.</description><baseMoodEffect>3</baseMoodEffect></li></stages>
+  </ThoughtDef>
+
+  <!-- ===== Bed attractions: comfort while lying in one (stage built in code from the bed's offsets) ===== -->
+  <HediffDef>
+    <defName>HH_AttractionBedComfort</defName>
+    <label>snug in an unusual bed</label>
+    <description>Lying in a bed made for its surroundings (an igloo, a treehouse): the cold or the heat outside bothers less.</description>
+    <hediffClass>Hearth.Attractions.Hediff_AttractionBed</hediffClass>
+    <defaultLabelColor>(0.62, 0.82, 0.9)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+
+  <!-- ===== Flecks ===== -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>HH_Snowball</defName>
+    <graphicData>
+      <texPath>Things/HH/Attractions/Snowball</texPath>
+      <shaderType>Mote</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.45</solidTime>
+    <fadeOutTime>0.08</fadeOutTime>
+  </FleckDef>
+  <FleckDef ParentName="FleckBase">
+    <defName>HH_PhotoFlash</defName>
+    <graphicData>
+      <texPath>Things/Mote/LightningGlow</texPath>
+      <shaderType>MoteGlow</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.06</solidTime>
+    <fadeOutTime>0.35</fadeOutTime>
+  </FleckDef>
+</Defs>

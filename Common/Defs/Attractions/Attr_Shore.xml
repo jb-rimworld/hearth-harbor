@@ -1,5 +1,222 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- 1.4.0 Attractions, theme Shore: AttractionDefs and their buildings (the wave 3 content agent for Shore owns this file).
-       The folder Attractions belongs to the Attractions module (ModuleGate): everything here hides while the module is off. -->
+  <!-- 1.4.0 Attractions, theme Shore: AttractionDefs and their buildings (the wave 3 content agent for Shore owns this file; the attractions core
+       package put the sample(s) here). The folder Attractions belongs to the Attractions module (ModuleGate): everything here hides while the
+       module is off. How to add one: docs/AUTHORING_ATTRACTIONS.md. -->
+
+  <!-- ===== #7 Beach stand (sample) ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_BeachStand</defName>
+    <label>beach stand</label>
+    <description>A striped stand on the sand that rents out deck chairs and parasols. Guests lie in the sun by the water for a few silver; colonists sneak in for free. Needs a beach: sand next to water that is safe to swim in.</description>
+    <pitch>Deck chairs on your beach: guests pay to lie in the sun.</pitch>
+    <theme>Shore</theme>
+    <tier>B</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>10</order>
+    <offeredWhen><li>HH_Trait_Beach</li></offeredWhen>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_BeachStand</li>
+      <li>HH_Attr_DeckChair</li>
+      <li>HH_Attr_Parasol</li>
+    </buildings>
+    <site>
+      <radius>8</radius>
+      <need>
+        <li><kinds><li>Sand</li></kinds><min>8</min></li>
+        <li><kinds><li>SwimSafe</li></kinds><min>4</min></li>
+      </need>
+    </site>
+    <openWhen><minOutdoorTemp>12</minOutdoorTemp></openWhen>
+    <visit>
+      <mode>Sit</mode>
+      <ticks>1500~2400</ticks>
+      <capacity>6</capacity>
+      <satisfaction>0.05</satisfaction>
+      <scenery>0.03</scenery>
+    </visit>
+    <price><silver>8</silver></price>
+    <desire>0.6</desire>
+    <dayTripWeight>1.2</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <!-- ===== #8 Swim area (sample) ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_SwimArea</defName>
+    <label>swim area</label>
+    <description>A lifeguard tower and a buoy line mark a safe stretch of shallow water. Guests swim between the buoys when it is warm enough (18 °C and more); with a colonist on duty in the tower they pay more. Everybody leaves the water at once when a predator or raider comes close.</description>
+    <pitch>Safe swimming by your shore, warmer days only.</pitch>
+    <theme>Shore</theme>
+    <tier>C</tier>
+    <techLevel>Medieval</techLevel>
+    <order>20</order>
+    <offeredWhen><li>HH_Trait_SwimWater</li></offeredWhen>
+    <offeredWhenAny><li>HH_Trait_Coast</li><li>HH_Trait_Lake</li><li>HH_Trait_River</li></offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_LifeguardTower</li>
+      <li>HH_Attr_BuoyLine</li>
+    </buildings>
+    <site>
+      <radius>8</radius>
+      <need><li><kinds><li>SwimSafe</li></kinds><min>12</min></li></need>
+    </site>
+    <openWhen><minOutdoorTemp>18</minOutdoorTemp></openWhen>
+    <visit>
+      <mode>Swim</mode>
+      <ticks>1500~2500</ticks>
+      <capacity>8</capacity>
+      <stops>4</stops>
+      <stopTicks>300~500</stopTicks>
+      <satisfaction>0.06</satisfaction>
+      <scenery>0.02</scenery>
+      <faceCore>false</faceCore>
+      <hungerNudge>0.08</hungerNudge>
+      <hygieneNudge>0.15</hygieneNudge>
+    </visit>
+    <price><silver>12</silver></price>
+    <staff>
+      <workType>HH_Hosting</workType>
+      <priceBonus>0.3</priceBonus>
+      <label>lifeguard</label>
+    </staff>
+    <desire>0.7</desire>
+    <dayTripWeight>1.5</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_BeachStand</defName>
+    <label>beach stand</label>
+    <description>A striped stand on the sand that rents out deck chairs and parasols. The core of a beach stand: build deck chairs around it, close to the water.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/BeachStand</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>45</costStuffCount>
+    <statBases><WorkToBuild>1400</WorkToBuild><MaxHitPoints>90</MaxHitPoints><Flammability>1</Flammability><Beauty>3</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Shore</designatorDropdown>
+    <uiOrder>100</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_DeckChair</defName>
+    <label>deck chair</label>
+    <description>A canvas deck chair for lying in the sun. A seat of the beach stand (place it near the stand).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/DeckChair</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,2)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>20</costStuffCount>
+    <statBases><WorkToBuild>500</WorkToBuild><MaxHitPoints>50</MaxHitPoints><Flammability>1</Flammability><Comfort>0.68</Comfort><Beauty>1</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Shore</designatorDropdown>
+    <uiOrder>101</uiOrder>
+    <building><isSittable>true</isSittable></building>
+    <defaultPlacingRot>South</defaultPlacingRot>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_Parasol</defName>
+    <label>parasol</label>
+    <description>A big striped parasol on a pole. Shade and colour for the beach stand (place it near the stand).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/Parasol</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>Standable</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.1</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><Cloth>20</Cloth><WoodLog>10</WoodLog></costList>
+    <statBases><WorkToBuild>400</WorkToBuild><MaxHitPoints>40</MaxHitPoints><Flammability>1</Flammability><Beauty>3</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Shore</designatorDropdown>
+    <uiOrder>102</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_LifeguardTower</defName>
+    <label>lifeguard tower</label>
+    <description>A tall wooden chair with a red cross on it. The core of a swim area: guests swim in the shallow water around it, and a colonist on duty here (hosting work) is worth a higher price.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/LifeguardTower</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>50</costStuffCount>
+    <statBases><WorkToBuild>1500</WorkToBuild><MaxHitPoints>110</MaxHitPoints><Flammability>0.8</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Shore</designatorDropdown>
+    <uiOrder>110</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_BuoyLine</defName>
+    <label>buoy line</label>
+    <description>A rope with bright floats that marks the safe swimming water. Placed on shallow water near the lifeguard tower.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/BuoyLine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>Standable</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><Cloth>10</Cloth><WoodLog>15</WoodLog></costList>
+    <statBases><WorkToBuild>300</WorkToBuild><MaxHitPoints>40</MaxHitPoints><Flammability>0.6</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Bridgeable</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Shore</designatorDropdown>
+    <uiOrder>111</uiOrder>
+  </ThingDef>
 </Defs>

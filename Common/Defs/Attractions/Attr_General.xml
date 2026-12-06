@@ -1,5 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- 1.4.0 Attractions, theme General: AttractionDefs and their buildings (the wave 3 content agent for General owns this file).
-       The folder Attractions belongs to the Attractions module (ModuleGate): everything here hides while the module is off. -->
+  <!-- 1.4.0 Attractions, theme General: AttractionDefs and their buildings (the wave 3 content agent for General owns this file; the attractions core
+       package put the sample(s) here). The folder Attractions belongs to the Attractions module (ModuleGate): everything here hides while the
+       module is off. How to add one: docs/AUTHORING_ATTRACTIONS.md. -->
+
+  <!-- ===== #1 Overlook (sample of the core package) ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_Overlook</defName>
+    <label>overlook</label>
+    <description>A raised wooden deck with a railing and the best view on the map. Guests stop, look, take a deep breath and drop a coin into the telescope. Fits any map.</description>
+    <pitch>A deck with a view: guests stop, look and sigh happily.</pitch>
+    <theme>Everywhere</theme>
+    <tier>A</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>10</order>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_ViewingDeck</li>
+      <li>HH_Attr_CoinTelescope</li>
+    </buildings>
+    <site><radius>6</radius></site>
+    <visit>
+      <mode>Watch</mode>
+      <ticks>900~1500</ticks>
+      <capacity>6</capacity>
+      <satisfaction>0.03</satisfaction>
+      <scenery>0.05</scenery>
+    </visit>
+    <price><silver>3</silver></price>
+    <desire>0.4</desire>
+    <dayTripWeight>0.5</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_ViewingDeck</defName>
+    <label>viewing deck</label>
+    <description>A raised wooden deck with a railing, built where the view is best. The core of an overlook: guests stand around it and enjoy the scenery. The prettier the surroundings, the happier they leave.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/ViewingDeck</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,2)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>60</costStuffCount>
+    <statBases><WorkToBuild>1800</WorkToBuild><MaxHitPoints>140</MaxHitPoints><Flammability>0.8</Flammability><Beauty>4</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Everywhere</designatorDropdown>
+    <uiOrder>100</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_CoinTelescope</defName>
+    <label>coin telescope</label>
+    <description>A sturdy telescope on a post: one coin, one minute of looking at things far away. An add-on of the overlook (place it near the viewing deck).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/CoinTelescope</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><Steel>35</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <statBases><WorkToBuild>900</WorkToBuild><MaxHitPoints>80</MaxHitPoints><Flammability>0.2</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Everywhere</designatorDropdown>
+    <uiOrder>101</uiOrder>
+  </ThingDef>
 </Defs>

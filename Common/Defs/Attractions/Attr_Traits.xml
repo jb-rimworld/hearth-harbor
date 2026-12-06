@@ -1,4 +1,283 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- 1.4.0 Attractions: MapTraitDefs and TerrainRulesDefs (attractions core package owns this file). -->
+  <!-- 1.4.0 Attractions: map traits (attractions core package owns this file). A trait holds when one source fits (biome, tile mutator,
+       landmark, world hint or an <any> condition) and every <all> condition, <requires> and no <excludes> hold. Counters: Terrain (kinds),
+       Beach, ThickRoof, CaveCells, Trees, WildAnimals, Snow, ColdMonths, WarmMonths, HotMonths, MinMonthTemp, PenAnimals, Hilliness,
+       BiomeAnimalDensity, BiomePlantDensity, Things. Biome, mutator and thing names are plain strings: names of absent mods cost nothing.
+       Modded biomes: add the biome to <biomes> by a patch, or give its terrain tags (Water/Ocean/River/Ice) and a TerrainRulesDef. -->
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Space</defName>
+    <label>space</label>
+    <description>An orbital or space map: no outdoor attractions.</description>
+    <hidden>true</hidden>
+    <biomes><li>Space</li><li>Orbit</li></biomes>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Coast</defName>
+    <label>coast</label>
+    <description>The sea is part of this map.</description>
+    <order>10</order>
+    <any><li><counter>Terrain</counter><kinds><li>Ocean</li></kinds><min>150</min></li></any>
+    <mutatorCategories><li>Coast</li></mutatorCategories>
+    <worldHint>coast</worldHint>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Beach</defName>
+    <label>beach</label>
+    <description>Sand right next to water that is safe to swim in.</description>
+    <order>11</order>
+    <any><li><counter>Beach</counter><min>40</min></li></any>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Lake</defName>
+    <label>lake</label>
+    <description>Still fresh water: a lake or a pond.</description>
+    <order>12</order>
+    <any><li><counter>Terrain</counter><kinds><li>StillFresh</li></kinds><min>80</min></li></any>
+    <mutators><li>Lake</li><li>LakeWithIsland</li><li>LakeWithIslands</li><li>Oasis</li><li>Headwater</li><li>Lakeshore</li><li>Pond</li></mutators>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_River</defName>
+    <label>river</label>
+    <description>A river runs through the map.</description>
+    <order>13</order>
+    <any><li><counter>Terrain</counter><kinds><li>River</li></kinds><min>40</min></li></any>
+    <mutatorCategories><li>River</li></mutatorCategories>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_SwimWater</defName>
+    <label>swimming water</label>
+    <description>Shallow, clean water where people can swim (not toxic, not marsh, not deep).</description>
+    <order>14</order>
+    <any><li><counter>Terrain</counter><kinds><li>SwimSafe</li></kinds><min>60</min></li></any>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_HotSpring</defName>
+    <label>hot spring</label>
+    <description>Hot water from the ground: hot spring terrain or a steam geyser.</description>
+    <order>30</order>
+    <any>
+      <li><counter>Terrain</counter><kinds><li>HotSpring</li></kinds><min>6</min></li>
+      <li><counter>Things</counter><things><li>SteamGeyser</li></things><min>1</min></li>
+    </any>
+    <mutators><li>HotSprings</li></mutators>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Lava</defName>
+    <label>lava</label>
+    <description>Molten rock on the map. Spectacular, from a safe distance.</description>
+    <order>31</order>
+    <any><li><counter>Terrain</counter><kinds><li>Lava</li></kinds><min>10</min></li></any>
+    <mutators><li>LavaLake</li><li>LavaCrater</li><li>LavaFlow</li></mutators>
+    <biomes><li>LavaField</li></biomes>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Volcanic</defName>
+    <label>volcanic ground</label>
+    <description>Cooled lava and volcanic rock.</description>
+    <order>32</order>
+    <any><li><counter>Terrain</counter><kinds><li>Volcanic</li></kinds><min>200</min></li></any>
+    <biomes><li>LavaField</li></biomes>
+    <mutators><li>LavaCaves</li><li>ObsidianDeposits</li></mutators>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Hot</defName>
+    <label>hot climate</label>
+    <description>At least three months of the year average above 25 °C.</description>
+    <order>33</order>
+    <any><li><counter>HotMonths</counter><min>3</min></li></any>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Desert</defName>
+    <label>desert</label>
+    <description>Dry land, dunes and sand.</description>
+    <order>34</order>
+    <biomes><li>Desert</li><li>ExtremeDesert</li></biomes>
+    <mutators><li>Dunes</li></mutators>
+    <any><li><counter>Terrain</counter><kinds><li>Sand</li></kinds><min>2500</min></li></any>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Shrubland</defName>
+    <label>shrubland</label>
+    <description>Dry bushland under a wide sky.</description>
+    <order>35</order>
+    <biomes><li>AridShrubland</li></biomes>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Ice</defName>
+    <label>ice</label>
+    <description>Ice underfoot: an ice sheet, sea ice or frozen ground.</description>
+    <order>20</order>
+    <any><li><counter>Terrain</counter><kinds><li>Ice</li></kinds><min>150</min></li></any>
+    <biomes><li>IceSheet</li><li>SeaIce</li><li>GlacialPlain</li></biomes>
+    <mutators><li>Iceberg</li><li>IceCaves</li><li>IceDunes</li></mutators>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_WinterSnow</defName>
+    <label>snowy winters</label>
+    <description>At least three months of the year below freezing: snow comes every year.</description>
+    <order>21</order>
+    <any><li><counter>ColdMonths</counter><min>3</min></li></any>
+    <biomes><li>IceSheet</li><li>SeaIce</li><li>Tundra</li><li>GlacialPlain</li></biomes>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_SnowNow</defName>
+    <label>snow on the ground</label>
+    <description>Enough snow lies on the map right now for snowball fights and sledging.</description>
+    <order>22</order>
+    <dynamic>true</dynamic>
+    <any><li><counter>Snow</counter><min>200</min></li></any>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Mountain</defName>
+    <label>mountain</label>
+    <description>Mountains on the map: rock under a thick roof, or a mountainous tile.</description>
+    <order>40</order>
+    <any>
+      <li><counter>ThickRoof</counter><min>300</min></li>
+      <li><counter>Hilliness</counter><min>4</min></li>
+    </any>
+    <mutatorCategories><li>Mountain</li></mutatorCategories>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Hills</defName>
+    <label>large hills</label>
+    <description>A hilly tile with slopes worth the climb.</description>
+    <order>41</order>
+    <any><li><counter>Hilliness</counter><min>3</min></li></any>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Cave</defName>
+    <label>caves</label>
+    <description>Natural caves: open ground under the mountain.</description>
+    <order>42</order>
+    <any><li><counter>CaveCells</counter><min>60</min></li></any>
+    <mutatorCategories><li>Caves</li></mutatorCategories>
+    <worldHint>caves</worldHint>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Forest</defName>
+    <label>forest</label>
+    <description>Many trees on the map.</description>
+    <order>50</order>
+    <any><li><counter>Trees</counter><min>120</min></li></any>
+    <biomes><li>TemperateForest</li><li>BorealForest</li><li>TropicalRainforest</li></biomes>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Jungle</defName>
+    <label>jungle</label>
+    <description>Hot, wet and green to the treetops.</description>
+    <order>51</order>
+    <biomes><li>TropicalRainforest</li><li>TropicalSwamp</li></biomes>
+    <mutators><li>WildTropicalPlants</li></mutators>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Grassland</defName>
+    <label>grassland</label>
+    <description>Open grass to the horizon.</description>
+    <order>52</order>
+    <biomes><li>Grasslands</li></biomes>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Wetland</defName>
+    <label>wetland</label>
+    <description>Marsh, mud and reeds.</description>
+    <order>53</order>
+    <any><li><counter>Terrain</counter><kinds><li>Marsh</li><li>Mud</li></kinds><min>200</min></li></any>
+    <biomes><li>TemperateSwamp</li><li>TropicalSwamp</li><li>ColdBog</li></biomes>
+    <mutators><li>Wetland</li><li>Marshy</li><li>Muddy</li></mutators>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Glow</defName>
+    <label>glowing land</label>
+    <description>Glowing plants and soil light up the night.</description>
+    <order>54</order>
+    <any><li><counter>Terrain</counter><kinds><li>Glow</li></kinds><min>100</min></li></any>
+    <biomes><li>Glowforest</li></biomes>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Wildlife</defName>
+    <label>wildlife</label>
+    <description>Plenty of wild animals to watch.</description>
+    <order>55</order>
+    <any>
+      <li><counter>BiomeAnimalDensity</counter><min>2</min></li>
+      <li><counter>WildAnimals</counter><min>12</min></li>
+    </any>
+    <mutators><li>AnimalLife_Increased</li><li>AnimalHabitat</li></mutators>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_ClearSky</defName>
+    <label>clear skies</label>
+    <description>Dry air and few clouds: the stars are close here.</description>
+    <order>60</order>
+    <biomes><li>Desert</li><li>ExtremeDesert</li><li>IceSheet</li><li>SeaIce</li><li>AridShrubland</li><li>GlacialPlain</li></biomes>
+    <mutators><li>SunnyMutator</li></mutators>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Ruins</defName>
+    <label>ancient ruins</label>
+    <description>Old structures from before: worth a guided tour.</description>
+    <order>70</order>
+    <biomes><li>Scarlands</li></biomes>
+    <mutators><li>AncientRuins</li><li>AncientRuins_Frozen</li><li>AncientGarrison</li><li>AncientWarehouse</li><li>AncientQuarry</li><li>AncientLaunchSite</li><li>AncientChemfuelRefinery</li></mutators>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Landmark</defName>
+    <label>landmark</label>
+    <description>This tile is a named landmark.</description>
+    <order>71</order>
+    <landmark>true</landmark>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_Pen</defName>
+    <label>animal pen</label>
+    <description>Colony animals in a pen: an exhibit waiting to happen.</description>
+    <order>80</order>
+    <dynamic>true</dynamic>
+    <any><li><counter>PenAnimals</counter><min>2</min></li></any>
+  </Hearth.Attractions.MapTraitDef>
+
+  <!-- Terrain rules of the base game and well-known mods. Patch your own in with another TerrainRulesDef (they merge). -->
+  <Hearth.Attractions.TerrainRulesDef>
+    <defName>HH_TerrainRules_Core</defName>
+    <denySwim>
+      <li>AB_PropaneLake</li><li>AB_Tar</li><li>AB_LiquidSlime</li><li>AB_LiquidCream_Vanilla</li><li>AB_LiquidCream_Chocolate</li>
+      <li>GU_RedWater</li><li>GU_RedWaterShallow</li><li>GU_RedWaterDeep</li>
+    </denySwim>
+    <keywords>
+      <li><terrain>beach</terrain><kinds><li>Sand</li></kinds></li>
+      <li><terrain>dune</terrain><kinds><li>Sand</li></kinds></li>
+      <li><terrain>permafrost</terrain><kinds><li>Ice</li></kinds></li>
+      <li><terrain>swamp</terrain><kinds><li>Marsh</li></kinds></li>
+    </keywords>
+  </Hearth.Attractions.TerrainRulesDef>
 </Defs>

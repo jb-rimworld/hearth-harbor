@@ -256,6 +256,9 @@ namespace Hearth.SaveLoad
             }
             t.Check(Find.Storyteller.def == hetty && ScenarioSeed.PartsOf(Find.Scenario).Count(x => RemovalSafeSave.OurType(x.GetType())) == 4, "storyteller Hetty and four scenario parts of ours in the saved game");
 
+            // 1.4.0: an attraction (core with CompAttraction, changed hours/price) and the module data in the save
+            Hearth.Attractions.AttrSaveKit.Build(t);
+
             // a per-save setting that differs from the template
             float tmpl = HSettings.Get(Facts.ChangedSetting);
             HSettings.Set(Facts.ChangedSetting, tmpl + 7f);
@@ -392,7 +395,7 @@ namespace Hearth.SaveLoad
         public override bool ExplicitOnly => true;
         public override bool KeepsLoadedGame => true;
         public override int MaxTicks => 20000;
-        internal static readonly ModuleId[] Switched = { ModuleId.Casino, ModuleId.Underworld, ModuleId.Wellness, ModuleId.Bank };
+        internal static readonly ModuleId[] Switched = { ModuleId.Casino, ModuleId.Underworld, ModuleId.Wellness, ModuleId.Bank, ModuleId.Attractions };
 
         public override IEnumerable<int> Run(TestContext t)
         {

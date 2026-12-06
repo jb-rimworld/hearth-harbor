@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 1.4.0 Attractions: the three tier projects (PLAN §6.2). Research mode: tier B/C/D buildings need HH_Attractions_1/2/3 (injected by the module).
+       Guests mode: the ladder opens them (M1/M3/M4). Tech-level mode: open; each attraction's own tech level still applies. Row Y 4.4. -->
+  <ResearchProjectDef>
+    <defName>HH_Attractions_1</defName>
+    <label>sightseeing</label>
+    <description>Simple attractions that fit the land: beach stands, snowball fields, wildlife hides, trails. Guests pay a little to enjoy what your map already has, and your colonists enjoy it for free.</description>
+    <tab>HH_Hospitality</tab>
+    <baseCost>300</baseCost>
+    <techLevel>Neolithic</techLevel>
+    <prerequisites><li>HH_Innkeeping</li></prerequisites>
+    <researchViewX>2.0</researchViewX>
+    <researchViewY>4.4</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->sightseeing</li>
+        <li>subject_story->showed strangers the view</li>
+        <li>subject_gerund->showing off the land</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>HH_Attractions_2</defName>
+    <label>guided outings</label>
+    <description>Bigger attractions with rules and staff: swim areas with a lifeguard, field stations, cave tours, hot spring baths. Safe, organised and worth a higher price.</description>
+    <tab>HH_Hospitality</tab>
+    <baseCost>600</baseCost>
+    <techLevel>Neolithic</techLevel>
+    <prerequisites><li>HH_Attractions_1</li></prerequisites>
+    <researchViewX>3.0</researchViewX>
+    <researchViewY>4.4</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->guided outings</li>
+        <li>subject_story->kept tourists alive on purpose</li>
+        <li>subject_gerund->guiding tourists</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>HH_Attractions_3</defName>
+    <label>resort planning</label>
+    <description>The showpieces: ski slopes, lava viewing decks, ruin tours. Attractions people travel for, at prices to match.</description>
+    <tab>HH_Hospitality</tab>
+    <baseCost>1000</baseCost>
+    <techLevel>Neolithic</techLevel>
+    <prerequisites><li>HH_Attractions_2</li></prerequisites>
+    <researchViewX>4.0</researchViewX>
+    <researchViewY>4.4</researchViewY>
+    <generalRules>
+      <rulesStrings>
+        <li>subject->resort planning</li>
+        <li>subject_story->turned a wilderness into a resort</li>
+        <li>subject_gerund->planning a resort</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+</Defs>
