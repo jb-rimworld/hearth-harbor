@@ -305,8 +305,6 @@
   <HH.Setting.core.picky.Desc>Guests expect a little more from every stay (expectation +0.1).</HH.Setting.core.picky.Desc>
   <HH.Setting.core.ironBank>Iron bank</HH.Setting.core.ironBank>
   <HH.Setting.core.ironBank.Desc>Debt collection always climbs to the highest stage, whatever the difficulty. Nobody quietly defers your instalments.</HH.Setting.core.ironBank.Desc>
-  <HH.Setting.core.noResearchGating>No research gating</HH.Setting.core.noResearchGating>
-  <HH.Setting.core.noResearchGating.Desc>Everything on the Hearth &amp; Harbor and Silverline trees is available from the start.</HH.Setting.core.noResearchGating.Desc>
   <HH.Setting.core.peacefulUnderworld>Peaceful underworld</HH.Setting.core.peacefulUnderworld>
   <HH.Setting.core.peacefulUnderworld.Desc>Dark venues work without violence. This closes the fight pit completely, bouts fought for points included, and stops questioning, hunting of people, the organ clinic and protection money. Back room, fence and drug lounge stay.</HH.Setting.core.peacefulUnderworld.Desc>
   <HH.Setting.core.showMath>Show me the math</HH.Setting.core.showMath>

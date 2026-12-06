@@ -30,6 +30,7 @@ namespace Silverline
         public const string RetentionDialogs = "insurance.retentionDialogs";
         public const string AssessmentDays = "insurance.assessmentDays";
         public const string Negotiation = "insurance.negotiation";
+        /// <summary>1.4.0: no longer a setting (the shared unlock mode decides); kept for old saves, see UnlockMigration.</summary>
         public const string RequireResearch = "insurance.requireResearch";
         public const string TrickCap = "insurance.trickCap";
         public const string TrickPreTicked = "insurance.trick.preTicked";
@@ -87,8 +88,6 @@ namespace Silverline
             HSettings.Int(m, cat, AssessmentDays, 15, 0, 60, "Accident assessment (days)",
                 "An accident plan assesses the invalidity grade this many days after the accident (a quadrum by default). Until then the letter shows a preview.", hardMax: 120);
             HSettings.Bool(m, cat, Negotiation, true, "Allow negotiating claims", "Claims can be negotiated (up to three rounds). On Standard Room negotiating never costs anything.");
-            HSettings.Bool(m, cat, RequireResearch, true, "Insurance needs research",
-                "Policies unlock with the research projects SL_Insurance (Bare Minimum, Good Enough) and SL_Actuarial (Premium, Wanderlust). Off: everything is available at once.");
             HSettings.Percent(m, cat, TrickCap, 0.05f, 0f, 1f, "Cap on sales-trick costs",
                 "All sales tricks together may cost at most this share of the yearly premiums; the rest is paid back as \"Courtesy credit\" in the yearly letter.",
                 nerd: true, tiers: new[] { 0.05f, 0.05f, 0.05f, 0.05f, 0.15f, 0.30f, 1.0f });

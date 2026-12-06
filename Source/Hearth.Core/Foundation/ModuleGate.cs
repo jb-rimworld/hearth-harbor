@@ -292,7 +292,9 @@ namespace Hearth
     {
         static void Postfix(ResearchProjectDef __instance, ref bool __result)
         {
-            if (!__result && ModuleGate.IsOff(__instance)) __result = true;
+            // 1.4.0: in Tech level and Guests mode our unfinished projects are hidden for real (nothing needs researching there; Dispatch,
+            // Rimling, queue mods and the research bench then cannot pick them)
+            if (!__result && (ModuleGate.IsOff(__instance) || Unlocks.HidesProject(__instance))) __result = true;
         }
     }
 
@@ -324,8 +326,11 @@ namespace Hearth
         /// <summary>A module's own rule "this project is hidden by me right now". Cheap: asked for every visible project each time the tab draws.</summary>
         public static void RegisterHider(Func<ResearchProjectDef, bool> hides) { if (hides != null && !hiders.Contains(hides)) hiders.Add(hides); version++; }
 
-        /// <summary>Hidden by one of our gates (not by vanilla).</summary>
-        public static bool HiddenByUs(ResearchProjectDef p)
+        /// <summary>Hidden by one of our gates (not by vanilla): a module that is off, a module's own rule, or (1.4.0) the unlock mode.</summary>
+        public static bool HiddenByUs(ResearchProjectDef p) => p != null && (HiddenByGates(p) || Unlocks.HidesProject(p));
+
+        /// <summary>Hidden by a module switch or a module's own rule (the underworld's content level), not by the unlock mode.</summary>
+        public static bool HiddenByGates(ResearchProjectDef p)
         {
             if (p == null) return false;
             if (ModuleGate.IsOff(p)) return true;
@@ -342,7 +347,7 @@ namespace Hearth
 
         static void Postfix(ref List<ResearchProjectDef> __result)
         {
-            if (__result == null || (ModuleGate.GatedResearch.Count == 0 && hiders.Count == 0)) return;
+            if (__result == null || (ModuleGate.GatedResearch.Count == 0 && hiders.Count == 0 && Unlocks.EffectiveMode == CoreResearchMode.Full)) return;
             // which projects are hidden right now (the content level or a module can change at any time): a few hash lookups per project
             hiddenNow.Clear();
             // a project that is being researched stays in the tree (a content level switched mid-research must not make it vanish)

@@ -7,10 +7,8 @@ using Verse;
 namespace Hearth
 {
     /// <summary>
-    /// The one place that honours the shared research mode (core.researchMode = Off, KONZEPT 7.1): every project of the tabs
-    /// HH_Hospitality and HH_Banking is finished quietly, so every building and feature behind research is open. Since 1.2.0 that includes
-    /// the projects of the underworld (they stay hidden while their content level is not allowed; the buildings keep their own content gate).
-    /// Runs at game start, after loading, and now and then (the setting can change in the middle of a game).
+    /// Our research tabs (HH_Hospitality, HH_Banking) and the cost factor of their projects. Until 1.3 the research mode Off finished every
+    /// project quietly here; since 1.4.0 the unlock modes work through <see cref="Unlocks"/> and nothing is finished for the player.
     /// </summary>
     public static class ResearchGate
     {
@@ -54,22 +52,14 @@ namespace Hearth
         /// <summary>Printed (unscaled) cost of one of our projects.</summary>
         public static float PrintedCost(ResearchProjectDef p) => baseCosts.TryGetValue(p, out float b) ? b : p.baseCost;
 
-        /// <summary>Finishes all open projects of our tabs when the research mode is Off. Returns how many were finished.</summary>
+        /// <summary>
+        /// Housekeeping at game start, after loading and now and then: the cost factor of core.researchCost. Since 1.4.0 nothing is finished
+        /// quietly any more (Tech level and Guests open things through <see cref="Unlocks"/>; finished projects stay finished). Returns 0.
+        /// </summary>
         public static int Apply()
         {
             if (Current.Game != null) ApplyCostFactor();
-            if (!CoreSettings.ResearchOff || Current.Game == null || Find.ResearchManager == null) return 0;
-            int n = 0;
-            var all = DefDatabase<ResearchProjectDef>.AllDefsListForReading;
-            for (int i = 0; i < all.Count; i++)
-            {
-                var p = all[i];
-                if (!IsOurs(p) || p.IsFinished) continue;
-                try { Find.ResearchManager.FinishProject(p, doCompletionDialog: false, researcher: null, doCompletionLetter: false); n++; }
-                catch (Exception e) { HLog.Warn("Core", "Research off: could not finish " + p.defName + ": " + e.Message); }
-            }
-            if (n > 0) HLog.Info("Core", $"Research mode off: {n} projects finished");
-            return n;
+            return 0;
         }
     }
 }

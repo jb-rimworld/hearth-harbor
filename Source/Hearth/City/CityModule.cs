@@ -35,12 +35,11 @@ namespace Hearth.City
             HLog.Info("City", "City Life ready: 4 guest activities (cinema, salon, gallery, park), taxi, security");
         }
 
-        public override void OnGameStarted() { CityScan.Clear(); CityAccess.AutoFinishResearch(); }
-        public override void OnGameLoaded() { CityScan.Clear(); CityAccess.AutoFinishResearch(); }
+        public override void OnGameStarted() { CityScan.Clear(); }
+        public override void OnGameLoaded() { CityScan.Clear(); }
 
         public override void GameTick(int t)
         {
-            if (t % 600 == 11) CityAccess.AutoFinishResearch();
             if (t % 60 == 7) Guard.Run(ModuleId.CityLife, "Taxi.Tick", TaxiService.Tick);
             if (t % 250 == 123) Guard.Run(ModuleId.CityLife, "Security.Tick", SecurityService.Tick);
             if (t % 250 == 77) Guard.Run(ModuleId.CityLife, "MovieNights.Tick", MovieNights.Tick);
@@ -68,7 +67,7 @@ namespace Hearth.City
         public override IEnumerable<string> Diagnosis()
         {
             var data = CityGameComponent.Instance;
-            yield return $"City Life: research level 1 {(CityAccess.Level1 ? "open" : "closed")}, level 2 {(CityAccess.Level2 ? "open" : "closed")}, research mode {(CityAccess.ResearchOff ? "off" : "full")}";
+            yield return $"City Life: research level 1 {(CityAccess.Level1 ? "open" : "closed")}, level 2 {(CityAccess.Level2 ? "open" : "closed")}, unlock mode {Unlocks.EffectiveMode}";
             if (data == null) yield break;
             foreach (var k in data.Kinds.OrderBy(x => x)) yield return $"  {k}: {data.Count(k)} uses, {data.Revenue(k)} silver";
             int open = data.Contracts.Count(c => !c.Ended);

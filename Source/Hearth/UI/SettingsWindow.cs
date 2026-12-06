@@ -301,6 +301,7 @@ namespace Hearth.Shell
                 if (s.Category != last) { y += 6f; y += UiStyle.Section(0, y, w, s.CategoryLabel); last = s.Category; }
                 y += SettingRowUI.Draw(0, y, w, s, target, visible);
                 if (s.Key == Pace.Key) y += DrawPaceLine(w, y, target);
+                if (s.Key == CoreSettings.ResearchModeKey) y += DrawUnlockLine(w, y, target);
             }
             return y;
         }
@@ -312,6 +313,24 @@ namespace Hearth.Shell
             if (line.NullOrEmpty()) return 0f;
             float h = HUI.TextH(line, w - 12f, GameFont.Tiny);
             UiStyle.LabelColored(new Rect(12f, y, w - 12f, h), line, UiStyle.Grey, TextAnchor.UpperLeft, GameFont.Tiny);
+            return h + 6f;
+        }
+
+        /// <summary>1.4.0: under the unlock mode row: why Guests works like Tech level here, the next unlock, and a button to the unlock panel.</summary>
+        static float DrawUnlockLine(float w, float y, HearthProfile target)
+        {
+            bool live = target == HearthProfile.Current && Current.Game != null;
+            var lines = new List<string>();
+            string fb = live ? Unlocks.FallbackReason() : null;
+            if (fb != null) lines.Add("HH.Unlock.Page.Fallback".TranslateOr("Right now the Guests mode works like Tech level: {0}.", fb));
+            string next = live ? UnlockLadder.NextLine() : null;
+            if (next != null) lines.Add(next);
+            if (lines.Count == 0 && !live) return 0f;
+            string text = string.Join("\n", lines);
+            float bw = live ? 150f : 0f;
+            float h = Mathf.Max(live ? 30f : 0f, text.Length == 0 ? 0f : HUI.TextH(text, w - 12f - bw - 8f, GameFont.Tiny));
+            if (text.Length > 0) UiStyle.LabelColored(new Rect(12f, y, w - 12f - bw - 8f, h), text, fb != null ? UiStyle.Amber : UiStyle.Grey, TextAnchor.UpperLeft, GameFont.Tiny);
+            if (live && Widgets.ButtonText(new Rect(w - bw, y, bw, 28f), "HH.Unlock.ShowPanel".TranslateOr("Show unlocks"))) Find.WindowStack.Add(new Dialog_Unlocks());
             return h + 6f;
         }
 

@@ -4,12 +4,10 @@ using Verse;
 
 namespace Hearth.City
 {
-    public enum CityResearchMode { Full = 0, Off = 1 }
 
     /// <summary>All City Life settings in one place: keys, registration and typed readers. Key prefix: city.</summary>
     public static class CitySettings
     {
-        public const string ResearchMode = "city.researchMode";
         public const string PriceTolerance = "city.priceTolerance";
         public const string DesireScale = "city.desireScale";
         public const string CinemaTicket = "city.cinemaTicket";
@@ -53,8 +51,6 @@ namespace Hearth.City
                 hardMin: 0.2f, hardMax: 10f, tiers: new[] { 3.0f, 1.3f, 1.15f, 1.0f, 0.9f, 0.8f, 0.65f });
             HSettings.Float(M, "General", DesireScale, 1f, 0.2f, 3f, "Guest interest in city life",
                 "Scales how strongly guests want to go to the cinema, salon, gallery and park bench. 0 = never.", nerd: true, hardMin: 0f, hardMax: 10f);
-            HSettings.Enum(M, "Research", ResearchMode, CityResearchMode.Full, "Research mode",
-                "Full: the City Life projects must be researched. Off: everything in City Life is available right away.");
 
             HSettings.Silver(M, "Cinema", CinemaTicket, 12, 0, 80, "Cinema ticket", "Price of one ticket. Guests pay when they sit down.");
             HSettings.Int(M, "Cinema", CinemaShowTicks, 2000, 600, 6000, "Film length (ticks)", "How long one screening runs. 2,500 ticks are one hour.", hardMin: 300, hardMax: 20000);

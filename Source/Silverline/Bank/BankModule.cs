@@ -20,14 +20,12 @@ namespace Silverline
             BankApi.Impl = new BankImpl();
             Tills.BankSink = new BankTillSink();
             BankUiTabs.RegisterAll();
+            BankUnlocks.Register();
             Caretaker.Register(ModuleId.Bank, "Bank.LoanLedger", BankCaretaker.CheckLoanLedger);
             Caretaker.Register(ModuleId.Bank, "Bank.Transit", BankCaretaker.CheckTransit);
-            Caretaker.Register(ModuleId.Bank, "Bank.ResearchOff", BankCaretaker.CheckResearchOff);
             HLog.Info("Bank", $"Silverline ready: {DefDatabase<SL_BankDef>.DefCount} banks");
         }
 
-        public override void OnGameStarted() => BankCaretaker.CheckResearchOff();
-        public override void OnGameLoaded() => BankCaretaker.CheckResearchOff();
 
         public override IEnumerable<string> Diagnosis()
         {
@@ -120,15 +118,8 @@ namespace Silverline
             return 0;
         }
 
-        /// <summary>With "research off" all banking projects count as finished (the vanilla way: the project is simply done).</summary>
-        public static int CheckResearchOff()
-        {
-            if (!Modules.On(ModuleId.Bank) || !BankSettings.ResearchOff || Current.Game == null || Find.ResearchManager == null) return 0;
-            int n = 0;
-            foreach (var p in new[] { SLDefOf.SL_Banking, SLDefOf.SL_Branches, SLDefOf.SL_Credit })
-                if (p != null && !p.IsFinished) { Find.ResearchManager.FinishProject(p, false, null, false); n++; }
-            if (n > 0) HLog.Info("Bank", $"Research off: {n} banking projects completed");
-            return 0;
-        }
+        /// <summary>Until 1.3 "research off" finished the banking projects here. Since 1.4.0 the shared unlock mode opens them (<see cref="Unlocks"/>);
+        /// kept as a no-op for callers and tests. Returns 0.</summary>
+        public static int CheckResearchOff() => 0;
     }
 }

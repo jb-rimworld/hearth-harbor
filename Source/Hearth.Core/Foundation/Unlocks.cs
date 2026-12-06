@@ -132,6 +132,42 @@ namespace Hearth
         /// Null = Guests behaves like Tech level (the safe fallback; also 1a's behaviour).</summary>
         public static Func<bool> GuestsAvailable;
 
+        /// <summary>Wave 1b: player text why the Guests mode works like Tech level right now ("the Inn module is off"), or null. Set by Hearth.</summary>
+        public static Func<string> GuestsFallbackReason;
+
+        /// <summary>Raised on every <see cref="Changed"/>: answers cached against it (the architect postfix) are stale when it moved.</summary>
+        public static int Version { get; private set; }
+
+        /// <summary>Why Guests behaves like Tech level here (null when Guests applies or another mode is chosen).</summary>
+        public static string FallbackReason()
+        {
+            if (Mode != CoreResearchMode.Guests || EffectiveMode == CoreResearchMode.Guests) return null;
+            string r = null;
+            try { r = GuestsFallbackReason?.Invoke(); } catch { r = null; }
+            return r ?? "HH.Unlock.Fallback.NoGuests".TranslateOr("the guests of Hearth & Harbor are not installed");
+        }
+
+        /// <summary>The colony-wide value of a counter from the first source that knows it (null when none does).</summary>
+        public static float? Count(string counter, Map map = null)
+        {
+            for (int i = 0; i < sources.Count; i++)
+            {
+                float? have = null;
+                try { have = sources[i].Count(counter, map); }
+                catch (Exception e) { HLog.Once("unlock.source." + sources[i].Id, LogLevel.Warn, "Core", "Unlock source " + sources[i].Id + " failed: " + e.Message); }
+                if (have.HasValue) return have;
+            }
+            return null;
+        }
+
+        /// <summary>1.4.0 wave 1b: in Tech level and Guests mode our unfinished research projects are hidden for real (research tab, current
+        /// project, queue mods, research assistants): nothing needs researching there, and researching them would skip the ladder.</summary>
+        public static bool HidesProject(ResearchProjectDef p)
+        {
+            if (p == null || !ResearchGate.IsOurs(p) || p.IsFinished) return false;
+            return EffectiveMode != CoreResearchMode.Full;
+        }
+
         public static void AddRule(IUnlockRule r) { if (r != null && !rules.Contains(r)) rules.Add(r); }
         public static void RemoveRule(IUnlockRule r) => rules.Remove(r);
         public static void AddSource(IUnlockSource s) { if (s != null && !sources.Exists(x => x.Id == s.Id)) sources.Add(s); }
@@ -186,10 +222,12 @@ namespace Hearth
         {
             if (d == null) return null;
             var pre = d.researchPrerequisites;
-            bool allDone = true;
-            if (pre != null) for (int i = 0; i < pre.Count; i++) if (pre[i] != null && !pre[i].IsFinished) { allDone = false; break; }
+            bool allDone = true, hasPre = false;
+            ResearchProjectDef firstOpen = null;
+            if (pre != null) for (int i = 0; i < pre.Count; i++) { if (pre[i] == null) continue; hasPre = true; if (!pre[i].IsFinished) { allDone = false; firstOpen = firstOpen ?? pre[i]; } }
             var mode = EffectiveMode;
-            if (Ask(mode, d, map, out bool open, out string why)) return open || allDone ? null : why;
+            // union rule: finished research always opens - but only when there is research to finish (a rule may close a building without any)
+            if (Ask(mode, d, map, out bool open, out string why)) return open || (hasPre && allDone) ? null : (why ?? (firstOpen != null ? NeedsResearch(firstOpen) : NotYet()));
             if (allDone) return null;
             if (mode == CoreResearchMode.Full)
             {
@@ -207,7 +245,7 @@ namespace Hearth
         {
             if (string.IsNullOrEmpty(milestoneKey)) return null;
             var mode = EffectiveMode;
-            if (Ask(mode, milestoneKey, map, out bool open, out string why)) return open ? null : why;
+            if (Ask(mode, milestoneKey, map, out bool open, out string why)) return open ? null : (why ?? NotYet());
             if (!TryParseMilestone(milestoneKey, out string counter, out float need)) return null;
             if (mode != CoreResearchMode.Guests) return null;   // milestones only gate in Guests mode
             for (int i = 0; i < sources.Count; i++)
@@ -245,7 +283,8 @@ namespace Hearth
         }
 
         static string NeedsResearch(ResearchProjectDef p) => "HH.Unlock.NeedsResearch".TranslateOr("Needs research: {0}", p.LabelCap);
-        static string NeedsTech(TechLevel l) => "HH.Unlock.NeedsTech".TranslateOr("Needs any {0} research", ColonyTech.Label(l));
+        static string NotYet() => "HH.Unlock.NotYet".TranslateOr("Not unlocked yet");
+        public static string NeedsTech(TechLevel l) => "HH.Unlock.NeedsTech".TranslateOr("Needs any {0} research", ColonyTech.Label(l));
 
         // ---- change detection ----
         static CoreResearchMode lastMode = (CoreResearchMode)(-1);
@@ -253,6 +292,7 @@ namespace Hearth
         /// <summary>Raises <see cref="Changed"/> (safe: one bad subscriber does not stop the others).</summary>
         public static void RaiseChanged()
         {
+            Version++;
             var h = Changed; if (h == null) return;
             foreach (var d in h.GetInvocationList())
             {
@@ -261,15 +301,37 @@ namespace Hearth
             }
         }
 
-        /// <summary>Cheap check from the game tick: the mode was switched in the settings. Also called on game start/load (force).</summary>
+        static bool pollHooked;
+
+        /// <summary>Cheap check from the game tick: the effective mode changed (switched in the settings, or Guests fell back to Tech level because
+        /// the Inn was switched off). Also called on game start/load (force) and on every module switch. Stops a hidden project of ours that is
+        /// being researched (Dispatch, Rimling or a queue mod may have picked it).</summary>
         public static void Poll(bool force = false)
         {
-            var m = Mode;
+            if (!pollHooked) { pollHooked = true; ModuleGate.Changed += _ => Poll(); }
+            var m = EffectiveMode;
+            StopHiddenProject();
             if (force) { lastMode = m; ColonyTech.MarkDirty(); RaiseChanged(); return; }
             if (m == lastMode) return;
             bool first = (int)lastMode < 0;
             lastMode = m;
-            if (!first) { HLog.Info("Core", "Unlock mode is now " + m); RaiseChanged(); }
+            if (!first) { HLog.Info("Core", "Unlock mode is now " + m + (Mode != m ? " (chosen: " + Mode + ")" : "")); RaiseChanged(); }
+        }
+
+        /// <summary>The current research project is one of ours that the mode hides: stop it (its progress stays). Returns true when it stopped one.</summary>
+        public static bool StopHiddenProject()
+        {
+            try
+            {
+                if (Current.ProgramState != ProgramState.Playing) return false;
+                var rm = Find.ResearchManager;
+                var cur = rm?.GetProject();
+                if (cur == null || !HidesProject(cur)) return false;
+                rm.StopProject(cur);
+                HLog.Info("Core", "Unlock mode " + EffectiveMode + ": stopped researching " + cur.defName + " (nothing of ours needs research in this mode)");
+                return true;
+            }
+            catch (Exception e) { HLog.Once("unlock.stopproject", LogLevel.Warn, "Core", "Could not stop a hidden research project: " + e.Message); return false; }
         }
 
         internal static void OnProjectFinished(ResearchProjectDef p)

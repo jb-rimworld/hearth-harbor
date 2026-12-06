@@ -263,7 +263,7 @@ namespace Hearth.ShopsFood
             {
                 if (Props.allowedTypes.Count > 0 && !Props.allowedTypes.Contains(t)) continue;
                 if (!Modules.On(t.module)) continue;
-                if (t.researchPrerequisite != null && !t.researchPrerequisite.IsFinished) continue;
+                if (t.researchPrerequisite != null && !Unlocks.IsOpen(t.researchPrerequisite)) continue;
                 // gated kinds (the drug lounge) stay hidden while the underworld is hidden (Cozy, not discovered)
                 var gate = t.GetModExtension<Hearth.Underworld.UwGateExtension>();
                 if (gate != null && !Hearth.Underworld.UwDefs.Open(gate)) continue;

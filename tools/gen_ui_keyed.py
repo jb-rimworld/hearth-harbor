@@ -147,7 +147,6 @@ S = {
 "core.strictInspectors":("Strict inspectors","Inspectors check three times as often."),
 "core.realConsequences":("Real consequences","Raises the consequence ladder by one stage."),
 "core.ironBank":("Iron purse / Iron bank","No bailout, no overdraft, compound interest without mercy."),
-"core.noResearchGating":("No research gating","Everything on the Hearth & Harbor and Silverline trees is available from the start."),
 "core.peacefulUnderworld":("Peaceful underworld","Dark venues work without violence."),
 "core.showMath":("Show me the math","Shows nerd settings and formulas everywhere."),
 "core.perfMode":("Performance mode","Fewer guests at once and simpler guest behaviour on slow computers."),

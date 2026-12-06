@@ -329,12 +329,9 @@ namespace Hearth.ShopsFood
             try { des = BuildCopyCommandUtility.FindAllowedDesignator(d, mustBeVisible: false); }
             catch (Exception e) { HLog.Once("venues.setup.designator." + d.defName, LogLevel.Warn, "Venues", "No designator for " + d.defName + ": " + e.Message); }
             if (des == null) { whyNot = "HH.Setup.NotBuildable".TranslateOr("not in the build menu"); return null; }
-            if (!d.IsResearchFinished)
-            {
-                var missing = d.researchPrerequisites?.FirstOrDefault(p => !p.IsFinished);
-                whyNot = "HH.Setup.NeedsResearch".TranslateOr("needs research: {0}").Formatted(missing?.LabelCap.ToString() ?? "?");
-                return null;
-            }
+            // 1.4.0: the unlock mode decides (research, tech level or the guest ladder) and says why in its own words
+            var locked = Unlocks.Why(d);
+            if (locked != null) { whyNot = locked; return null; }
             if (!des.Visible) { whyNot = "HH.Setup.NotAvailable".TranslateOr("not available right now"); return null; }
             return des;
         }

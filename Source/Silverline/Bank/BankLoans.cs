@@ -14,7 +14,7 @@ namespace Silverline
         public static readonly int[] LoanTerms = { 15, 30, 60, 120 };
         public const int MinLoanCoins = 50;
 
-        public bool LoansUnlocked => BankSettings.ResearchOff || (SLDefOf.SL_Credit?.IsFinished ?? true);
+        public bool LoansUnlocked => SLDefOf.SL_Credit == null || Unlocks.IsOpen(SLDefOf.SL_Credit);
         public int LoanIntervalDays => Math.Max(1, HSettings.GetInt("bank.loanIntervalDays"));
 
         public double YearlyLoanRate(SL_BankDef b = null) => FinanceMath.LoanYearlyRate(BankSettings.ProfitM, (b ?? Bank)?.loanSpread ?? 0.12);

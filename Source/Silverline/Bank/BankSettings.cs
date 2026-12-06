@@ -4,7 +4,6 @@ using Verse;
 
 namespace Silverline
 {
-    public enum BankResearchMode { Full = 0, Off = 1 }
     /// <summary>How trade payments use the account: Off = vanilla (only coins count), Ask = confirmation when the account is needed, Auto = silently top up.</summary>
     public enum BankTradePayMode { Off = 0, Ask = 1, Auto = 2 }
 
@@ -51,7 +50,6 @@ namespace Silverline
             HSettings.Float(B, "Services", "bank.podMaxHours", 12f, 0.1f, 48f, "Drop pod delivery: latest (hours)", "... and at most this long.", hardMin: 0.01f, hardMax: 240f);
             HSettings.Silver(B, "Services", "bank.atmDailyLimit", 500, 100, 5000, "ATM daily limit", "The most silver you can take out of ATMs per day.");
             HSettings.Silver(B, "Services", "bank.podMaxLoad", 2000, 500, 20000, "Largest single drop pod", "A big withdrawal comes in drop pods of about this many silver each, never more than 10 pods per withdrawal (huge sums make heavier pods instead of more of them). It does not limit how much you can deposit or withdraw.", nerd: true);
-            HSettings.Enum(B, "Research", "bank.researchMode", BankResearchMode.Full, "Banking research", "Full: ATMs, night safes, branches and loans need their research. Off: everything is available from the start. (The global Research mode in the core settings does the same for every module.)");
             // Wealth and mood (8.4, 8.10)
             HSettings.Percent(B, "Wealth and mood", "bank.wealthShare", 1.0f, 0f, 1.5f, "Bank balance counts for the storyteller (%)",
                 "How much of the account counts towards the colony wealth that the storyteller uses for raid points. 100 % = fair: depositing money does not make raids smaller. 0 = the bank is a hiding place.", hardMin: 0f, hardMax: 1.5f);
@@ -89,7 +87,6 @@ namespace Silverline
         public static int MaxCollectionStage => CoreSettings.Switch("core.ironBank") ? 7 : HSettings.GetInt("bank.maxCollectionStage");
         /// <summary>Raid size factor of the collection stages. The special switch core.ironBank means stage 7 is really reached, so the violent stages never run at 0: it floors the factor at 1.</summary>
         public static double CollectionAnger { get { double a = HSettings.Get("bank.collectionAnger"); return CoreSettings.Switch("core.ironBank") ? System.Math.Max(a, 1.0) : a; } }
-        public static bool ResearchOff => CoreSettings.ResearchOff || HSettings.GetInt("bank.researchMode") == (int)BankResearchMode.Off;
         /// <summary>Share of the market surplus the account pays (bank.accountShare). Replaces the old exponent bank.accountBeta.</summary>
         public static double AccountShare => HSettings.Get("bank.accountShare");
         /// <summary>The account never pays more than the savings product Mattress Plus at the investment M (F21: the account stays below investing, whatever the two M sliders say).</summary>

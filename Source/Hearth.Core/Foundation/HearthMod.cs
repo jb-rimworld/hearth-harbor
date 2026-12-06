@@ -179,6 +179,8 @@ namespace Hearth
         {
             foreach (var m in HearthMod.ModuleObjects) Guard.Run(m.Id, m.GetType().Name + ".OnDefsLoaded", m.OnDefsLoaded);
             Guard.Run(ModuleId.Core, "ModuleGate.Init", ModuleGate.Init);   // after OnDefsLoaded: generated defs (dish recipes) are in the table too
+            Guard.Run(ModuleId.Core, "UnlockGating.Init", UnlockGating.Init);   // after the module gate: our buildings with research follow the unlock mode
+            Guard.Run(ModuleId.Core, "UnlockMigration.Init", UnlockMigration.Init);
             HLog.Info("Core", $"Defs loaded. Modules: {string.Join(", ", HearthMod.ModuleObjects.Select(m => m.Id + (Modules.Available(m.Id) ? "" : "(missing)")))}; settings registered: {HSettings.All.Count}");
         }
     }
@@ -203,22 +205,10 @@ namespace Hearth
         }
 
         /// <summary>
-        /// True when research gating is off for every module: the shared setting core.researchMode = Off, or its older shortcut
-        /// core.noResearchGating (registered by the UI module). Modules combine this with their own old key (bank.researchMode, city.researchMode).
+        /// True when the stored unlock mode is Tech level (kept for older callers; 1.4.0 code asks <see cref="Unlocks"/>). The old shortcut
+        /// core.noResearchGating is no longer a setting: <see cref="UnlockMigration"/> turns a stored "on" into this mode.
         /// </summary>
-        public static bool ResearchOff
-        {
-            get
-            {
-                try
-                {
-                    if (HSettings.Find(ResearchModeKey) != null && HSettings.GetInt(ResearchModeKey) == (int)CoreResearchMode.Off) return true;
-                    if (HSettings.Find("core.noResearchGating") != null && HSettings.GetBool("core.noResearchGating")) return true;
-                }
-                catch (Exception e) { HLog.Once("core.researchOff", LogLevel.Warn, "Core", "Could not read the research mode: " + e.Message); }
-                return false;
-            }
-        }
+        public static bool ResearchOff => Unlocks.Mode == CoreResearchMode.Off;
 
         public static void Register()
         {

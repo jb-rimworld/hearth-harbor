@@ -22,7 +22,7 @@ namespace Hearth.Shell
         /// <summary>Special switches of 9.1 in display order (keys registered by the UI module; sealed fate is the Core randomness setting).</summary>
         public static readonly string[] SpecialKeys =
         {
-            "core.neverDie", "core.infiniteMoney", "core.picky", "core.ironBank", "core.sealedFate", "core.noResearchGating",
+            "core.neverDie", "core.infiniteMoney", "core.picky", "core.ironBank", "core.sealedFate",
             "core.peacefulUnderworld", "core.showMath", "core.perfMode",
         };
 

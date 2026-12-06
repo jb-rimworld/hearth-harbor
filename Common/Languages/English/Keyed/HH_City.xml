@@ -5,8 +5,6 @@
   <HH.City.TabTitle>City life</HH.City.TabTitle>
   <HH.City.TabResearch>Research: level 1 (cinema, salon, gallery): {0}; level 2 (taxi, security): {1}</HH.City.TabResearch>
 
-  <HH.Enum.CityResearchMode.Full>Full</HH.Enum.CityResearchMode.Full>
-  <HH.Enum.CityResearchMode.Off>Off (everything available)</HH.Enum.CityResearchMode.Off>
 
   <HH.City.ScreenNoPower>No power: the screen stays dark.</HH.City.ScreenNoPower>
   <HH.City.ScreenShowing>Showing "{0}" ({1} left, {2} watching)</HH.City.ScreenShowing>

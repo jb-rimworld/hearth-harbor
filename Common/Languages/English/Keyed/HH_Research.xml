@@ -9,6 +9,61 @@
   <!-- Unlock resolver (1.4.0): why something is still closed. {0} = research project / tech level. -->
   <HH.Unlock.NeedsResearch>Needs research: {0}</HH.Unlock.NeedsResearch>
   <HH.Unlock.NeedsTech>Needs any {0} research</HH.Unlock.NeedsTech>
+  <!-- 1.4.0 unlock ladder (Guests mode), panel, letters and migration. {0}, {1} … are filled in by the game. -->
+  <HH.UI.Page.Unlocks>Unlocks</HH.UI.Page.Unlocks>
+  <HH.Unlock.AfterStep>after {0}</HH.Unlock.AfterStep>
+  <HH.Unlock.Counter.BankDays>days with an account</HH.Unlock.Counter.BankDays>
+  <HH.Unlock.Counter.DayVisitors>day visitors</HH.Unlock.Counter.DayVisitors>
+  <HH.Unlock.Counter.GuestPoints>guest points</HH.Unlock.Counter.GuestPoints>
+  <HH.Unlock.Counter.HostingReady>a guest bed or venue sign</HH.Unlock.Counter.HostingReady>
+  <HH.Unlock.Counter.Overnight>overnight guests</HH.Unlock.Counter.Overnight>
+  <HH.Unlock.Counter.Stars>★ renown</HH.Unlock.Counter.Stars>
+  <HH.Unlock.Counter.Turnover>silver through the account</HH.Unlock.Counter.Turnover>
+  <HH.Unlock.Fallback.Hospitality>Hospitality runs alongside Hearth &amp; Harbor</HH.Unlock.Fallback.Hospitality>
+  <HH.Unlock.Fallback.InnOff>the Inn module is switched off in this game</HH.Unlock.Fallback.InnOff>
+  <HH.Unlock.Fallback.NoGuests>the guests of Hearth &amp; Harbor are not installed</HH.Unlock.Fallback.NoGuests>
+  <HH.Unlock.Gate.Underworld>the underworld is switched off or hidden by the content level</HH.Unlock.Gate.Underworld>
+  <HH.Unlock.GateClosed>not available in this game</HH.Unlock.GateClosed>
+  <HH.Unlock.Group.Bank>Bank (Silverline)</HH.Unlock.Group.Bank>
+  <HH.Unlock.Group.Inn>Guests</HH.Unlock.Group.Inn>
+  <HH.Unlock.Letter.Footer>The unlock panel (main tab, Unlocks) shows what comes next.</HH.Unlock.Letter.Footer>
+  <HH.Unlock.Letter.Title>Unlocked: {0}</HH.Unlock.Letter.Title>
+  <HH.Unlock.Letter.TitleMany>{0} steps unlocked</HH.Unlock.Letter.TitleMany>
+  <HH.Unlock.Migration.Intro>Hearth &amp; Harbor 1.4 brings a new pace for guests and a new way to unlock buildings.</HH.Unlock.Migration.Intro>
+  <HH.Unlock.Migration.IntroBank>Silverline 1.4 brings a new way to unlock the bank.</HH.Unlock.Migration.IntroBank>
+  <HH.Unlock.Migration.Kept>Nothing you built or researched was taken away: finished research stays finished, and every step your colony already reached is open ({0}).</HH.Unlock.Migration.Kept>
+  <HH.Unlock.Migration.ModeGuests>Unlock mode: now Guests. Hosting guests opens buildings step by step, within your colony's tech level; nothing of Hearth &amp; Harbor needs research any more.</HH.Unlock.Migration.ModeGuests>
+  <HH.Unlock.Migration.ModeKept>Unlock mode: {0} (your setting, kept).</HH.Unlock.Migration.ModeKept>
+  <HH.Unlock.Migration.ModeNew>Unlock mode: now {0}. Whatever fits your colony's tech level is open; nothing needs research any more.</HH.Unlock.Migration.ModeNew>
+  <HH.Unlock.Migration.PaceKept>Pace: {0} (your setting, kept).</HH.Unlock.Migration.PaceKept>
+  <HH.Unlock.Migration.PaceNew>Pace: now {0}. Fewer guests arrive at once; Busy is the pace of 1.3.</HH.Unlock.Migration.PaceNew>
+  <HH.Unlock.Migration.Title>{0} 1.4</HH.Unlock.Migration.Title>
+  <HH.Unlock.Migration.Where>Change both in the mod settings (Options, Mod settings, Hearth &amp; Harbor). The Unlocks tab shows what comes next.</HH.Unlock.Migration.Where>
+  <HH.Unlock.Migration.WhereBank>Change it in the mod settings (Options, Mod settings, Silverline).</HH.Unlock.Migration.WhereBank>
+  <HH.Unlock.NextLine>Next unlock: {0} – {1}{2}</HH.Unlock.NextLine>
+  <HH.Unlock.NoNeeds>ready</HH.Unlock.NoNeeds>
+  <HH.Unlock.NotYet>Not unlocked yet</HH.Unlock.NotYet>
+  <HH.Unlock.Or>or</HH.Unlock.Or>
+  <HH.Unlock.Page.Fallback>Right now the Guests mode works like Tech level: {0}.</HH.Unlock.Page.Fallback>
+  <HH.Unlock.Page.Mode>Unlock mode: {0} (change it in the mod settings).</HH.Unlock.Page.Mode>
+  <HH.Unlock.Page.Sub>In the Guests mode hosting guests opens Hearth &amp; Harbor step by step, within your colony's tech level. Nothing here needs research.</HH.Unlock.Page.Sub>
+  <HH.Unlock.Page.Tech>colony tech level: {0}</HH.Unlock.Page.Tech>
+  <HH.Unlock.Page.Tier>(attractions tier {0})</HH.Unlock.Page.Tier>
+  <HH.Unlock.ShowPanel>Show unlocks</HH.Unlock.ShowPanel>
+  <HH.Unlock.Step.B1>Bank account</HH.Unlock.Step.B1>
+  <HH.Unlock.Step.B2>Steady deposits</HH.Unlock.Step.B2>
+  <HH.Unlock.Step.B3>Creditworthy</HH.Unlock.Step.B3>
+  <HH.Unlock.Step.B4>Trusted customer</HH.Unlock.Step.B4>
+  <HH.Unlock.Step.B5>Big account</HH.Unlock.Step.B5>
+  <HH.Unlock.Step.M0>Welcome</HH.Unlock.Step.M0>
+  <HH.Unlock.Step.M1>First regulars</HH.Unlock.Step.M1>
+  <HH.Unlock.Step.M2>Word gets around</HH.Unlock.Step.M2>
+  <HH.Unlock.Step.M3>Local buzz</HH.Unlock.Step.M3>
+  <HH.Unlock.Step.M4>Known house</HH.Unlock.Step.M4>
+  <HH.Unlock.Step.M5>Destination</HH.Unlock.Step.M5>
+  <HH.Unlock.Step.M6>Famous</HH.Unlock.Step.M6>
+  <HH.Unlock.Step.Underworld>Shady connections</HH.Unlock.Step.Underworld>
+  <HH.Unlock.WhyStep>Unlocks at {0}: {1}</HH.Unlock.WhyStep>
   <!-- Module gate: buildings, research, recipes and work of a module that is switched off in this game. -->
   <HH.Gate.ModuleOff>Module off: {0}</HH.Gate.ModuleOff>
   <HH.Gate.ModuleOffInspect>this does nothing until the module is switched on again.</HH.Gate.ModuleOffInspect>

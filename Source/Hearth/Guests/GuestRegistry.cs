@@ -564,6 +564,8 @@ namespace Hearth.Guests
                 if (r.Insulted) r.GoodwillPoints -= 1;
             }
             r.Outcome = s > 0.25f ? "great" : s > 0.05f ? "good" : s > -0.1f ? "fine" : s > -0.3f ? "poor" : "bad";
+            // 1.4.0: the guest counts for the Guests unlock mode (before a recruitment makes them a colonist)
+            Guard.Run(ModuleId.Inn, "Inn.UnlockCount", () => InnUnlocks.NoteSettled(r, reason, alive, hostile));
             if (alive && !hostile) TryRecruitAtDeparture(r, s);
             if (alive && !hostile && !r.SentAway && p.Spawned && p.Faction != Faction.OfPlayer && reason != "unhappy" && reason != "money" && reason != "removal")
                 Guard.Run(ModuleId.Inn, "Inn.Gift", () => GuestReturns.TryGift(r, p.Map));

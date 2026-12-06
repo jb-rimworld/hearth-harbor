@@ -43,12 +43,12 @@ namespace Hearth.Kitchen
 
         public static bool LevelUnlocked(int level)
         {
-            if (level <= 1 || CoreSettings.ResearchOff) return true;
+            if (level <= 1) return true;
 #if HH_TESTS
             if (TestLevelLock != null) return TestLevelLock(level);
 #endif
             var r = LevelResearch(level);
-            return r != null && r.IsFinished;
+            return r != null && Unlocks.IsOpen(r);
         }
 
         /// <summary>May the colony cook this dish now (module on, learned, dark menu allowed)?</summary>

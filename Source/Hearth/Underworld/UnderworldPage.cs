@@ -320,13 +320,9 @@ namespace Hearth.Underworld
             try { des = BuildCopyCommandUtility.FindAllowedDesignator(d, mustBeVisible: false); }
             catch (Exception e) { HLog.Once("underworld.page.designator." + d.defName, LogLevel.Warn, "Underworld", "No designator for " + d.defName + ": " + e.Message); }
             if (des == null) { whyNot = UwPay.T("Page.Build.Missing"); return null; }
-            if (!d.IsResearchFinished)
-            {
-                ResearchProjectDef missing = null;
-                if (d.researchPrerequisites != null) foreach (var p in d.researchPrerequisites) if (!p.IsFinished) { missing = p; break; }
-                whyNot = UwPay.T("Page.Build.Research", missing?.LabelCap.ToString() ?? "?");
-                return null;
-            }
+            // 1.4.0: the unlock mode decides (research, tech level or the guest ladder) and says why in its own words
+            var locked = Unlocks.Why(d);
+            if (locked != null) { whyNot = locked; return null; }
             if (!des.Visible) { whyNot = UwPay.T("Page.Build.Hidden"); return null; }
             return des;
         }

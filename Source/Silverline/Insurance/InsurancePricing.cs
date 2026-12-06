@@ -26,9 +26,9 @@ namespace Silverline
 
         static bool ResearchDone(string defName)
         {
-            if (CoreSettings.ResearchOff || !HSettings.GetBool(InsSettings.RequireResearch)) return true;
+            // 1.4.0: the shared unlock mode decides (research, tech level or the bank's own milestones); insurance.requireResearch is gone
             var r = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(defName);
-            return r == null || r.IsFinished;   // research def not present (standalone/early build): do not lock the player out
+            return r == null || Unlocks.IsOpen(r);   // research def not present (standalone/early build): do not lock the player out
         }
 
         public static bool BaseUnlocked => ResearchDone("SL_Insurance");
