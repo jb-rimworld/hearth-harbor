@@ -10,7 +10,7 @@
     <baseWeight>1</baseWeight>
     <stayHoursMin>3</stayHoursMin>
     <stayHoursMax>6</stayHoursMax>
-    <budgetDays>0.6</budgetDays>
+    <budgetDays>0.9</budgetDays>
     <wealthBias>8</wealthBias>
     <doneCategories><li>casino</li></doneCategories>
     <activityIds><li>casino.*</li></activityIds>
@@ -24,7 +24,7 @@
     <baseWeight>1.2</baseWeight>
     <stayHoursMin>2</stayHoursMin>
     <stayHoursMax>4</stayHoursMax>
-    <budgetDays>0.25</budgetDays>
+    <budgetDays>0.5</budgetDays>
     <doneCategories><li>food</li><li>drink</li></doneCategories>
     <activityIds><li>kitchen.eat</li><li>venues.drink</li></activityIds>
     <color>(0.85, 0.55, 0.25)</color>
@@ -37,7 +37,7 @@
     <baseWeight>1</baseWeight>
     <stayHoursMin>2</stayHoursMin>
     <stayHoursMax>4</stayHoursMax>
-    <budgetDays>0.35</budgetDays>
+    <budgetDays>0.7</budgetDays>
     <doneCategories><li>shop</li><li>vending</li></doneCategories>
     <activityIds><li>venues.shop</li><li>venues.vending</li></activityIds>
     <color>(0.55, 0.70, 0.35)</color>
@@ -50,7 +50,7 @@
     <baseWeight>0.8</baseWeight>
     <stayHoursMin>3</stayHoursMin>
     <stayHoursMax>6</stayHoursMax>
-    <budgetDays>0.35</budgetDays>
+    <budgetDays>0.6</budgetDays>
     <wealthBias>5</wealthBias>
     <doneCategories><li>spa</li></doneCategories>
     <activityIds><li>wellness.*</li></activityIds>
@@ -64,7 +64,7 @@
     <baseWeight>0.9</baseWeight>
     <stayHoursMin>2</stayHoursMin>
     <stayHoursMax>5</stayHoursMax>
-    <budgetDays>0.3</budgetDays>
+    <budgetDays>0.45</budgetDays>
     <doneCategories><li>cinema</li><li>gallery</li><li>salon</li></doneCategories>
     <activityIds><li>city.cinema</li><li>city.gallery</li><li>city.salon</li><li>dlc.pray</li></activityIds>
     <color>(0.60, 0.45, 0.80)</color>
@@ -77,7 +77,7 @@
     <baseWeight>0.6</baseWeight>
     <stayHoursMin>2</stayHoursMin>
     <stayHoursMax>5</stayHoursMax>
-    <budgetDays>0.25</budgetDays>
+    <budgetDays>0.3</budgetDays>
     <needsVenue>false</needsVenue>
     <doneCategories><li>taxi</li></doneCategories>
     <activityIds><li>city.park</li></activityIds>

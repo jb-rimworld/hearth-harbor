@@ -277,8 +277,12 @@ namespace Hearth
         static readonly List<float> optW = new List<float>();
 
         /// <summary>Weighted pick among activities of enabled modules; returns null if nothing is possible.</summary>
-        public static Job TryPick(Pawn guest, GuestInfo info)
+        public static Job TryPick(Pawn guest, GuestInfo info) => TryPick(guest, info, out _);
+
+        /// <summary>As <see cref="TryPick(Pawn, GuestInfo)"/>, and says which activity gave the job (1.4.0: a day tourist's one opportunistic stop is noticed by it).</summary>
+        public static Job TryPick(Pawn guest, GuestInfo info, out IGuestActivity picked)
         {
+            picked = null;
             if (guest == null || info == null) return null;
             optA.Clear(); optW.Clear();
             try
@@ -288,6 +292,7 @@ namespace Hearth
                     var a = All[i];
                     if (a == null || !Modules.On(a.Module)) continue;
                     float w = Guard.Run(a.Module, "Activity.Desire." + a.Id, () => a.Desire(guest, info), 0f);
+                    if (w > 0f) w *= Hearth.Guests.DayTours.PurposeFactor(a, info);   // 1.4.0: a day tourist keeps to what it came for
                     if (float.IsNaN(w) || float.IsInfinity(w) || w <= 0f) continue;
                     optA.Add(a); optW.Add(w);
                 }
@@ -302,7 +307,7 @@ namespace Hearth
                     for (int i = 0; i < optA.Count; i++) { roll -= optW[i]; if (roll <= 0f) { pick = i; break; } }
                     var chosen = optA[pick];
                     var job = Guard.Run(chosen.Module, "Activity.Job." + chosen.Id, () => chosen.TryGiveJob(guest, info), null);
-                    if (job != null) return job;
+                    if (job != null) { picked = chosen; return job; }
                     optA.RemoveAt(pick); optW.RemoveAt(pick);
                 }
                 return null;

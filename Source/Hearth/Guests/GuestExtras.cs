@@ -124,7 +124,7 @@ namespace Hearth.Guests
             float days = ReturnDays(g.MeanSurplus, TravelDays(g.Faction, map, g.ByPod));
             int nights = Math.Max(1, members.Max(m => m.NightsPlanned));
             MakeRoom(pawns.Count);
-            var plan = sch.AddReturn(g.Faction, pawns, g.Kind, nights, Find.TickManager.TicksGame + (int)(days * 60000));
+            var plan = sch.AddReturn(g.Faction, pawns, g.Kind, nights, Find.TickManager.TicksGame + (int)(days * 60000), g.Purpose, g.Focus);
             Pin(pawns);
             HLog.Info("Inn", $"{g.Faction.Name} plan to come back in {days:0.0} days ({pawns.Count} guests)");
             return plan;

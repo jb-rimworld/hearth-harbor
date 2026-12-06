@@ -38,6 +38,7 @@ namespace Hearth.Guests
             }
             GuestApi.Impl = new GuestApiBridge();
             InnUnlocks.Register();
+            DayTours.Register();
             Payments.Register(new InnCardProvider());
             Caretaker.Register(ModuleId.Inn, "Inn.GuestRecords", () => GuestRegistry.Instance?.CaretakerRecords() ?? 0);
             Caretaker.Register(ModuleId.Inn, "Inn.GuestBedOwners", () => GuestRegistry.Instance?.CaretakerBeds() ?? 0);

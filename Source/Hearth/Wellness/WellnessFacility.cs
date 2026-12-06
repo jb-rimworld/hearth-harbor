@@ -314,11 +314,17 @@ namespace Hearth.Wellness
             {
                 var pass = PassPrice(facility);
                 var info = GuestApi.Info(guest);
-                if (info != null && pass > price && pass < price * 3.0 && info.Wealth >= 40 && info.Budget >= pass * 1.5)
+                // 1.4.0: a spa day tourist came for exactly this, so the pass is sold on the first hot-tub or sauna session whenever it fits (<= 70 % of the budget)
+                bool spaDay = info != null && info.Kind == StayKind.DayVisitor && info.Purpose != null && info.Purpose.defName == "HH_Purpose_Spa";
+                bool offer = spaDay ? pass > price && pass.Micro <= info.Budget.Micro * 0.7
+                                    : info != null && pass > price && pass < price * 3.0 && info.Wealth >= 40 && info.Budget >= pass * 1.5;
+                if (offer)
                 {
+                    int passHours = Math.Max(1, (int)Math.Round(HSettings.Get(WellnessSettings.DayPassHours)));
+                    if (spaDay && info.PlannedLeaveTick > 0) passHours = Math.Max(1, Math.Min(passHours, (int)Math.Ceiling((info.PlannedLeaveTick - Find.TickManager.TicksGame) / 2500f)));
                     if (GuestApi.ChargeGuest(guest, pass, "spa", "Spa day pass"))
                     {
-                        state.GrantPass(guest, venueId, Math.Max(1, (int)Math.Round(HSettings.Get(WellnessSettings.DayPassHours))));
+                        state.GrantPass(guest, venueId, passHours);
                         state.revenueMicro += pass.Micro;
                         return true;
                     }

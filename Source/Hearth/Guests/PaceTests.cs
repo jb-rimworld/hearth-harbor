@@ -31,7 +31,7 @@ namespace Hearth.Guests
 
             // ---- factor table (PLAN §6.1) ----
             var P = new[] { CorePace.Relaxed, CorePace.Standard, CorePace.Busy, CorePace.Custom };
-            float[] night = { 0.35f, 0.6f, 1f, 1f }, day = { 0.35f, 0.65f, 1f, 1f }, first = { 2f, 1.5f, 1f, 1f };
+            float[] night = { 0.35f, 0.6f, 1f, 1f }, day = { 0.45f, 0.7f, 1f, 1f }, first = { 2f, 1.5f, 1f, 1f };
             float[] events = { 2f, 1.4f, 1f, 1f }, market = { 1.5f, 1.25f, 1f, 1f }, offer = { 0.5f, 0.75f, 1f, 1f };
             int[] spacing = { 20000, 10000, 0, 0 }, cap = { 3, 4, 0, 0 };
             bool[] spread = { true, true, false, false }, smart = { true, true, false, false };
@@ -67,19 +67,24 @@ namespace Hearth.Guests
             var sch = t.Map?.GetComponent<MapComponent_HH_GuestScheduler>();
             t.Check(sch != null, "scheduler on the map");
             InnUxKit.Pair site = null;
+            float? reqOld = null;
             if (sch != null)
             {
                 try
                 {
                     site = InnUxKit.Build(t.Map, ThingDefOf.Bed, 2, desk: true);
                     foreach (var b in site.Beds) GuestBeds.Comp(b)?.SetGuestBed(true, byPlayer: false);
+                    // 1.4.0 daytour: a bare sign without its setup does not draw day tourists, so the test sign is let through
+                    var reqS = HSettings.Find(Hearth.ShopsFood.VenueSetup.RequireKey); if (reqS != null) { reqOld = HSettings.Get(reqS); HSettings.Set(reqS, 0f); }
                     InnUxKit.PlaceSign(t.Map, new IntVec3(site.B.maxX, 0, site.B.maxZ), "HH_Venue_Tavern", "Pace Tavern");
                 }
                 catch (Exception e) { t.Note("no test site: " + e.Message); }
             }
             yield return 5;
+            DayModel.Invalidate(t.Map);
             if (sch != null)
             {
+                t.Note("venues on the map: " + Venues.All(t.Map).Count + ", ready: " + Venues.All(t.Map).Count(v => Hearth.ShopsFood.VenueSetup.IsReady(v)) + ", day flow " + DayModel.Flow(t.Map).ToString("0.00"));
                 HSettings.Set(s, (float)CorePace.Busy);
                 float nB = sch.NightRatePerDay(), dB = sch.DayRatePerDay();
                 t.Check(Near(sch.RatePerDay(true, true), nB + dB, 0.001f), "RatePerDay = night stream + day stream");
@@ -87,14 +92,15 @@ namespace Hearth.Guests
                 float nR = sch.NightRatePerDay(), dR = sch.DayRatePerDay();
                 if (nB > 0f) t.Check(Near(nR / nB, 0.35f, 0.002f), "night stream ×0.35 on Relaxed (" + nB.ToString("0.###") + " → " + nR.ToString("0.###") + ")");
                 else t.Note("no free guest beds: night stream 0 on both paces");
-                if (dB > 0f) t.Check(Near(dR / dB, 0.35f, 0.002f), "day stream ×0.35 on Relaxed");
+                if (dB > 0f) t.Check(Near(dR / dB, 0.45f, 0.002f), "day stream ×0.45 on Relaxed");
                 else t.Note("no day draw on the map: day stream 0 on both paces");
                 t.Check(sch.DayVisitorsPresent() >= 0, "DayVisitorsPresent readable");
                 HSettings.Set(s, (float)CorePace.Standard);
-                if (dB > 0f) t.Check(Near(sch.DayRatePerDay() / dB, 0.65f, 0.002f), "day stream ×0.65 on Standard");
+                if (dB > 0f) t.Check(Near(sch.DayRatePerDay() / dB, 0.7f, 0.002f), "day stream ×0.7 on Standard");
                 if (site != null) t.Check(nB > 0f && dB > 0f, "with two guest beds and a tavern both streams run");
             }
             InnUxKit.Teardown(site, t.Map);
+            if (reqOld.HasValue) { var reqS2 = HSettings.Find(Hearth.ShopsFood.VenueSetup.RequireKey); if (reqS2 != null) HSettings.Set(reqS2, reqOld.Value); }
 
             // ---- smart letters ----
             var reg = GuestRegistry.Instance;

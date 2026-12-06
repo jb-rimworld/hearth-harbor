@@ -57,7 +57,7 @@ namespace Hearth
 
         /// <summary>Factor on the day-visitor arrival rate (its own stream): 0.35 / 0.65 / 1 / 1.</summary>
         public static float DayRate => DayRateOf(Current);
-        public static float DayRateOf(CorePace p) => p == CorePace.Relaxed ? 0.35f : p == CorePace.Standard ? 0.65f : 1f;
+        public static float DayRateOf(CorePace p) => p == CorePace.Relaxed ? 0.45f : p == CorePace.Standard ? 0.7f : 1f;
 
         /// <summary>Factor on the days until the first guest of a colony: ×2 / ×1.5 / ×1 / ×1.</summary>
         public static float FirstGuest => FirstGuestOf(Current);

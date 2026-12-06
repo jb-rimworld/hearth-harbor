@@ -64,7 +64,8 @@ namespace Hearth.Guests
         void UpdateRestriction(GuestRecord r)
         {
             if (r?.Pawn == null) return;
-            if (r.CheckedIn && r.Phase == GuestPhase.Staying && !r.Settled) restrictedIds.Add(r.Pawn.thingIDNumber);
+            // 1.4.0: day tourists with a purpose are not bound to a guest wing: they go where their venue is
+            if (r.CheckedIn && r.Phase == GuestPhase.Staying && !r.Settled && !IsPurposeDay(r)) restrictedIds.Add(r.Pawn.thingIDNumber);
             else restrictedIds.Remove(r.Pawn.thingIDNumber);
         }
 
@@ -93,12 +94,16 @@ namespace Hearth.Guests
                 Pawn = p, PawnId = p.thingIDNumber, GroupId = g.Id, MapId = map.uniqueID, Kind = g.Kind, Purpose = g.Purpose, Focus = g.Focus,
                 ArrivedTick = Find.TickManager.TicksGame, PlannedLeaveTick = plannedLeaveTick, NightsPlanned = g.Kind == StayKind.Overnight ? nights : 0,
             };
-            r.Wealth = GuestEconomy.RollWealth(p, g.Faction, Renown, rng);
+            // 1.4.0: a day tourist's purpose shifts the rolled wealth (casino and spa guests are better off than the average passer-by)
+            int wShift = g.Kind == StayKind.DayVisitor && g.Purpose != null ? (int)g.Purpose.wealthBias : 0;
+            r.Wealth = Mathf.Clamp(GuestEconomy.RollWealth(p, g.Faction, Renown, rng) + wShift, 1, 100);
             // wealth band of the door policy (N28): re-roll a few times, then clamp into the band
-            for (int i = 0; i < DoorPolicy.Retries && !Door.WealthOk(r.Wealth); i++) r.Wealth = GuestEconomy.RollWealth(p, g.Faction, Renown, rng);
+            for (int i = 0; i < DoorPolicy.Retries && !Door.WealthOk(r.Wealth); i++) r.Wealth = Mathf.Clamp(GuestEconomy.RollWealth(p, g.Faction, Renown, rng) + wShift, 1, 100);
             r.Wealth = Door.ClampWealth(r.Wealth);
-            float days = g.Kind == StayKind.Overnight ? nights + 0.5f : 0.35f;
+            // 1.4.0 purpose stake: a day group brings the share of a day's money its purpose is worth (casino 0.9 days, not 0.35), at least what the purpose needs
+            float days = g.Kind == StayKind.Overnight ? nights + 0.5f : DayStake.DaysFor(g.Kind == StayKind.DayVisitor ? g.Purpose : null);
             r.Budget = forceBudget ?? GuestEconomy.RollBudget(p, r.Wealth, days, g.ByPod, rng);
+            if (forceBudget == null && g.Kind == StayKind.DayVisitor && g.Purpose != null) r.Budget = DayStake.Apply(g.Purpose, r.Budget);
             r.StartBudget = r.Budget;
             r.PaysDigital = forceDigital ?? GuestEconomy.PaysDigital(g.Faction, r.Budget);
             // traits, genes, xenotype and faith of the guest shift what they expect (refined palate +0.05, genie +0.05, neanderthal -0.05 ...)
@@ -109,6 +114,9 @@ namespace Hearth.Guests
             if (r.PaysDigital) Ledger.Current?.Post("world", r.Account, r.Budget, "Inn: card funds of " + p.LabelShort);
             else GiveSilver(p, r.Budget);
             EnsureTravelFood(p, days);
+            // 1.4.0: somebody who comes to dine is hungry when they arrive (a quarter to a half of the food bar)
+            if (g.Kind == StayKind.DayVisitor && g.Purpose != null && g.Purpose.defName == "HH_Purpose_Dine" && p.needs?.food != null)
+                p.needs.food.CurLevelPercentage = Mathf.Min(p.needs.food.CurLevelPercentage, 0.25f + 0.25f * (float)rng.NextDouble());
             r.Log("HH.Inn.Event.Arrived".TranslateOr("Arrived from {0}.").Replace("{0}", g.Faction?.Name ?? "?"));
             try { p.needs?.AddOrRemoveNeedsAsAppropriate(); } catch (Exception e) { HLog.Warn("Inn", "needs refresh failed for " + p + ": " + e.Message); }
             GuestsHosted++;
@@ -208,7 +216,7 @@ namespace Hearth.Guests
                 else r.Log("HH.Inn.Event.CheckedIn".TranslateOr("Checked in at the front desk."));
                 desk.Notify_CheckIn(p);
             }
-            else r.Log("HH.Inn.Event.SelfCheckIn".TranslateOr("Found the room alone; nobody was at a desk."));
+            else if (!IsPurposeDay(r)) r.Log("HH.Inn.Event.SelfCheckIn".TranslateOr("Found the room alone; nobody was at a desk."));
             if (desk != null && desk.Spawned) Hearth.Life.GuestLifeFx.NoteCheckIn(p, desk);   // F31: desk bell, pen scratch, a key
             if (r.Overnight)
             {
@@ -400,6 +408,7 @@ namespace Hearth.Guests
             if (t % 250 == 61) for (int i = records.Count - 1; i >= 0; i--) { var r = records[i]; Guard.Run(ModuleId.Inn, "Inn.UpdateRecord", () => UpdateRecord(r)); }
             if (t % 1250 == 611) for (int i = groups.Count - 1; i >= 0; i--) { var g = groups[i]; Guard.Run(ModuleId.Inn, "Inn.GroupTick", () => GroupTick(g)); }
             DailyDrift(t);
+            if (t % 2500 == 1933) Guard.Run(ModuleId.Inn, "Inn.DayDigest", DigestTick);
         }
 
         void DailyDrift(int t)
@@ -460,12 +469,18 @@ namespace Hearth.Guests
                 }
                 if (now >= r.PlannedLeaveTick) wantLeave = true;
                 // day visitors go home at "last orders": 30 minutes before every venue has closed (5.13)
-                if (r.Kind == StayKind.DayVisitor && now - r.ArrivedTick > 1250 && !AnyVenueOpenSoon(map)) { wantLeave = true; reason = "closing"; }
+                // 1.4.0: a day tourist only counts the venues and attractions of its own purpose (a spa group does not stay for a casino that opens later)
+                if (r.Kind == StayKind.DayVisitor && now - r.ArrivedTick > 1250 && !(r.Purpose != null ? AnyPurposeOpenSoon(map, r.Purpose) : AnyVenueOpenSoon(map))) { wantLeave = true; reason = "closing"; }
                 if (HSettings.GetBool(InnSettings.LeaveEarly) && r.CheckedIn)
                 {
                     if (r.Satisfaction < -0.6f) { if (r.LowSince < 0) r.LowSince = now; else if (now - r.LowSince > 2500 * 8) { wantLeave = true; reason = "unhappy"; } }
                     else r.LowSince = -1;
                 }
+            }
+            if (!wantLeave && g.Kind == StayKind.DayVisitor && g.Purpose != null)
+            {
+                string dr = DayLeaveReason(g, members, map, now);
+                if (dr != null) { wantLeave = true; reason = dr; }
             }
             if (wantLeave) DepartGroup(g, reason);
         }
@@ -595,6 +610,8 @@ namespace Hearth.Guests
                 if (dR < -cap) dR = -cap;
                 // an average stay (surplus within ±0.05) is no reason to lose renown; only clearly unhappy groups cost it
                 if (sBar > -0.05f && dR < 0f) dR = 0f;
+                // 1.4.0: day groups are many and brief: they move renown by a share of that, at most +2 a day (more tourists must not raise renown, and with it more tourists, without end)
+                if (g.Kind == StayKind.DayVisitor) dR = DampDayRenown(dR);
                 g.RenownDelta = ChangeRenown(dR);
             }
             else g.RenownDelta = ChangeRenown(-1f);
@@ -606,6 +623,12 @@ namespace Hearth.Guests
             }
             g.ReportLines.Clear();
             foreach (var r in members) g.ReportLines.Add(DepartureReport.GuestLine(r));
+            if (g.Kind == StayKind.DayVisitor)
+            {
+                if (DigestToday == null) DigestToday = new DayDigest();
+                if (DigestToday.Day < 0) DigestToday.Day = GenDate.DaysPassed;
+                DigestToday.NoteGroup(g, members.Count);
+            }
         }
 
         /// <summary>Changes renown, respecting the floor on easy tiers (never below the start value up to Standard Room).</summary>
@@ -951,6 +974,7 @@ namespace Hearth.Guests
             r.Budget -= amount; if (r.Budget.Micro < 0) r.Budget = Money.Zero;
             r.Spent += amount;
             r.AddSpent(category, amount);
+            NoteSpentForPurpose(r, category);
         }
 
         // ------------------------------------------------------------------ gizmos (shown through the lord)
@@ -1040,6 +1064,7 @@ namespace Hearth.Guests
             GuestRecord.MoneyLook(ref LifetimeIncome, "lifetimeIncome");
             Scribe_Collections.Look(ref goodwillByQuadrum, "goodwillByQuadrum", LookMode.Value, LookMode.Value, ref gwK, ref gwV);
             Scribe_Collections.Look(ref PinnedReturners, "pinnedReturners", LookMode.Reference);
+            ExposeDay();
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 records = records ?? new List<GuestRecord>();
