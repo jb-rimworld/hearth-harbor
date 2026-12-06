@@ -266,7 +266,7 @@ namespace Hearth.Guests
         public const float BaseRatePerDay = 1.0f;
         /// <summary>Base of the day-visitor stream (1.4.0). 1.0 keeps Busy equal to the 1.3.1 day rate; the day-tourist package (wave 2) calibrates
         /// its per-purpose formula against it (PLAN §6.1: Busy with 1-2 ready venues ≈ 1.3.1 × 1.5).</summary>
-        public static float DayBaseRatePerDay = 1.0f;
+        public static float DayBaseRatePerDay = 2.2f;
 
         /// <summary>Night capacity share: any free guest bed gives 0.8, two or more 1.0 (the old 1/3 per bed starved single-bed houses).</summary>
         public static float NightCapacity(int freeBeds) => freeBeds <= 0 ? 0f : Mathf.Min(1f, 0.6f + 0.2f * freeBeds);

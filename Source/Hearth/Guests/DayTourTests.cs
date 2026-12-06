@@ -46,7 +46,7 @@ namespace Hearth.Guests
             t.Check(tavern.Count >= 5, "venue types carry purposes (" + tavern.Count + ")");
             t.Check(DefDatabase<VenueTypeDef>.AllDefsListForReading.Where(v => v.defName.Contains("Lounge")).All(v => v.purpose == null), "a lounge has no purpose");
             // appeal / reach
-            t.Check(Near(DayTourMath.Appeal(0f), 0f) && Near(DayTourMath.Appeal(1f), 1f - (float)Math.Exp(-0.7f)) && DayTourMath.Appeal(3f) > DayTourMath.Appeal(1f), "appeal 1 - exp(-0.7 q)");
+            t.Check(Near(DayTourMath.Appeal(0f), 0f) && Near(DayTourMath.Appeal(1f), 1f - (float)Math.Exp(-DayTourMath.K)) && DayTourMath.Appeal(3f) > DayTourMath.Appeal(1f), "appeal 1 - exp(-K q)");
             t.Check(Near(DayTourMath.Reach(0f), 0.8f) && Near(DayTourMath.Reach(50f), 1.2f) && Near(DayTourMath.Reach(100f), 2.4f) && DayTourMath.Reach(60f) > DayTourMath.Reach(40f), "reach curve");
             // wrap-aware windows (the casino 18-04 bug)
             int mask = 0; for (int h = 18; h < 24; h++) mask |= 1 << h; for (int h = 0; h < 4; h++) mask |= 1 << h;
@@ -97,8 +97,8 @@ namespace Hearth.Guests
                 t.Check(r3same >= r3 && r3same < r3 + (r3 - r2), "a second venue of the same purpose adds less than a new purpose");
                 t.Note($"Busy groups/day at renown 10 with 1/2/3 venues of different purposes: {r1:0.00} / {r2:0.00} / {r3:0.00}");
                 t.Note($"Standard: {r1 * Pace.DayRateOf(CorePace.Standard):0.00} / {r2 * Pace.DayRateOf(CorePace.Standard):0.00} / {r3 * Pace.DayRateOf(CorePace.Standard):0.00}; Relaxed: {r1 * Pace.DayRateOf(CorePace.Relaxed):0.00} / {r2 * Pace.DayRateOf(CorePace.Relaxed):0.00} / {r3 * Pace.DayRateOf(CorePace.Relaxed):0.00}");
-                t.Check(r1 * Pace.DayRateOf(CorePace.Busy) > 0.2f && r1 < 0.9f, "Busy, one venue: calibrated near the 1.3.1 rate x1.5 (0.28 x 1.5 = 0.42)");
-                t.Check(Math.Abs(Pace.DayRateOf(CorePace.Relaxed) - 0.35f) < 0.001f && Math.Abs(Pace.DayRateOf(CorePace.Standard) - 0.65f) < 0.001f, "pace columns 0.35 / 0.65 / 1");
+                t.Check(r1 > 1.0f && r1 < 1.6f && r2 > 1.9f && r2 < 2.8f && r3 > 2.6f && r3 < 3.3f, "Busy at renown 10: about 1.3 / 2.5 / 3 groups a day with 1 / 2 / 3 venues (vs 1.3.1: 0.28 / 0.55)");
+                t.Check(Math.Abs(Pace.DayRateOf(CorePace.Relaxed) - 0.45f) < 0.001f && Math.Abs(Pace.DayRateOf(CorePace.Standard) - 0.7f) < 0.001f, "pace columns 0.45 / 0.7 / 1");
                 // a draw that is closed contributes nothing; higher renown draws more
                 a.Str = 0f; DayModel.Invalidate(null);
                 float rClosed = DayModel.Rate(map) - none;

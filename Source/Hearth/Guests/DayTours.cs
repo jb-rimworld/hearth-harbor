@@ -62,7 +62,7 @@ namespace Hearth.Guests
     public static class DayTourMath
     {
         /// <summary>Saturation of the appeal of one purpose: A = 1 - exp(-K * sum of the draws' strength).</summary>
-        public const float K = 0.7f;
+        public const float K = 1.0f;
         /// <summary>A purpose group is only planned when its focus stays open this long after the expected arrival (PLAN §6.3).</summary>
         public const float MinOpenHours = 3.5f;
         /// <summary>A group that really arrives needs this much time left (the planned arrival may have moved a little).</summary>
@@ -259,8 +259,7 @@ namespace Hearth.Guests
 
     public static class DayModel
     {
-        /// <summary>Calibration (PLAN §6.1): with k = 0.7 and a base of 1.0, Busy with one ready venue at the start renown is 1.3.1's rate ×1.5 (0.43 against 0.28) and two venues of two purposes
-        /// (0.86 against 0.55) are the 1.3.1 maximum ×1.5; the flow then grows with every further purpose and with renown, where 1.3.1 stopped at two venues.</summary>
+        /// <summary>Calibration (owner's order, 06.12.): at renown 10 Busy gives about 1.3 / 2.2 / 3.0 groups a day with one / two / three venues of different purposes (1.3.1: 0.28 / 0.55 / 0.55), Standard x0.7, Relaxed x0.45. Shape: K, base (DayBaseRatePerDay 2.2) and a soft saturation in Rate.</summary>
         public const float Base = 1.0f;
 
         static readonly Dictionary<int, (int tick, List<PurposeState> states)> cache = new Dictionary<int, (int, List<PurposeState>)>();
@@ -341,6 +340,7 @@ namespace Hearth.Guests
             float renown = GuestRegistry.Instance?.Renown ?? GuestRegistry.StartRenown;
             float flow = Flow(map);
             if (flow <= 0f) return 0f;
+            flow /= 1f + 0.14f * flow;   // soft saturation: the third purpose adds less than the first (flood guard besides dayMaxPresent)
             return MapComponent_HH_GuestScheduler.DayBaseRatePerDay * flow * DayTourMath.Reach(renown) * HSettings.Get(DaySettings.Rate)
                 * HSettings.Get(InnSettings.ArrivalRate) * StorytellerHints.GuestArrivalFactor;
         }

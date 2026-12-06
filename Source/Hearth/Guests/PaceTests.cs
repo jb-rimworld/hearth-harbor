@@ -31,7 +31,7 @@ namespace Hearth.Guests
 
             // ---- factor table (PLAN §6.1) ----
             var P = new[] { CorePace.Relaxed, CorePace.Standard, CorePace.Busy, CorePace.Custom };
-            float[] night = { 0.35f, 0.6f, 1f, 1f }, day = { 0.35f, 0.65f, 1f, 1f }, first = { 2f, 1.5f, 1f, 1f };
+            float[] night = { 0.35f, 0.6f, 1f, 1f }, day = { 0.45f, 0.7f, 1f, 1f }, first = { 2f, 1.5f, 1f, 1f };
             float[] events = { 2f, 1.4f, 1f, 1f }, market = { 1.5f, 1.25f, 1f, 1f }, offer = { 0.5f, 0.75f, 1f, 1f };
             int[] spacing = { 20000, 10000, 0, 0 }, cap = { 3, 4, 0, 0 };
             bool[] spread = { true, true, false, false }, smart = { true, true, false, false };
@@ -92,11 +92,11 @@ namespace Hearth.Guests
                 float nR = sch.NightRatePerDay(), dR = sch.DayRatePerDay();
                 if (nB > 0f) t.Check(Near(nR / nB, 0.35f, 0.002f), "night stream ×0.35 on Relaxed (" + nB.ToString("0.###") + " → " + nR.ToString("0.###") + ")");
                 else t.Note("no free guest beds: night stream 0 on both paces");
-                if (dB > 0f) t.Check(Near(dR / dB, 0.35f, 0.002f), "day stream ×0.35 on Relaxed");
+                if (dB > 0f) t.Check(Near(dR / dB, 0.45f, 0.002f), "day stream ×0.45 on Relaxed");
                 else t.Note("no day draw on the map: day stream 0 on both paces");
                 t.Check(sch.DayVisitorsPresent() >= 0, "DayVisitorsPresent readable");
                 HSettings.Set(s, (float)CorePace.Standard);
-                if (dB > 0f) t.Check(Near(sch.DayRatePerDay() / dB, 0.65f, 0.002f), "day stream ×0.65 on Standard");
+                if (dB > 0f) t.Check(Near(sch.DayRatePerDay() / dB, 0.7f, 0.002f), "day stream ×0.7 on Standard");
                 if (site != null) t.Check(nB > 0f && dB > 0f, "with two guest beds and a tavern both streams run");
             }
             InnUxKit.Teardown(site, t.Map);
