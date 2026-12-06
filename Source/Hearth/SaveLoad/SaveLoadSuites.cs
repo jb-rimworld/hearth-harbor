@@ -128,10 +128,11 @@ namespace Hearth.SaveLoad
             l.Add((@"^game/HearthGame\.IsNewGame", "true only in the session that started the game (first-start card wording)"));
             l.Add((@"^game/GuestRegistry\.records\[\]\.(CachedWing|CachedWingBed|CachedWingVersion|LastActivityTick)$", "per-guest wing lookup cache and the 600-tick activity throttle"));
             l.Add((@"^map\d+/MapComponent_HH_GuestWings\.(venueCells|venueSignature|venueGridTick)", "venue-room grid, rebuilt within 250 ticks"));
-            l.Add((@"^map\d+/[^/]+/CompCasinoGame\.(seatedCache|seatedCacheTick|paytable|paytableRtp|Expected|Variance|LastResultTick)", "seat cache, paytable built from the def, last-spin display"));
+            l.Add((@"^map\d+/[^/]+/CompCasinoGame\.(seatedCache|seatedCacheTick|paytable|paytableRtp|Expected|Variance|LastResultTick|Croupier|wantTick|wantCache)", "seat cache, paytable built from the def, last-spin display, the croupier on duty (re-announced by the job every tick; croupierTick is saved) and the 120-tick wants-a-croupier cache"));
             l.Add((@"^game/ImportedGuestBeds\.bedIndex", "lazy lookup index over the saved bed list"));
             l.Add((@"^map\d+/[^/]+/CompProjectorScreen\.power$", "lazy lookup of the power comp"));
             l.Add((@"^game/HearthGame\.Rand\.live", "live random streams; their counters are saved and the streams recreated on use"));
+            l.Add((@"^game/UnlockLedger\.dirty$", "1.4.0: 'look at the ladder soon' flag, set again on every load"));
         }
     }
 
