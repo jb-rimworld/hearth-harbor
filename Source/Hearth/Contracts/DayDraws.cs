@@ -25,7 +25,8 @@ namespace Hearth
         public float budgetDays = 0.35f;
         /// <summary>Shift of the rolled wealth (+ = richer guests come for this).</summary>
         public float wealthBias;
-        /// <summary>Payment categories (GuestApi.ChargeGuest) that count as "the purpose is done".</summary>
+        /// <summary>Payment categories (GuestApi.ChargeGuest) that count as "the purpose is done". A free activity (the chapel: dlc.pray) has no
+        /// category: completing an activity listed in <see cref="activityIds"/> counts as done as well, so a purpose can be done by either signal.</summary>
         public List<string> doneCategories = new List<string>();
         /// <summary>Activity ids (IGuestActivity.Id, prefix match with a trailing '*') that serve the purpose.</summary>
         public List<string> activityIds = new List<string>();

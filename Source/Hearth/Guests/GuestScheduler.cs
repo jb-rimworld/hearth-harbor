@@ -136,6 +136,8 @@ namespace Hearth.Guests
         internal PlannedGroup AddPlannedForTests(Faction f, int size, StayKind kind, int nights, int tick)
         { var g = new PlannedGroup { Id = nextId++, Faction = f, Size = size, Kind = kind, Nights = nights, ArrivalTick = tick }; forecast.Add(g); return g; }
         /// <summary>Pretends nobody has come for this many ticks (the plan woke up and the last arrival lies that far back).</summary>
+        /// <summary>Tests: plans both streams afresh from now (forecast horizons and pending candidates reset).</summary>
+        internal void TopUpForTests(bool night, bool day) { int now = Find.TickManager.TicksGame; planHorizon = dayPlanHorizon = now; nextCandidate = dayNextCandidate = -1; TopUp(now, night, day); }
         internal void MakeQuietForTests(int ticks) { int now = Find.TickManager.TicksGame; lastArrivalTick = now - ticks; activeSince = now - ticks; }
 #endif
 
@@ -327,14 +329,18 @@ namespace Hearth.Guests
                     candidate = (int)Math.Min(int.MaxValue / 2, Math.Max(streamHorizon, now) + Math.Max(2500.0, gap));
                 }
                 if (candidate > horizon) break;
-                streamHorizon = candidate;
+                int raw = candidate;
                 candidate = -1;
-                int freeAt = overnight ? ProjectedFreeBeds(streamHorizon) : 0;
+                // 1.4.0 (review of 1a): pace spacing first, then the bed check at the tick the group really arrives. Thinning at the unshifted tick
+                // planned groups that spacing had moved behind a clash onto beds the plan already knew to be booked (NoBed, postponed, dropped).
+                int at = Spaced(AlignToHours(raw, kind, false, rng), kind, rng);
+                streamHorizon = Math.Max(raw, at);
+                int freeAt = overnight ? ProjectedFreeBeds(at) : 0;
                 float lt = overnight ? NightRateFor(freeAt) : lmax;
-                if (overnight && rng.NextDouble() * lmax > lt) { Counters.ThinnedOut++; continue; }
-                var g = Plan(streamHorizon, kind, rng);
-                if (g == null) { Counters.NoFaction++; Diag($"no faction can come at +{(streamHorizon - now) / 2500f:0.0} h: {WhyNobody()}"); continue; }
-                g.ArrivalTick = Spaced(AlignToHours(streamHorizon, kind, false, rng), kind, rng);
+                if (overnight && (freeAt <= 0 || rng.NextDouble() * lmax > lt)) { Counters.ThinnedOut++; continue; }
+                var g = Plan(raw, kind, rng);
+                if (g == null) { Counters.NoFaction++; Diag($"no faction can come at +{(raw - now) / 2500f:0.0} h: {WhyNobody()}"); continue; }
+                g.ArrivalTick = at;
                 forecast.Add(g);
                 Counters.Planned++;
                 Diag($"planned: {g.Describe(map)} ({(overnight ? "free beds then " + freeAt + ", " : "")}rate {lt:0.00}/{lmax:0.00})");

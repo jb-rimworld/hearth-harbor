@@ -25,7 +25,7 @@
     <stayHoursMin>2</stayHoursMin>
     <stayHoursMax>4</stayHoursMax>
     <budgetDays>0.25</budgetDays>
-    <doneCategories><li>food</li></doneCategories>
+    <doneCategories><li>food</li><li>drink</li></doneCategories>
     <activityIds><li>kitchen.eat</li><li>venues.drink</li></activityIds>
     <color>(0.85, 0.55, 0.25)</color>
   </Hearth.VisitPurposeDef>
@@ -38,7 +38,7 @@
     <stayHoursMin>2</stayHoursMin>
     <stayHoursMax>4</stayHoursMax>
     <budgetDays>0.35</budgetDays>
-    <doneCategories><li>shop</li></doneCategories>
+    <doneCategories><li>shop</li><li>vending</li></doneCategories>
     <activityIds><li>venues.shop</li><li>venues.vending</li></activityIds>
     <color>(0.55, 0.70, 0.35)</color>
   </Hearth.VisitPurposeDef>
