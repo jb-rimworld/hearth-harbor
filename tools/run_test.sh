@@ -21,6 +21,8 @@ LOAD=${LOAD:-}; NO_HH=${NO_HH:-0}; PROBE_DAYS=${PROBE_DAYS:-}; PROBE_SAVE=${PROB
 PROBE=0; [ -n "$LOAD$PROBE_DAYS$PROBE_SAVE$SAVES_OUT" -o "$NO_HH" = 1 ] && PROBE=1
 S=/private/tmp/claude-501/hh_tests; mkdir -p $S
 G="$HOME/Library/Application Support/Steam/steamapps/common/RimWorld"
+# RimWorld 1.7.5031+ keeps its data in RimWorld.app/Data and reads mods from RimWorld.app/Mods (the parent of the data folder)
+GM="$G/Mods"; [ -d "$G/RimWorld.app/Data" ] && GM="$G/RimWorld.app/Mods"
 [ "${BUILD:-1}" = 1 ] && { "$MODDIR/Source/build.sh" 1.7 --tests >$S/build_$LABEL.txt 2>&1; if grep -q "error" $S/build_$LABEL.txt; then cat $S/build_$LABEL.txt | head -40; echo "BUILD FAILED"; exit 2; fi; }
 if [ $PROBE = 1 ] && [ "${BUILD:-1}" = 1 ]; then
   (export PATH="$HOME/.dotnet:$PATH" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1; dotnet build "$MODDIR/tools/probe/HHProbe.csproj" -c Release -v q -nologo 2>&1 | grep -E " error " | sort -u) > $S/build_probe_$LABEL.txt
@@ -35,18 +37,18 @@ for i in $(seq 1 720); do
   sleep 5
 done
 [ -z "$slot" ] && { echo "no free test slot"; exit 3; }
-trap "rm -f '$G/Mods/_hh_slot$slot' '$G/Mods/_hh_probe$slot'; rmdir $S/lock$slot 2>/dev/null" EXIT
+trap "rm -f '$GM/_hh_slot$slot' '$GM/_hh_probe$slot'; rmdir $S/lock$slot 2>/dev/null" EXIT
 SD=$S/slot$slot; rm -rf $SD/mod; mkdir -p $SD/mod
 rsync -a --delete --exclude Source --exclude .git --exclude tools --exclude docs --exclude _scratch "$MODDIR/" $SD/mod/
 sed -i '' "s#<packageId>juliusberger00.hearthharbor</packageId>#<packageId>juliusberger00.hearthharbor.slot$slot</packageId>#" $SD/mod/About/About.xml
 sed -i '' '/<incompatibleWith>/,/<\/incompatibleWith>/d' $SD/mod/About/About.xml
-ln -sfn $SD/mod "$G/Mods/_hh_slot$slot"
+ln -sfn $SD/mod "$GM/_hh_slot$slot"
 probeid=""
 if [ $PROBE = 1 ]; then
   rm -rf $SD/probe; mkdir -p $SD/probe/About $SD/probe/1.7; cp -R "$MODDIR/tools/probe/bin/1.7/Assemblies" $SD/probe/1.7/
   probeid=juliusberger00.hhprobe.slot$slot
   printf '<?xml version="1.0" encoding="utf-8"?>\n<ModMetaData><name>HH save probe (tests)</name><author>juliusberger00</author><packageId>%s</packageId><supportedVersions><li>1.7</li></supportedVersions><description>Test-only.</description></ModMetaData>\n' $probeid > $SD/probe/About/About.xml
-  ln -sfn $SD/probe "$G/Mods/_hh_probe$slot"
+  ln -sfn $SD/probe "$GM/_hh_probe$slot"
 fi
 hhid=juliusberger00.hearthharbor.slot$slot; [ "$NO_HH" = 1 ] && hhid=""
 FH=$SD/home; C="$FH/Library/Application Support/RimWorld/Config"; rm -rf "$FH"; mkdir -p "$C"

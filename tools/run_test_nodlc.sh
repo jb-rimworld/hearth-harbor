@@ -16,6 +16,8 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"; MODDIR=${MODDIR:-$REPO}
 SUITES=${1:?suites}; LABEL=${2:-run}; shift; shift 2>/dev/null || true
 S=/private/tmp/claude-501/hh_tests; mkdir -p $S
 G="$HOME/Library/Application Support/Steam/steamapps/common/RimWorld"
+# RimWorld 1.7.5031+ keeps its data in RimWorld.app/Data and reads mods from RimWorld.app/Mods (the parent of the data folder)
+GM="$G/Mods"; [ -d "$G/RimWorld.app/Data" ] && GM="$G/RimWorld.app/Mods"
 [ "${BUILD:-1}" = 1 ] && { "$MODDIR/Source/build.sh" 1.7 --tests >$S/build_$LABEL.txt 2>&1; if grep -q "error" $S/build_$LABEL.txt; then cat $S/build_$LABEL.txt | head -40; echo "BUILD FAILED"; exit 2; fi; }
 # acquire one of 2 slots
 slot=""
@@ -26,12 +28,12 @@ for i in $(seq 1 720); do
   sleep 5
 done
 [ -z "$slot" ] && { echo "no free test slot"; exit 3; }
-trap "rm -f '$G/Mods/_hh_slot$slot'; rmdir $S/lock$slot 2>/dev/null" EXIT
+trap "rm -f '$GM/_hh_slot$slot'; rmdir $S/lock$slot 2>/dev/null" EXIT
 SD=$S/slot$slot; rm -rf $SD/mod; mkdir -p $SD/mod
 rsync -a --delete --exclude Source --exclude .git --exclude tools --exclude docs --exclude _scratch "$MODDIR/" $SD/mod/
 sed -i '' "s#<packageId>juliusberger00.hearthharbor</packageId>#<packageId>juliusberger00.hearthharbor.slot$slot</packageId>#" $SD/mod/About/About.xml
 sed -i '' '/<incompatibleWith>/,/<\/incompatibleWith>/d' $SD/mod/About/About.xml
-ln -sfn $SD/mod "$G/Mods/_hh_slot$slot"
+ln -sfn $SD/mod "$GM/_hh_slot$slot"
 FH=$SD/home; C="$FH/Library/Application Support/RimWorld/Config"; rm -rf "$FH"; mkdir -p "$C"
 cp "$HOME/Library/Application Support/RimWorld/Config/Prefs.xml" "$C/" 2>/dev/null
 [ -n "${GAME_LANG:-}" ] && sed -i '' -e "s#<langFolderName>[^<]*</langFolderName>#<langFolderName>$GAME_LANG</langFolderName>#" "$C/Prefs.xml"
