@@ -70,6 +70,8 @@ namespace Hearth.Testing
             float oldMode = HSettings.Get("core.researchMode");
             HSettings.Set("core.researchMode", 0f);
             t.Check(!CoreSettings.ResearchOff && ResearchGate.Apply() == 0, "mode Full finishes nothing");
+            HSettings.Set("core.researchMode", 2f);
+            t.Check(!CoreSettings.ResearchOff && Unlocks.Mode == CoreResearchMode.Guests && ResearchGate.Apply() == 0, "mode Guests (1.4.0) is read and finishes nothing");
             HSettings.Set("core.researchMode", 1f);
             t.Check(CoreSettings.ResearchOff, "mode Off is read");
             ResearchGate.Apply();

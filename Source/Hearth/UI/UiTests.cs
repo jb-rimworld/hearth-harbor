@@ -189,13 +189,18 @@ namespace Hearth.Shell.Tests
                 c.ApplyPreset(HostingPreset.CozyInn);
                 t.Check(!prof.ModuleOn(ModuleId.Casino) && !prof.ModuleOn(ModuleId.Underworld), "Cozy inn: casino and underworld off");
                 t.Check(Mathf.Abs(prof.Tier - 2f) < 0.01f, "Cozy inn: Bed & Breakfast tier");
+                t.Check(Pace.Of(prof) == CorePace.Relaxed && !prof.Store.Has(Pace.Key), "Cozy inn: pace Relaxed (the default, no override)");
                 c.ApplyPreset(HostingPreset.Tycoon);
                 t.Check(prof.ModuleOn(ModuleId.Casino) && Mathf.Abs(prof.Tier - 3f) < 0.01f && c.Tutorial == TutorialMode.Short, "Tycoon: everything on, Standard Room, short tutorial");
+                t.Check(Pace.Of(prof) == CorePace.Busy, "Tycoon: pace Busy");
+                t.Check(Dialog_FirstStartCard.DetectPreset(prof) == null, "Tycoon (pace Busy) is not detected as Just work");
                 c.ApplyPreset(HostingPreset.JustWork);
                 t.Check(Dialog_FirstStartCard.DetectPreset(prof) == HostingPreset.JustWork, "Just work is detected as the default");
                 t.Check(Modules.All.Where(m => m != ModuleId.Core).All(m => prof.ModuleOn(m) == Modules.DefaultOn(m)), "Just work: default modules");
+                t.Check(Pace.Of(prof) == CorePace.Relaxed && prof.ModuleOn(ModuleId.Attractions), "Just work: pace Relaxed, Attractions on");
                 c.ApplyPreset(HostingPreset.Nerd);
                 t.Check(tpl.ShowNerd && c.Tutorial == TutorialMode.Off, "Nerd: nerd settings on, tutorial off");
+                t.Check(Pace.Of(prof) == CorePace.Custom, "Nerd: pace Custom");
 
                 // "use for all future games"
                 prof.SetModule(ModuleId.Wellness, false); prof.Tier = 4.5f;
