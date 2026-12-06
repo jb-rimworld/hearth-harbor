@@ -112,6 +112,9 @@ generic and add a classifier check to `Tests_<Theme>.cs`.
 
 ### Terrain kinds
 
+`kinds`/`notKinds` (site needs, trait conditions, terrain rules) are one [Flags] field written as `<li>` items, never a list of
+lists; `attr.coverage` fails when one loads empty.
+
 `Lava, Volcanic, HotSpring, Water, SwimSafe, Ocean, River, StillFresh, Marsh, Ice, Sand, Rock, Soil, Mud, Gravel, Glow, DeepWater, Toxic`.
 The classifier decides lava (and other dangerous ground) **before** water: lava is only ever `Lava`, never swim-safe.
 Modded terrain is classified from tags, affordances and names; fix a wrong one with a `Hearth.Attractions.TerrainRulesDef`

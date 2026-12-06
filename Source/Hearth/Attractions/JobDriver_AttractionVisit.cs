@@ -204,8 +204,9 @@ namespace Hearth.Attractions
             bool refunded = false;
             if (guest && paid && paidMicro > 0 && !full && (closedEarly || aborted))
             {
-                var back = new Money(paidMicro) * 0.5;
-                if (GuestApi.CreditGuest(pawn, back, "attraction", "Attraction refund: " + d.label)) { AttractionsData.Instance?.Refund(d.ActivityId, back); refunded = true; }
+                // half back in whole silver (payouts hand over physical silver, so the ledger and the takings stay equal)
+                var back = Money.FromSilver(Math.Floor(new Money(paidMicro).Silver * 0.5));
+                if (back.Micro > 0 && GuestApi.CreditGuest(pawn, back, "attraction", "Attraction refund: " + d.label)) { AttractionsData.Instance?.Refund(d.ActivityId, back); refunded = true; }
                 paidMicro = 0;
             }
             Settled++;

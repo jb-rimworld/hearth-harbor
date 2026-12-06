@@ -105,7 +105,6 @@
     <order>34</order>
     <biomes><li>Desert</li><li>ExtremeDesert</li></biomes>
     <mutators><li>Dunes</li></mutators>
-    <any><li><counter>Terrain</counter><kinds><li>Sand</li></kinds><min>2500</min></li></any>
   </Hearth.Attractions.MapTraitDef>
 
   <Hearth.Attractions.MapTraitDef>

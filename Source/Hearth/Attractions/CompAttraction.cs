@@ -112,7 +112,7 @@ namespace Hearth.Attractions
                 if (counts[i] < s.need[i].min)
                 {
                     siteOk = false;
-                    siteProblem = "HH.Attr.Closed.Site".TranslateOr("the site lost its {0} ({1}/{2} cells)", string.Join("/", s.need[i].kinds.Select(TerrainKinds.Label)), counts[i], s.need[i].min);
+                    siteProblem = "HH.Attr.Closed.Site".TranslateOr("the site lost its {0} ({1}/{2} cells)", string.Join("/", TerrainKinds.Split(s.need[i].kinds).Select(TerrainKinds.Label)), counts[i], s.need[i].min);
                     break;
                 }
             if (siteOk && s.unroofed && parent.Position.Roofed(map)) { siteOk = false; siteProblem = "HH.Attr.Closed.Roof".TranslateOr("needs open sky"); }
@@ -241,7 +241,7 @@ namespace Hearth.Attractions
                 {
                     int have = CountNeed(map, loc, a, i);
                     if (have < a.site.need[i].min)
-                        return "HH.Attr.Place.Need".TranslateOr("Needs {0} cells of {1} within {2} cells ({3} here)", a.site.need[i].min, string.Join("/", a.site.need[i].kinds.Select(TerrainKinds.Label)), a.site.radius, have);
+                        return "HH.Attr.Place.Need".TranslateOr("Needs {0} cells of {1} within {2} cells ({3} here)", a.site.need[i].min, string.Join("/", TerrainKinds.Split(a.site.need[i].kinds).Select(TerrainKinds.Label)), a.site.radius, have);
                 }
                 if (a.site.unroofed && loc.Roofed(map)) return "HH.Attr.Place.Roof".TranslateOr("Needs open sky");
                 return true;

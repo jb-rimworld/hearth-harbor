@@ -96,7 +96,7 @@ namespace Hearth.Attractions
             float y = 0f;
 
             // ---- your map ----
-            y = UiStyle.Section(0f, y, vw, "HH.Attr.Page.YourMap".TranslateOr("Your map"));
+            y += UiStyle.Section(0f, y, vw, "HH.Attr.Page.YourMap".TranslateOr("Your map"));
             if (m.Traits.Count == 0) { y = Line(y, vw, "HH.Attr.Page.NoTraits".TranslateOr("Nothing special here: the general attractions fit any map."), UiStyle.Grey); }
             else
             {
@@ -104,7 +104,7 @@ namespace Hearth.Attractions
                 foreach (var (t, r) in m.Traits)
                 {
                     string label = t.LabelCap;
-                    float w = Mathf.Max(90f, HUI.TextW(label) + (t.Icon != null ? 34f : 16f));
+                    float w = Mathf.Max(label.Length > 13 ? 150f : 90f, HUI.TextW(label) + (t.Icon != null ? 34f : 20f));   // UiStyle.Chip turns long labels Tiny below 150 px
                     if (x + w > vw) { x = 0f; y += h + 4f; }
                     var cr = new Rect(x, y, w, h);
                     UiStyle.Chip(cr, t.Icon != null ? "     " + label : label, false, t.LabelCap + ": " + r.Evidence + (t.description.NullOrEmpty() ? "" : "\n\n" + t.description));
@@ -115,12 +115,12 @@ namespace Hearth.Attractions
             }
 
             // ---- fits your map ----
-            y = UiStyle.Section(0f, y + 4f, vw, "HH.Attr.Page.Fits".TranslateOr("Fits your map"));
+            y += 4f; y += UiStyle.Section(0f, y, vw, "HH.Attr.Page.Fits".TranslateOr("Fits your map"));
             if (m.Top.Count == 0) y = Line(y, vw, "HH.Attr.Page.NoFits".TranslateOr("Everything that fits is built."), UiStyle.Grey);
             foreach (var r in m.Top) y = DrawRow(y, vw, r);
 
             // ---- built ----
-            y = UiStyle.Section(0f, y + 4f, vw, "HH.Attr.Page.Built".TranslateOr("Built"));
+            y += 4f; y += UiStyle.Section(0f, y, vw, "HH.Attr.Page.Built".TranslateOr("Built"));
             if (m.Built.Count == 0) y = Line(y, vw, "HH.Attr.Page.NoneBuilt".TranslateOr("No attraction built yet."), UiStyle.Grey);
             var data = AttractionsData.Instance;
             foreach (var s in m.Built)
@@ -147,7 +147,7 @@ namespace Hearth.Attractions
             }
             if (m.Elsewhere.Count > 0)
             {
-                y = UiStyle.Section(0f, y + 4f, vw, "HH.Attr.Page.Elsewhere".TranslateOr("Not on this map (show all is on)"));
+                y += 4f; y += UiStyle.Section(0f, y, vw, "HH.Attr.Page.Elsewhere".TranslateOr("Not on this map (show all is on)"));
                 foreach (var r in m.Elsewhere) y = DrawRow(y, vw, r, true);
             }
             viewH = PageFrame.EndScroll(y);
@@ -224,7 +224,7 @@ namespace Hearth.Attractions
                 var d = Candidate(map); if (d == null) continue;
                 data.HintedMaps.Add(map.uniqueID);
                 var reason = AttractionCatalog.Reasons(d, map).Select(x => x.trait.label).FirstOrDefault();
-                Messages.Message("HH.Attr.Hint".TranslateOr("Guests would love a {0} here{1}. See the Attractions page.", d.label, reason == null ? "" : " (" + reason + ")"), MessageTypeDefOf.NeutralEvent, false);
+                Messages.Message("HH.Attr.Hint".TranslateOr("{0} would fit this map{1}. Guests would love it: see the Attractions page.", d.LabelCap, reason == null ? "" : " (" + reason + ")"), MessageTypeDefOf.NeutralEvent, false);
                 return d;
             }
             return null;

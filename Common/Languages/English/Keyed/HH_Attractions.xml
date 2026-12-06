@@ -65,7 +65,7 @@
   <HH.Attr.Free>free</HH.Attr.Free>
   <HH.Attr.GuestsMayUse>Open to guests</HH.Attr.GuestsMayUse>
   <HH.Attr.GuestsMayUseDesc>Guests may visit this attraction and pay for it.</HH.Attr.GuestsMayUseDesc>
-  <HH.Attr.Hint>Guests would love a {0} here{1}. See the Attractions page.</HH.Attr.Hint>
+  <HH.Attr.Hint>{0} would fit this map{1}. Guests would love it: see the Attractions page.</HH.Attr.Hint>
   <HH.Attr.HoursGizmo>Hours: {0}</HH.Attr.HoursGizmo>
   <HH.Attr.HoursGizmoDesc>Cycle the opening hours: always, 6–22, 8–20, 18–6.</HH.Attr.HoursGizmoDesc>
   <HH.Attr.Inspect>{0} visits, {1} silver · price {2}</HH.Attr.Inspect>

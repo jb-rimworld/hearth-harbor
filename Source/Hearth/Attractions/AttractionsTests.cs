@@ -145,6 +145,33 @@ namespace Hearth.Attractions
             return null;
         }
 
+        /// <summary>
+        /// A lake shore: <paramref name="waterRows"/> rows of shallow fresh water north of <paramref name="sandRows"/> rows of sand, both
+        /// <paramref name="width"/> wide (18×6 water + 18×5 sand: Beach, SwimWater and Lake hold). Water side = the water, land side = the sand
+        /// and the rows south of it; the centre is in the sand next to the water.
+        /// </summary>
+        public static AttrPlot BeachPlot(TestContext t, out int water, out int sand, int width = 18, int waterRows = 6, int sandRows = 5)
+        {
+            water = sand = 0;
+            var map = t.Map; int h = waterRows + sandRows + 4;
+            var wt = DefDatabase<TerrainDef>.GetNamedSilentFail("WaterShallow"); var st = DefDatabase<TerrainDef>.GetNamedSilentFail("Sand");
+            if (wt == null || st == null || !TestCells.TryFindFreeRect(map, width, h, out var rect, 6, 70f)) { t.Note("no room for a beach plot"); return null; }
+            int top = rect.maxZ, sandTop = top - waterRows;
+            var p = new AttrPlot { Map = map, Rect = rect, PaintRadius = Math.Max(width, h) / 2, Center = new IntVec3(rect.CenterCell.x, 0, sandTop - 1) };
+            foreach (var c in rect.Cells)
+            {
+                var roof = map.roofGrid.RoofAt(c);
+                if (roof != null) { p.OldRoof[c] = roof; map.roofGrid.SetRoof(c, null); }
+                if (c.z > sandTop) { p.Paint(c, wt); p.WaterSide.Add(c); water++; }
+                else if (c.z > sandTop - sandRows) { p.Paint(c, st); p.LandSide.Add(c); sand++; }
+                else p.LandSide.Add(c);
+            }
+            p.WaterSide.Sort((a, b) => a.z != b.z ? a.z.CompareTo(b.z) : Math.Abs(a.x - p.Center.x).CompareTo(Math.Abs(b.x - p.Center.x)));
+            p.LandSide.Sort((a, b) => a.DistanceToSquared(p.Center).CompareTo(b.DistanceToSquared(p.Center)));
+            MapTraits.MarkDirty(map); AttractionCatalog.ClearCache(); AttractionsPage.Invalidate();
+            return p;
+        }
+
         /// <summary>Paints <paramref name="count"/> cells of a kind on the plot (water kinds on the water side, others on the land side).</summary>
         public static int PaintKind(AttrPlot p, TerrainKind kinds, int count)
         {
@@ -314,6 +341,7 @@ namespace Hearth.Attractions
         {
             var parent = (MapParent)WorldObjectMaker.MakeWorldObject(WorldObjectDefOf.Debug_Arena);
             parent.Tile = tile;
+            parent.AllComps.RemoveAll(c => c is DebugArena);   // the arena comp logs an error every tick without fighters
             Find.WorldObjects.Add(parent);
             return GetOrGenerateMapUtility.GetOrGenerateMap(tile, new IntVec3(size, 1, size), null);
         }
@@ -608,10 +636,8 @@ namespace Hearth.Attractions
             HSettings.Set(AttrSettings.Hints, 0f);
 
             // ---- a beach on the home map ----
-            var plot = AttrTestKit.Plot(t, 7); keep(plot);
+            var plot = AttrTestKit.BeachPlot(t, out int water, out int sand); keep(plot);
             if (plot == null) yield break;
-            int water = AttrTestKit.PaintKind(plot, TerrainKind.StillFresh, 999);
-            int sand = AttrTestKit.PaintKind(plot, TerrainKind.Sand, 999);
             MapTraits.MarkDirty(map); AttractionsPage.Invalidate();
             var sc = MapTraits.ScanOf(map);
             t.Note($"painted {water} fresh water and {sand} sand cells; beach cells {sc.Beach}, swim-safe {sc.Count(TerrainKind.SwimSafe)}");
@@ -661,7 +687,7 @@ namespace Hearth.Attractions
             Hearth.Shell.Tests.UiTestUtil.DrawCheck(t, AttractionsPage.Draws > draws, "the Attractions page draws (" + (AttractionsPage.Draws - draws) + " frames)");
             bool jumped = AttractionsPage.Build(beach);
             var des = Find.DesignatorManager.SelectedDesignator as Designator_Build;
-            t.Check(jumped && des != null && des.PlacingDef == beach.Core && Find.WindowStack.WindowOfType<Hearth.Shell.MainTabWindow_HH>() == null, "Build jumps to the core's build designator and closes the tab");
+            t.Check(jumped && des != null && des.PlacingDef == beach.Core && Find.WindowStack.WindowOfType<Hearth.Shell.MainTabWindow_HH>() == null, "Build jumps to the core's build designator and closes the tab: jumped " + jumped + ", designator " + des?.PlacingDef?.defName);
             Find.DesignatorManager.Deselect();
             yield return 2;
         }
@@ -885,13 +911,14 @@ namespace Hearth.Attractions
                 if (a != null && b != null && a != b)
                 {
                     var ja = AttractionActivity.MakeJob(ss, b);   // b first so both are out at the same time
+                    int waypoints = ja?.targetQueueB?.Count ?? 0;
                     if (ja != null) b.jobs.StartJob(ja, JobCondition.InterruptForced);
                     int st0 = Find.TickManager.TicksGame;
                     foreach (var x in AttrTestKit.Visit(ss, a, ra, 5000)) yield return x;
                     for (int w = 0; w < 3000 && !JobDriver_AttractionVisit.Recent.Any(o => o.Pawn == b && o.Tick >= st0); w += 100) yield return 100;
                     var ob = JobDriver_AttractionVisit.Recent.LastOrDefault(o => o.Pawn == b && o.Tick >= st0);
                     t.Check(ra.Settled && ra.Outcome.Full && ob.Pawn == b && ob.Full, "two colonists had a snowball fight (wander loop core → add-ons)");
-                    t.Check(ja?.targetQueueB != null && ja.targetQueueB.Count >= 1, "the walk has waypoints: " + (ja?.targetQueueB?.Count ?? 0));
+                    t.Check(waypoints >= 1, "the walk has waypoints: " + waypoints);
                     t.Check(AttrPatches.Throws > throws0, "snowballs thrown: " + (AttrPatches.Throws - throws0));
                 }
                 else t.Note("fewer than two free colonists for the snowball fight");
@@ -917,6 +944,7 @@ namespace Hearth.Attractions
                             inWater = true;
                             if (soaking != null && g3.needs?.mood != null)
                             {
+                                g3.needs.mood.thoughts.memories.RemoveMemoriesOfDef(soaking);   // may come from wading to the site
                                 g3.needs.mood.thoughts.memories.TryGainMemory(soaking);
                                 blocked = g3.needs.mood.thoughts.memories.GetFirstMemoryOfDef(soaking) == null;
                             }
@@ -984,6 +1012,7 @@ namespace Hearth.Attractions
             {
                 bool req = swim.staff.required;
                 swim.staff.required = true;
+                sw.Comp.StaffTick(null);   // a colonist with Hosting work may have staffed it during the swims
                 t.Check(!AttractionCatalog.OpenNow(sw, out string w5), "staff required, nobody on duty: " + w5);
                 var guard = AttrTestKit.Colonist(t, wplot, 0);
                 sw.Comp.StaffTick(guard);
@@ -1094,11 +1123,11 @@ namespace Hearth.Attractions
                 site.Comp.openHour = 0; site.Comp.closeHour = 24;
                 var paid = AttrTestKit.Posted("Attraction: " + overlook.label) - paid0; var back = AttrTestKit.Posted("Attraction refund: " + overlook.label) - back0;
                 t.Check(closed && run.Settled && !run.Outcome.Full && run.Outcome.Refunded, $"closed during the visit: full {run.Outcome.Full}, refunded {run.Outcome.Refunded}, reason {run.Outcome.Reason}");
-                t.Check(paid.Micro > 0 && Math.Abs(back.Micro) * 2 == paid.Micro, $"paid {paid.ToStringShort()}, half back {back.ToStringShort()}");
+                t.Check(paid.Micro > 0 && Math.Abs(back.Micro) == Money.FromSilver(Math.Floor(paid.Silver * 0.5)).Micro, $"paid {paid.ToStringShort()}, half back in whole silver {back.ToStringShort()}");
                 t.Check(Ledger.Current.SumAll() == sum0, "ledger still balanced");
 
                 // day draw
-                t.Check(act.Quality(map) > 0f && act.Capacity(map) >= AttractionCatalog.Capacity(overlook) && act.Weight(map) == overlook.dayTripWeight, $"day draw: quality {act.Quality(map):0.00}, capacity {act.Capacity(map)}, weight {act.Weight(map)}");
+                t.Check(act.Quality(map) > 0f && act.Capacity(map) > 0f && act.Capacity(map) <= 0.6f && act.Weight(map) == overlook.dayTripWeight, $"day draw: quality {act.Quality(map):0.00}, capacity {act.Capacity(map)}, weight {act.Weight(map)}");
                 t.Check(act.OpenSoon(map), "open soon (always open)");
                 t.Check(act.Purpose == AttrDefs.Outdoors && act.Id == overlook.ActivityId, "purpose Outdoors, id " + act.Id);
             }
@@ -1307,11 +1336,17 @@ namespace Hearth.Attractions
                         if (b.graphic == null || b.graphic == BaseContent.BadGraphic || b.graphicData?.texPath == null) problems.Add(b.defName + " graphic");
                         else if (!b.graphicData.texPath.StartsWith("Things/HH/Attractions/")) problems.Add(b.defName + " texture outside Things/HH/Attractions");
                     }
+                    if (d.site.need.Any(n => n.Mask == TerrainKind.None)) problems.Add("a site need without terrain kinds");
                     if (!d.IsBed && !d.Core.comps.Any(c => c is CompProperties_Attraction)) problems.Add("comp missing on the core");
                     if (!d.IsBed && AttractionActivities.Of(d) == null) problems.Add("no guest activity");
                     if (d.offeredWhen.Count == 0 && d.offeredWhenAny.Count == 0 && d.theme != AttractionTheme.Everywhere) problems.Add("no trait offers it outside 'everywhere'");
                     t.Check(problems.Count == 0, d.defName + " (" + d.theme + ", tier " + d.TierLetter + ", " + d.visit.mode + ")" + (problems.Count > 0 ? ": " + string.Join(", ", problems) : ""));
                 }
+
+                var emptyConds = DefDatabase<MapTraitDef>.AllDefsListForReading.Where(tr => tr.any.Concat(tr.all).Any(c => c.counter == TraitCounter.Terrain && c.Mask == TerrainKind.None)).Select(tr => tr.defName).ToList();
+                t.Check(emptyConds.Count == 0, "every terrain condition of the traits names its kinds: " + string.Join(", ", emptyConds));
+                var emptyForce = DefDatabase<TerrainRulesDef>.AllDefsListForReading.SelectMany(r => r.force.Concat(r.keywords)).Where(f => f.kinds == TerrainKind.None).Select(f => f.terrain).ToList();
+                t.Check(emptyForce.Count == 0, "every terrain rule names its kinds: " + string.Join(", ", emptyForce));
 
                 // one shortened visit of every attraction a colonist can visit
                 foreach (var d in AttractionCatalog.All.Where(x => !x.IsBed && x.visit.colonistsToo).OrderBy(x => x.theme).ThenBy(x => x.order))

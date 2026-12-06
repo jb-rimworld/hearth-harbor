@@ -38,6 +38,7 @@ namespace Hearth.Attractions
     public static class TerrainKinds
     {
         public static readonly TerrainKind[] Bits = ((TerrainKind[])Enum.GetValues(typeof(TerrainKind))).Where(k => k != TerrainKind.None).ToArray();
+        public static IEnumerable<TerrainKind> Split(TerrainKind k) { foreach (var b in Bits) if ((k & b) != 0) yield return b; }
         public static TerrainKind Of(IEnumerable<TerrainKind> list) { var k = TerrainKind.None; if (list != null) foreach (var x in list) k |= x; return k; }
         public static int BitIndex(TerrainKind k) { int v = (int)k, i = 0; while (v > 1) { v >>= 1; i++; } return i; }
         public static string Label(TerrainKind k) => ("HH.Attr.Kind." + k).TranslateOr(GenText.SplitCamelCase(k.ToString()).ToLowerInvariant());
@@ -60,7 +61,8 @@ namespace Hearth.Attractions
     {
         /// <summary>defName (force) or keyword (keywords).</summary>
         public string terrain;
-        public List<TerrainKind> kinds = new List<TerrainKind>();
+        /// <summary>Flags, written as &lt;li&gt; items in XML (a List of a [Flags] enum does not load: each item is read as a flag list).</summary>
+        public TerrainKind kinds;
     }
 
     /// <summary>
@@ -82,9 +84,9 @@ namespace Hearth.Attractions
             var words = new List<(string w, TerrainKind k)>();
             foreach (var r in DefDatabase<TerrainRulesDef>.AllDefsListForReading)
             {
-                if (r.force != null) foreach (var f in r.force) if (!f.terrain.NullOrEmpty()) force[f.terrain] = (force.TryGetValue(f.terrain, out var o) ? o : TerrainKind.None) | TerrainKinds.Of(f.kinds);
+                if (r.force != null) foreach (var f in r.force) if (!f.terrain.NullOrEmpty()) force[f.terrain] = (force.TryGetValue(f.terrain, out var o) ? o : TerrainKind.None) | f.kinds;
                 if (r.denySwim != null) foreach (var d in r.denySwim) if (!d.NullOrEmpty()) deny.Add(d);
-                if (r.keywords != null) foreach (var f in r.keywords) if (!f.terrain.NullOrEmpty()) words.Add((f.terrain.ToLowerInvariant(), TerrainKinds.Of(f.kinds)));
+                if (r.keywords != null) foreach (var f in r.keywords) if (!f.terrain.NullOrEmpty()) words.Add((f.terrain.ToLowerInvariant(), f.kinds));
             }
             int water = 0, lava = 0;
             foreach (var t in all)
@@ -197,14 +199,14 @@ namespace Hearth.Attractions
     public class TraitCondition
     {
         public TraitCounter counter;
-        public List<TerrainKind> kinds = new List<TerrainKind>();
+        /// <summary>Flags, written as &lt;li&gt; items in XML (a List of a [Flags] enum does not load: each item is read as a flag list).</summary>
+        public TerrainKind kinds;
         /// <summary>Terrain: these kinds must be absent from the counted cells (sand but not ice …).</summary>
-        public List<TerrainKind> notKinds = new List<TerrainKind>();
+        public TerrainKind notKinds;
         public List<string> things = new List<string>();
         public float min = 1f, max = float.MaxValue;
-        [Unsaved] TerrainKind mask = (TerrainKind)(-1), notMask;
-        public TerrainKind Mask { get { if ((int)mask == -1) { mask = TerrainKinds.Of(kinds); notMask = TerrainKinds.Of(notKinds); } return mask; } }
-        public TerrainKind NotMask { get { var _ = Mask; return notMask; } }
+        public TerrainKind Mask => kinds;
+        public TerrainKind NotMask => notKinds;
     }
 
     /// <summary>

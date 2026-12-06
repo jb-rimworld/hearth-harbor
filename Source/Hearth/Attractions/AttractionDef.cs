@@ -132,10 +132,10 @@ namespace Hearth.Attractions
     /// <summary>At least <see cref="min"/> cells of any of <see cref="kinds"/> within the site radius (reachable from the core).</summary>
     public class SiteNeed
     {
-        public List<TerrainKind> kinds = new List<TerrainKind>();
+        /// <summary>Flags, written as a list in XML (&lt;kinds&gt;&lt;li&gt;Sand&lt;/li&gt;&lt;/kinds&gt;): vanilla parses a [Flags] enum from &lt;li&gt; items.</summary>
+        public TerrainKind kinds;
         public int min = 1;
-        [Unsaved] TerrainKind mask; [Unsaved] bool maskDone;
-        public TerrainKind Mask { get { if (!maskDone) { mask = TerrainKinds.Of(kinds); maskDone = true; } return mask; } }
+        public TerrainKind Mask => kinds;
         public bool Has(TerrainKind k) => (Mask & k) != 0;
     }
 
