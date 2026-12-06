@@ -41,6 +41,7 @@ namespace Hearth
                 case "mod:Underworld": return ContentFinder<Texture2D>.Get("UI/HH/Core/Module_Underworld", false);
                 case "mod:Bank": return ContentFinder<Texture2D>.Get("UI/HH/Core/Module_Bank", false);
                 case "mod:AiFlavour": return ContentFinder<Texture2D>.Get("UI/HH/Core/Module_AiFlavour", false);
+                case "mod:Attractions": return ContentFinder<Texture2D>.Get("UI/HH/Core/Module_Attractions", false);
                 default: return null;
             }
         }

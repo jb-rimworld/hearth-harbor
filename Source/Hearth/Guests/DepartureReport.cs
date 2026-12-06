@@ -78,6 +78,17 @@ namespace Hearth.Guests
             return r.Highlight;
         }
 
+        /// <summary>
+        /// Smart letters (pace Relaxed/Standard, PLAN §1.1): a departure still gets a letter for the first three stays of the colony and for
+        /// great or bad outcomes (and guests who left as enemies); everything else is a message. Busy/Custom: always the letter (as set).
+        /// </summary>
+        public static bool LetterWorthy(string outcome, GuestGroup g, GuestRegistry reg)
+        {
+            if (!Pace.SmartLetters) return true;
+            if (outcome == "great" || outcome == "bad" || g?.LeaveReason == "hostile") return true;
+            return reg == null || reg.GroupsHosted <= 3;
+        }
+
         public static void Send(GuestGroup g, Map map)
         {
             var mode = HSettings.GetEnum<InnReportMode>(InnSettings.ReportMode);
@@ -116,6 +127,7 @@ namespace Hearth.Guests
             string label = "HH.Inn.Report.Label".TranslateOr("Guests left: {0}").Replace("{0}", g.Faction?.Name ?? "?");
             var def = outcome == "great" || outcome == "good" ? LetterDefOf.PositiveEvent : outcome == "fine" ? LetterDefOf.NeutralEvent : LetterDefOf.NegativeEvent;
             var targets = members.Where(m => m.Pawn != null && m.Pawn.Spawned).Select(m => (TargetInfo)m.Pawn).ToList();
+            if (mode == InnReportMode.Letter && !LetterWorthy(outcome, g, reg)) mode = InnReportMode.Message;   // 1.4.0 smart letters (pace)
             if (mode == InnReportMode.Letter)
             {
                 var letter = LetterMaker.MakeLetter(label, sb.ToString().TrimEnd(), def, targets.Count > 0 ? new LookTargets(targets) : LookTargets.Invalid, g.Faction);

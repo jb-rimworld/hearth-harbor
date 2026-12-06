@@ -115,6 +115,9 @@ namespace Hearth.Guests
             var pawns = members.Where(m => m.Pawn != null && !m.Pawn.Dead && !m.Pawn.Destroyed && !m.SentAway && m.Pawn.Faction == g.Faction && !m.Pawn.IsPrisoner).Select(m => m.Pawn).ToList();
             if (pawns.Count == 0 || members.Any(m => m.SentAway)) return null;
             var sch = map.GetComponent<MapComponent_HH_GuestScheduler>(); if (sch == null) return null;
+            // 1.4.0: return visits follow the pace too (overnight groups the night column, day visitors the day column); Busy draws nothing
+            float paceF = g.Kind == StayKind.DayVisitor ? Pace.DayRate : Pace.NightRate;
+            if (paceF < 0.999f && !JRand.Stream("inn.returns.pace").Chance(paceF)) { HLog.Debug("Inn", $"{g.Faction.Name} will not come back (pace {Pace.Current})"); return null; }
             float days = ReturnDays(g.MeanSurplus, TravelDays(g.Faction, map, g.ByPod));
             int nights = Math.Max(1, members.Max(m => m.NightsPlanned));
             MakeRoom(pawns.Count);

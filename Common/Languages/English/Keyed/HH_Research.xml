@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <!-- Shared research mode (core.researchMode, KONZEPT 7.1). -->
-  <HH.Setting.core.researchMode>Research mode</HH.Setting.core.researchMode>
-  <HH.Setting.core.researchMode.Desc>Full: the Hearth &amp; Harbor and Silverline research trees gate their buildings and features. Off: everything is available from the start.</HH.Setting.core.researchMode.Desc>
-  <HH.Enum.CoreResearchMode.Full>Full</HH.Enum.CoreResearchMode.Full>
-  <HH.Enum.CoreResearchMode.Off>Off</HH.Enum.CoreResearchMode.Off>
+  <!-- Shared unlock mode (core.researchMode, KONZEPT 7.1; 1.4.0: Guests, labels Research / Tech level / Guests). -->
+  <HH.Setting.core.researchMode>Unlock mode</HH.Setting.core.researchMode>
+  <HH.Setting.core.researchMode.Desc>How buildings and features of Hearth &amp; Harbor and Silverline open up. Guests: hosting guests opens them step by step (falls back to Tech level without the Inn). Tech level: whatever fits your colony's tech level is open right away; content above it still needs research of that level. Research: the Hearth &amp; Harbor and Silverline research projects are needed, as before. Independent of presets and difficulty.</HH.Setting.core.researchMode.Desc>
+  <HH.Enum.CoreResearchMode.Full>Research</HH.Enum.CoreResearchMode.Full>
+  <HH.Enum.CoreResearchMode.Off>Tech level</HH.Enum.CoreResearchMode.Off>
+  <HH.Enum.CoreResearchMode.Guests>Guests</HH.Enum.CoreResearchMode.Guests>
+  <!-- Unlock resolver (1.4.0): why something is still closed. {0} = research project / tech level. -->
+  <HH.Unlock.NeedsResearch>Needs research: {0}</HH.Unlock.NeedsResearch>
+  <HH.Unlock.NeedsTech>Needs any {0} research</HH.Unlock.NeedsTech>
   <!-- Module gate: buildings, research, recipes and work of a module that is switched off in this game. -->
   <HH.Gate.ModuleOff>Module off: {0}</HH.Gate.ModuleOff>
   <HH.Gate.ModuleOffInspect>this does nothing until the module is switched on again.</HH.Gate.ModuleOffInspect>
@@ -19,4 +23,5 @@
   <HH.Module.Underworld>Underworld</HH.Module.Underworld>
   <HH.Module.Bank>Bank (Silverline)</HH.Module.Bank>
   <HH.Module.AiFlavour>AI flavour</HH.Module.AiFlavour>
+  <HH.Module.Attractions>Attractions</HH.Module.Attractions>
 </LanguageData>

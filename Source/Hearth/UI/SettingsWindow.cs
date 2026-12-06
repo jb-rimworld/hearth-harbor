@@ -300,8 +300,30 @@ namespace Hearth.Shell
             {
                 if (s.Category != last) { y += 6f; y += UiStyle.Section(0, y, w, s.CategoryLabel); last = s.Category; }
                 y += SettingRowUI.Draw(0, y, w, s, target, visible);
+                if (s.Key == Pace.Key) y += DrawPaceLine(w, y, target);
             }
             return y;
+        }
+
+        /// <summary>1.4.0: the live line under the Pace row ("about one new overnight group every N days"), or the pace preview without a running game.</summary>
+        static float DrawPaceLine(float w, float y, HearthProfile target)
+        {
+            string line = PaceLiveLine(target);
+            if (line.NullOrEmpty()) return 0f;
+            float h = HUI.TextH(line, w - 12f, GameFont.Tiny);
+            UiStyle.LabelColored(new Rect(12f, y, w - 12f, h), line, UiStyle.Grey, TextAnchor.UpperLeft, GameFont.Tiny);
+            return h + 6f;
+        }
+
+        public static string PaceLiveLine(HearthProfile target)
+        {
+            var map = Find.CurrentMap;
+            var sch = target == HearthProfile.Current && map != null ? map.GetComponent<Hearth.Guests.MapComponent_HH_GuestScheduler>() : null;
+            if (sch == null) return Dialog_FirstStartCard.PacePreview(Pace.Of(target));
+            float n = sch.NightRatePerDay(sch.OvernightPossible), d = sch.DayRatePerDay(sch.DayVisitsPossible);
+            if (n <= 0.0001f && d <= 0.0001f) return "HH.Pace.LiveNever".TranslateOr("No overnight guests planned yet: no free guest bed or the inn has not opened.");
+            string Days(float r) => r <= 0.0001f ? "–" : (1f / r).ToString(1f / r >= 10f ? "0" : "0.#");
+            return "HH.Pace.Live".TranslateOr("About one new overnight group every {0} days, day visitors every {1} days (now, on this map).", Days(n), Days(d));
         }
 
         public static void ResetModule(ModuleId m, HearthProfile target)

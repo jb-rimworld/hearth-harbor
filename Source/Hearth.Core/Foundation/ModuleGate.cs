@@ -39,6 +39,7 @@ namespace Hearth
             { "Wellness", ModuleId.Wellness },
             { "City", ModuleId.CityLife },
             { "Underworld", ModuleId.Underworld },
+            { "Attractions", ModuleId.Attractions },
             { "Bank", ModuleId.Bank }, { "Insurance", ModuleId.Bank }, { "Finance", ModuleId.Bank },
         };
 

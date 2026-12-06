@@ -76,6 +76,7 @@
   <HH.UI.ModuleDesc.Underworld>A discreet back room, a fight pit and a fence. Nothing of it happens until you build it.</HH.UI.ModuleDesc.Underworld>
   <HH.UI.ModuleDesc.Bank>Silverline: accounts, payments, ATMs, investments, loans, insurance and lottery.</HH.UI.ModuleDesc.Bank>
   <HH.UI.ModuleDesc.AiFlavour>Optional flavour texts written by an AI through a relay. Off by default.</HH.UI.ModuleDesc.AiFlavour>
+  <HH.UI.ModuleDesc.Attractions>Sights that fit your map: beach, igloo, overlook, hot spring and more, for guests and colonists.</HH.UI.ModuleDesc.Attractions>
   <HH.UI.Diff.Title>Hosting difficulty</HH.UI.Diff.Title>
   <HH.UI.Diff.Intensity>Hosting intensity {0} %</HH.UI.Diff.Intensity>
   <HH.UI.Diff.ChipTip>{0}: about {1} % hosting intensity.</HH.UI.Diff.ChipTip>

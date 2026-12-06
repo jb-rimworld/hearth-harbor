@@ -210,6 +210,29 @@ namespace Hearth.Testing
         /// <summary>Modules hook in here to calm their own background activity before every suite (the guest scheduler stops sending groups).</summary>
         public static event Action BeforeEachSuite;
 
+        /// <summary>
+        /// 1.4.0: the suites were written for the 1.3.1 behaviour, so every suite starts with pace Busy (= 1.3.1 overnight pace) and unlock mode
+        /// Research (= the trees, as before). Suites about the new defaults set them themselves. HH_TEST_PACE=Relaxed|Standard|Busy|Custom
+        /// runs everything at another pace, HH_TEST_PACE=default leaves the game's value alone (the same for HH_TEST_UNLOCK=Full|Off|Guests|default).
+        /// </summary>
+        public static void ApplyTestModes()
+        {
+            string pace = Environment.GetEnvironmentVariable("HH_TEST_PACE");
+            if (!string.Equals(pace, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                var p = CorePace.Busy;
+                if (!pace.NullOrEmpty() && Enum.TryParse(pace, true, out CorePace q)) p = q;
+                HSettings.Set(Pace.Key, (int)p);
+            }
+            string unlock = Environment.GetEnvironmentVariable("HH_TEST_UNLOCK");
+            if (!string.Equals(unlock, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                var m = CoreResearchMode.Full;
+                if (!unlock.NullOrEmpty() && Enum.TryParse(unlock, true, out CoreResearchMode q)) m = q;
+                HSettings.Set(CoreSettings.ResearchModeKey, (int)m);
+            }
+        }
+
         static void NeutralizeGame(bool keepLoadedGame)
         {
             try { BeforeEachSuite?.Invoke(); } catch (Exception e) { Verse.Log.Warning("[HHTEST] BeforeEachSuite hook failed: " + e.Message); }
@@ -217,6 +240,7 @@ namespace Hearth.Testing
             {
                 Find.Storyteller?.storytellerComps?.Clear();
                 if (keepLoadedGame) return;
+                ApplyTestModes();
                 HearthGame.Instance?.HoldTillFlushForTests();
                 var map = Find.CurrentMap; if (map == null) return;
                 // outdoor joy (benches, saunas) is refused in rain or snow

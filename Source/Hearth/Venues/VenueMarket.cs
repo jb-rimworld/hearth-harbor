@@ -137,7 +137,7 @@ namespace Hearth.ShopsFood
 
         public void Schedule(int now)
         {
-            float days = Math.Max(1, VS.I(VS.MarketDays));
+            float days = Math.Max(1, VS.I(VS.MarketDays)) * Pace.MarketDays;   // 1.4.0: Relaxed ×1.5, Standard ×1.25
             nextMarketTick = now + (int)(days * GenDate.TicksPerDay * Rand.Range(0.8f, 1.2f));
         }
 

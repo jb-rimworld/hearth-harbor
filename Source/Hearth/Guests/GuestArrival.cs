@@ -275,7 +275,8 @@ namespace Hearth.Guests
                 : "HH.Inn.Arrival.Day".TranslateOr("They have come for the day.");
             string text = "HH.Inn.Arrival.Text".TranslateOr("{0} from {1} have arrived. {2} Between them they carry about {3} silver.")
                 .Replace("{0}", names).Replace("{1}", g.Faction.Name).Replace("{2}", stay).Replace("{3}", budget.ToString());
-            if (reg.ArrivalsAnnounced < 3)
+            // 1.4.0 smart letters (pace Relaxed/Standard): only the very first group gets a letter, then messages; Busy/Custom: the first three as before
+            if (reg.ArrivalsAnnounced < (Pace.SmartLetters ? 1 : 3))
             {
                 reg.ArrivalsAnnounced++;
                 string extra = reg.FindDesk(map) == null

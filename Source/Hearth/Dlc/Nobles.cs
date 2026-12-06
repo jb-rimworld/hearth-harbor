@@ -139,6 +139,14 @@ namespace Hearth.Dlc
     // ---------------------------------------------------------------------------------------------------------------- logic
     public static class NobleStays
     {
+        /// <summary>1.4.0: the storyteller's noble offers follow the pace (Relaxed half of them, Standard three quarters); forced incidents (dev, tests, quests) always go ahead.</summary>
+        public static bool PaceAllows(IncidentParms parms)
+        {
+            if (parms == null || parms.forced) return true;
+            float c = Pace.OfferChance;
+            return c >= 0.999f || Rand.Chance(c);
+        }
+
         static NobleData Data => DlcState.Current?.Nobles;
 
         public static bool Active => DlcDefs.Royalty && Faction.OfEmpire != null && !Faction.OfEmpire.HostileTo(Faction.OfPlayer);
@@ -413,7 +421,7 @@ namespace Hearth.Dlc
             var map = parms.target as Map; if (map == null || !map.IsPlayerHome || !NobleDemands.GuestSetup(map)) return false;
             return NobleDemands.PickTitle(map, true, out _) != null;
         }
-        protected override bool TryExecuteWorker(IncidentParms parms) => parms.target is Map m && NobleStays.MakeOffer(m, false, out _) != null;
+        protected override bool TryExecuteWorker(IncidentParms parms) => parms.target is Map m && NobleStays.PaceAllows(parms) && NobleStays.MakeOffer(m, false, out _) != null;
     }
 
     public class IncidentWorker_ImperialBilleting : IncidentWorker
@@ -425,6 +433,6 @@ namespace Hearth.Dlc
             if (!Modules.On(ModuleId.Inn) || !NobleStays.Active || NobleStays.Busy || !NobleStays.BilletingAllowed) return false;
             var map = parms.target as Map; return map != null && map.IsPlayerHome && NobleDemands.GuestSetup(map) && Faction.OfEmpire.GoodwillWith(Faction.OfPlayer) >= 0;
         }
-        protected override bool TryExecuteWorker(IncidentParms parms) => parms.target is Map m && NobleStays.MakeOffer(m, true, out _) != null;
+        protected override bool TryExecuteWorker(IncidentParms parms) => parms.target is Map m && NobleStays.PaceAllows(parms) && NobleStays.MakeOffer(m, true, out _) != null;
     }
 }

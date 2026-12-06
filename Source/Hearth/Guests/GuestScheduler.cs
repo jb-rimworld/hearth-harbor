@@ -83,6 +83,9 @@ namespace Hearth.Guests
         /// <summary>Time of the next candidate group when it is drawn but still beyond the forecast window (-1 = none). Saved: redrawing it after a load
         /// would be statistically harmless (memoryless) but would take another number from the saved random stream, so a reloaded game would plan differently.</summary>
         int nextCandidate = -1;
+        /// <summary>1.4.0 (PLAN §6.1): day visitors are their own Poisson stream with their own planning horizon and next candidate (saved, -1 = none;
+        /// old saves start the day stream fresh). The fields above belong to the overnight stream.</summary>
+        int dayPlanHorizon = -1, dayNextCandidate = -1;
         const int Never = int.MinValue;
         /// <summary>Last planned group that really arrived, when the plan woke up, and the last scheduler tick (drought breaker, 5.4). Ticks, or <see cref="Never"/>.</summary>
         int lastArrivalTick = Never, activeSince = Never, lastTickSeen = Never;
@@ -170,14 +173,14 @@ namespace Hearth.Guests
         {
             int now = Find.TickManager.TicksGame;
             // the plan was asleep (module off, suspended, no bed for a while): it starts a fresh quiet period instead of counting the whole sleep as a drought
-            if (lastTickSeen != Never && now - lastTickSeen > 2500) { activeSince = now; nextCandidate = -1; }
+            if (lastTickSeen != Never && now - lastTickSeen > 2500) { activeSince = now; nextCandidate = -1; dayNextCandidate = -1; }
             lastTickSeen = now;
             var door = GuestRegistry.Instance?.Door;
             bool night = OvernightPossible && (door == null || door.KindOk(StayKind.Overnight)), day = DayVisitsPossible && (door == null || door.KindOk(StayKind.DayVisitor));
             if (!map.IsPlayerHome || (!night && !day))
             {
                 if (forecast.Count > 0) { foreach (var x in forecast) GuestReturns.Unpin(x.Returning); forecast.Clear(); HLog.Debug("Inn", "Forecast cleared: no guest bed and no venue on " + map); }
-                planHorizon = -1; nextCandidate = -1;
+                planHorizon = -1; nextCandidate = -1; dayPlanHorizon = -1; dayNextCandidate = -1;
                 return;
             }
             for (int i = forecast.Count - 1; i >= 0; i--)
@@ -191,10 +194,12 @@ namespace Hearth.Guests
                 everActive = true;
                 var rng = JRand.Stream("inn.schedule");
                 float d = (float)rng.Range(HSettings.Get(InnSettings.FirstGuestMinDays), Math.Max(HSettings.Get(InnSettings.FirstGuestMinDays), HSettings.Get(InnSettings.FirstGuestMaxDays)));
+                d *= Pace.FirstGuest;   // 1.4.0: Relaxed ×2, Standard ×1.5, Busy/Custom ×1
                 var kind = night ? StayKind.Overnight : StayKind.DayVisitor;
                 var first = Plan(now + (int)(d * 60000), kind, rng);
                 if (first != null) { first.ArrivalTick = Math.Max(now + 2500, AlignToHours(first.ArrivalTick, kind, true)); forecast.Add(first); Counters.Planned++; }
                 planHorizon = now + (int)(d * 60000);
+                dayPlanHorizon = planHorizon;   // day visitors do not come before the first guests either
                 HLog.Info("Inn", $"First guests planned for {map}: {first?.Describe(map)}");
                 // B7: tell the player once when the first guests are due
                 if (first != null && HSettings.GetBool(InnSettings.ArrivalNotice))
@@ -236,6 +241,9 @@ namespace Hearth.Guests
         }
 
         public const float BaseRatePerDay = 1.0f;
+        /// <summary>Base of the day-visitor stream (1.4.0). 1.0 keeps Busy equal to the 1.3.1 day rate; the day-tourist package (wave 2) calibrates
+        /// its per-purpose formula against it (PLAN §6.1: Busy with 1-2 ready venues ≈ 1.3.1 × 1.5).</summary>
+        public static float DayBaseRatePerDay = 1.0f;
 
         /// <summary>Night capacity share: any free guest bed gives 0.8, two or more 1.0 (the old 1/3 per bed starved single-bed houses).</summary>
         public static float NightCapacity(int freeBeds) => freeBeds <= 0 ? 0f : Mathf.Min(1f, 0.6f + 0.2f * freeBeds);
@@ -243,18 +251,30 @@ namespace Hearth.Guests
         /// <summary>Day-visitor capacity share: each venue opens 0.3, two or more 0.6.</summary>
         float DayCapacity() => Mathf.Min(0.6f, Venues.All(map).Count * 0.3f);
 
-        /// <summary>Groups per day for this map right now.</summary>
+        /// <summary>Groups per day for this map right now (overnight + day visitors).</summary>
         public float RatePerDay(bool night, bool day) => RateFor(night, day, GuestBeds.FreeOn(map).Count);
 
-        /// <summary>Groups per day with this many free guest beds.</summary>
-        float RateFor(bool night, bool day, int freeBeds)
+        /// <summary>Overnight groups per day right now (0 when <paramref name="night"/> is false). Paced (Pace.NightRate).</summary>
+        public float NightRatePerDay(bool night = true) => night ? NightRateFor(GuestBeds.FreeOn(map).Count) : 0f;
+
+        /// <summary>Day-visitor groups per day right now (0 when <paramref name="day"/> is false). Paced (Pace.DayRate).</summary>
+        public float DayRatePerDay(bool day = true) => day ? DayRateNow() : 0f;
+
+        /// <summary>Groups per day with this many free guest beds (both streams).</summary>
+        float RateFor(bool night, bool day, int freeBeds) => (night ? NightRateFor(freeBeds) : 0f) + (day ? DayRateNow() : 0f);
+
+        /// <summary>The factor every stream shares: renown curve × arrival setting × storyteller (F09: e.g. Hetty ×1.25).</summary>
+        static float CommonFactor()
         {
             float renown = GuestRegistry.Instance?.Renown ?? GuestRegistry.StartRenown;
-            float cap = 0f;
-            if (night) cap += NightCapacity(freeBeds);
-            if (day) cap += DayCapacity();
-            return BaseRatePerDay * RenownCurve(renown) * cap * HSettings.Get(InnSettings.ArrivalRate) * StorytellerHints.GuestArrivalFactor;   // F09: e.g. Hetty ×1.25
+            return RenownCurve(renown) * HSettings.Get(InnSettings.ArrivalRate) * StorytellerHints.GuestArrivalFactor;
         }
+
+        /// <summary>Overnight groups per day with this many free guest beds: base × capacity × common factor × pace (night column).</summary>
+        float NightRateFor(int freeBeds) => BaseRatePerDay * NightCapacity(freeBeds) * CommonFactor() * Pace.NightRate;
+
+        /// <summary>Day-visitor groups per day: day base × venue capacity × common factor × pace (day column).</summary>
+        float DayRateNow() => DayBaseRatePerDay * DayCapacity() * CommonFactor() * Pace.DayRate;
 
         /// <summary>
         /// Guest beds that should be free at <paramref name="tick"/>: every bed, minus overnight guests still booked then, minus planned
@@ -271,45 +291,65 @@ namespace Hearth.Guests
         }
 
         /// <summary>
-        /// Plans groups up to the forecast horizon. Candidates fall at the full-house-empty rate and are thinned by the capacity expected at their
-        /// arrival time (an inhomogeneous Poisson process): quiet beds give a steady stream, a full house a trickle of day visitors.
+        /// Plans groups up to the forecast horizon. 1.4.0: overnight guests and day visitors are two independent Poisson streams (PLAN §6.1).
+        /// Overnight candidates fall at the full-house-empty rate and are thinned by the beds expected free at their arrival time (an inhomogeneous
+        /// Poisson process): quiet beds give a steady stream, a full house nothing. On Busy this is the 1.3.1 process in distribution (it split one
+        /// stream by capacity share, which is the same as two streams of those rates).
         /// </summary>
         void TopUp(int now, bool night, bool day)
         {
             int horizon = now + HSettings.GetInt(InnSettings.ForecastDays) * 60000;
-            var rng = JRand.Stream("inn.schedule");
-            int beds = GuestBeds.CountOn(map);
-            float lmax = RateFor(night, day, beds);
+            TopUpStream(now, horizon, StayKind.Overnight, night, ref planHorizon, ref nextCandidate, JRand.Stream("inn.schedule"));
+            TopUpStream(now, horizon, StayKind.DayVisitor, day, ref dayPlanHorizon, ref dayNextCandidate, JRand.Stream("inn.schedule.day"));
+        }
+
+        void TopUpStream(int now, int horizon, StayKind kind, bool possible, ref int streamHorizon, ref int candidate, RngStream rng)
+        {
+            bool overnight = kind == StayKind.Overnight;
+            float lmax = !possible ? 0f : overnight ? NightRateFor(GuestBeds.CountOn(map)) : DayRateNow();
             int guard = 0;
             while (guard++ < 80)
             {
                 // nothing to plan right now (no beds, arrivals off): do NOT jump the horizon ahead, or the house stays dark for the whole forecast window
                 // (long run: days 7-14 without a single arrival after a full house at planning time). It is looked at again every 250 ticks.
-                if (lmax <= 0.0001f) { nextCandidate = -1; break; }
+                if (lmax <= 0.0001f) { candidate = -1; break; }
                 // The next candidate is drawn once and kept until it falls inside the forecast window. (Drawing it anew on every call and dropping it
                 // when it overshot the window threw the candidate away: after the first fill the plan stalled, long run: up to 6 days without a group.)
-                if (nextCandidate >= 0 && nextCandidate < now) nextCandidate = -1;   // stale: the plan was asleep (module off, tests); never plan into the past
-                if (nextCandidate < 0)
+                if (candidate >= 0 && candidate < now) candidate = -1;   // stale: the plan was asleep (module off, tests); never plan into the past
+                if (candidate < 0)
                 {
                     double gap = Math.Min(30.0, -Math.Log(Math.Max(1e-6, rng.NextDouble())) / lmax) * 60000.0;
-                    nextCandidate = (int)Math.Min(int.MaxValue / 2, Math.Max(planHorizon, now) + Math.Max(2500.0, gap));
+                    candidate = (int)Math.Min(int.MaxValue / 2, Math.Max(streamHorizon, now) + Math.Max(2500.0, gap));
                 }
-                if (nextCandidate > horizon) break;
-                planHorizon = nextCandidate;
-                nextCandidate = -1;
-                int freeAt = ProjectedFreeBeds(planHorizon);
-                float lt = RateFor(night, day, freeAt);
-                if (rng.NextDouble() * lmax > lt) { Counters.ThinnedOut++; continue; }
-                // night and day: the kind follows each side's share of the capacity at that moment
-                float capN = night ? NightCapacity(freeAt) : 0f, capD = day ? DayCapacity() : 0f;
-                StayKind kind = night && day ? (rng.Chance(capN / Math.Max(0.0001f, capN + capD)) ? StayKind.Overnight : StayKind.DayVisitor) : night ? StayKind.Overnight : StayKind.DayVisitor;
-                var g = Plan(planHorizon, kind, rng);
-                if (g == null) { Counters.NoFaction++; Diag($"no faction can come at +{(planHorizon - now) / 2500f:0.0} h: {WhyNobody()}"); continue; }
-                g.ArrivalTick = AlignToHours(planHorizon, kind, false);
+                if (candidate > horizon) break;
+                streamHorizon = candidate;
+                candidate = -1;
+                int freeAt = overnight ? ProjectedFreeBeds(streamHorizon) : 0;
+                float lt = overnight ? NightRateFor(freeAt) : lmax;
+                if (overnight && rng.NextDouble() * lmax > lt) { Counters.ThinnedOut++; continue; }
+                var g = Plan(streamHorizon, kind, rng);
+                if (g == null) { Counters.NoFaction++; Diag($"no faction can come at +{(streamHorizon - now) / 2500f:0.0} h: {WhyNobody()}"); continue; }
+                g.ArrivalTick = Spaced(AlignToHours(streamHorizon, kind, false, rng), kind, rng);
                 forecast.Add(g);
                 Counters.Planned++;
-                Diag($"planned: {g.Describe(map)} (free beds then {freeAt}, rate {lt:0.00}/{lmax:0.00})");
+                Diag($"planned: {g.Describe(map)} ({(overnight ? "free beds then " + freeAt + ", " : "")}rate {lt:0.00}/{lmax:0.00})");
             }
+        }
+
+        /// <summary>Pace spacing (Relaxed 8 h, Standard 4 h): a group of the same kind planned closer than that to another one is moved behind it.</summary>
+        int Spaced(int tick, StayKind kind, RngStream rng)
+        {
+            int spacing = Pace.SpacingTicks;
+            if (spacing <= 2500) return tick;
+            for (int round = 0; round < 6; round++)
+            {
+                PlannedGroup clash = null;
+                foreach (var o in forecast)
+                    if (o.Kind == kind && Math.Abs(o.ArrivalTick - tick) < spacing && (clash == null || o.ArrivalTick > clash.ArrivalTick)) clash = o;
+                if (clash == null) return tick;
+                tick = AlignToHours(clash.ArrivalTick + spacing, kind, false, rng);
+            }
+            return tick;
         }
 
         /// <summary>
@@ -325,13 +365,13 @@ namespace Hearth.Guests
             if (quiet < tolerateDays * 60000f) return;
             foreach (var g in forecast) if (g.ArrivalTick <= now + 30000) return;
             var rng = JRand.Stream("inn.schedule");
-            int freeNow = GuestBeds.FreeOn(map).Count;
-            float capN = night ? NightCapacity(freeNow) : 0f, capD = day ? DayCapacity() : 0f;
-            var kind = night && (!day || rng.Chance(capN / Math.Max(0.0001f, capN + capD))) ? StayKind.Overnight : StayKind.DayVisitor;
+            // the kind follows each stream's share of the (paced) rate right now; on Busy that is the 1.3.1 capacity share
+            float lamN = NightRatePerDay(night), lamD = DayRatePerDay(day);
+            var kind = night && (!day || rng.Chance(lamN / Math.Max(0.0001f, lamN + lamD))) ? StayKind.Overnight : StayKind.DayVisitor;
             int at = now + 2500 * 2;
             var rescue = Plan(at, kind, rng);
             if (rescue == null) { Counters.NoFaction++; Diag("drought, but nobody can come: " + WhyNobody()); return; }
-            rescue.ArrivalTick = AlignToHours(at, kind, false);
+            rescue.ArrivalTick = AlignToHours(at, kind, false, rng);
             forecast.Add(rescue);
             Counters.Planned++; Counters.DroughtBreaks++;
             lastArrivalTick = now;   // look again after another full wait, not on the next scheduler tick
@@ -383,20 +423,26 @@ namespace Hearth.Guests
             if (f == null) return null;
             float renown = GuestRegistry.Instance?.Renown ?? GuestRegistry.StartRenown;
             float years = Find.TickManager.TicksGame / 3600000f;
-            int size = Mathf.Clamp(1 + rng.Poisson(1.0 + 0.015 * renown + 0.25 * Math.Min(years, 5)), 1, Math.Min(6, HSettings.GetInt(InnSettings.MaxGroupSize)));
+            int cap = Math.Min(6, HSettings.GetInt(InnSettings.MaxGroupSize));
+            int paceCap = Pace.SizeCap; if (paceCap > 0) cap = Math.Min(cap, paceCap);   // 1.4.0: Relaxed 3, Standard 4
+            int size = Mathf.Clamp(1 + rng.Poisson(1.0 + 0.015 * renown + 0.25 * Math.Min(years, 5)), 1, Math.Max(1, cap));
             return new PlannedGroup { Id = nextId++, Faction = f, Size = size, Kind = kind, ArrivalTick = tick, Nights = nights };
         }
 
-        /// <summary>Overnight guests come in the afternoon (check-in hour … 19), day visitors during opening hours with time to spare.</summary>
-        int AlignToHours(int tick, StayKind kind, bool firstGroup)
+        /// <summary>Overnight guests come in the afternoon (check-in hour … 19), day visitors during opening hours with time to spare. A time outside
+        /// that window moves to 30 % into the next one, or (pace Relaxed/Standard, with <paramref name="rng"/>) to a random hour in it.</summary>
+        int AlignToHours(int tick, StayKind kind, bool firstGroup, RngStream rng = null)
         {
             int lo, hi;
             if (kind == StayKind.Overnight) { lo = HSettings.GetInt(InnSettings.CheckInHour); hi = Math.Max(lo + 1, 19); }
             else { OpeningWindow(out lo, out hi); hi = Math.Max(lo + 1, hi - 4); }
             float hourAt = GenDate.HourFloat((long)(Find.TickManager.TicksAbs + (tick - Find.TickManager.TicksGame)), Find.WorldGrid.LongLatOf(map.Tile).x);
             float target = hourAt;
-            if (hourAt < lo) target = lo + (hi - lo) * 0.3f;
-            else if (hourAt >= hi) target = 24f + lo + (hi - lo) * 0.3f;
+            if (hourAt < lo || hourAt >= hi)
+            {
+                float frac = rng != null && Pace.SpreadArrivals ? (float)rng.NextDouble() : 0.3f;
+                target = (hourAt < lo ? 0f : 24f) + lo + (hi - lo) * frac;
+            }
             return tick + (int)((target - hourAt) * 2500f);
         }
 
@@ -493,6 +539,10 @@ namespace Hearth.Guests
                 OpeningWindow(out int open, out int close);
                 float h = GenLocalDate.HourFloat(map);
                 if (h < open || h > close - 3) { why = $"venues closed ({h:0.0} h, open {open}-{close})"; return ArriveResult.Closed; }
+                // 1.4.0: the most day visitors at once by pace (Relaxed 6, Standard 9, Busy 12, Custom inn.dayMaxPresent)
+                int room = Pace.DayMaxPresent - DayVisitorsPresent();
+                if (room <= 0) { why = $"already {DayVisitorsPresent()} day visitors here (pace allows {Pace.DayMaxPresent})"; return ArriveResult.Closed; }
+                size = Math.Min(size, room);
             }
             var req = new GuestArrivalRequest { Faction = f, Size = size, Kind = g.Kind, Nights = g.Nights };
             if (g.IsReturn)
@@ -508,6 +558,15 @@ namespace Hearth.Guests
             return ok ? ArriveResult.Arrived : ArriveResult.Refused;
         }
 
+        /// <summary>Day visitors on this map right now (not settled, spawned).</summary>
+        public int DayVisitorsPresent()
+        {
+            int n = 0;
+            var reg = GuestRegistry.Instance;
+            if (reg != null) foreach (var r in reg.OnMap(map)) if (r.Kind == StayKind.DayVisitor && !r.Settled && r.Pawn != null && r.Pawn.Spawned) n++;
+            return n;
+        }
+
         public override void ExposeData()
         {
             Scribe_Collections.Look(ref forecast, "forecast", LookMode.Deep);
@@ -518,6 +577,8 @@ namespace Hearth.Guests
             Scribe_Values.Look(ref activeSince, "activeSince", Never);
             Scribe_Values.Look(ref lastTickSeen, "lastTickSeen", Never);
             Scribe_Values.Look(ref nextCandidate, "nextCandidate", -1);
+            Scribe_Values.Look(ref dayPlanHorizon, "dayPlanHorizon", -1);
+            Scribe_Values.Look(ref dayNextCandidate, "dayNextCandidate", -1);
             Scribe_Deep.Look(ref Counters, "stats");
             if (Scribe.mode == LoadSaveMode.PostLoadInit && Counters == null) Counters = new SchedulerStats();
             if (Scribe.mode == LoadSaveMode.PostLoadInit) { forecast = forecast ?? new List<PlannedGroup>(); forecast.RemoveAll(x => x == null || x.Faction == null); }

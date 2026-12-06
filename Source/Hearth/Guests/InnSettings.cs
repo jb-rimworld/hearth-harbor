@@ -56,6 +56,7 @@ namespace Hearth.Guests
 
         public static void Register()
         {
+            Pace.Register();   // 1.4.0: first, so the Pace row stands at the top of the Inn page
             HSettings.Float(M, "Arrivals", ArrivalRate, 1f, 0f, 5f, "Guest arrival rate",
                 "Multiplier on how often guest groups arrive. 1 = the normal rhythm of your difficulty; 0 stops new arrivals.",
                 hardMin: 0f, hardMax: 10f, tiers: new[] { 3f, 1.4f, 1.2f, 1f, 0.9f, 0.8f, 0.6f });

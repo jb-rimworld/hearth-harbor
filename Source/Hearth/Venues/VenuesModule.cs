@@ -22,6 +22,8 @@ namespace Hearth.ShopsFood
             GuestActivities.Register(new ShopActivity());
             GuestActivities.Register(new DrinkActivity());
             GuestActivities.Register(new VendingActivity());
+            // 1.4.0 contract: whatever opens or closes (unlock mode switched, a project finished, a milestone) refreshes the hidden vanilla buildings
+            Unlocks.Changed += () => { if (Modules.On(ModuleId.ShopsFood)) Guard.Run(ModuleId.ShopsFood, "VanillaHiding.Refresh(unlocks)", VanillaHiding.Refresh); };
             Caretaker.Register(ModuleId.ShopsFood, "venues.releaseOrphans", RepairForbidden);
             // other modules report served guests through the contract (casino croupiers, F14)
             Venues.ServedHook = p => VenueService.NoteServed(p);

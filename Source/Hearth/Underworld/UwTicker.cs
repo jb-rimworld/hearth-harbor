@@ -29,7 +29,8 @@ namespace Hearth.Underworld
             if (t % 2500 == 1313) { Events(t); Organs_.TickOrders(t); }
         }
 
-        static int Next(float meanDays) => (int)(60000f * meanDays * Rand.Range(0.6f, 1.4f));
+        /// <summary>Ticks until the next event of a mean interval; 1.4.0: stretched by the pace (Relaxed ×2, Standard ×1.4).</summary>
+        static int Next(float meanDays) => (int)(60000f * meanDays * Pace.EventDays * Rand.Range(0.6f, 1.4f));
 
         /// <summary>The 2500-tick pass over gangs, smuggler landings and hunts (internal: the tests call it directly).</summary>
         internal static void Events(int t)
@@ -42,7 +43,7 @@ namespace Hearth.Underworld
             // first customers: 0.5 to 1.5 days after the first facility gangs use (also pulls an old, long timer of an old save forward)
             if (c.GangVisits == 0 && !c.FirstGangPlanned && gangMap != null)
             {
-                int plan = t + (int)(60000f * HSettings.Get("underworld.gang.firstDays") * Rand.Range(0.5f, 1.5f));
+                int plan = t + (int)(60000f * HSettings.Get("underworld.gang.firstDays") * Pace.EventDays * Rand.Range(0.5f, 1.5f));
                 if (c.NextGangTick < t || c.NextGangTick > plan) c.NextGangTick = plan;
                 c.FirstGangPlanned = true;
                 HLog.Info("Underworld", $"First gang visit planned in {(c.NextGangTick - t) / 60000f:0.0} days");

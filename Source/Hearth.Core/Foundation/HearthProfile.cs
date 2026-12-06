@@ -25,7 +25,11 @@ namespace Hearth
         public bool UnderworldDiscovered;
         public bool FirstStartCardDone;
         public HearthSettingsStore Store = new HearthSettingsStore();
+        /// <summary>Version of the profile layout. 1 = up to 1.3.x (also the Look default, so a pre-1.4 save reads as 1); new games get
+        /// <see cref="CurrentVersion"/>. HearthGame raises ProfileUpgraded when a save with an older version is loaded.</summary>
         public int ProfileVersion = 1;
+        /// <summary>1.4.0: pace and unlock modes (PLAN §6.2).</summary>
+        public const int CurrentVersion = 2;
 
         public bool ModuleOn(ModuleId m)
         {
@@ -57,7 +61,7 @@ namespace Hearth
 
         public HearthProfile CloneForNewGame()
         {
-            var p = new HearthProfile { Tier = Tier, Content = Content, Store = Store.Clone(), FirstStartCardDone = false };
+            var p = new HearthProfile { Tier = Tier, Content = Content, Store = Store.Clone(), FirstStartCardDone = false, ProfileVersion = CurrentVersion };
             foreach (var kv in modules) p.modules[kv.Key] = kv.Value;
             return p;
         }

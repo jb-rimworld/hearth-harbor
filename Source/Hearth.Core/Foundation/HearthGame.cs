@@ -42,11 +42,21 @@ namespace Hearth
         /// </summary>
         public static event Action OnGameInit;
 
+        /// <summary>
+        /// Raised once when a save whose profile is older than <see cref="HearthProfile.CurrentVersion"/> has been loaded, after every module's
+        /// OnGameLoaded (argument: the old version). The profile carries the current version afterwards. 1.4.0 wave 1b sends its one
+        /// "new pace and unlock mode" letter and seeds the unlock ledger here.
+        /// </summary>
+        public static event Action<int> ProfileUpgraded;
+        /// <summary>The profile version the running game had when it was loaded (the current version for a new game).</summary>
+        public static int LoadedProfileVersion = HearthProfile.CurrentVersion;
+
         public HearthGame(Game game) { Instance = this; }
 
         static void RaiseGameInit()
         {
             ModuleGate.Poll(force: true);   // a loaded or new game has its own module switches
+            ColonyTech.MarkDirty();
             var h = OnGameInit; if (h == null) return;
             foreach (var d in h.GetInvocationList())
             {
@@ -63,10 +73,12 @@ namespace Hearth
             Guard.Run(ModuleId.Core, "Scenario.Seed", () => ScenarioSeed.Apply(Profile, Find.Scenario));
             Rand.Init(GenText.StableStringHash(Find.World?.info?.seedString ?? "hh") ^ (int)(DateTime.Now.Ticks & 0x7fffffff));
             IsNewGame = true; exposed = true;
+            LoadedProfileVersion = Profile.ProfileVersion;
             RaiseGameInit();
             HLog.Info("Core", "New game: profile copied from template, tier " + Profile.Tier.ToString("0.00"));
             foreach (var m in HearthMod.ModuleObjects) Guard.Run(m.Id, m.GetType().Name + ".OnGameStarted", m.OnGameStarted);
             Guard.Run(ModuleId.Core, "ResearchGate.Apply", () => ResearchGate.Apply());
+            Guard.Run(ModuleId.Core, "Unlocks.Poll", () => Unlocks.Poll(force: true));
             initialized = true;
             // after every component has run its StartedNewGame (bank component, research manager …): the long event of the new game ends first
             scenarioStartPending = true;
@@ -93,12 +105,29 @@ namespace Hearth
                 exposed = true;
                 HLog.Info("Core", "Mod added to an existing save: new profile from template");
             }
+            LoadedProfileVersion = Profile.ProfileVersion;
             RaiseGameInit();
-            HLog.Info("Core", $"Game loaded: tier {Profile.Tier:0.00}, modules {string.Join(",", Modules.All)}");
+            HLog.Info("Core", $"Game loaded: tier {Profile.Tier:0.00}, profile version {Profile.ProfileVersion}, modules {string.Join(",", Modules.All)}");
             foreach (var m in HearthMod.ModuleObjects) Guard.Run(m.Id, m.GetType().Name + ".OnGameLoaded", m.OnGameLoaded);
+            if (Profile.ProfileVersion < HearthProfile.CurrentVersion) RaiseProfileUpgraded();
             Caretaker.RunAll();
             Guard.Run(ModuleId.Core, "ResearchGate.Apply", () => ResearchGate.Apply());
+            Guard.Run(ModuleId.Core, "Unlocks.Poll", () => Unlocks.Poll(force: true));
             initialized = true;
+        }
+
+        void RaiseProfileUpgraded()
+        {
+            int from = Profile.ProfileVersion;
+            HLog.Info("Core", "Profile upgraded from version " + from + " to " + HearthProfile.CurrentVersion + " (pre-1.4 save: new pace and unlock defaults apply where unset)");
+            var h = ProfileUpgraded;
+            if (h != null)
+                foreach (var d in h.GetInvocationList())
+                {
+                    try { ((Action<int>)d)(from); }
+                    catch (Exception e) { HLog.Error("Core", "Subscriber of HearthGame.ProfileUpgraded threw (ignored)", e); }
+                }
+            Profile.ProfileVersion = HearthProfile.CurrentVersion;
         }
 
         public override void FinalizeInit()
@@ -123,7 +152,7 @@ namespace Hearth
             if (scenarioStartPending) RunScenarioStart();
             Caretaker.Tick(t);
             if (t % 600 == 29) ResearchGate.Apply();   // the research mode may change in the middle of a game
-            if (t % 60 == 17) ModuleGate.Poll();       // cheap: a few lookups; catches switches made without SetModule
+            if (t % 60 == 17) { ModuleGate.Poll(); Unlocks.Poll(); }   // cheap: a few lookups; catches switches made without SetModule
             if (t % 60000 == 1234) Ledger.DailyCheck();
             // midnight (local time of the first player home map): empty tills
             var home = Find.AnyPlayerHomeMap;

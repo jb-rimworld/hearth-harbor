@@ -183,8 +183,12 @@ namespace Hearth
         }
     }
 
-    /// <summary>One research mode for the whole mod (KONZEPT 7.1): Full = the trees of Hearth &amp; Harbor and Silverline, Off = everything is available.</summary>
-    public enum CoreResearchMode { Full = 0, Off = 1 }
+    /// <summary>
+    /// One unlock mode for the whole mod (KONZEPT 7.1, 1.4.0 PLAN §1.2): Full ("Research") = the trees of Hearth &amp; Harbor and Silverline,
+    /// Off ("Tech level") = whatever fits the colony's tech level, Guests = hosting guests opens things step by step (the new default when the
+    /// guest assembly is loaded). Numbers never change: they are stored in saves.
+    /// </summary>
+    public enum CoreResearchMode { Full = 0, Off = 1, Guests = 2 }
 
     /// <summary>Settings of the core itself.</summary>
     public static class CoreSettings
@@ -218,8 +222,10 @@ namespace Hearth
 
         public static void Register()
         {
-            HSettings.Enum(ModuleId.Core, "Research", ResearchModeKey, CoreResearchMode.Full, "Research mode",
-                "Full: the Hearth & Harbor and Silverline research trees gate their buildings and features. Off: everything is available from the start.");
+            HSettings.Enum(ModuleId.Core, "Research", ResearchModeKey, HearthMod.GuestAssemblyLoaded ? CoreResearchMode.Guests : CoreResearchMode.Off, "Unlock mode",
+                "How buildings and features of Hearth & Harbor and Silverline open up. Guests: hosting guests opens them step by step (falls back to Tech level without the Inn). " +
+                "Tech level: whatever fits your colony's tech level is open right away; content above it still needs research of that level. " +
+                "Research: the Hearth & Harbor and Silverline research projects are needed, as before. Independent of presets and difficulty.");
             HSettings.Enum(ModuleId.Core, "Randomness", "core.rngAlgorithm", RngAlgorithm.SplitMix64, "Random number algorithm",
                 "Algorithm for all Hearth & Harbor random streams. Same odds for all, only the sequence differs. ChaCha8 is cryptographic (paranoid), SplitMix64 is fastest.", nerd: true);
             HSettings.Bool(ModuleId.Core, "Randomness", "core.sealedFate", false, "Sealed fate",

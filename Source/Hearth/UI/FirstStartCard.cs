@@ -44,7 +44,7 @@ namespace Hearth.Shell
         public static HostingPreset? DetectPreset(HearthProfile prof)
         {
             if (prof == null) return null;
-            if (Mathf.Abs(prof.Tier - 3f) < 0.001f && Modules.All.Where(m => m != ModuleId.Core).All(m => prof.ModuleOn(m) == Modules.DefaultOn(m))) return HostingPreset.JustWork;
+            if (Mathf.Abs(prof.Tier - 3f) < 0.001f && Modules.All.Where(m => m != ModuleId.Core).All(m => prof.ModuleOn(m) == Modules.DefaultOn(m)) && Pace.Of(prof) == CorePace.Relaxed) return HostingPreset.JustWork;
             return null;
         }
 
@@ -66,8 +66,23 @@ namespace Hearth.Shell
                 case HostingPreset.Tycoon: prof.Tier = 3f; tutorial = TutorialMode.Short; break;
                 case HostingPreset.Nerd: prof.Tier = 3f; tutorial = TutorialMode.Off; break;
             }
+            SetPresetPace(prof, p);
             if (p == HostingPreset.Nerd) HearthMod.Template.ShowNerd = true;
         }
+
+        /// <summary>1.4.0 (PLAN §1.1): Just work and Cozy inn → Relaxed (the default, so the override is removed), Tycoon → Busy, Nerd → Custom.</summary>
+        public static void SetPresetPace(HearthProfile prof, HostingPreset p)
+        {
+            if (prof == null) return;
+            if (p == HostingPreset.Tycoon) prof.Store.Set(Pace.Key, (int)CorePace.Busy);
+            else if (p == HostingPreset.Nerd) prof.Store.Set(Pace.Key, (int)CorePace.Custom);
+            else prof.Store.Remove(Pace.Key);
+        }
+
+        /// <summary>The one-line preview of a pace (chips' tooltip and the line under them).</summary>
+        public static string PacePreview(CorePace p) =>
+            "HH.Pace.Preview".TranslateOr("{0}: overnight ×{1}, day visitors ×{2}, at most {3} day visitors at once.",
+                ("HH.Enum.CorePace." + p).TranslateOr(p.ToString()), Pace.NightRateOf(p).ToString("0.##"), Pace.DayRateOf(p).ToString("0.##"), Pace.DayMaxPresentOf(p));
 
         /// <summary>Everything the card decides that is not already live in the profile: tutorial level, template copy, done flag.</summary>
         public void Finish()
@@ -197,6 +212,34 @@ namespace Hearth.Shell
             if (Widgets.ButtonText(new Rect(w - chgW, y + (dlH - 32f) / 2f, chgW, 32f), chg))
                 Find.WindowStack.Add(new Dialog_HostingDifficulty(prof, () => preset = null));
             y += dlH + 8f;
+            // 1.4.0: pace chips (Relaxed / Standard / Busy / Custom) and a preview line
+            if (HSettings.Find(Pace.Key) != null)
+            {
+                string pl = "HH.UI.Card.Pace".TranslateOr("Pace");
+                float plw = Mathf.Clamp(HUI.TextW(pl) + 16f, 110f, 220f);
+                var paces = new[] { CorePace.Relaxed, CorePace.Standard, CorePace.Busy, CorePace.Custom };
+                var cur = Pace.Of(prof);
+                bool pb = w - plw >= 4 * 150f;
+                float pcw, pcx0, py = y;
+                if (pb) { pcw = Mathf.Min(200f, (w - plw - 12f) / 4f - 4f); pcx0 = plw; UiStyle.LabelColored(new Rect(0f, y, plw, 32f), pl, Color.white, TextAnchor.MiddleLeft); }
+                else { UiStyle.LabelColored(new Rect(0f, y, w, 28f), pl, Color.white, TextAnchor.MiddleLeft); py += 30f; pcw = (w - 12f) / 2f - 2f; pcx0 = 0f; }
+                for (int i = 0; i < paces.Length; i++)
+                {
+                    var pc = paces[i];
+                    int perLine = pb ? 4 : 2;
+                    var cr = new Rect(pcx0 + (i % perLine) * (pcw + 4f), py + (i / perLine) * 36f, pcw, 32f);
+                    if (UiStyle.Chip(cr, ("HH.Enum.CorePace." + pc).TranslateOr(pc.ToString()), cur == pc, PacePreview(pc)) && cur != pc)
+                    {
+                        if (pc == CorePace.Relaxed) prof.Store.Remove(Pace.Key); else prof.Store.Set(Pace.Key, (int)pc);
+                        preset = DetectPreset(prof);
+                    }
+                }
+                py += (pb ? 1 : 2) * 36f;
+                string prev = PacePreview(Pace.Of(prof));
+                float prh = HUI.TextH(prev, w, GameFont.Tiny);
+                UiStyle.LabelColored(new Rect(0f, py, w, prh), prev, UiStyle.Grey, TextAnchor.UpperLeft, GameFont.Tiny);
+                y = py + prh + 8f;
+            }
             string tut = "HH.UI.General.Tutorial".Translate();
             float tlw = Mathf.Clamp(HUI.TextW(tut) + 16f, 110f, 220f);
             var modes = new[] { TutorialMode.Off, TutorialMode.Short, TutorialMode.FullFirstTime, TutorialMode.AlwaysFull };

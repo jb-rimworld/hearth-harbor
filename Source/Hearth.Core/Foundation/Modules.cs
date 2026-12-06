@@ -19,6 +19,7 @@ namespace Hearth
         Underworld = 6,   // back room, fight pit, fence, the hunt
         Bank = 7,         // Silverline: accounts, payments, ATMs, investments, loans, insurance, lottery
         AiFlavour = 8,    // optional AI texts via relay
+        Attractions = 9,  // 1.4.0: map-sensitive attractions (beach, igloo, overlook …) for guests and colonists
     }
 
     [AttributeUsage(AttributeTargets.Class, Inherited = false)]
@@ -77,6 +78,14 @@ namespace Hearth
         {
             if (key.CanTranslate()) return key.Translate().ToString();
             return fallback;
+        }
+
+        /// <summary>Like <see cref="TranslateOr(string, string)"/>, then fills {0}, {1} … with <paramref name="args"/> (string.Format).</summary>
+        public static string TranslateOr(this string key, string fallback, params object[] args)
+        {
+            string f = key.CanTranslate() ? key.Translate().ToString() : fallback;
+            if (args == null || args.Length == 0) return f;
+            try { return string.Format(f, args); } catch (FormatException) { return f; }
         }
     }
 }

@@ -275,6 +275,19 @@
   <HH.Inn.WingStatus.RoomOpen>room open or unroofed</HH.Inn.WingStatus.RoomOpen>
   <HH.Setting.inn.arrivalNotice>Announce arrivals</HH.Setting.inn.arrivalNotice>
   <HH.Setting.inn.arrivalNotice.Desc>A short letter for your first groups, a quiet message afterwards.</HH.Setting.inn.arrivalNotice.Desc>
+  <!-- Pace (1.4.0, core.pace is registered with the Inn module) -->
+  <HH.Setting.core.pace>Pace</HH.Setting.core.pace>
+  <HH.Setting.core.pace.Desc>How busy your inn gets. Relaxed: fewer and smaller overnight groups, spaced out, quieter letters, calmer day trade and underworld. Standard: in between. Busy: the 1.3.1 overnight pace. Custom: only the sliders below count. Visitors and traders sent by the storyteller are not affected.</HH.Setting.core.pace.Desc>
+  <HH.Enum.CorePace.Relaxed>Relaxed</HH.Enum.CorePace.Relaxed>
+  <HH.Enum.CorePace.Standard>Standard</HH.Enum.CorePace.Standard>
+  <HH.Enum.CorePace.Busy>Busy</HH.Enum.CorePace.Busy>
+  <HH.Enum.CorePace.Custom>Custom</HH.Enum.CorePace.Custom>
+  <HH.Setting.inn.dayMaxPresent>Most day visitors at once (Custom pace)</HH.Setting.inn.dayMaxPresent>
+  <HH.Setting.inn.dayMaxPresent.Desc>Only with the Custom pace: the most day visitors on a map at the same time. Relaxed uses 6, Standard 9, Busy 12.</HH.Setting.inn.dayMaxPresent.Desc>
+  <HH.Pace.Live>About one new overnight group every {0} days, day visitors every {1} days (now, on this map).</HH.Pace.Live>
+  <HH.Pace.LiveNever>No overnight guests planned yet: no free guest bed or the inn has not opened.</HH.Pace.LiveNever>
+  <HH.Pace.Preview>{0}: overnight ×{1}, day visitors ×{2}, at most {3} day visitors at once.</HH.Pace.Preview>
+  <HH.UI.Card.Pace>Pace</HH.UI.Card.Pace>
   <HH.Setting.inn.arrivalRate>Guest arrival rate</HH.Setting.inn.arrivalRate>
   <HH.Setting.inn.arrivalRate.Desc>Multiplier on how often guest groups arrive. 1 = the normal rhythm of your difficulty; 0 stops new arrivals.</HH.Setting.inn.arrivalRate.Desc>
   <HH.Setting.inn.autoWing>Expand guest wings automatically</HH.Setting.inn.autoWing>
