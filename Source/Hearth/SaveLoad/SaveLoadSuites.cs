@@ -133,6 +133,7 @@ namespace Hearth.SaveLoad
             l.Add((@"^map\d+/[^/]+/CompProjectorScreen\.power$", "lazy lookup of the power comp"));
             l.Add((@"^game/HearthGame\.Rand\.live", "live random streams; their counters are saved and the streams recreated on use"));
             l.Add((@"^game/UnlockLedger\.dirty$", "1.4.0: 'look at the ladder soon' flag, set again on every load"));
+            l.Add((@"^map\d+/[^/]+/CompAttraction\.(def|landCells|needCells|swimCells|seats|siteTick|siteOk|siteProblem|visitors|lastStaffTick|StaffPawn)(\.|\[|$| )", "1.4.0 attractions: lazy def lookup, site scan (redone on first use after a load), visitors and staff seen this session"));
         }
     }
 
