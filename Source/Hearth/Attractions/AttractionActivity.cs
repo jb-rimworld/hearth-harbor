@@ -25,7 +25,7 @@ namespace Hearth.Attractions
     /// One instance per <see cref="AttractionDef"/>: the guest activity (desire, job), the purpose it serves (Outdoors) and the day draw
     /// that brings day trips for it. Id = "attr." + defName (also the group's focus).
     /// </summary>
-    public sealed class AttractionActivity : IGuestActivity, IPurposeActivity, IDayDraw
+    public sealed class AttractionActivity : IGuestActivity, IPurposeActivity, IDayDraw, Hearth.Guests.IDayDrawStrength, Hearth.Guests.IDayDrawHours, Hearth.Guests.IDayDrawSpot
     {
         public readonly AttractionDef Def;
         public AttractionActivity(AttractionDef d) { Def = d; }
@@ -165,7 +165,53 @@ namespace Hearth.Attractions
             return false;
         }
 
-        public float Weight(Map map) => Def.dayTripWeight;
+        public float Weight(Map map) => Strength(map);
+
+        /// <summary>Sites day tourists can use today: open to guests, site intact, open now apart from the hours (weather, season, staff).</summary>
+        IEnumerable<AttractionSiteRef> Usable(Map map)
+        {
+            if (map == null || Def.IsBed || !AttrSettings.B(AttrSettings.DayTrips)) yield break;
+            foreach (var s in AttractionCatalog.SitesOf(Def, map))
+                if (s.Comp != null && s.Comp.guestsMayUse && s.Comp.SiteOk && AttractionCatalog.OpenNow(s, out _, true)) yield return s;
+        }
+
+        /// <summary>IDayDrawStrength: per usable site 0.6 .. 1 by the beauty around it, × the def's day-trip weight (an overlook draws half as much as a beach).</summary>
+        public float Strength(Map map)
+        {
+            float sum = 0f;
+            foreach (var s in Usable(map)) sum += 0.6f + 0.4f * Beauty01(s.Core);
+            return sum * Mathf.Max(0f, Def.dayTripWeight);
+        }
+
+        /// <summary>IDayDrawHours: the widest opening run of the usable sites (close may pass 24 when the hours wrap past midnight).</summary>
+        public bool Hours(Map map, out float open, out float close)
+        {
+            open = 0f; close = 0f; bool any = false;
+            foreach (var s in Usable(map))
+            {
+                int a = s.Comp.openHour < 0 ? 0 : s.Comp.openHour, b = s.Comp.closeHour < 0 ? 24 : s.Comp.closeHour;
+                if (a == b || (a == 0 && b >= 24)) { open = 0f; close = 24f; return true; }
+                float lo = a, hi = b > a ? b : b + 24f;
+                if (!any || hi - lo > close - open) { open = lo; close = hi; }
+                any = true;
+            }
+            return any;
+        }
+
+        /// <summary>IDayDrawSpot: a free cell next to the core of the prettiest usable site.</summary>
+        public bool Spot(Map map, out IntVec3 cell)
+        {
+            cell = IntVec3.Invalid; float best = -1f;
+            foreach (var s in Usable(map))
+            {
+                float b = Beauty01(s.Core); if (b <= best) continue;
+                var core = s.Core;
+                var c = core.def.hasInteractionCell && core.InteractionCell.Standable(map) ? core.InteractionCell
+                    : GenAdj.CellsAdjacent8Way(core).FirstOrDefault(x => x.InBounds(map) && x.Standable(map));
+                if (c.IsValid && (c != IntVec3.Zero || core.Position == IntVec3.Zero)) { cell = c; best = b; }
+            }
+            return cell.IsValid;
+        }
     }
 
     /// <summary>All registered activities by def (the module fills it in OnDefsLoaded).</summary>

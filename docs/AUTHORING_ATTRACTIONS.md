@@ -79,6 +79,8 @@ Sit without a sittable building (`building.isSittable` on the core or an add-on)
 A guest pays `price` × setting `attr.priceFactor` × the building's factor (gizmo) × (1 + `staff.priceBonus` while staff is on duty),
 the money goes to the ledger with the memo `Attraction: <label>`. Closing early or a swim abort refunds half (`Attraction refund: <label>`).
 Colonists use attractions for free as recreation (`HH_AttractionJoy`) and get the visit thought.
+Every non-bed attraction is also a day-trip draw for the purpose `HH_Purpose_Outdoors` (id `attr.<defName>`): strength = per usable site
+0.6–1 by the beauty around the core × `dayTripWeight`, hours = the widest opening run of its sites, arrival spot = next to the core.
 
 ### Bed attractions
 

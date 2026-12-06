@@ -149,13 +149,16 @@ namespace Hearth.Attractions
         static readonly StringBuilder sb = new StringBuilder();
 
         /// <summary>The weather/season/hour rules of the def (and the building's own hours). Reason is the player text when closed.</summary>
-        public static bool OpenNow(AttractionSiteRef s, out string reason)
+        public static bool OpenNow(AttractionSiteRef s, out string reason) => OpenNow(s, out reason, false);
+
+        /// <summary>As <see cref="OpenNow(AttractionSiteRef, out string)"/>; <paramref name="ignoreHours"/> skips the opening hours (the day-trip strength: hours are its own question).</summary>
+        public static bool OpenNow(AttractionSiteRef s, out string reason, bool ignoreHours)
         {
             reason = null;
             var map = s?.Map; if (map == null) { reason = "-"; return false; }
             var d = s.Def; var comp = s.Comp; var o = d.openWhen;
             if (!Modules.On(ModuleId.Attractions)) { reason = "HH.Attr.Closed.Module".TranslateOr("module off"); return false; }
-            if (comp != null && !comp.IsOpenHour(GenLocalDate.HourOfDay(map))) { reason = "HH.Attr.Closed.Hours".TranslateOr("outside opening hours ({0})", comp.HoursText); return false; }
+            if (!ignoreHours && comp != null && !comp.IsOpenHour(GenLocalDate.HourOfDay(map))) { reason = "HH.Attr.Closed.Hours".TranslateOr("outside opening hours ({0})", comp.HoursText); return false; }
             if (comp != null && !comp.SiteOk) { reason = comp.SiteProblem; return false; }
             if (AttrSettings.B(AttrSettings.WeatherMatters))
             {

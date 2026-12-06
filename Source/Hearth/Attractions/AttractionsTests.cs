@@ -1127,7 +1127,21 @@ namespace Hearth.Attractions
                 t.Check(Ledger.Current.SumAll() == sum0, "ledger still balanced");
 
                 // day draw
-                t.Check(act.Quality(map) > 0f && act.Capacity(map) > 0f && act.Capacity(map) <= 0.6f && act.Weight(map) == overlook.dayTripWeight, $"day draw: quality {act.Quality(map):0.00}, capacity {act.Capacity(map)}, weight {act.Weight(map)}");
+                float str = act.Strength(map);
+                t.Check(act.Quality(map) > 0f && act.Capacity(map) > 0f && act.Capacity(map) <= 0.6f && str >= 0.6f * overlook.dayTripWeight - 1e-4f && str <= overlook.dayTripWeight + 1e-4f && act.Weight(map) == str,
+                    $"day draw: quality {act.Quality(map):0.00}, capacity {act.Capacity(map):0.00}, strength {str:0.00} (one site × weight {overlook.dayTripWeight}), weight {act.Weight(map):0.00}");
+                t.Check(Hearth.Guests.DayModel.StrengthOf(act, map) == str, "the day-tour model reads the strength: " + Hearth.Guests.DayModel.StrengthOf(act, map).ToString("0.00"));
+                t.Check(act.Hours(map, out float hlo, out float hhi) && hlo == 0f && hhi == 24f, $"always open: hours {hlo}..{hhi}");
+                site.Comp.openHour = 22; site.Comp.closeHour = 4;
+                t.Check(act.Hours(map, out hlo, out hhi) && hlo == 22f && hhi == 28f, $"night hours wrap: {hlo}..{hhi}");
+                site.Comp.openHour = 0; site.Comp.closeHour = 24;
+                t.Check(act.Spot(map, out var spot) && spot.IsValid && spot.Standable(map) && spot.DistanceTo(site.Core.Position) <= 3f, "arrival spot next to the core: " + spot);
+                Hearth.Guests.DayModel.Invalidate(map);
+                t.Check(Hearth.Guests.DayModel.Serves(AttrDefs.Outdoors, map) && Hearth.Guests.DayModel.Eligible(map, AttrDefs.Outdoors, 1f).Any(c => c.Draw == act), "day tourists for the outdoors can come for it");
+                site.Comp.guestsMayUse = false;
+                Hearth.Guests.DayModel.Invalidate(map);
+                t.Check(act.Strength(map) == 0f && !act.Hours(map, out _, out _) && !act.Spot(map, out _), "closed to guests: no strength, no hours, no spot");
+                site.Comp.guestsMayUse = true;
                 t.Check(act.OpenSoon(map), "open soon (always open)");
                 t.Check(act.Purpose == AttrDefs.Outdoors && act.Id == overlook.ActivityId, "purpose Outdoors, id " + act.Id);
             }
