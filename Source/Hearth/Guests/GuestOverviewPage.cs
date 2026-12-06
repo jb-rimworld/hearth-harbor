@@ -59,6 +59,8 @@ namespace Hearth.Guests
             // 1.4.0: where the player looks anyway, the next step of the Guests unlock mode
             string unlock = UnlockLadder.NextLine();
             if (unlock != null) { float uh = Text.CalcHeight(unlock, w); Widgets.Label(new Rect(r.x, y, w, uh), unlock); y += uh; }
+            // 1.4.0: the "Day tourists" section (the daily digest message points here)
+            foreach (var dl in DayTours.OverviewLines(reg)) { float dh = Text.CalcHeight(dl, w); Widgets.Label(new Rect(r.x, y, w, dh), dl); y += dh; }
             GUI.color = Color.white;
             return y - r.y + 4f;
         }
@@ -87,6 +89,9 @@ namespace Hearth.Guests
                 case "sentAway": why = "HH.Inn.Leaving.SentAway".TranslateOr("Sent away"); break;
                 case "wounded": why = "HH.Inn.Leaving.Wounded".TranslateOr("Leaving early: carrying the wounded home"); break;
                 case "hostile": why = "HH.Inn.Leaving.Hostile".TranslateOr("Leaving as an enemy"); break;
+                case "done": why = "HH.Inn.Leaving.Done".TranslateOr("Going home: got what they came for"); break;
+                case "spent": why = "HH.Inn.Leaving.Spent".TranslateOr("Going home: the day money is spent"); break;
+                case "nothing": why = "HH.Inn.Leaving.Nothing".TranslateOr("Going home: nothing to do here"); break;
                 case "closing": why = "HH.Inn.Leaving.Closing".TranslateOr("Going home: the venues are closing"); break;
                 case "removal": why = "HH.Inn.Leaving.Removal".TranslateOr("Going home: the Inn module was switched off"); break;
                 default: why = "HH.Inn.Leaving.Planned".TranslateOr("Checked out"); break;

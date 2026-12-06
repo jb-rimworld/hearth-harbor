@@ -103,7 +103,7 @@ namespace Hearth.Guests
             if (pawns.Count == 0 && door != null) { HLog.Info("Inn", "Arrival: nobody of " + f.Name + " passed the door policy"); return null; }
             if (pawns.Count == 0) { HLog.Warn("Inn", "Arrival: no pawns could be generated for " + f.Name); return null; }
 
-            IntVec3 target = TargetSpot(map);
+            IntVec3 target = req.Kind == StayKind.DayVisitor && req.Purpose != null ? TargetSpot(map, req.Purpose, req.Focus) : TargetSpot(map);
             bool pod = req.ForcePod ?? false;
             IntVec3 entry = IntVec3.Invalid;
             if (!pod)
@@ -122,6 +122,7 @@ namespace Hearth.Guests
             int leave;
             if (req.StayTicksOverride.HasValue) leave = now + req.StayTicksOverride.Value;
             else if (req.Kind == StayKind.Overnight) leave = GuestRegistry.PlannedCheckout(map, Math.Max(1, req.Nights));
+            else if (req.Kind == StayKind.DayVisitor && req.Purpose != null) leave = now + DayModel.StayTicks(map, req.Purpose, req.Focus, Rand.Value);
             else
             {
                 map.GetComponent<MapComponent_HH_GuestScheduler>().OpeningWindow(out int open, out int close);
@@ -235,6 +236,13 @@ namespace Hearth.Guests
             return col?.Position ?? map.Center;
         }
 
+        /// <summary>1.4.0: a day tourist heads for what it came for (the focus' spot), never the front desk or a bed.</summary>
+        public static IntVec3 TargetSpot(Map map, VisitPurposeDef purpose, string focus)
+        {
+            var c = DayModel.SpotOf(map, purpose, focus);
+            return c.IsValid ? c : TargetSpot(map);
+        }
+
         /// <summary>Nearest reachable, unfogged edge cell to the target (5.13 "nearest reachable edge to the sign").</summary>
         public static IntVec3 EntryCellNear(Map map, IntVec3 target, out int distance)
         {
@@ -271,6 +279,7 @@ namespace Hearth.Guests
         {
             if (!HSettings.GetBool(InnSettings.ArrivalNotice)) return;
             var reg = GuestRegistry.Instance;
+            bool dayPurpose = g.Kind == StayKind.DayVisitor && g.Purpose != null;
             int budget = 0;
             foreach (var p in pawns) { var r = reg.Get(p); if (r != null) budget += r.Budget.WholeSilver; }
             string names = pawns.Count == 1 ? pawns[0].LabelShort : string.Join(", ", pawns.Take(pawns.Count - 1).Select(p => p.LabelShort)) + " " + "HH.Inn.And".TranslateOr("and") + " " + pawns[pawns.Count - 1].LabelShort;
@@ -279,6 +288,7 @@ namespace Hearth.Guests
                 : "HH.Inn.Arrival.Day".TranslateOr("They have come for the day.");
             string text = "HH.Inn.Arrival.Text".TranslateOr("{0} from {1} have arrived. {2} Between them they carry about {3} silver.")
                 .Replace("{0}", names).Replace("{1}", g.Faction.Name).Replace("{2}", stay).Replace("{3}", budget.ToString());
+            if (dayPurpose) { DayTours.AnnounceDay(map, g, pawns, text); return; }   // quiet: one first letter ever, then a daily digest
             // 1.4.0 smart letters (pace Relaxed/Standard): only the very first group gets a letter, then messages; Busy/Custom: the first three as before
             if (reg.ArrivalsAnnounced < (Pace.SmartLetters ? 1 : 3))
             {

@@ -62,6 +62,8 @@ namespace Hearth.Guests
         public bool Shady;
         /// <summary>Came back for another stay (5.14).</summary>
         public bool Returner;
+        /// <summary>1.4.0: a day tourist's one opportunistic stop after its focus is done has been used.</summary>
+        public bool SecondaryDone;
         /// <summary>Label of the gift left on leaving, if any.</summary>
         public string Gift;
         public int GoodwillPoints;
@@ -159,6 +161,7 @@ namespace Hearth.Guests
             Scribe_Values.Look(ref Settled, "settled");
             Scribe_Values.Look(ref Shady, "shady");
             Scribe_Values.Look(ref Returner, "returner");
+            Scribe_Values.Look(ref SecondaryDone, "secondaryDone");
             Scribe_Values.Look(ref Gift, "gift");
             Scribe_Values.Look(ref GoodwillPoints, "goodwillPoints");
             Scribe_Values.Look(ref Outcome, "outcome");

@@ -67,19 +67,24 @@ namespace Hearth.Guests
             var sch = t.Map?.GetComponent<MapComponent_HH_GuestScheduler>();
             t.Check(sch != null, "scheduler on the map");
             InnUxKit.Pair site = null;
+            float? reqOld = null;
             if (sch != null)
             {
                 try
                 {
                     site = InnUxKit.Build(t.Map, ThingDefOf.Bed, 2, desk: true);
                     foreach (var b in site.Beds) GuestBeds.Comp(b)?.SetGuestBed(true, byPlayer: false);
+                    // 1.4.0 daytour: a bare sign without its setup does not draw day tourists, so the test sign is let through
+                    var reqS = HSettings.Find(Hearth.ShopsFood.VenueSetup.RequireKey); if (reqS != null) { reqOld = HSettings.Get(reqS); HSettings.Set(reqS, 0f); }
                     InnUxKit.PlaceSign(t.Map, new IntVec3(site.B.maxX, 0, site.B.maxZ), "HH_Venue_Tavern", "Pace Tavern");
                 }
                 catch (Exception e) { t.Note("no test site: " + e.Message); }
             }
             yield return 5;
+            DayModel.Invalidate(t.Map);
             if (sch != null)
             {
+                t.Note("venues on the map: " + Venues.All(t.Map).Count + ", ready: " + Venues.All(t.Map).Count(v => Hearth.ShopsFood.VenueSetup.IsReady(v)) + ", day flow " + DayModel.Flow(t.Map).ToString("0.00"));
                 HSettings.Set(s, (float)CorePace.Busy);
                 float nB = sch.NightRatePerDay(), dB = sch.DayRatePerDay();
                 t.Check(Near(sch.RatePerDay(true, true), nB + dB, 0.001f), "RatePerDay = night stream + day stream");
@@ -95,6 +100,7 @@ namespace Hearth.Guests
                 if (site != null) t.Check(nB > 0f && dB > 0f, "with two guest beds and a tavern both streams run");
             }
             InnUxKit.Teardown(site, t.Map);
+            if (reqOld.HasValue) { var reqS2 = HSettings.Find(Hearth.ShopsFood.VenueSetup.RequireKey); if (reqS2 != null) HSettings.Set(reqS2, reqOld.Value); }
 
             // ---- smart letters ----
             var reg = GuestRegistry.Instance;

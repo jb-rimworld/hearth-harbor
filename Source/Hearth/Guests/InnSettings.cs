@@ -135,6 +135,7 @@ namespace Hearth.Guests
                 "In dev mode, the DEV buttons of Hearth & Harbor buildings are folded into one 'Dev: Hearth & Harbor' button so the gizmo row stays readable. Vanilla and other mods' buttons are never touched.", nerd: true);
             HSettings.Enum(M, "Reports", ReportMode, InnReportMode.Letter, "Departure reports",
                 "How the short report after each stay reaches you: as a letter, as a quiet message, or not at all.");
+            DaySettings.Register();   // 1.4.0: day tourists
         }
 
         public static float F(string key) => HSettings.Get(key);

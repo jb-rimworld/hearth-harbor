@@ -128,6 +128,15 @@ namespace Hearth.Guests
             var def = outcome == "great" || outcome == "good" ? LetterDefOf.PositiveEvent : outcome == "fine" ? LetterDefOf.NeutralEvent : LetterDefOf.NegativeEvent;
             var targets = members.Where(m => m.Pawn != null && m.Pawn.Spawned).Select(m => (TargetInfo)m.Pawn).ToList();
             if (mode == InnReportMode.Letter && !LetterWorthy(outcome, g, reg)) mode = InnReportMode.Message;   // 1.4.0 smart letters (pace)
+            if (g.Kind == StayKind.DayVisitor && g.Purpose != null)
+            {
+                // 1.4.0 day tourists: quiet. Digest (default): a letter only for the outliers, the rest lives in the daily digest; Messages: a short message each; Off: nothing
+                var dm = HSettings.GetEnum<DayReportMode>(DaySettings.ReportMode);
+                if (dm == DayReportMode.Off) { LastReportText = sb.ToString(); return; }
+                if (dm == DayReportMode.Digest && !DayTours.LetterWorthy(reg, g, outcome)) { LastReportText = sb.ToString(); return; }
+                if (dm == DayReportMode.Message) mode = InnReportMode.Message;
+                else mode = InnReportMode.Letter;
+            }
             if (mode == InnReportMode.Letter)
             {
                 var letter = LetterMaker.MakeLetter(label, sb.ToString().TrimEnd(), def, targets.Count > 0 ? new LookTargets(targets) : LookTargets.Invalid, g.Faction);

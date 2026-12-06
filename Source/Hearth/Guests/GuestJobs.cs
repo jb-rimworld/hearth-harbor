@@ -18,6 +18,8 @@ namespace Hearth.Guests
         {
             var reg = GuestRegistry.Instance; var r = reg?.Get(pawn);
             if (r == null || r.CheckedIn || r.Settled) return null;
+            // 1.4.0: a day tourist has no business at the front desk (setting: they may still check in)
+            if (r.Kind == StayKind.DayVisitor && r.Purpose != null && !HSettings.GetBool(DaySettings.CheckIn)) { reg.CheckIn(pawn, null); return null; }
             var desk = reg.FindDesk(pawn.Map);
             if (desk == null || r.CheckInFailures >= 2 || !pawn.CanReach(desk.InteractionCell, PathEndMode.OnCell, Danger.Some))
             {
@@ -100,7 +102,9 @@ namespace Hearth.Guests
             int now = Find.TickManager.TicksGame;
             if (now - r.LastActivityTick < 600) return null;
             r.LastActivityTick = now;
-            var job = GuestActivities.TryPick(pawn, r);
+            var job = GuestActivities.TryPick(pawn, r, out var chosen);
+            // 1.4.0: the one opportunistic stop of a day tourist whose focus is done
+            if (job != null && chosen != null && r.Kind == StayKind.DayVisitor && r.Purpose != null && r.FocusIsDone && !r.Purpose.Serves(chosen.Id) && !(chosen is IPurposeActivity pa && pa.Purpose == r.Purpose)) r.SecondaryDone = true;
             // some job defs have no label ("Went to ."): name the target instead, or say nothing
             string what = job == null ? null : !job.def.label.NullOrEmpty() ? job.def.label : job.targetA.Thing?.LabelNoCount;
             if (!what.NullOrEmpty()) r.Log("HH.Inn.Event.Activity".TranslateOr("Went to {0}.").Replace("{0}", what), 2);
@@ -154,12 +158,13 @@ namespace Hearth.Guests
                 return w;
             }
             IntVec3 dest = IntVec3.Invalid;
-            var wing = r != null && r.CheckedIn ? GuestWings.WingFor(pawn) : null;
+            bool dayPurpose = r != null && r.Kind == StayKind.DayVisitor && r.Purpose != null && !r.Overnight;   // 1.4.0: no wing wandering for day tourists
+            var wing = r != null && r.CheckedIn && !dayPurpose ? GuestWings.WingFor(pawn) : null;
             if (wing != null) dest = wing.RandomCellFor(pawn);
             if (!dest.IsValid)
             {
                 IntVec3 root = pawn.mindState.duty?.focus.Cell ?? pawn.Position;
-                if (r?.Bed != null && r.Bed.Spawned) root = r.Bed.Position;
+                if (!dayPurpose && r?.Bed != null && r.Bed.Spawned) root = r.Bed.Position;
                 if (!root.IsValid) root = pawn.Position;
                 RCellFinder.TryFindRandomCellNearWith(root, c => c.Standable(map) && !c.IsForbidden(pawn) && pawn.CanReach(c, PathEndMode.OnCell, Danger.None), map, out dest, 5, 12);
             }
