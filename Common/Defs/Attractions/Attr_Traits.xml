@@ -8,6 +8,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Space</defName>
+    <iconPath>UI/HH/Attractions/Trait_Space</iconPath>
     <label>space</label>
     <description>An orbital or space map: no outdoor attractions.</description>
     <hidden>true</hidden>
@@ -16,6 +17,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Coast</defName>
+    <iconPath>UI/HH/Attractions/Trait_Coast</iconPath>
     <label>coast</label>
     <description>The sea is part of this map.</description>
     <order>10</order>
@@ -26,6 +28,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Beach</defName>
+    <iconPath>UI/HH/Attractions/Trait_Beach</iconPath>
     <label>beach</label>
     <description>Sand right next to water that is safe to swim in.</description>
     <order>11</order>
@@ -34,6 +37,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Lake</defName>
+    <iconPath>UI/HH/Attractions/Trait_Lake</iconPath>
     <label>lake</label>
     <description>Still fresh water: a lake or a pond.</description>
     <order>12</order>
@@ -43,6 +47,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_River</defName>
+    <iconPath>UI/HH/Attractions/Trait_River</iconPath>
     <label>river</label>
     <description>A river runs through the map.</description>
     <order>13</order>
@@ -52,6 +57,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_SwimWater</defName>
+    <iconPath>UI/HH/Attractions/Trait_SwimWater</iconPath>
     <label>swimming water</label>
     <description>Shallow, clean water where people can swim (not toxic, not marsh, not deep).</description>
     <order>14</order>
@@ -60,6 +66,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_HotSpring</defName>
+    <iconPath>UI/HH/Attractions/Trait_HotSpring</iconPath>
     <label>hot spring</label>
     <description>Hot water from the ground: hot spring terrain or a steam geyser.</description>
     <order>30</order>
@@ -72,6 +79,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Lava</defName>
+    <iconPath>UI/HH/Attractions/Trait_Lava</iconPath>
     <label>lava</label>
     <description>Molten rock on the map. Spectacular, from a safe distance.</description>
     <order>31</order>
@@ -82,6 +90,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Volcanic</defName>
+    <iconPath>UI/HH/Attractions/Trait_Volcanic</iconPath>
     <label>volcanic ground</label>
     <description>Cooled lava and volcanic rock.</description>
     <order>32</order>
@@ -92,6 +101,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Hot</defName>
+    <iconPath>UI/HH/Attractions/Trait_Hot</iconPath>
     <label>hot climate</label>
     <description>At least three months of the year average above 25 °C.</description>
     <order>33</order>
@@ -100,6 +110,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Desert</defName>
+    <iconPath>UI/HH/Attractions/Trait_Desert</iconPath>
     <label>desert</label>
     <description>Dry land, dunes and sand.</description>
     <order>34</order>
@@ -109,6 +120,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Shrubland</defName>
+    <iconPath>UI/HH/Attractions/Trait_Shrubland</iconPath>
     <label>shrubland</label>
     <description>Dry bushland under a wide sky.</description>
     <order>35</order>
@@ -117,6 +129,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Ice</defName>
+    <iconPath>UI/HH/Attractions/Trait_Ice</iconPath>
     <label>ice</label>
     <description>Ice underfoot: an ice sheet, sea ice or frozen ground.</description>
     <order>20</order>
@@ -127,6 +140,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_WinterSnow</defName>
+    <iconPath>UI/HH/Attractions/Trait_WinterSnow</iconPath>
     <label>snowy winters</label>
     <description>At least three months of the year below freezing: snow comes every year.</description>
     <order>21</order>
@@ -136,6 +150,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_SnowNow</defName>
+    <iconPath>UI/HH/Attractions/Trait_SnowNow</iconPath>
     <label>snow on the ground</label>
     <description>Enough snow lies on the map right now for snowball fights and sledging.</description>
     <order>22</order>
@@ -145,6 +160,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Mountain</defName>
+    <iconPath>UI/HH/Attractions/Trait_Mountain</iconPath>
     <label>mountain</label>
     <description>Mountains on the map: rock under a thick roof, or a mountainous tile.</description>
     <order>40</order>
@@ -157,6 +173,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Hills</defName>
+    <iconPath>UI/HH/Attractions/Trait_Hills</iconPath>
     <label>large hills</label>
     <description>A hilly tile with slopes worth the climb.</description>
     <order>41</order>
@@ -165,6 +182,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Cave</defName>
+    <iconPath>UI/HH/Attractions/Trait_Cave</iconPath>
     <label>caves</label>
     <description>Natural caves: open ground under the mountain.</description>
     <order>42</order>
@@ -175,6 +193,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Forest</defName>
+    <iconPath>UI/HH/Attractions/Trait_Forest</iconPath>
     <label>forest</label>
     <description>Many trees on the map.</description>
     <order>50</order>
@@ -184,6 +203,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Jungle</defName>
+    <iconPath>UI/HH/Attractions/Trait_Jungle</iconPath>
     <label>jungle</label>
     <description>Hot, wet and green to the treetops.</description>
     <order>51</order>
@@ -193,6 +213,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Grassland</defName>
+    <iconPath>UI/HH/Attractions/Trait_Grassland</iconPath>
     <label>grassland</label>
     <description>Open grass to the horizon.</description>
     <order>52</order>
@@ -201,6 +222,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Wetland</defName>
+    <iconPath>UI/HH/Attractions/Trait_Wetland</iconPath>
     <label>wetland</label>
     <description>Marsh, mud and reeds.</description>
     <order>53</order>
@@ -211,6 +233,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Glow</defName>
+    <iconPath>UI/HH/Attractions/Trait_Glow</iconPath>
     <label>glowing land</label>
     <description>Glowing plants and soil light up the night.</description>
     <order>54</order>
@@ -220,6 +243,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Wildlife</defName>
+    <iconPath>UI/HH/Attractions/Trait_Wildlife</iconPath>
     <label>wildlife</label>
     <description>Plenty of wild animals to watch.</description>
     <order>55</order>
@@ -232,6 +256,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_ClearSky</defName>
+    <iconPath>UI/HH/Attractions/Trait_ClearSky</iconPath>
     <label>clear skies</label>
     <description>Dry air and few clouds: the stars are close here.</description>
     <order>60</order>
@@ -241,6 +266,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Ruins</defName>
+    <iconPath>UI/HH/Attractions/Trait_Ruins</iconPath>
     <label>ancient ruins</label>
     <description>Old structures from before: worth a guided tour.</description>
     <order>70</order>
@@ -250,6 +276,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Landmark</defName>
+    <iconPath>UI/HH/Attractions/Trait_Landmark</iconPath>
     <label>landmark</label>
     <description>This tile is a named landmark.</description>
     <order>71</order>
@@ -258,6 +285,7 @@
 
   <Hearth.Attractions.MapTraitDef>
     <defName>HH_Trait_Pen</defName>
+    <iconPath>UI/HH/Attractions/Trait_Pen</iconPath>
     <label>animal pen</label>
     <description>Colony animals in a pen: an exhibit waiting to happen.</description>
     <order>80</order>
