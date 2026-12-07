@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Attractions, themes Wild + Underground: review lines of guests and placement hints. English is the source. -->
+  <HH.Attr.Review.Wild.1>Held my breath in the {0} until a deer walked past. Did not breathe out for a while.</HH.Attr.Review.Wild.1>
+  <HH.Attr.Review.Wild.2>Nobody asked me for anything at the {0}. Birds, leaves, silence. Five stars.</HH.Attr.Review.Wild.2>
+  <HH.Attr.Review.Wild.3>The {0} is the quiet part of this colony. Will bring my own sandwiches next time.</HH.Attr.Review.Wild.3>
+  <HH.Attr.Place.Trees>Needs {0} trees within {1} cells ({2} here)</HH.Attr.Place.Trees>
+</LanguageData>

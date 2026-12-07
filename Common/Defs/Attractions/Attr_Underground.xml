@@ -1,5 +1,206 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- 1.4.0 Attractions, theme Underground: AttractionDefs and their buildings (the wave 3 content agent for Underground owns this file).
-       The folder Attractions belongs to the Attractions module (ModuleGate): everything here hides while the module is off. -->
+  <!-- 1.4.0 Attractions, theme Underground: AttractionDefs and their buildings (the wave 3 content agent for Wild + Underground owns this file).
+       Both are tier C with a guide: a colonist on guide duty (work type Hosting) raises the price by 40 %. Buildings use a fixed cost list (no stuff)
+       so the lantern-lit art keeps its colours. How to add one: docs/AUTHORING_ATTRACTIONS.md. -->
+
+  <!-- ===== #26 Ruin tour ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_RuinTour</defName>
+    <label>ruin tour</label>
+    <description>A guide's lectern at the edge of the old walls and an information plaque with a confident amount of detail. Guests follow a guide through the ruins, nod at every wall and ask whether anything is still alive in there. A colonist on guide duty (Hosting) raises the price by 40 %. Offered on maps with ancient ruins; the lectern may stand under a ruined roof.</description>
+    <pitch>A guided walk through the ancient ruins.</pitch>
+    <theme>Underground</theme>
+    <tier>C</tier>
+    <techLevel>Medieval</techLevel>
+    <order>20</order>
+    <offeredWhen><li>HH_Trait_Ruins</li></offeredWhen>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_GuideLectern</li>
+      <li>HH_Attr_RuinPlaque</li>
+    </buildings>
+    <site>
+      <radius>10</radius>
+      <unroofed>false</unroofed>
+    </site>
+    <openWhen>
+      <daylightOnly>true</daylightOnly>
+      <minOutdoorTemp>-10</minOutdoorTemp>
+      <maxOutdoorTemp>45</maxOutdoorTemp>
+    </openWhen>
+    <visit>
+      <mode>Wander</mode>
+      <ticks>1800~2800</ticks>
+      <capacity>6</capacity>
+      <stops>5</stops>
+      <stopTicks>220~420</stopTicks>
+      <satisfaction>0.07</satisfaction>
+      <scenery>0.02</scenery>
+      <faceCore>false</faceCore>
+      <hungerNudge>0.04</hungerNudge>
+    </visit>
+    <price><silver>18</silver></price>
+    <staff>
+      <workType>HH_Hosting</workType>
+      <priceBonus>0.4</priceBonus>
+      <label>guide</label>
+    </staff>
+    <desire>0.6</desire>
+    <dayTripWeight>0.9</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_GuideLectern</defName>
+    <label>guide's lectern</label>
+    <description>A slanted lectern with a worn map, a bell and a hat for the guide to wave. The core of a ruin tour: the tours start and end here.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/GuideLectern</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>40</WoodLog><Cloth>10</Cloth></costList>
+    <statBases><WorkToBuild>600</WorkToBuild><MaxHitPoints>70</MaxHitPoints><Flammability>1</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Underground</designatorDropdown>
+    <uiOrder>200</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_RuinPlaque</defName>
+    <label>ruin plaque</label>
+    <description>A stone plaque on a post with a carefully invented history of the place. The tour stops here (place it near the lectern).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/RuinPlaque</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>10</WoodLog><Steel>8</Steel></costList>
+    <statBases><WorkToBuild>350</WorkToBuild><MaxHitPoints>60</MaxHitPoints><Flammability>0.4</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Underground</designatorDropdown>
+    <uiOrder>201</uiOrder>
+  </ThingDef>
+
+  <!-- ===== #27 Cave tour ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_CaveTour</defName>
+    <label>cave tour</label>
+    <description>A lantern rack at the cave mouth, helmets on pegs and a guide with a lot of opinions about stalactites. Guests file through the caves behind a lantern; hanging a lantern post here and there keeps them cheerful. A colonist on guide duty (Hosting) raises the price by 40 %. Offered on maps with caves; the rack stands under the mountain.</description>
+    <pitch>A lantern-lit guided walk through the caves.</pitch>
+    <theme>Underground</theme>
+    <tier>C</tier>
+    <techLevel>Medieval</techLevel>
+    <order>30</order>
+    <offeredWhen><li>HH_Trait_Cave</li></offeredWhen>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_LanternRack</li>
+      <li>HH_Attr_CaveLantern</li>
+    </buildings>
+    <site>
+      <radius>10</radius>
+      <unroofed>false</unroofed>
+    </site>
+    <openWhen>
+      <noRain>false</noRain>
+    </openWhen>
+    <visit>
+      <mode>Wander</mode>
+      <ticks>1800~2800</ticks>
+      <capacity>6</capacity>
+      <stops>5</stops>
+      <stopTicks>220~420</stopTicks>
+      <satisfaction>0.07</satisfaction>
+      <scenery>0.02</scenery>
+      <faceCore>false</faceCore>
+    </visit>
+    <price><silver>16</silver></price>
+    <staff>
+      <workType>HH_Hosting</workType>
+      <priceBonus>0.4</priceBonus>
+      <label>guide</label>
+    </staff>
+    <desire>0.6</desire>
+    <dayTripWeight>0.9</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_LanternRack</defName>
+    <label>lantern rack</label>
+    <description>A rack of hooded lanterns and clay helmets by the cave mouth. The core of a cave tour. It has to stand under the mountain roof, inside the cave.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/LanternRack</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>45</WoodLog><Steel>10</Steel></costList>
+    <statBases><WorkToBuild>800</WorkToBuild><MaxHitPoints>80</MaxHitPoints><Flammability>1</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <comps>
+      <li Class="CompProperties_Glower"><glowRadius>5</glowRadius><glowColor>(255,190,110,0)</glowColor></li>
+    </comps>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Underground</designatorDropdown>
+    <uiOrder>210</uiOrder>
+    <placeWorkers><li>Hearth.Attractions.PlaceWorker_UnderRock</li></placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_CaveLantern</defName>
+    <label>cave lantern post</label>
+    <description>A post with a hooded lantern on an iron arm that lights the way through the dark. An add-on of the cave tour (place it near the lantern rack); every guest passes it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/CaveLantern</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.15</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>12</WoodLog><Steel>8</Steel></costList>
+    <statBases><WorkToBuild>300</WorkToBuild><MaxHitPoints>45</MaxHitPoints><Flammability>0.5</Flammability><Beauty>3</Beauty><Mass>15</Mass></statBases>
+    <comps>
+      <li Class="CompProperties_Glower"><glowRadius>7</glowRadius><glowColor>(255,200,120,0)</glowColor></li>
+    </comps>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Underground</designatorDropdown>
+    <uiOrder>211</uiOrder>
+  </ThingDef>
 </Defs>
