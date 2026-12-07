@@ -74,9 +74,10 @@ namespace Hearth.City
         public const int EngageTicks = 180;
         sealed class Latch { public int Ticks, Seen; public bool Done; }
         static readonly Dictionary<int, Latch> latches = new Dictionary<int, Latch>();
-        public static int Charges, Refusals;
+        public static int Charges, Refusals, FreeUses;
 
-        public static void Reset() { latches.Clear(); Charges = Refusals = 0; }
+        /// <summary>Clears the in-memory latches (a new or loaded game). The paid jobs live in <see cref="CityGameComponent.PaidJobs"> and survive the load on purpose.</summary>
+        public static void Reset() { latches.Clear(); Charges = Refusals = FreeUses = 0; }
 
         public static int Prune()
         {
@@ -84,6 +85,7 @@ namespace Hearth.City
             List<int> dead = null;
             foreach (var kv in latches) if (now - kv.Value.Seen > 3000 || now < kv.Value.Seen) (dead ?? (dead = new List<int>())).Add(kv.Key);
             if (dead != null) foreach (var k in dead) { latches.Remove(k); n++; }
+            n += CityGameComponent.Instance?.PrunePaidJobs() ?? 0;
             return n;
         }
 
@@ -97,16 +99,19 @@ namespace Hearth.City
             if (colonist) { if (!pawn.IsColonist || ArcadeDefs.EnjoyedArcade == null) return; }
             else if (!GuestApi.IsGuest(pawn)) return;
             int id = job.loadID;
-            if (!latches.TryGetValue(id, out var l)) latches[id] = l = new Latch();
+            if (!latches.TryGetValue(id, out var l)) latches[id] = l = new Latch { Done = CityGameComponent.Instance?.IsJobPaid(id) ?? false };   // paid before a save: never again
             l.Seen = Find.TickManager.TicksGame;
             if (l.Done) return;
             l.Ticks += Math.Max(1, delta);
             if (l.Ticks < EngageTicks) return;
             l.Done = true;
-            Guard.Run(ModuleId.CityLife, "ArcadePay.Settle", () => Settle(pawn, machine, colonist));
+            Guard.Run(ModuleId.CityLife, "ArcadePay.Settle", () => Settle(pawn, machine, colonist, id));
         }
 
-        static void Settle(Pawn pawn, Building machine, bool colonist)
+        /// <summary>The setting "Unpaid guests keep off paid machines" (default on).</summary>
+        public static bool OnlyPaid => HSettings.Find(ArcadeSettings.OnlyPaid) == null || HSettings.GetBool(ArcadeSettings.OnlyPaid);
+
+        static void Settle(Pawn pawn, Building machine, bool colonist, int jobId)
         {
             if (!machine.Spawned) return;
             var v = Venues.At(machine.Position, machine.Map);
@@ -121,6 +126,13 @@ namespace Hearth.City
             if (!room.TryQuote(pawn, machine, v, out var price, out var category, out var memo) || price.Micro <= 0) return;
             if (!GuestApi.ChargeGuest(pawn, price, category, memo))
             {
+                if (!OnlyPaid)
+                {
+                    // "Unpaid guests keep off paid machines" is off: a broke guest plays for free, nothing happens to them
+                    FreeUses++;
+                    CityGameComponent.Instance?.MarkVisit(pawn, "arcade");
+                    return;
+                }
                 Refusals++;
                 GuestApi.AddSatisfaction(pawn, -2 * CityPricing.PointsToSatisfaction, memo + ": could not pay");
                 CityGameComponent.Instance?.MarkVisit(pawn, "arcade");
@@ -128,6 +140,7 @@ namespace Hearth.City
                 return;
             }
             Charges++;
+            CityGameComponent.Instance?.MarkJobPaid(jobId);
             room.Charged(pawn, machine, v, price);
         }
     }
@@ -161,6 +174,7 @@ namespace Hearth.City
             if (ArcadeFilter.Room == null) return true;
             __result = false;
             if (t == null || pawn == null || !t.Spawned || t.GetRoom() != ArcadeFilter.Room) return false;
+            if (ArcadeFilter.Machine != null && t != ArcadeFilter.Machine) return false;   // the machine that was priced and checked for affordability
             if (!pawn.CanReserve(t, Math.Max(1, __instance.def.jobDef.joyMaxParticipants)) || t.IsForbidden(pawn) || t.Fogged() || !t.IsSociallyProper(pawn)) return false;
             var power = t.TryGetComp<CompPowerTrader>(); if (power != null && !power.PowerOn) return false;
             if (__instance.def.unroofedOnly && t.Position.Roofed(t.Map)) return false;
@@ -171,7 +185,7 @@ namespace Hearth.City
         static void Postfix(ref bool __result, Thing t)
         {
             if (!__result || ArcadeFilter.Room == null) return;
-            if (t == null || t.GetRoom() != ArcadeFilter.Room) __result = false;
+            if (t == null || t.GetRoom() != ArcadeFilter.Room || (ArcadeFilter.Machine != null && t != ArcadeFilter.Machine)) __result = false;
         }
     }
 

@@ -139,7 +139,7 @@ namespace Hearth.Compat.Dbh
         // ---- where the fee applies (scope) -------------------------------------------------------------------------------
         sealed class Entry { public int Tick; public Venue Venue; public bool Private; }
         static readonly Dictionary<int, Entry> cache = new Dictionary<int, Entry>();
-        public static void Clear() { cache.Clear(); DbhTypes.Clear(); paidJobs.Clear(); }
+        public static void Clear() { cache.Clear(); DbhTypes.Clear(); refused.Clear(); }
 
         static Entry Look(Thing f)
         {
@@ -152,12 +152,35 @@ namespace Hearth.Compat.Dbh
             var room = f.GetRoom();
             if (room != null && !room.PsychologicallyOutdoors)
             {
-                if (e.Venue == null && room.CellCount <= 30) e.Venue = VenueBehindDoor(map, room);
                 foreach (var t in room.ContainedAndAdjacentThings)
                     if (t is Building_Bed && (Hearth.Guests.GuestBeds.IsGuestBed(t) || (t is Building_Bed b && b.OwnersForReading.Count > 0))) { e.Private = true; break; }
+                // a small room that opens into a venue belongs to it only when it is a bathroom: never a bedroom with an ensuite (guest or colonist)
+                if (e.Venue == null && !e.Private && room.CellCount <= 30 && IsBathroom(map, room)) e.Venue = VenueBehindDoor(map, room);
             }
             cache[f.thingIDNumber] = e;
             return e;
+        }
+
+        /// <summary>A bathroom: no bed of any kind, and a room role of DBH's bathroom/restroom kind, or nothing in it but hygiene fixtures (plus doors, lamps and pipes).</summary>
+        public static bool IsBathroom(Map map, Room room)
+        {
+            bool anyFixture = false, other = false;
+            foreach (var c in room.Cells)
+            {
+                var list = map.thingGrid.ThingsListAtFast(c);
+                for (int i = 0; i < list.Count; i++)
+                {
+                    var t = list[i];
+                    if (t is Building_Bed) return false;
+                    if (t.def.category != ThingCategory.Building) continue;
+                    if (DbhTypes.Fixture != null && DbhTypes.Fixture.IsAssignableFrom(t.GetType())) { anyFixture = true; continue; }
+                    if (t is Building_Door || t.def.passability == Traversability.Standable || t.TryGetComp<CompGlower>() != null) continue;
+                    other = true;
+                }
+            }
+            string role = room.Role?.defName ?? "";
+            if (role.IndexOf("Bath", StringComparison.OrdinalIgnoreCase) >= 0 || role.IndexOf("Restroom", StringComparison.OrdinalIgnoreCase) >= 0 || role.IndexOf("Toilet", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            return anyFixture && !other;
         }
 
         /// <summary>A small bathroom whose door opens into a venue room belongs to that venue.</summary>
@@ -213,14 +236,34 @@ namespace Hearth.Compat.Dbh
             if (HSettings.Find(DbhSettings.RefuseWhenBroke) == null || !HSettings.GetBool(DbhSettings.RefuseWhenBroke)) return false;
             if (!GuestApi.IsGuest(p)) return false;
             if (!FeeDue(f, out var kind, out var fee)) return false;
-            if (GuestApi.Budget(p) >= fee) return false;
             if (kind == DbhFixture.Toilet && DbhTypes.Bladder(p) <= UrgentBladder) return false;   // urgent: they use it free (Pay handles the rest)
+            if (!Remembered(p, f) && GuestApi.Budget(p) >= fee) return false;                     // a remembered refusal: the payment failed although the budget looked fine
             reason = "HH.Dbh.CannotPay".TranslateOr("Costs {0} silver.").Replace("{0}", fee.Silver.ToString("0.#"));
             return true;
         }
 
+        // ---- refusals: remembered so the think node does not pick the same fixture again at once ---------------------------
+        public const int RefusalMemoryTicks = 2500;
+        static readonly Dictionary<long, int> refused = new Dictionary<long, int>();
+        static long RefKey(Pawn p, Thing f) => ((long)p.thingIDNumber << 32) | (uint)f.thingIDNumber;
+
+        public static void Remember(Pawn p, Thing f)
+        {
+            if (p == null || f == null) return;
+            int now = Find.TickManager.TicksGame;
+            if (refused.Count > 400) foreach (var k in refused.Where(kv => now - kv.Value > RefusalMemoryTicks || kv.Value > now).Select(kv => kv.Key).ToList()) refused.Remove(k);
+            refused[RefKey(p, f)] = now;
+        }
+
+        public static bool Remembered(Pawn p, Thing f)
+        {
+            if (p == null || f == null || !refused.TryGetValue(RefKey(p, f), out int at)) return false;
+            int now = Find.TickManager.TicksGame;
+            if (now - at <= RefusalMemoryTicks && now >= at) return true;
+            refused.Remove(RefKey(p, f)); return false;
+        }
+
         // ---- pay: at the start of the use toil ---------------------------------------------------------------------------
-        static readonly HashSet<int> paidJobs = new HashSet<int>();
         public static int Charges, FreeUses, Refusals;
 
         public static void Pay(JobDriver d)
@@ -229,8 +272,9 @@ namespace Hearth.Compat.Dbh
             if (pawn == null || f == null || !GuestApi.IsGuest(pawn)) return;
             if (!FeeDue(f, out var kind, out var fee)) return;
             if (!DbhTypes.Works(f)) return;                                    // no water, no power, blocked: nothing to charge for
-            if (paidJobs.Count > 2000) paidJobs.Clear();
-            if (!paidJobs.Add(d.job.loadID)) return;
+            var data = CityGameComponent.Instance;
+            if (data != null && data.IsJobPaid(d.job.loadID)) return;          // paid (or settled) before a save: never twice for one job
+            data?.MarkJobPaid(d.job.loadID);
             var info = GuestApi.Info(pawn);
             string what = kind == DbhFixture.Toilet ? "toilet" : kind == DbhFixture.Shower ? "shower" : "bath";
             if (GuestApi.ChargeGuest(pawn, fee, "restroom", "Restroom: " + what))
@@ -241,15 +285,29 @@ namespace Hearth.Compat.Dbh
                 Snippet(pawn, "Paid", fee, 1);
                 return;
             }
-            if (kind == DbhFixture.Toilet && DbhTypes.Bladder(pawn) <= UrgentBladder)
+            if (!ResolveFailedCharge(pawn, f, kind, fee)) d.EndJobWith(JobCondition.Incompletable);
+        }
+
+        /// <summary>
+        /// The charge failed at the use toil. true = the use goes ahead, free and with a small malus: an urgent toilet, a setting that lets broke guests
+        /// in ("Guests who cannot pay look elsewhere" off), or no gate on this DBH version (then the refusal could not keep the guest away). false = the
+        /// job ends, and the refusal is remembered for this guest and fixture so the gate keeps them from picking it again right away.
+        /// </summary>
+        public static bool ResolveFailedCharge(Pawn pawn, Thing f, DbhFixture kind, Money fee)
+        {
+            bool urgent = kind == DbhFixture.Toilet && DbhTypes.Bladder(pawn) <= UrgentBladder;
+            bool gateOn = HSettings.Find(DbhSettings.RefuseWhenBroke) != null && HSettings.GetBool(DbhSettings.RefuseWhenBroke);
+            bool gated = DbhPatchState.Applied.Contains(typeof(Patch_DbhGate));
+            if (urgent || !gateOn || !gated)
             {
                 FreeUses++;
-                GuestApi.AddSatisfaction(pawn, -2 * CityPricing.PointsToSatisfaction, "Restroom: could not afford the toilet");
+                GuestApi.AddSatisfaction(pawn, -2 * CityPricing.PointsToSatisfaction, urgent ? "Restroom: could not afford the toilet" : "Restroom: could not afford the fee");
                 Snippet(pawn, "Broke", fee, 3);
-                return;
+                return true;
             }
             Refusals++;
-            d.EndJobWith(JobCondition.Incompletable);
+            Remember(pawn, f);
+            return false;
         }
 
         static readonly string[] paidEn =

@@ -236,16 +236,18 @@ namespace Hearth.City
             var worker = info?.Giver?.Worker; if (worker == null) return null;
             try
             {
-                ArcadeFilter.Room = v.Room;
+                ArcadeFilter.Room = v.Room; ArcadeFilter.Machine = machine;   // the giver may only see the machine that was priced
                 var job = worker.TryGiveJob(guest);
                 if (job == null) return null;
                 var b = ArcadeRules.TargetBuilding(job);
                 if (b == null || !b.Spawned || b.GetRoom() != v.Room) return null;
+                // a giver that still led somewhere else: that machine must be a play building the guest can pay for
+                if (b != machine && (!ArcadeRules.IsPlayBuilding(b.def) || !ArcadePricing.CanAfford(guest, b))) return null;
                 job.playerForced = false;
                 return job;
             }
             catch (Exception e) { HLog.Once("arcade.giver." + info.Giver.defName, LogLevel.Warn, "Arcade", $"Joy giver {info.Giver.defName} failed: {e.Message}"); return null; }
-            finally { ArcadeFilter.Room = null; }
+            finally { ArcadeFilter.Room = null; ArcadeFilter.Machine = null; }
         }
     }
 
@@ -253,6 +255,8 @@ namespace Hearth.City
     public static class ArcadeFilter
     {
         public static Room Room;
+        /// <summary>When set as well, only this machine is visible (JobFor asks for the one machine it priced).</summary>
+        public static Thing Machine;
     }
 
     /// <summary>Wiring of the arcade and the paid-room rules (shares the City Life module id; found by reflection like every module).</summary>
