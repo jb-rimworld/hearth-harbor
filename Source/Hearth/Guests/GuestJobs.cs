@@ -107,7 +107,11 @@ namespace Hearth.Guests
             if (job != null && chosen != null && r.Kind == StayKind.DayVisitor && r.Purpose != null && r.FocusIsDone && !r.Purpose.Serves(chosen.Id) && !(chosen is IPurposeActivity pa && pa.Purpose == r.Purpose)) r.SecondaryDone = true;
             // 1.4.0: a job of the guest's own purpose is watched until it ends; if it cost nothing it was a free activity (chapel, park, free attraction) and the purpose is done
             if (job != null && chosen != null && r.Kind == StayKind.DayVisitor && r.Purpose != null && !r.FocusIsDone && (r.Purpose.Serves(chosen.Id) || (chosen is IPurposeActivity pa2 && pa2.Purpose == r.Purpose)))
-            { r.FreeJob = job; r.FreeJobActivity = chosen.Id; r.FreeJobStart = now; r.FreeJobSpentMicro = r.Spent.Micro; }
+            {
+                // only a genuinely free activity (chapel, park, a free attraction): a paid one is covered by NoteSpentForPurpose, and a job that failed or was cut short
+                // before it charged anything must not count as "did what they came for"
+                if (GuestRegistry.IsFreeActivity(chosen)) GuestRegistry.ArmFreeJob(r, job, chosen.Id, now);
+            }
             // some job defs have no label ("Went to ."): name the target instead, or say nothing
             string what = job == null ? null : !job.def.label.NullOrEmpty() ? job.def.label : job.targetA.Thing?.LabelNoCount;
             if (!what.NullOrEmpty()) r.Log("HH.Inn.Event.Activity".TranslateOr("Went to {0}.").Replace("{0}", what), 2);

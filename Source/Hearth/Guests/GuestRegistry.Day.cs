@@ -86,11 +86,35 @@ namespace Hearth.Guests
         {
             if (r.FreeJob == null) return;
             var p = r.Pawn;
-            if (r.Settled || r.FocusIsDone || r.Purpose == null || p == null || p.Dead || p.Destroyed) { r.FreeJob = null; return; }
+            if (r.Settled || r.FocusIsDone || r.Purpose == null || p == null || p.Dead || p.Destroyed) { DisarmFreeJob(r); return; }
             if (p.CurJob == r.FreeJob) return;
-            bool free = r.Spent.Micro == r.FreeJobSpentMicro && now - r.FreeJobStart >= 60;
-            r.FreeJob = null;
+            bool free = r.Spent.Micro == r.FreeJobSpentMicro && now - r.FreeJobStart >= 60 && r.FreeJobEnd == Verse.AI.JobCondition.Succeeded;
+            DisarmFreeJob(r);
             if (free) GuestApi.FocusDone(p);
+        }
+
+        // jobs being watched (job → record): the end condition is noted by Patch_FreeJobEnd, so a job that failed or was interrupted is told from one that ran to the end
+        internal static readonly Dictionary<Verse.AI.Job, GuestRecord> FreeJobWatch = new Dictionary<Verse.AI.Job, GuestRecord>();
+
+        /// <summary>Activities that cost nothing: the chapel and the park, and attractions without a price. Everything else is done by paying (<see cref="NoteSpentForPurpose"/>).</summary>
+        internal static bool IsFreeActivity(IGuestActivity a)
+        {
+            if (a == null) return false;
+            if (a.Id == "city.park" || a.Id == "dlc.pray") return true;
+            return a is Hearth.Attractions.AttractionActivity aa && (aa.Def.price.per == Hearth.Attractions.PricePer.Free || aa.Def.price.silver <= 0f);
+        }
+
+        internal static void ArmFreeJob(GuestRecord r, Verse.AI.Job job, string activityId, int now)
+        {
+            DisarmFreeJob(r);
+            r.FreeJob = job; r.FreeJobActivity = activityId; r.FreeJobStart = now; r.FreeJobSpentMicro = r.Spent.Micro; r.FreeJobEnd = Verse.AI.JobCondition.None;
+            if (job != null) FreeJobWatch[job] = r;
+        }
+
+        internal static void DisarmFreeJob(GuestRecord r)
+        {
+            if (r.FreeJob != null) FreeJobWatch.Remove(r.FreeJob);
+            r.FreeJob = null;
         }
 
         static bool IsPurposeDay(GuestRecord r) => r.Kind == StayKind.DayVisitor && r.Purpose != null;
@@ -142,6 +166,18 @@ namespace Hearth.Guests
             foreach (var d in DayDraws.ByPurpose(purpose))
                 if (Guard.Run(d.Module, "DayDraw.OpenSoon." + d.Id, () => d.OpenSoon(map), false)) return true;
             return false;
+        }
+    }
+
+    /// <summary>Notes how the job of a watched free activity ended (see GuestRegistry.CheckFreeActivity). Cheap: nothing happens while no job is watched.</summary>
+    [HarmonyLib.HarmonyPatch(typeof(Verse.AI.Pawn_JobTracker), "CleanupCurrentJob")]
+    static class Patch_FreeJobEnd
+    {
+        static void Prefix(Verse.AI.Pawn_JobTracker __instance, Verse.AI.JobCondition condition)
+        {
+            if (GuestRegistry.FreeJobWatch.Count == 0) return;
+            var job = __instance.curJob;
+            if (job != null && GuestRegistry.FreeJobWatch.TryGetValue(job, out var r) && r != null) r.FreeJobEnd = condition;
         }
     }
 }
