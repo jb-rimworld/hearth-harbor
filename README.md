@@ -8,15 +8,22 @@ is a setting.
 
 | Module | What it adds |
 |---|---|
-| Inn | guest beds priced by room class, a forecast of arrivals, front desk, guest wings, door policy, departure reports, renown |
-| Shops & Food | Venue Sign (tavern, shop, restaurant, casino, spa, lounge, cinema, gallery), the Serving work type, shops, vending machines, market days, a kitchen with 100 dishes |
+| Inn | guest beds priced by room class, a forecast of arrivals, front desk, guest wings, door policy, departure reports, renown; a pace setting (Relaxed, Standard, Busy, Custom); day tourists who come for one purpose and leave after a few hours |
+| Shops & Food | Venue Sign (tavern, shop, restaurant, casino, spa, lounge, cinema, gallery, arcade), the Serving work type, shops, vending machines, market days, a kitchen with 100 dishes |
 | Casino | slots, roulette, blackjack, Rimdeck poker with exact payout rates; The Lucky Thrumbo, an animated orbital casino where you gamble yourself |
-| Wellness | hot tub, sauna, massage, day passes |
-| City Life | cinema, salon, gallery, park, taxi stand, bodyguards |
+| Wellness | hot tub, sauna, massage, day passes; hot tubs, pools and saunas of other mods count in a spa |
+| City Life | cinema, salon, gallery, park, taxi stand, bodyguards, an arcade where guests pay per play on machines of this mod, the game and other mods |
+| Attractions | 28 sights in six themes (Everywhere, Shore, Snow, Heat, Wild, Underground), offered only where the map fits: beach stand, swim area, fishing pier, guest igloo, ski slope, hot spring bath, lava deck, treehouse suite, research station, cave tour and more. Own architect tab and page ([docs/attractions.md](docs/attractions.md)) |
 | Underworld | on; nothing happens until you build it. Back rooms, fight pit (bouts with guests and colonists are scored, nobody gets hurt), fence, drug lounge, smuggling, gangs, Whispers and scandals; the Underworld tab shows what each part is doing |
 | Silverline | six banks, interest, loans, 17 investments, a lottery, twelve insurance policies; trades can be paid from the account (Off, Ask first or Automatically; reserve, fee, caravans, ransoms) |
 | AI flavour | optional, off until you opt in: Ottoline answers bank questions, AI guest reviews, market headlines and insurance letters through a small relay (no key needed) |
 | DLC extras | Royalty, Ideology and Biotech content, plus 14 traits |
+
+How buildings open is one setting, **Unlock mode**: Guests (default; hosting guests opens things step by step, shown on the Unlocks page),
+Tech level (whatever fits your colony's tech level is open at once) or Research (the research projects, as before). It does not depend
+on difficulty. **Pace** sets how busy the inn gets; Busy is the overnight pace of 1.3.1. Both are in the mod settings.
+
+With Dubs Bad Hygiene, guests use toilets, showers and baths and pay for them in venue rooms (fees and scope are settings).
 
 Also included: the storyteller Hetty Hearthwell, two scenarios (Harbor Town, The Back Room), scenario-editor rules, three soundtrack
 pieces and over a hundred sound effects.

@@ -72,3 +72,13 @@ Tests: `venues.sign|shop|staff|tavern|vending|market|hidden|wait` in `VenueTests
   and a shared header (`VenueDialogUI`).
 - Tests: `venues.setup|names|honor|serving|dialogs`, `core.flipside`, `casino.seats` (`VenueV11Tests.cs`, `Casino/CasinoSeatsTests.cs`); `venues.shots` (explicit) takes
   screenshots. The older suites `venues.sign|staff|tavern|wait` run with the setup rule relaxed (`VenueTestKit.WithLooseSetup`).
+
+## 1.4.0
+- **Purposes**: every `VenueTypeDef` names the day-tourist purpose it serves (`<purpose>`: tavern and restaurant `HH_Purpose_Dine`, shop
+  `HH_Purpose_Shop`, casino `HH_Purpose_Casino`, spa `HH_Purpose_Spa`, cinema, gallery, salon and chapel `HH_Purpose_Culture`, arcade
+  `HH_Purpose_Arcade`). `Venues.ByPurpose(map, purpose)` lists them. A ready venue of a purpose is an `IDayDraw`: day tourists come for it,
+  pay there and leave (see `docs/inn.md`). A venue that is not ready draws nobody.
+- **Arcade** (`HH_Venue_Arcade`, City Life, `HH_CityLife_1`): see `docs/CITY_LIFE.md`.
+- **Spa**: hot tubs, pools and saunas of other mods (Dubs Bad Hygiene, Entertaining Ideas) inside a spa are offered to guests and priced like
+  the spa's own facilities (`wellness.includeForeignTubs`, default on).
+- **Unlocks**: the setup tab and the build buttons ask `Unlocks.Why` instead of reading research directly, so they follow the unlock mode.

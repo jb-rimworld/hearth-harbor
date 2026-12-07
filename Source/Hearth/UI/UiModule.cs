@@ -40,6 +40,7 @@ namespace Hearth.Shell
             HearthSettingsWindow.Install();
 
             UnlockPage.Register();
+            GuideChecksV140.Register();
             HearthTabs.Register(new HearthTabPage { Id = "overview", LabelKey = "HH.UI.Page.Overview", LabelEn = "Overview", Module = ModuleId.Core, Order = 0, Draw = OverviewPage.Draw });
             HearthTabs.Register(new HearthTabPage { Id = "guests", LabelKey = "HH.UI.Page.Guests", LabelEn = "Guests", Module = ModuleId.Inn, Order = 10, Draw = r => { UiState.SetFlag("seenGuestsPage"); GuestsPage.Draw(r); } });
 

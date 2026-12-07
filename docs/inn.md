@@ -47,7 +47,8 @@ any activity module. `GuestFallback.Drives(p)` is false for every Inn-registered
 - **Waiting and night bell thoughts** (5.13): `HH_GuestWaited`, `HH_GuestBellNobody`, `HH_GuestWaitingRoom`; given by
   `GuestThoughts.Waited` (direct call) and by the bridge on the Venues module's "nobody came" outcomes. A waiting room (seats or a
   lounge venue) lowers the waiting thought one stage and adds +1 … +4 by impressiveness.
-- **Day visitors** leave at "last orders": when no venue is open now and in 30 minutes (`GuestRegistry.AnyVenueOpenSoon`).
+- **Day visitors** leave at "last orders": when no venue is open now and in 30 minutes (`GuestRegistry.AnyVenueOpenSoon`). Since 1.4.0 a day group with a
+  purpose asks only the venues and attractions of its purpose (`GuestRegistry.AnyPurposeOpenSoon`) and follows the leave rules below.
 - **Return visits and leaving gift** (5.14): `GuestReturns.ReturnDays`, planned at departure into the arrival forecast
   (`PlannedGroup.Returning`, pawns pinned in `WorldPawns.ForcefullyKeptPawns` until they arrive or the plan is dropped);
   gift chance `Lerp(0.2, 0.9, V)`, a small item at the front desk.
@@ -56,7 +57,7 @@ any activity module. `GuestFallback.Drives(p)` is false for every Inn-registered
 
 `GuestScheduler` plans groups into a 5-day forecast (`inn.forecastDays`). Rules, in the order they matter:
 
-- **Rate** = `BaseRatePerDay (1.0) × RenownCurve × capacity × inn.arrivalRate`. Capacity is the night share (`NightCapacity(freeBeds)`: any free
+- **Rate** (1.3.1; since 1.4.0 this is the overnight stream only, × `Pace.NightRate`, see below) = `BaseRatePerDay (1.0) × RenownCurve × capacity × inn.arrivalRate`. Capacity is the night share (`NightCapacity(freeBeds)`: any free
   bed 0.8, two or more 1.0) plus the day-visitor share (0.3 per open venue, at most 0.6). The renown curve is flat at the low end (0.9 at renown 0,
   0.95 at 25) and grows from 50 on (1.0, 1.4 at 75, 1.8 at 100).
 - **Planning by thinning.** Candidate groups fall at the rate of a house with every bed free; each is kept with the probability
@@ -91,6 +92,56 @@ Diagnostics: `MapComponent_HH_GuestScheduler.DiagLog = new List<string>()` colle
 - **Windows (F35).** `ITab_HH_Guest` (sized by `HUI.Size` every frame, collapsible Stay / Satisfaction / Money / Handling sections, flags `ui.gt.<id>`) and `Dialog_HH_DoorPolicy` (`HUI.Size(720, 760)`, collapsible sections,
   two-column check lists, debounced live preview in a sticky box, does not close on an outside click).
 - Tests: `inn.couples`, `inn.convert`, `inn.beduse`, `inn.windows` (and the changed `inn.ux`).
+
+## 1.4.0: pace, day tourists, unlock counting
+
+- **Pace** (`core.pace`, Hearth.Core `Pace`, registered with the Inn so it heads the Inn settings page): Relaxed (default) / Standard / Busy / Custom.
+  Factors are read at use, never written into other keys:
+
+  | | Relaxed | Standard | Busy | Custom |
+  |---|---|---|---|---|
+  | overnight rate (and return visits) | ×0.35 | ×0.6 | ×1 | ×1 |
+  | day-tourist rate | ×0.45 | ×0.7 | ×1 | ×1 |
+  | days to the first guest | ×2 | ×1.5 | ×1 | ×1 |
+  | spacing between groups of the same kind | 8 h | 4 h | – | – |
+  | largest group | 3 | 4 | setting | setting |
+  | arrival hours spread over the window | yes | yes | no | no |
+  | days between underworld events | ×2 | ×1.4 | ×1 | ×1 |
+  | days between market days | ×1.5 | ×1.25 | ×1 | ×1 |
+  | noble stay / billeting offers go ahead | 50 % | 75 % | 100 % | 100 % |
+  | smart letters | yes | yes | no | no |
+  | day visitors present at once | 6 | 9 | 12 | `inn.dayMaxPresent` |
+
+  Busy is the 1.3.1 overnight process in distribution. Smart letters: departure letters only for the first 3 stays and very good or bad
+  outcomes (otherwise a message), the arrival letter only for the first group. Vanilla storyteller visitors are not paced. Start presets:
+  Cozy Inn and Just work → Relaxed, Tycoon → Busy, Nerd → Custom. The settings row shows a live line ("about one new overnight group every N days").
+- **Two streams.** `GuestScheduler` plans overnight groups and day groups as two independent Poisson streams (own horizon and next candidate,
+  saved). The overnight stream keeps the thinning by projected free beds above.
+- **Day tourists** (`DayTours.cs`, `GuestRegistry.Day.cs`): every day group has a `VisitPurposeDef` (Casino, Dine, Shop, Spa, Culture, City,
+  Outdoors, Arcade; `Common/Defs/Inn/Inn_Purposes.xml`) and usually a focus (an `IDayDraw` id: a venue, the arcade, an attraction).
+  - Rate: per purpose an appeal `1 − exp(−K · Σ strength of its open draws)` (K 1.0), summed with the purpose shares (`inn.dayWeight.<Purpose>`),
+    × `DayBaseRatePerDay` 2.2 × renown reach × `inn.dayRate` × `inn.arrivalRate` × storyteller, with a soft saturation, × `Pace.DayRate`. At renown 10 with 1/2/3
+    venues of different purposes: Relaxed 0.58/0.99/1.34 groups a day, Standard 0.91/1.54/2.09, Busy 1.30/2.20/2.98 (1.3.1: 0.28/0.55/0.55).
+  - A group is planned only when its focus stays open at least 3.5 h after the expected arrival (2.5 h when it really arrives). Opening windows
+    wrap past midnight (a casino 18–04 is one window). The purpose stake (`budgetDays`) gives the group enough silver for what it came for.
+    A spa group may buy the day pass on its first session.
+  - Leaving (`inn.dayLeaveWhenDone`, default on): when every member has done the focus, the group leaves 2–4 h later (fixed per group, shorter
+    when broke); when some have, 4 h after the first; broke before doing anything, after half an hour; nothing done after 3 h ("nothing":
+    counted as closed, full or too expensive). After the focus at most one secondary stop (`GuestRecord.SecondaryDone`). Stay length is clamped
+    to `inn.dayStayMinHours`/`inn.dayStayMaxHours` (2/6).
+  - Notices: one letter for the first day group ever, afterwards messages only for special groups (`inn.dayArrivalNotice`); one digest message a
+    day (`inn.dayReportMode`), and the Guests page header shows today and yesterday with the skipped counts. VIP, scandal and critic letters stay.
+  - Renown from day groups: ×0.35 of an overnight group (`inn.dayRenownShare`), at most +2 a day (`inn.dayRenownPerDayCap`).
+  - Day tourists skip the front desk (`inn.dayCheckIn`, off) and do not wander the guest wing.
+- **Unlock counting** (`InnUnlocks.cs`): at settlement a guest who leaves in peace adds to the colony-wide `UnlockLedger`: `overnightGuests`
+  (checked in), `dayVisitors` and `dayVisits.<purpose>`, `customers` (paid by card). Guest points = overnight + 0.5 × day visitors. The ladder
+  M0–M6 + underworld is in the CHANGELOG and on the Unlocks page; renown stars count at their peak. Fallback to Tech level while the Inn module is
+  off or Hospitality runs alongside.
+- **Paid restrooms** (Dubs Bad Hygiene, `Compat/Dbh/DbhCompat.cs`, settings `compat.dbh.*` on the Inn page, only with DBH): guests get the DBH
+  bladder/hygiene needs and its toilet and wash think nodes (`compat.dbh.guestNodes`); fees toilet 2 / shower 4 / bath 8, scope
+  `VenueRoomsOnly` (venue rooms and small bathrooms whose door opens into one), per-fixture "Paid for guests"; broke guests look elsewhere, an
+  urgent one goes free and unhappy. Suite `compat.dbh`.
+- Tests: `core.pace`, `inn.daytour.math|rate|flow|leave`, `unlock.*`, `compat.dbh`, `saveload.migration`.
 
 ## Tests
 
