@@ -3,6 +3,14 @@
 // Logs one row per day (guests, nights, income, renown, ledger, errors, TPS …), checks the invariants at the end and writes a CSV + markdown
 // report next to HH_TEST_OUT. Not a normal test (ExplicitOnly): HH_TEST=longrun, see tools/longrun/run_longrun.sh. Compiled only with HH_TESTS.
 // Env: HH_LONGRUN_DAYS=<n> shortens the run (default 15) for quick tries.
+// 1.4.0: runs on the game's DEFAULT pace and unlock mode (Relaxed, Guests; the harness's Busy/Research is undone first) and reports pace, unlock mode,
+// overnight groups and day-tourist groups (by purpose) per day, unlock steps with the day they were earned, and every letter by def and origin.
+//   HH_LONGRUN_FRESH=1 (or suite "longrun.fresh")  a fresh small inn (4 guest beds, front desk, one tavern sign) instead of the showcase hotel,
+//                      no research finished up front, no forced guests
+//   HH_LONGRUN_NOFORCE=1     no forced guests on day 0 (always on in the fresh variant)
+//   HH_LONGRUN_KEEP_RESEARCH=1  do not finish the mod's research up front (always on in the fresh variant)
+//   HH_LONGRUN_COUNTER=1     fresh variant: add one shop counter to the tavern
+//   HH_LONGRUN_PACE=Relaxed|Standard|Busy|Custom, HH_LONGRUN_UNLOCK=Full|Off|Guests   run on another setting (default: the game's default)
 #if HH_TESTS
 using System;
 using System.Collections.Generic;
@@ -12,6 +20,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -23,9 +32,17 @@ using Silverline;
 
 namespace Hearth.Showcase
 {
-    public sealed class LongRunSuite : HearthTestSuite
+    public sealed class LongRunFreshSuite : LongRunSuite
+    {
+        public override string Name => "longrun.fresh";
+        protected override bool Fresh => true;
+    }
+
+    public class LongRunSuite : HearthTestSuite
     {
         public override string Name => "longrun";
+        protected virtual bool Fresh => Environment.GetEnvironmentVariable("HH_LONGRUN_FRESH") == "1";
+        static bool EnvOn(string n) => Environment.GetEnvironmentVariable(n) == "1";
         public override bool ExplicitOnly => true;
         public override int MaxTicks => 1400000;
 
@@ -46,6 +63,11 @@ namespace Hearth.Showcase
             public int FreeBeds, Beds, Forecast, GroupsPlanned, GroupsArrived, GroupsPostponed, GroupsDropped, DroughtBreaks, ThinnedOut, NoFaction;
             public double Rate;
             public string IncomeByCat = "";
+            // 1.4.0 pace report
+            public int NightGroups, DayGroups, NightGuests, DayGuests, LettersHH, LettersOther, MessagesHH;
+            public Dictionary<string, int> DayByPurpose = new Dictionary<string, int>();
+            public Dictionary<string, int> LettersByDef = new Dictionary<string, int>();
+            public double GP, Overnight, DayVisitors, Stars; public string StepsToday = "";
             public Dictionary<string, double> Cats = new Dictionary<string, double>();
         }
 
@@ -63,6 +85,14 @@ namespace Hearth.Showcase
 
         // per-day accumulators
         int dArrived, dLeft, dNights, dCooked, dSatN; double dSat;
+        int dNightGroups, dDayGroups, dNightGuests, dDayGuests, dLettersHH, dLettersOther, dMessagesHH;
+        readonly Dictionary<string, int> dPurpose = new Dictionary<string, int>(), dLetterDefs = new Dictionary<string, int>();
+        readonly HashSet<int> groupsSeen = new HashSet<int>();
+        readonly HashSet<long> countedPawns = new HashSet<long>();
+        readonly Dictionary<string, int> stepEarnedAt = new Dictionary<string, int>();     // step id -> tick (as seen by the poll)
+        readonly List<string> stepsToday = new List<string>();
+        int runStart;
+        string paceUsed, modeUsed, effectiveModeUsed, variantNote;
         int salesAtDayStart, claimsAtDayStart, errAtDayStart, warnAtDayStart; double takingsAtDayStart, premAtDayStart, benAtDayStart;
         long tsAtDayStart; int tickAtDayStart;
         SchedulerStats schedAtDayStart = new SchedulerStats();
@@ -83,23 +113,38 @@ namespace Hearth.Showcase
             T = t; map = t.Map; b = new ShowcaseBuilder();
             errorsAtStart = HLog.ErrorCount;
             int days = Days;
+            bool fresh = Fresh;
+            Harmony harmony = null;
             try
             {
                 MapComponent_HH_GuestScheduler.SuspendedForTests = false;
                 MapComponent_HH_GuestScheduler.DiagLog = new List<string>();
-                FinishResearch();
-                yield return 5;
-                foreach (var w in b.Build(t, true, true)) yield return w;
-                DisableThreats();
-                ReachCheck();
-                AddBills();
-                yield return 30;
+                UseDefaults();
+                harmony = HookLetters();
+                if (fresh)
+                {
+                    variantNote = "fresh small inn: 4 guest beds, a front desk and one tavern sign" + (EnvOn("HH_LONGRUN_COUNTER") ? " + a shop counter" : "") + ", no power, no bank; research NOT finished up front; no forced guests";
+                    foreach (var w in b.BuildFresh(t, EnvOn("HH_LONGRUN_COUNTER"))) yield return w;
+                    DisableThreats();
+                    yield return 30;
+                }
+                else
+                {
+                    if (EnvOn("HH_LONGRUN_KEEP_RESEARCH")) T.Note("research of the mod NOT finished up front (HH_LONGRUN_KEEP_RESEARCH)"); else FinishResearch();
+                    variantNote = "showcase hotel (3 guest rooms = 3 double beds, 5 venues)" + (EnvOn("HH_LONGRUN_KEEP_RESEARCH") ? "" : ", the mod's research finished up front") + (EnvOn("HH_LONGRUN_NOFORCE") ? ", no forced guests" : ", two guest groups forced on day 0");
+                    yield return 5;
+                    foreach (var w in b.Build(t, true, true)) yield return w;
+                    DisableThreats();
+                    ReachCheck();
+                    AddBills();
+                    yield return 30;
+                }
 
                 // --- day 1: the only forced guests, so the inn is not empty while the scheduler warms up (first natural guests: FirstGuestMinDays)
                 var f = InnTestKit.GuestFaction(map);
                 t.Check(f != null, "friendly faction for guests: " + f?.Name);
                 int forced = 0;
-                if (f != null)
+                if (f != null && !fresh && !EnvOn("HH_LONGRUN_NOFORCE"))
                     foreach (var (size, kind, nights, silver) in new[] { (2, StayKind.Overnight, 2, 700), (3, StayKind.DayVisitor, 1, 500) })
                     {
                         var g = GuestArrival.TryFire(map, new GuestArrivalRequest { Faction = f, Size = size, Kind = kind, Nights = nights, ForcePod = true, ForceBudget = Money.FromSilver(silver), Silent = true });
@@ -108,7 +153,7 @@ namespace Hearth.Showcase
                     }
                 t.Note("forced guest groups on day 0: " + forced + " (no forced guests after this)");
 
-                int start = Find.TickManager.TicksGame;
+                int start = runStart = Find.TickManager.TicksGame;
                 int nextBoundary = (start / 60000 + 1) * 60000;
                 BeginDay(start);
                 t.Note($"start tick {start}, first day boundary {nextBoundary}, running {days} full days, colonists {b.Cols.Count}, map {map.Size}");
@@ -135,11 +180,89 @@ namespace Hearth.Showcase
             finally
             {
                 // runs on completion, exception and timeout (the runner disposes the coroutine)
+                try { if (harmony != null) harmony.UnpatchAll(harmony.Id); } catch { }
+                lettersHook = null;
                 if (!reportWritten) { try { Finish(); } catch (Exception e) { T.Log("report failed: " + e); } }
             }
         }
 
         // ------------------------------------------------------------------------------------------------- setup helpers
+        /// <summary>The harness starts every suite on Busy + Research (the 1.3.1 behaviour); this run measures the defaults a new game gets.</summary>
+        void UseDefaults()
+        {
+            try
+            {
+                string ps = Environment.GetEnvironmentVariable("HH_LONGRUN_PACE"), us = Environment.GetEnvironmentVariable("HH_LONGRUN_UNLOCK");
+                var paceSetting = HSettings.Find(Pace.Key); var modeSetting = HSettings.Find(CoreSettings.ResearchModeKey);
+                if (!ps.NullOrEmpty() && Enum.TryParse(ps, true, out CorePace p)) HSettings.Set(Pace.Key, (int)p); else if (paceSetting != null) HSettings.Reset(paceSetting);
+                if (!us.NullOrEmpty() && Enum.TryParse(us, true, out CoreResearchMode m)) HSettings.Set(CoreSettings.ResearchModeKey, (int)m); else if (modeSetting != null) HSettings.Reset(modeSetting);
+            }
+            catch (Exception e) { T.Note("could not reset pace/unlock mode to the defaults: " + e.Message); }
+            paceUsed = Pace.Current.ToString(); modeUsed = Unlocks.Mode.ToString(); effectiveModeUsed = Unlocks.EffectiveMode.ToString();
+            T.Note($"pace {paceUsed}, unlock mode {modeUsed} (effective {effectiveModeUsed}); night factor {Pace.NightRate:0.00}, day factor {Pace.DayRate:0.00}");
+            bool custom = !Environment.GetEnvironmentVariable("HH_LONGRUN_PACE").NullOrEmpty() || !Environment.GetEnvironmentVariable("HH_LONGRUN_UNLOCK").NullOrEmpty();
+            if (!custom)
+            {
+                T.Check(Pace.Current == CorePace.Relaxed, "default pace is Relaxed: " + paceUsed);
+                T.Check(Unlocks.EffectiveMode == CoreResearchMode.Guests, "default unlock mode is Guests (effective): " + effectiveModeUsed);
+            }
+        }
+
+        // ---- letters: every letter any code sends, with the first frame of ours on the stack as its origin
+        static LongRunSuite lettersHook;
+        static readonly string[] Ours = { "Hearth", "Hearth.Core", "Silverline" };
+        Harmony HookLetters()
+        {
+            lettersHook = this;
+            var h = new Harmony("hh.longrun.letters." + Guid.NewGuid().ToString("N").Substring(0, 6));
+            try
+            {
+                var m = typeof(LetterStack).GetMethods(BindingFlags.Public | BindingFlags.Instance).FirstOrDefault(x => x.Name == "ReceiveLetter" && x.GetParameters().Length > 0 && x.GetParameters()[0].ParameterType == typeof(Letter));
+                if (m != null) h.Patch(m, prefix: new HarmonyMethod(typeof(LongRunSuite).GetMethod(nameof(LetterPrefix), BindingFlags.NonPublic | BindingFlags.Static)));
+                else T.Note("could not hook LetterStack.ReceiveLetter(Letter ...): letters are counted from the letter stack instead");
+                var mm = typeof(Messages).GetMethods(BindingFlags.Public | BindingFlags.Static).FirstOrDefault(x => x.Name == "Message" && x.GetParameters().Length > 0 && x.GetParameters()[0].ParameterType == typeof(Message));
+                if (mm != null) h.Patch(mm, prefix: new HarmonyMethod(typeof(LongRunSuite).GetMethod(nameof(MessagePrefix), BindingFlags.NonPublic | BindingFlags.Static)));
+            }
+            catch (Exception e) { T.Note("letter hook failed: " + e.Message); }
+            return h;
+        }
+
+        static string OriginOurs()
+        {
+            try
+            {
+                var st = new System.Diagnostics.StackTrace(2, false);
+                for (int i = 0; i < st.FrameCount; i++)
+                {
+                    var mt = st.GetFrame(i).GetMethod(); var dt = mt?.DeclaringType; if (dt == null) continue;
+                    string an = dt.Assembly.GetName().Name;
+                    if (Array.IndexOf(Ours, an) >= 0) return (dt.DeclaringType ?? dt).Name + "." + mt.Name;
+                }
+            }
+            catch { }
+            return null;
+        }
+
+        static void LetterPrefix(Letter __0)
+        {
+            var s = lettersHook; var let = __0; if (s == null || let == null) return;
+            try
+            {
+                string origin = OriginOurs(), def = let.def?.defName ?? "?", label = let.Label.ToString();
+                if (origin != null) { s.dLettersHH++; s.dLetterDefs.TryGetValue(def, out int n); s.dLetterDefs[def] = n + 1; s.hhLetterLines.Add($"HH letter day {(Find.TickManager.TicksGame - s.runStart) / 60000f:0.0}: [{def}] {label} (from {origin})"); }
+                else { s.dLettersOther++; s.otherLetters.TryGetValue(def + " " + label, out int n); s.otherLetters[def + " " + label] = n + 1; }
+            }
+            catch { }
+        }
+
+        static void MessagePrefix()
+        {
+            var s = lettersHook; if (s == null) return;
+            try { if (OriginOurs() != null) s.dMessagesHH++; } catch { }
+        }
+        readonly Dictionary<string, int> otherLetters = new Dictionary<string, int>();
+        readonly List<string> hhLetterLines = new List<string>();
+
         void FinishResearch()
         {
             int n = 0;
@@ -228,7 +351,7 @@ namespace Hearth.Showcase
         {
             try
             {
-                shelfStacks += b.Restock();
+                if (!Fresh) shelfStacks += b.Restock();
                 foreach (var th in b.fuelled)
                     if (th.Spawned) { var rf = th.TryGetComp<CompRefuelable>(); if (rf != null && rf.FuelPercentOfMax < 0.4f) { rf.Refuel(rf.Props.fuelCapacity); refuels++; } }
                 // colonists' own food: top up the pantry when it is nearly empty (the run is about the hotel, not about farming)
@@ -369,6 +492,7 @@ namespace Hearth.Showcase
         void BeginDay(int now)
         {
             dArrived = dLeft = dNights = dCooked = dSatN = 0; dSat = 0;
+            dNightGroups = dDayGroups = dNightGuests = dDayGuests = dLettersHH = dLettersOther = dMessagesHH = 0; dPurpose.Clear(); dLetterDefs.Clear(); stepsToday.Clear();
             salesAtDayStart = Restaurant.TotalSales; takingsAtDayStart = Restaurant.TotalTakings.Silver;
             claimsAtDayStart = InsuranceComponent.Instance?.claims.Count ?? 0;
             premAtDayStart = Ins(c => c.contracts.Sum(x => x.premiumPaid)); benAtDayStart = Ins(c => c.contracts.Sum(x => x.benefitPaid));
@@ -389,6 +513,15 @@ namespace Hearth.Showcase
                 foreach (var r in reg.OnMap(map).ToList())
                 {
                     present.Add(r.PawnId);
+                    if (r.Kind != StayKind.Lodger)
+                    {
+                        if (groupsSeen.Add(r.GroupId))
+                        {
+                            if (r.Kind == StayKind.Overnight) dNightGroups++;
+                            else { dDayGroups++; string pn = r.Purpose?.defName.Replace("HH_Purpose_", "") ?? "none"; dPurpose.TryGetValue(pn, out int k); dPurpose[pn] = k + 1; }
+                        }
+                        if (!countedPawns.Contains(r.PawnId * 100000L + r.GroupId)) { countedPawns.Add(r.PawnId * 100000L + r.GroupId); if (r.Kind == StayKind.Overnight) dNightGuests++; else dDayGuests++; }
+                    }
                     if (!seen.TryGetValue(r.PawnId, out var s))
                     {
                         seen[r.PawnId] = s = new Seen { First = now, Kind = r.Kind, Name = r.Pawn?.LabelShort ?? ("#" + r.PawnId) };
@@ -414,6 +547,12 @@ namespace Hearth.Showcase
                 }
                 catch (Exception e) { HLog.Once("longrun.plates", LogLevel.Warn, "LongRun", "plate sampling: " + e.Message); }
             }
+            try
+            {
+                foreach (var id in UnlockLedger.Earned.ToList())
+                    if (!stepEarnedAt.ContainsKey(id)) { int et = UnlockLedger.EarnedTick(id); stepEarnedAt[id] = et; stepsToday.Add(id); T.Note($"unlock step {id} earned at tick {et} = day {(et - runStart) / 60000f:0.00} of the run (guest points {InnUnlocks.Points():0.0}, overnight {UnlockLedger.Get(InnUnlocks.Overnight):0}, day visitors {UnlockLedger.Get(InnUnlocks.DayVisitors):0})"); }
+            }
+            catch (Exception e) { HLog.Once("longrun.steps", LogLevel.Warn, "LongRun", "step sampling: " + e.Message); }
             var led = Ledger.Current;
             if (led != null && led.SumAll() != 0 && firstImbalanceAt == null)
             { firstImbalanceAt = "tick " + now + " sum " + new Money(led.SumAll()).ToStringFull(); problems.Add("ledger imbalance at " + firstImbalanceAt); T.Note("PROBLEM ledger imbalance at " + firstImbalanceAt); }
@@ -445,6 +584,11 @@ namespace Hearth.Showcase
             double secs = (Stopwatch.GetTimestamp() - tsAtDayStart) / (double)Stopwatch.Frequency;
             row.Tps = secs > 0.01 ? (now - tickAtDayStart) / secs : 0;
             row.Pawns = map.mapPawns.AllPawnsSpawnedCount; row.Colonists = map.mapPawns.FreeColonistsSpawnedCount;
+            row.NightGroups = dNightGroups; row.DayGroups = dDayGroups; row.NightGuests = dNightGuests; row.DayGuests = dDayGuests;
+            row.DayByPurpose = new Dictionary<string, int>(dPurpose); row.LettersByDef = new Dictionary<string, int>(dLetterDefs);
+            row.LettersHH = dLettersHH; row.LettersOther = dLettersOther; row.MessagesHH = dMessagesHH;
+            row.GP = InnUnlocks.Points(); row.Overnight = UnlockLedger.Get(InnUnlocks.Overnight); row.DayVisitors = UnlockLedger.Get(InnUnlocks.DayVisitors); row.Stars = GuestRegistry.Stars;
+            row.StepsToday = string.Join(",", stepsToday.Select(x => x.Replace("inn.", "")));
             var sch = SchedulerOf();
             if (sch != null)
             {
@@ -483,9 +627,17 @@ namespace Hearth.Showcase
             T.Check(errs == 0, "no HLog errors during the run: " + errs);
             if (errs > 0) foreach (var l in HLog.RecentSnapshot().Where(l => l.Contains("| ERROR |")).Take(10)) T.Note("logged error: " + l.Split('\n')[0]);
             int arrivalDays = full.Count(r => r.Arrived > 0);
-            T.Check(arrivalDays >= Math.Min(5, Math.Max(1, Days / 3)), "guests arrived on at least 5 days (shortened runs: a third): " + arrivalDays + " of " + full.Count);
             double total = rows.Sum(r => r.Income);
-            T.Check(total > 0, "income > 0: " + total.ToString("0.0", Inv) + " silver over " + rows.Count + " ledger days");
+            if (Fresh || Pace.Current != CorePace.Busy)
+            {
+                // measuring, not asserting: on Relaxed a few quiet days are the point
+                T.Note("guests arrived on " + arrivalDays + " of " + full.Count + " days; income " + total.ToString("0.0", Inv) + " silver over " + rows.Count + " ledger days (informational: Relaxed/fresh runs are measured, not asserted)");
+            }
+            else
+            {
+                T.Check(arrivalDays >= Math.Min(5, Math.Max(1, Days / 3)), "guests arrived on at least 5 days (shortened runs: a third): " + arrivalDays + " of " + full.Count);
+                T.Check(total > 0, "income > 0: " + total.ToString("0.0", Inv) + " silver over " + rows.Count + " ledger days");
+            }
             var stuck = stuckSeen.Values.ToList();
             int end = Find.TickManager.TicksGame;
             foreach (var s in seen.Values)
@@ -522,17 +674,68 @@ namespace Hearth.Showcase
             {
                 string bs = OutBase();
                 var cats = rows.SelectMany(r => r.Cats.Keys).Distinct().OrderBy(x => x).ToList();
+                var purposes = rows.SelectMany(r => r.DayByPurpose.Keys).Distinct().OrderBy(x => x).ToList();
                 var csv = new StringBuilder();
-                csv.AppendLine("day,ledger_day,guests_present,guests_arrived,guests_left,nights_sold,till_silver,bank_silver,income_silver,renown,whispers,avg_satisfaction,casino_house_result,dishes_cooked,dishes_sold,dish_takings,insurance_premiums,insurance_claims,insurance_benefit,ledger_sum,hlog_errors,hlog_warnings,tps,pawns,colonists,free_beds,rate_per_day,groups_arrived,groups_planned,drought_breaks" + string.Concat(cats.Select(c => ",income_" + c)));
+                csv.AppendLine("day,ledger_day,guests_present,guests_arrived,guests_left,nights_sold,till_silver,bank_silver,income_silver,renown,whispers,avg_satisfaction,casino_house_result,dishes_cooked,dishes_sold,dish_takings,insurance_premiums,insurance_claims,insurance_benefit,ledger_sum,hlog_errors,hlog_warnings,tps,pawns,colonists,free_beds,rate_per_day,groups_arrived,groups_planned,drought_breaks,pace,unlock_mode,night_groups,day_groups,night_guests,day_guests,guest_points,stars,steps_earned,letters_hh,letters_other,messages_hh" + string.Concat(purposes.Select(c => ",daygroups_" + c)) + string.Concat(cats.Select(c => ",income_" + c)));
                 foreach (var r in rows)
                     csv.AppendLine(string.Join(",", new[] {
                         r.Day.ToString(), r.LedgerDay.ToString(), r.Present.ToString(), r.Arrived.ToString(), r.Left.ToString(), r.Nights.ToString(), F(r.Till), F(r.Bank), F(r.Income), F(r.Renown), F(r.Whispers),
                         double.IsNaN(r.Satisfaction) ? "" : r.Satisfaction.ToString("0.000", Inv), F(r.CasinoHouse), r.DishesCooked.ToString(), r.DishesSold.ToString(), F(r.SalesTakings), F(r.Premiums), r.Claims.ToString(), F(r.Benefits),
-                        r.Ledger.ToString("0.#####", Inv), r.Errors.ToString(), r.Warns.ToString(), r.Tps.ToString("0"), r.Pawns.ToString(), r.Colonists.ToString(), r.FreeBeds.ToString(), F(r.Rate), r.GroupsArrived.ToString(), r.GroupsPlanned.ToString(), r.DroughtBreaks.ToString() }.Concat(cats.Select(c => r.Cats.TryGetValue(c, out var v) ? F(v) : "0"))));
+                        r.Ledger.ToString("0.#####", Inv), r.Errors.ToString(), r.Warns.ToString(), r.Tps.ToString("0"), r.Pawns.ToString(), r.Colonists.ToString(), r.FreeBeds.ToString(), F(r.Rate), r.GroupsArrived.ToString(), r.GroupsPlanned.ToString(), r.DroughtBreaks.ToString(), paceUsed, effectiveModeUsed, r.NightGroups.ToString(), r.DayGroups.ToString(), r.NightGuests.ToString(), r.DayGuests.ToString(), F(r.GP), F(r.Stars), r.StepsToday.Replace(',', '+'), r.LettersHH.ToString(), r.LettersOther.ToString(), r.MessagesHH.ToString() }.Concat(purposes.Select(c => r.DayByPurpose.TryGetValue(c, out var pv) ? pv.ToString() : "0")).Concat(cats.Select(c => r.Cats.TryGetValue(c, out var v) ? F(v) : "0"))));
                 File.WriteAllText(bs + ".csv", csv.ToString());
                 File.WriteAllText(bs + ".md", Markdown(cats, final));
+                File.WriteAllText(bs + "_letters.txt", string.Join("\n", hhLetterLines.Concat(otherLetters.Select(kv => "other letter x" + kv.Value + ": " + kv.Key))));
             }
             catch (Exception e) { T.Log("could not write long-run files: " + e.Message); }
+        }
+
+        void AppendPaceReport(StringBuilder sb, List<Row> full)
+        {
+            var purposes = rows.SelectMany(r => r.DayByPurpose.Keys).Distinct().OrderBy(x => x).ToList();
+            sb.AppendLine("## Arrivals per day (groups seen in the guest registry; day 0 = partial build day)");
+            sb.AppendLine();
+            sb.AppendLine("| day | overnight groups | overnight guests | day-tourist groups | day guests | " + string.Concat(purposes.Select(x => x + " | ")) + "guest points | stars | steps earned today | HH letters | other letters | HH messages |");
+            sb.AppendLine("|---|---|---|---|---|" + string.Concat(purposes.Select(_ => "---|")) + "---|---|---|---|---|---|");
+            foreach (var r in rows)
+                sb.AppendLine($"| {r.Day} | {r.NightGroups} | {r.NightGuests} | {r.DayGroups} | {r.DayGuests} | " + string.Concat(purposes.Select(c => (r.DayByPurpose.TryGetValue(c, out var v) ? v.ToString() : "0") + " | ")) + $"{r.GP:0.#} | {r.Stars:0} | {(r.StepsToday == "" ? "-" : r.StepsToday)} | {r.LettersHH} | {r.LettersOther} | {r.MessagesHH} |");
+            if (full.Count > 0)
+            {
+                int n = full.Count;
+                sb.AppendLine();
+                sb.AppendLine($"* Full days: {n}. Overnight groups {full.Sum(r => r.NightGroups)} = **{full.Sum(r => r.NightGroups) / (double)n:0.00} per day**; day-tourist groups {full.Sum(r => r.DayGroups)} = **{full.Sum(r => r.DayGroups) / (double)n:0.00} per day** ({string.Join(", ", purposes.Select(c => c + " " + rows.Sum(r => r.DayByPurpose.TryGetValue(c, out var v) ? v : 0)))}).");
+                sb.AppendLine($"* Overnight groups over the whole run incl. day 0: {rows.Sum(r => r.NightGroups)}; scheduler counters: groups arrived {rows.Sum(r => r.GroupsArrived)} (both kinds).");
+                sb.AppendLine($"* Letters: HH {rows.Sum(r => r.LettersHH)} (max {rows.Max(r => r.LettersHH)} on one day), other {rows.Sum(r => r.LettersOther)}; HH messages {rows.Sum(r => r.MessagesHH)}.");
+            }
+            sb.AppendLine();
+            sb.AppendLine("## Unlock steps");
+            sb.AppendLine();
+            sb.AppendLine("Day = days since the start of the measured run (the build day is day 0; negative = earned during the build). Guests mode earns steps from the ledger counters.");
+            sb.AppendLine();
+            sb.AppendLine("| step | label | needs | earned (tick) | run day | opens |");
+            sb.AppendLine("|---|---|---|---|---|---|");
+            foreach (var st in UnlockLadder.Steps.Where(x => x.Group == "inn" || x.Group == "bank"))
+            {
+                int et = UnlockLedger.IsEarned(st.Id) ? UnlockLedger.EarnedTick(st.Id) : -1;
+                string need = string.Join(" + ", (st.BestWay ?? new UnlockNeed[0]).Select(nd => nd.Need.ToString("0.#") + " " + UnlockLadder.CounterLabel(nd.Counter)));
+                sb.AppendLine($"| {st.Id} | {st.Label} | {need} | {(et >= 0 ? et.ToString() : "not earned")} | {(et >= 0 ? ((et - runStart) / 60000f).ToString("0.0", Inv) : "-")} | {string.Join(", ", st.Opens)} |");
+            }
+            sb.AppendLine();
+            sb.AppendLine($"Counters at the end: overnight guests {UnlockLedger.Get(InnUnlocks.Overnight):0}, day visitors {UnlockLedger.Get(InnUnlocks.DayVisitors):0}, guest points {InnUnlocks.Points():0.#}, stars now {GuestRegistry.Stars}, peak stars {UnlockLedger.Get(InnUnlocks.PeakStars):0}.");
+            sb.AppendLine();
+            sb.AppendLine("## Letters by def (HH only, whole run)");
+            sb.AppendLine();
+            var defs = rows.SelectMany(r => r.LettersByDef.Keys).Distinct().OrderBy(x => x).ToList();
+            if (defs.Count == 0) sb.AppendLine("No letter of ours was sent.");
+            else
+            {
+                sb.AppendLine("| day | " + string.Join(" | ", defs) + " |");
+                sb.AppendLine("|---|" + string.Concat(defs.Select(_ => "---|")));
+                foreach (var r in rows) sb.AppendLine($"| {r.Day} | " + string.Join(" | ", defs.Select(d => r.LettersByDef.TryGetValue(d, out var v) ? v.ToString() : "0")) + " |");
+                sb.AppendLine();
+                foreach (var l in hhLetterLines.Take(60)) sb.AppendLine("* " + l);
+            }
+            if (otherLetters.Count > 0) { sb.AppendLine(); sb.AppendLine("Letters from other code (vanilla storyteller, other mods):"); foreach (var kv in otherLetters.OrderByDescending(k => k.Value).Take(15)) sb.AppendLine("* x" + kv.Value + " " + kv.Key); }
+            sb.AppendLine();
         }
 
         static string F(double v) => v.ToString("0.0#", Inv);
@@ -541,9 +744,13 @@ namespace Hearth.Showcase
         {
             var sb = new StringBuilder();
             var full = rows.Where(r => r.Day >= 1).ToList();
-            sb.AppendLine("# Hearth & Harbor long run");
+            sb.AppendLine("# Hearth & Harbor long run" + (Fresh ? " (fresh start)" : ""));
             sb.AppendLine();
-            sb.AppendLine($"{(final ? "Final" : "Partial")} report. Showcase hotel (lobby inn with 3 guest rooms, restaurant with kitchen stations, casino, spa, Silverline branch, insurance) built by `ShowcaseBuilder`, then **{Days} in-game days at maximum speed**, normal guest arrivals, colonists working (hosting, serving, cooking at priority 1). Threats were switched off (threatScale 0). Only on day 0 two guest groups were forced; every later guest came from the scheduler.");
+            sb.AppendLine($"**Pace {paceUsed}, unlock mode {modeUsed} (effective {effectiveModeUsed}).** Setup: {variantNote}.");
+            sb.AppendLine();
+            sb.AppendLine($"{(final ? "Final" : "Partial")} report. " + (Fresh
+                ? $"A fresh small inn built by `ShowcaseBuilder.BuildFresh` (see setup above), then **{Days} in-game days at maximum speed**, normal guest arrivals, colonists working (hosting, serving at priority 1). Threats were switched off (threatScale 0). No guest was forced: everything came from the scheduler."
+                : $"Showcase hotel (lobby inn with 3 guest rooms, restaurant with kitchen stations, casino, spa, Silverline branch, insurance) built by `ShowcaseBuilder`, then **{Days} in-game days at maximum speed**, normal guest arrivals, colonists working (hosting, serving, cooking at priority 1). Threats were switched off (threatScale 0). " + (EnvOn("HH_LONGRUN_NOFORCE") ? "No guest was forced; every guest came from the scheduler." : "Only on day 0 two guest groups were forced; every later guest came from the scheduler.")));
             sb.AppendLine();
             sb.AppendLine("Day 0 is the partial build day, days 1..N are full ledger days (60000 ticks). Money in silver.");
             sb.AppendLine();
@@ -552,6 +759,7 @@ namespace Hearth.Showcase
             foreach (var r in rows)
                 sb.AppendLine($"| {r.Day} | {r.Present} | {r.Arrived} | {r.Left} | {r.Nights} | {r.Income:0.0} | {r.Till:0} | {r.Bank:0} | {r.Renown:0.0} | {r.Whispers:0.0} | {(double.IsNaN(r.Satisfaction) ? "-" : r.Satisfaction.ToString("0.00", Inv))} | {r.CasinoHouse:0.0} | {r.DishesCooked} | {r.DishesSold} | {r.Premiums:0.0} | {r.Claims} | {r.Ledger:0.#####} | {r.Errors} | {r.Tps:0} | {r.Pawns} |");
             sb.AppendLine();
+            AppendPaceReport(sb, full);
             sb.AppendLine("## Income by category (silver per day)");
             sb.AppendLine();
             sb.AppendLine("| day | " + string.Join(" | ", cats) + " |");

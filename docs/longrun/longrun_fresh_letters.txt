@@ -1,0 +1,9 @@
+HH letter day 2.2: [NeutralEvent] Guests: Trade Guild (from GuestArrival.Announce)
+HH letter day 3.0: [PositiveEvent] Guests left: Trade Guild (from DepartureReport.Send)
+HH letter day 6.0: [PositiveEvent] Guests left: Dominion of Rospos (from DepartureReport.Send)
+HH letter day 10.0: [PositiveEvent] Guests left: Pader Coalition (from DepartureReport.Send)
+HH letter day 10.0: [PositiveEvent] 2 steps unlocked (from UnlockLadder.SendLetter)
+HH letter day 11.0: [PositiveEvent] Unlocked: Word gets around (from UnlockLadder.SendLetter)
+other letter x1: NegativeEvent Sad wander: Tekk
+other letter x1: NeutralEvent Disturbing vision
+other letter x1: ThreatSmall Fire starting spree: Squint

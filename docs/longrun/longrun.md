@@ -1,48 +1,139 @@
 # Hearth & Harbor long run
 
-Final report. Showcase hotel (lobby inn with 3 guest rooms, restaurant with kitchen stations, casino, spa, Silverline branch, insurance) built by `ShowcaseBuilder`, then **15 in-game days at maximum speed**, normal guest arrivals, colonists working (hosting, serving, cooking at priority 1). Threats were switched off (threatScale 0). Only on day 0 two guest groups were forced; every later guest came from the scheduler.
+**Pace Relaxed, unlock mode Guests (effective Guests).** Setup: showcase hotel (3 guest rooms = 3 double beds, 5 venues), the mod's research finished up front, no forced guests.
+
+Final report. Showcase hotel (lobby inn with 3 guest rooms, restaurant with kitchen stations, casino, spa, Silverline branch, insurance) built by `ShowcaseBuilder`, then **15 in-game days at maximum speed**, normal guest arrivals, colonists working (hosting, serving, cooking at priority 1). Threats were switched off (threatScale 0). No guest was forced; every guest came from the scheduler.
 
 Day 0 is the partial build day, days 1..N are full ledger days (60000 ticks). Money in silver.
 
 | day | present | arrived | left | nights | income | till | bank | renown | whispers | satisf. | casino house | cooked | sold | premium | claims | ledger | errors | TPS | pawns |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0 | 2 | 5 | 3 | 2 | 576.8 | 56 | 4786 | 11.8 | 0.0 | 0.74 | -2.0 | 5 | 15 | 0.0 | 0 | 0 | 0 | 899 | 56 |
-| 1 | 3 | 2 | 1 | 3 | 206.9 | 0 | 5063 | 12.6 | 0.0 | 0.72 | -6.0 | 0 | 0 | 0.0 | 0 | 0 | 0 | 900 | 57 |
-| 2 | 0 | 2 | 5 | 0 | 17.0 | 0 | 5096 | 15.7 | 0.0 | 0.60 | 7.4 | 4 | 0 | 0.0 | 0 | 0 | 0 | 900 | 49 |
-| 3 | 0 | 2 | 2 | 0 | 58.0 | 0 | 5169 | 16.4 | 0.0 | 0.41 | 0.0 | 6 | 2 | 0.0 | 0 | 0 | 0 | 900 | 49 |
-| 4 | 0 | 4 | 4 | 0 | 77.0 | 0 | 5262 | 18.2 | 0.0 | 0.44 | 0.0 | 2 | 1 | 0.0 | 0 | 0 | 0 | 897 | 48 |
-| 5 | 1 | 1 | 0 | 1 | 72.0 | 24 | 5280 | 18.2 | 0.0 | 0.45 | 2.2 | 6 | 3 | 17.0 | 0 | 0 | 0 | 895 | 49 |
-| 6 | 0 | 5 | 6 | 2 | 258.0 | 0 | 5577 | 21.0 | 0.0 | 0.48 | 6.1 | 1 | 6 | 0.0 | 0 | 0 | 0 | 896 | 47 |
-| 7 | 0 | 0 | 0 | 0 | 0.0 | 0 | 5594 | 21.0 | 0.0 | - | -7.0 | 4 | 0 | 0.0 | 0 | 0 | 0 | 896 | 45 |
-| 8 | 3 | 5 | 2 | 3 | 182.0 | 0 | 5793 | 21.6 | 0.0 | 0.46 | 0.0 | 1 | 1 | 0.0 | 0 | 0 | 0 | 895 | 46 |
-| 9 | 0 | 2 | 5 | 2 | 108.0 | 0 | 5918 | 24.0 | 0.0 | 0.48 | -7.7 | 1 | 0 | 0.0 | 0 | 0 | 0 | 896 | 42 |
-| 10 | 1 | 1 | 0 | 1 | 56.0 | 3 | 5943 | 24.0 | 0.0 | 0.69 | 0.0 | 0 | 0 | 17.0 | 0 | 0 | 0 | 895 | 42 |
-| 11 | 0 | 3 | 4 | 3 | 233.2 | 0 | 6197 | 25.8 | 0.0 | 0.46 | 0.0 | 0 | 0 | 0.0 | 0 | 0 | 0 | 895 | 39 |
-| 12 | 0 | 7 | 7 | 0 | 177.0 | 0 | 6392 | 27.7 | 0.0 | 0.33 | -12.9 | 0 | 0 | 0.0 | 0 | 0 | 0 | 896 | 39 |
-| 13 | 0 | 5 | 5 | 0 | 137.0 | 0 | 6549 | 29.6 | 0.0 | 0.40 | 0.0 | 0 | 0 | 0.0 | 0 | 0 | 0 | 896 | 38 |
-| 14 | 0 | 3 | 3 | 0 | 113.0 | 0 | 6681 | 30.4 | 0.0 | 0.36 | 8.9 | 0 | 2 | 0.0 | 0 | 0 | 0 | 895 | 38 |
-| 15 | 2 | 5 | 3 | 3 | 267.8 | 55 | 6867 | 31.3 | 0.0 | 0.43 | 0.0 | 1 | 0 | 17.0 | 0 | 0 | 0 | 895 | 40 |
+| 0 | 0 | 0 | 0 | 0 | 0.0 | 1500 | 2764 | 10.0 | 0.0 | - | 0.0 | 5 | 0 | 0.0 | 0 | 0 | 0 | 900 | 13 |
+| 1 | 1 | 1 | 0 | 1 | 50.0 | 15 | 4294 | 10.0 | 0.0 | 0.44 | 0.0 | 0 | 0 | 0.0 | 0 | 0 | 0 | 899 | 22 |
+| 2 | 0 | 2 | 3 | 0 | 24.0 | 0 | 4336 | 11.2 | 0.0 | 0.57 | 6.8 | 12 | 0 | 0.0 | 0 | 0 | 0 | 900 | 29 |
+| 3 | 2 | 4 | 2 | 2 | 214.2 | 34 | 4518 | 11.6 | 0.0 | 0.45 | -1.2 | 4 | 1 | 0.0 | 0 | 0 | 0 | 900 | 37 |
+| 4 | 2 | 3 | 3 | 2 | 160.2 | 3 | 4711 | 10.4 | 4.0 | 0.49 | 1.6 | 1 | 3 | 0.0 | 0 | 0 | 0 | 896 | 38 |
+| 5 | 2 | 6 | 6 | 2 | 264.8 | 17 | 4918 | 12.0 | 4.0 | 0.48 | 1.5 | 0 | 0 | 16.3 | 0 | 0 | 0 | 895 | 39 |
+| 6 | 2 | 3 | 3 | 2 | 134.0 | 0 | 5072 | 12.4 | 4.0 | 0.50 | 0.0 | 0 | 0 | 0.0 | 0 | 0 | 0 | 896 | 39 |
+| 7 | 0 | 2 | 4 | 0 | 74.4 | 0 | 5150 | 13.9 | 4.0 | 0.51 | 14.8 | 0 | 0 | 0.0 | 0 | 0 | 0 | 895 | 36 |
+| 8 | 0 | 5 | 5 | 0 | 31.0 | 0 | 5184 | 14.7 | 4.0 | 0.51 | 0.0 | 0 | 0 | 0.0 | 0 | 0 | 0 | 896 | 44 |
+| 9 | 0 | 1 | 1 | 0 | 12.0 | 0 | 5199 | 14.9 | 4.0 | 0.40 | -2.0 | 0 | 0 | 0.0 | 0 | 0 | 0 | 896 | 45 |
+| 10 | 0 | 3 | 3 | 0 | 46.0 | 0 | 5203 | 15.4 | 4.0 | 0.58 | 0.0 | 0 | 0 | 16.3 | 0 | 0 | 0 | 895 | 45 |
+| 11 | 0 | 2 | 2 | 0 | 0.0 | 0 | 5206 | 15.8 | 4.0 | 0.55 | 7.0 | 10 | 0 | 0.0 | 0 | 0 | 0 | 896 | 48 |
+| 12 | 0 | 1 | 1 | 0 | 35.0 | 0 | 5245 | 16.0 | 4.0 | 0.46 | -1.9 | 8 | 2 | 0.0 | 0 | 0 | 0 | 895 | 48 |
+| 13 | 0 | 3 | 3 | 0 | 134.5 | 0 | 5382 | 16.4 | 3.9 | 0.38 | 4.1 | 1 | 1 | 0.0 | 0 | 0 | 0 | 895 | 48 |
+| 14 | 0 | 5 | 5 | 0 | 72.0 | 0 | 5457 | 17.1 | 3.9 | 0.48 | 1.4 | 4 | 0 | 0.0 | 0 | 0 | 0 | 895 | 46 |
+| 15 | 3 | 6 | 3 | 3 | 266.0 | 62 | 5619 | 17.4 | 3.9 | 0.37 | 5.4 | 0 | 0 | 15.5 | 0 | 0 | 0 | 895 | 48 |
+
+## Arrivals per day (groups seen in the guest registry; day 0 = partial build day)
+
+| day | overnight groups | overnight guests | day-tourist groups | day guests | Casino | Dine | Shop | Spa | guest points | stars | steps earned today | HH letters | other letters | HH messages |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | m0 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | - | 1 | 0 | 1 |
+| 2 | 0 | 0 | 1 | 2 | 0 | 0 | 1 | 0 | 2 | 1 | - | 2 | 0 | 0 |
+| 3 | 1 | 2 | 1 | 2 | 0 | 1 | 0 | 0 | 3 | 1 | m1,bank.b1,bank.b2,bank.b3 | 1 | 2 | 3 |
+| 4 | 0 | 0 | 1 | 3 | 0 | 0 | 1 | 0 | 4 | 1 | - | 0 | 0 | 1 |
+| 5 | 1 | 2 | 2 | 4 | 0 | 1 | 1 | 0 | 8 | 1 | m2 | 2 | 2 | 4 |
+| 6 | 0 | 0 | 1 | 3 | 0 | 0 | 0 | 1 | 9.5 | 1 | - | 0 | 0 | 1 |
+| 7 | 0 | 0 | 1 | 2 | 1 | 0 | 0 | 0 | 12.5 | 1 | m3 | 2 | 0 | 0 |
+| 8 | 0 | 0 | 2 | 5 | 0 | 1 | 0 | 1 | 15 | 1 | underworld | 1 | 0 | 1 |
+| 9 | 0 | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 15.5 | 1 | - | 1 | 0 | 2 |
+| 10 | 0 | 0 | 1 | 3 | 0 | 0 | 1 | 0 | 17 | 1 | bank.b4,bank.b5 | 1 | 0 | 1 |
+| 11 | 0 | 0 | 1 | 2 | 1 | 0 | 0 | 0 | 18 | 1 | - | 0 | 0 | 1 |
+| 12 | 0 | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 18.5 | 1 | - | 0 | 0 | 1 |
+| 13 | 0 | 0 | 1 | 3 | 0 | 0 | 1 | 0 | 20 | 1 | - | 1 | 0 | 2 |
+| 14 | 0 | 0 | 2 | 5 | 1 | 0 | 1 | 0 | 22.5 | 1 | - | 0 | 0 | 2 |
+| 15 | 1 | 3 | 1 | 3 | 1 | 0 | 0 | 0 | 24 | 1 | - | 0 | 1 | 4 |
+
+* Full days: 15. Overnight groups 4 = **0.27 per day**; day-tourist groups 17 = **1.13 per day** (Casino 4, Dine 5, Shop 6, Spa 2).
+* Overnight groups over the whole run incl. day 0: 4; scheduler counters: groups arrived 21 (both kinds).
+* Letters: HH 12 (max 2 on one day), other 6; HH messages 24.
+
+## Unlock steps
+
+Day = days since the start of the measured run (the build day is day 0; negative = earned during the build). Guests mode earns steps from the ledger counters.
+
+| step | label | needs | earned (tick) | run day | opens |
+|---|---|---|---|---|---|
+| inn.m0 | Welcome | 1 a guest bed or venue sign | 12613 | -0.0 |  |
+| inn.m1 | First regulars | 3 guest points | 195613 | 3.0 | HH_Innkeeping, HH_Attractions_1 |
+| inn.m2 | Word gets around | 6 guest points | 310613 | 5.0 | HH_Bathhouse, HH_Casino_Tables |
+| inn.m3 | Local buzz | 10 guest points | 430613 | 7.0 | HH_Gastronomy, HH_HotelManagement, HH_Attractions_2 |
+| inn.m4 | Known house | 15 guest points + 2 ★ renown | not earned | - | HH_CityLife_1, HH_Wellness, HH_Casino_Slots, HH_Attractions_3 |
+| inn.underworld | Shady connections | 15 guest points | 515613 | 8.4 | HH_TheHunt, HH_BlackClinic |
+| inn.m5 | Destination | 22 guest points + 2 ★ renown | not earned | - | HH_FineDining |
+| inn.m6 | Famous | 30 guest points + 3 ★ renown | not earned | - | HH_CityLife_2 |
+| bank.b1 | Bank account |  | 195613 | 3.0 | SL_Banking |
+| bank.b2 | Steady deposits | 1000 silver through the account | 195613 | 3.0 | SL_Branches |
+| bank.b3 | Creditworthy | 2000 silver through the account | 195613 | 3.0 | SL_Credit |
+| bank.b4 | Trusted customer | 10 days with an account | 612863 | 10.0 | SL_Insurance |
+| bank.b5 | Big account | 5000 silver through the account | 612863 | 10.0 | SL_Actuarial |
+
+Counters at the end: overnight guests 5, day visitors 38, guest points 24, stars now 1, peak stars 1.
+
+## Letters by def (HH only, whole run)
+
+| day | NeutralEvent | PositiveEvent | SL_ClaimPossible |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 0 |
+| 2 | 0 | 2 | 0 |
+| 3 | 0 | 1 | 0 |
+| 4 | 0 | 0 | 0 |
+| 5 | 0 | 1 | 1 |
+| 6 | 0 | 0 | 0 |
+| 7 | 0 | 2 | 0 |
+| 8 | 0 | 1 | 0 |
+| 9 | 0 | 1 | 0 |
+| 10 | 0 | 1 | 0 |
+| 11 | 0 | 0 | 0 |
+| 12 | 0 | 0 | 0 |
+| 13 | 0 | 1 | 0 |
+| 14 | 0 | 0 | 0 |
+| 15 | 0 | 0 | 0 |
+
+* HH letter day 0.2: [SL_ClawbackNotice] Welcome to Clawback Mutual: Roof Over Your Head (from ClaimLetters.Send)
+* HH letter day 0.2: [SL_ClawbackNotice] Welcome to Clawback Mutual: Rim Health Plan (from ClaimLetters.Send)
+* HH letter day 0.2: [SL_ClawbackNotice] Welcome to Clawback Mutual: Legal Shield (from ClaimLetters.Send)
+* HH letter day 1.3: [NeutralEvent] Guests: Notus (from GuestArrival.Announce)
+* HH letter day 2.0: [PositiveEvent] Guests left: Notus (from DepartureReport.Send)
+* HH letter day 2.1: [PositiveEvent] Day tourists (from DayTours.AnnounceDay)
+* HH letter day 3.0: [PositiveEvent] 4 steps unlocked (from UnlockLadder.SendLetter)
+* HH letter day 5.0: [PositiveEvent] Unlocked: Word gets around (from UnlockLadder.SendLetter)
+* HH letter day 5.3: [SL_ClaimPossible] Claim possible: Roof Over Your Head (from ClaimLetters.OpportunityPossible)
+* HH letter day 7.0: [PositiveEvent] Guests left: The Broken Imperium (from DepartureReport.Send)
+* HH letter day 7.0: [PositiveEvent] Unlocked: Local buzz (from UnlockLadder.SendLetter)
+* HH letter day 8.4: [PositiveEvent] Unlocked: Shady connections (from UnlockLadder.SendLetter)
+* HH letter day 9.1: [PositiveEvent] Guests left: Tribe of Reibortox (from DepartureReport.Send)
+* HH letter day 10.0: [PositiveEvent] 2 steps unlocked (from UnlockLadder.SendLetter)
+* HH letter day 13.1: [PositiveEvent] Guests left: Notus (from DepartureReport.Send)
+
+Letters from other code (vanilla storyteller, other mods):
+* x4 NegativeEvent Zzztt...
+* x1 PositiveEvent New lovers
+* x1 NeutralEvent Disturbing vision
 
 ## Income by category (silver per day)
 
-| day | casino | drink | food | inn.room | shop | spa |
-|---|---|---|---|---|---|---|
-| 0 | 0 | 30.0 | 318.6 | 50.0 | 156.6 | 21.6 |
-| 1 | -17.0 | 97.1 | 0 | 75.0 | 41.0 | 10.8 |
-| 2 | 0 | 0 | 0 | 0 | 9.0 | 8.0 |
-| 3 | 0 | 3.0 | 41.0 | 0 | 14.0 | 0 |
-| 4 | 0 | 3.0 | 23.0 | 0 | 51.0 | 0 |
-| 5 | 0 | 0 | 47.0 | 25.0 | 0 | 0 |
-| 6 | 0 | 39.0 | 72.0 | 50.0 | 86.0 | 11.0 |
-| 7 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 8 | 0 | 54.0 | 23.0 | 65.0 | 40.0 | 0 |
-| 9 | 0 | 3.0 | 0 | 40.0 | 53.0 | 12.0 |
-| 10 | 0 | 3.0 | 0 | 15.0 | 27.0 | 11.0 |
-| 11 | 0 | 18.0 | 0 | 65.0 | 100.4 | 49.8 |
-| 12 | 0 | 45.0 | 0 | 0 | 132.0 | 0 |
-| 13 | 0 | 36.0 | 0 | 0 | 90.0 | 11.0 |
-| 14 | 0 | 36.0 | 24.0 | 0 | 53.0 | 0 |
-| 15 | 0 | 55.8 | 0 | 65.0 | 99.0 | 48.0 |
+| day | casino | drink | food | inn.room | shop |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 35.0 | 15.0 |
+| 2 | 0 | 0 | 0 | 0 | 24.0 |
+| 3 | 0 | 2.4 | 10.0 | 70.0 | 131.8 |
+| 4 | 0 | 10.8 | 39.4 | 70.0 | 40.0 |
+| 5 | 0 | 86.8 | 0 | 70.0 | 108.1 |
+| 6 | 0 | 64.0 | 0 | 70.0 | 0 |
+| 7 | 13.0 | 23.4 | 0 | 0 | 38.0 |
+| 8 | 0 | 22.0 | 0 | 0 | 9.0 |
+| 9 | 0 | 3.0 | 0 | 0 | 9.0 |
+| 10 | 0 | 0 | 0 | 0 | 46.0 |
+| 11 | 0 | 0 | 0 | 0 | 0 |
+| 12 | 0 | 0 | 35.0 | 0 | 0 |
+| 13 | 0 | 0 | 14.4 | 0 | 120.1 |
+| 14 | 0 | 15.0 | 0 | 0 | 57.0 |
+| 15 | 0 | 16.0 | 0 | 105.0 | 145.0 |
 
 ## Arrival scheduler (per day)
 
@@ -50,198 +141,184 @@ Groups = planned groups that really came (the `arrived` column above counts gues
 
 | day | groups arrived | planned | thinned out | postponed | dropped | no faction | drought breaks | free beds | rate/day | forecast |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1/3 | 1.29 | 8 |
-| 1 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0/3 | 0.56 | 8 |
-| 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 3/3 | 1.49 | 10 |
-| 3 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 3/3 | 1.49 | 11 |
-| 4 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 3/3 | 1.50 | 11 |
-| 5 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 2/3 | 1.50 | 11 |
-| 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 3/3 | 1.51 | 12 |
-| 7 | 0 | 5 | 0 | 0 | 0 | 0 | 1 | 3/3 | 1.51 | 17 |
-| 8 | 3 | 1 | 3 | 0 | 0 | 0 | 0 | 0/3 | 0.57 | 16 |
-| 9 | 1 | 3 | 1 | 0 | 0 | 0 | 1 | 3/3 | 1.52 | 21 |
-| 10 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 2/3 | 1.52 | 20 |
-| 11 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 3/3 | 1.52 | 22 |
-| 12 | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 3/3 | 1.53 | 24 |
-| 13 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 3/3 | 1.53 | 25 |
-| 14 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 3/3 | 1.54 | 26 |
-| 15 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 1/3 | 1.35 | 25 |
+| 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 1.54 | 9 |
+| 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 2/3 | 1.54 | 9 |
+| 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 3/3 | 1.92 | 10 |
+| 3 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 1/3 | 1.74 | 10 |
+| 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1/3 | 1.65 | 9 |
+| 5 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 1/3 | 1.67 | 9 |
+| 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1/3 | 1.87 | 8 |
+| 7 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 3/3 | 1.95 | 10 |
+| 8 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 3/3 | 1.58 | 9 |
+| 9 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 1.58 | 10 |
+| 10 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 1.81 | 12 |
+| 11 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 3/3 | 1.86 | 13 |
+| 12 | 1 | 2 | 0 | 0 | 0 | 0 | 1 | 3/3 | 1.77 | 14 |
+| 13 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 3/3 | 1.59 | 15 |
+| 14 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 3/3 | 1.87 | 15 |
+| 15 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0/3 | 1.67 | 15 |
 
 ## Balance
 
-* Average income per full day: **130.9** (first 5 days: 86.2); target KONZEPT D20 early game: 60-150 per day.
-* Guests seen: 42, nights sold: 20, plates cooked (lower bound, polled): 31, plates sold: 30.
-* Renown 11.8 to 31.3, whispers 0.0; TPS average 896.
+* Average income per full day: **101.2** (first 5 days: 142.6); target KONZEPT D20 early game: 60-150 per day.
+* Guests seen: 47, nights sold: 12, plates cooked (lower bound, polled): 45, plates sold: 7.
+* Renown 10.0 to 17.4, whispers 3.9; TPS average 896.
 
 ## Checks
 
+* ok   default pace is Relaxed: Relaxed
+* ok   default unlock mode is Guests (effective): Guests
 * ok   all four venues are recognised: The Harbor Light, Hearth Kitchen, The Golden Anchor, Tidewater Spa, Corridor Boutique
 * ok   hotel furniture spawned: 58 powered buildings, 0 without power
 * ok   colonists on the map: 3
 * ok   bank account opened
 * ok   at least one insurance policy signed
-* ok   entrance door reachable from the plaza ((141, 0, 104), standable=True)
-* ok   lobby reachable from the plaza ((141, 0, 110), standable=True)
-* ok   restaurant reachable from the plaza ((128, 0, 109), standable=True)
-* ok   restaurant stations row reachable from the plaza ((128, 0, 113), standable=True)
-* ok   casino reachable from the plaza ((155, 0, 109), standable=True)
-* ok   corridor reachable from the plaza ((141, 0, 116), standable=True)
-* ok   room 1 reachable from the plaza ((124, 0, 121), standable=True)
-* ok   room 2 reachable from the plaza ((130, 0, 121), standable=True)
-* ok   room 3 reachable from the plaza ((136, 0, 121), standable=True)
-* ok   spa reachable from the plaza ((145, 0, 121), standable=True)
-* ok   bank reachable from the plaza ((156, 0, 121), standable=True)
-* ok   HH_FrontDesk at (141, 0, 112) rot 0: interaction cell (141, 0, 111) reachable (standable=True, blockers=[])
-* ok   HH_Station_PrepCounter at (122, 0, 114) rot 0: interaction cell (122, 0, 113) reachable (standable=True, blockers=[])
-* ok   HH_Station_StockPot at (124, 0, 114) rot 0: interaction cell (124, 0, 113) reachable (standable=True, blockers=[])
-* ok   HH_Station_Grill at (125, 0, 114) rot 0: interaction cell (125, 0, 113) reachable (standable=True, blockers=[])
-* ok   HH_Station_Oven at (127, 0, 114) rot 0: interaction cell (127, 0, 113) reachable (standable=True, blockers=[])
-* ok   HH_Station_WokStation at (129, 0, 114) rot 0: interaction cell (129, 0, 113) reachable (standable=True, blockers=[])
-* ok   HH_Station_DeepFryer at (130, 0, 114) rot 0: interaction cell (130, 0, 113) reachable (standable=True, blockers=[])
-* ok   HH_Station_Smoker at (131, 0, 114) rot 0: interaction cell (131, 0, 113) reachable (standable=True, blockers=[])
-* ok   HH_Station_Steamer at (132, 0, 114) rot 0: interaction cell (132, 0, 113) reachable (standable=True, blockers=[])
-* ok   HH_Station_ColdStation at (133, 0, 114) rot 0: interaction cell (133, 0, 113) reachable (standable=True, blockers=[])
-* ok   HH_Station_DoughBench at (122, 0, 111) rot 3: interaction cell (123, 0, 111) reachable (standable=True, blockers=[DiningChair])
-* ok   HH_ShopCounter at (133, 0, 107) rot 3: interaction cell (134, 0, 107) reachable (standable=True, blockers=[])
+* ok   entrance door reachable from the plaza ((111, 0, 129), standable=True)
+* ok   lobby reachable from the plaza ((111, 0, 135), standable=True)
+* ok   restaurant reachable from the plaza ((98, 0, 134), standable=True)
+* ok   restaurant stations row reachable from the plaza ((98, 0, 138), standable=True)
+* ok   casino reachable from the plaza ((125, 0, 134), standable=True)
+* ok   corridor reachable from the plaza ((111, 0, 141), standable=True)
+* ok   room 1 reachable from the plaza ((94, 0, 146), standable=True)
+* ok   room 2 reachable from the plaza ((100, 0, 146), standable=True)
+* ok   room 3 reachable from the plaza ((106, 0, 146), standable=True)
+* ok   spa reachable from the plaza ((115, 0, 146), standable=True)
+* ok   bank reachable from the plaza ((126, 0, 146), standable=True)
+* ok   HH_FrontDesk at (111, 0, 137) rot 0: interaction cell (111, 0, 136) reachable (standable=True, blockers=[])
+* ok   HH_ShopCounter at (114, 0, 137) rot 0: interaction cell (114, 0, 136) reachable (standable=True, blockers=[])
+* ok   HH_Station_PrepCounter at (92, 0, 139) rot 0: interaction cell (92, 0, 138) reachable (standable=True, blockers=[])
+* ok   HH_Station_StockPot at (94, 0, 139) rot 0: interaction cell (94, 0, 138) reachable (standable=True, blockers=[])
+* ok   HH_Station_Grill at (95, 0, 139) rot 0: interaction cell (95, 0, 138) reachable (standable=True, blockers=[])
+* ok   HH_Station_WokStation at (99, 0, 139) rot 0: interaction cell (99, 0, 138) reachable (standable=True, blockers=[])
+* ok   HH_Station_DeepFryer at (100, 0, 139) rot 0: interaction cell (100, 0, 138) reachable (standable=True, blockers=[])
+* ok   HH_Station_Smoker at (101, 0, 139) rot 2: interaction cell (101, 0, 138) reachable (standable=True, blockers=[])
+* ok   HH_Station_Steamer at (102, 0, 139) rot 0: interaction cell (102, 0, 138) reachable (standable=True, blockers=[])
+* ok   HH_Station_ColdStation at (103, 0, 139) rot 0: interaction cell (103, 0, 138) reachable (standable=True, blockers=[])
+* ok   HH_Station_DoughBench at (92, 0, 136) rot 3: interaction cell (93, 0, 136) reachable (standable=True, blockers=[DiningChair])
+* ok   HH_ShopCounter at (103, 0, 132) rot 3: interaction cell (104, 0, 132) reachable (standable=True, blockers=[])
 * ok   at least one dish bill could be set up
-* ok   friendly faction for guests: Asdona Moral Compact
+* ok   friendly faction for guests: Notus
 * ok   all days played: 15/15
 * ok   ledger sums to zero all the time
 * ok   no HLog errors during the run: 0
-* ok   guests arrived on at least 5 days (shortened runs: a third): 14 of 15
-* ok   income > 0: 2539.6 silver over 16 ledger days
-* ok   no guest stuck for more than 3 days: ok (42 guests seen)
+* ok   no guest stuck for more than 3 days: ok (47 guests seen)
 * ok   no module paused by Guard
 
 ## Notes
 
+* pace Relaxed, unlock mode Guests (effective Guests); night factor 0.35, day factor 0.45
 * research of the mod finished up front (hospitality + banking tabs): 18 projects (the run measures the finished hotel, not the research path)
-* building origin (121, 0, 104) on map (250, 1, 250)
+* building origin (91, 0, 129) on map (250, 1, 250)
 * carpets: CarpetRed / CarpetBlue / CarpetWhite
-* rooms set to 21 C: 17 (outdoors 14 C)
+* rooms set to 21 C: 17 (outdoors 23 C)
 * lone powered buildings re-wired: 0
-* sign The Harbor Light: type HH_Venue_Tavern, room 87 cells 120, module on True
-* sign Hearth Kitchen: type HH_Venue_Restaurant, room 86 cells 130, module on True
-* sign The Golden Anchor: type HH_Venue_Casino, room 88 cells 130, module on True
-* sign Tidewater Spa: type HH_Venue_Spa, room 101 cells 60, module on True
-* sign Corridor Boutique: type HH_Venue_Shop, room 92 cells 80, module on True
+* sign The Harbor Light: type HH_Venue_Tavern, room 97 cells 120, module on True
+* sign Hearth Kitchen: type HH_Venue_Restaurant, room 96 cells 130, module on True
+* sign The Golden Anchor: type HH_Venue_Casino, room 98 cells 130, module on True
+* sign Tidewater Spa: type HH_Venue_Spa, room 111 cells 60, module on True
+* sign Corridor Boutique: type HH_Venue_Shop, room 102 cells 80, module on True
 * policy SL_RoofOverHead: signed
 * policy SL_RimHealth: signed
 * policy SL_LegalShield: signed
 * raids, mad animals and other threat incidents switched off (threatScale 0, 34 incident defs zeroed) so the run measures the hotel, not defence
-* cook check Anita: Cooking disabled=False priority=3 skill=4 manhunter/incapable=False
-* cook check Erisen: Cooking disabled=False priority=3 skill=0 manhunter/incapable=False
-* cook check Handy: Cooking disabled=False priority=3 skill=4 manhunter/incapable=False
-* kitchen bills added: 18 (do-until 3 plates, Everyday quality)
-* forced guest groups on day 0: 2 (no forced guests after this)
-* start tick 12776, first day boundary 60000, running 15 full days, colonists 3, map (250, 1, 250)
-* bill diag @15296: HH_Station_PrepCounter 'HH_Cook_FruitBowl' shouldNow=True suspended=False products=0/3 powered= usable=True
-*   workgiver HH_Station_PrepCounter for Anita: JOB DoBill
-*   workgiver HH_Station_PrepCounter for Erisen: no job (has=False, forbidden=False, reach=True, reserve=True, cookDisabled=False, prio=3, curjob=HH_TendVenue)
-*   workgiver HH_Station_PrepCounter for Handy: JOB DoBill
-* bill diag @15296: HH_Station_StockPot 'HH_Cook_BerryCompote' shouldNow=True suspended=False products=0/3 powered= usable=True
-*   workgiver HH_Station_StockPot for Anita: JOB DoBill
-*   workgiver HH_Station_StockPot for Erisen: no job (has=False, forbidden=False, reach=True, reserve=True, cookDisabled=False, prio=3, curjob=HH_TendVenue)
-*   workgiver HH_Station_StockPot for Handy: JOB DoBill
-* bill diag @15296: HH_Station_Grill 'HH_Cook_RoastCornOnTheCob' shouldNow=True suspended=False products=0/3 powered= usable=True
-* colonist Anita @15296: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[] hp=1.00
-* colonist Erisen @15296: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Stab:3.0] hp=1.00
-* colonist Handy @15296: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0] hp=1.00
-* bill diag @30416: HH_Station_PrepCounter 'HH_Cook_FruitBowl' shouldNow=True suspended=False products=0/3 powered= usable=True
-* bill diag @30416: HH_Station_StockPot 'HH_Cook_BerryCompote' shouldNow=True suspended=False products=0/3 powered= usable=True
-* bill diag @30416: HH_Station_Grill 'HH_Cook_RoastCornOnTheCob' shouldNow=True suspended=False products=0/3 powered= usable=True
-* bill diag @45536: HH_Station_PrepCounter 'HH_Cook_FruitBowl' shouldNow=True suspended=False products=0/3 powered= usable=True
-* bill diag @45536: HH_Station_StockPot 'HH_Cook_BerryCompote' shouldNow=True suspended=False products=0/3 powered= usable=True
-* bill diag @45536: HH_Station_Grill 'HH_Cook_RoastCornOnTheCob' shouldNow=True suspended=False products=0/3 powered= usable=True
-* bill diag @60656: HH_Station_PrepCounter 'HH_Cook_FruitBowl' shouldNow=True suspended=False products=0/3 powered= usable=True
-* bill diag @60656: HH_Station_StockPot 'HH_Cook_BerryCompote' shouldNow=True suspended=False products=0/3 powered= usable=True
-* bill diag @60656: HH_Station_Grill 'HH_Cook_RoastCornOnTheCob' shouldNow=True suspended=False products=0/3 powered= usable=True
-* bill diag @75776: HH_Station_PrepCounter 'HH_Cook_FruitBowl' shouldNow=True suspended=False products=0/3 powered= usable=True
-* bill diag @75776: HH_Station_StockPot 'HH_Cook_BerryCompote' shouldNow=True suspended=False products=0/3 powered= usable=True
-* bill diag @75776: HH_Station_Grill 'HH_Cook_RoastCornOnTheCob' shouldNow=True suspended=False products=0/3 powered= usable=True
-* colonist Handy @83336: spawned=True downed=False mental=False starving=False exhausted=True hediffs=[Gunshot:6.0,Scratch:2.0] hp=1.00
-* colonist Handy @111056: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0] hp=1.00
-* colonist Handy @186656: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0,HH_WellFed:0.5] hp=1.00
-* colonist Erisen @194216: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Stab:3.0,HH_WellFed:0.5] hp=1.00
-* colonist Handy @194216: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0] hp=1.00
-* colonist Anita @196736: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[HH_WellFed:0.5] hp=1.00
-* colonist Anita @204296: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[] hp=1.00
-* colonist Erisen @204296: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Stab:3.0] hp=1.00
-* colonist Erisen @232016: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Stab:3.0,HH_WellFed:0.5] hp=1.00
-* colonist Anita @239576: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[HH_WellFed:0.5] hp=1.00
-* colonist Erisen @239576: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Stab:3.0] hp=1.00
-* colonist Anita @247136: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[] hp=1.00
-* colonist Handy @247136: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0,HH_WellFed:0.5] hp=1.00
-* colonist Handy @257216: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0] hp=1.00
-* colonist Erisen @262256: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Stab:3.0,HH_WellFed:0.5] hp=1.00
-* colonist Erisen @269816: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Stab:3.0] hp=1.00
-* colonist Handy @317696: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0,HH_WellFed:0.5] hp=1.00
-* colonist Handy @327776: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0] hp=1.00
-* colonist Erisen @332816: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Stab:3.0,HH_WellFed:0.5] hp=1.00
-* colonist Anita @340376: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[HH_WellFed:0.5] hp=1.00
-* colonist Erisen @342896: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Stab:3.0] hp=1.00
-* colonist Anita @350456: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[] hp=1.00
-* colonist Handy @390776: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0,HH_WellFed:0.5] hp=1.00
-* colonist Handy @400856: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0] hp=1.00
-* colonist Erisen @453776: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Stab:3.0,HH_WellFed:0.5] hp=1.00
-* colonist Anita @456296: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[HH_WellFed:0.5] hp=1.00
-* colonist Handy @461336: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0,FoodPoisoning:1.0,HH_WellFed:0.5] hp=1.00
-* colonist Anita @463856: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[] hp=1.00
-* colonist Erisen @463856: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Stab:3.0] hp=1.00
-* colonist Handy @466376: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0,FoodPoisoning:0.9,HH_WellFed:0.5] hp=1.00
-* colonist Handy @471416: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0,FoodPoisoning:0.8] hp=1.00
-* colonist Handy @476456: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0,FoodPoisoning:0.7] hp=1.00
-* colonist Handy @484016: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0,FoodPoisoning:0.6] hp=1.00
-* colonist Anita @489056: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[HH_WellFed:0.5] hp=1.00
-* colonist Handy @489056: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0,FoodPoisoning:0.5] hp=1.00
-* colonist Handy @494096: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Gunshot:6.0,Scratch:2.0,FoodPoisoning:0.4] hp=1.00
-* colonist Anita @499136: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[] hp=1.00
-* return visits of known guests: 10; threat pawns removed: 0; heat/cold assists: 19
-* colonists alive at the end: 3/3; upkeep: 42 generator refuels, 3 pantry restocks, 30 shelf stacks (tavern drinks, boutique goods), 7 starvation feeds
-* tick 15296: pantry had 7.1 nutrition, restocked (meals + raw food)
-* tick 58136: Handy was starving, fed once
-* tick 93416: Handy was starving, fed once
-* tick 302576: pantry had 11.9 nutrition, restocked (meals + raw food)
-* tick 539456: Anita was starving, fed once
-* tick 544496: Erisen was starving, fed once
-* tick 667976: Handy was starving, fed once
-* tick 688136: Erisen was starving, fed once
-* tick 806576: pantry had 11.1 nutrition, restocked (meals + raw food)
-* tick 859496: Handy was starving, fed once
-* incident: tick 15296: letter [SL_ClawbackNotice] Welcome to Clawback Mutual: Roof Over Your Head
-* incident: tick 15296: letter [SL_ClawbackNotice] Welcome to Clawback Mutual: Rim Health Plan
-* incident: tick 15296: letter [SL_ClawbackNotice] Welcome to Clawback Mutual: Legal Shield
-* incident: tick 27896: letter [PositiveEvent] Guests left: Asdona Moral Compact
-* incident: tick 85856: letter [NeutralEvent] Guests: Vaszacama Union
-* incident: tick 85856: letter [NeutralEvent] Guests: Trade Guild
-* incident: tick 100976: letter [PositiveEvent] Guests left: Trade Guild
-* incident: tick 131216: letter [PositiveEvent] Guests left: Vaszacama Union
-* incident: tick 131216: letter [PositiveEvent] Guests left: Asdona Moral Compact
-* incident: tick 143816: letter [NeutralEvent] Guests: Asdona Moral Compact
-* incident: tick 153896: letter [PositiveEvent] Guests left: Asdona Moral Compact
-* incident: tick 204296: letter [PositiveEvent] Guests left: Trade Guild
-* incident: tick 262256: letter [PositiveEvent] Guests left: Trade Guild
-* incident: tick 269816: letter [PositiveEvent] Guests left: The Shattered Empire
-* incident: tick 370616: letter [PositiveEvent] Guests left: The Shattered Empire
-* incident: tick 385736: letter [PositiveEvent] Guests left: Asdona Moral Compact
-* incident: tick 408416: letter [PositiveEvent] Guests left: The Shattered Empire
-* incident: tick 521816: letter [PositiveEvent] Guests left: Asdona Moral Compact
-* incident: tick 531896: letter [Death] Death: Kazuki (stallion)
-* incident: tick 552056: letter [PositiveEvent] Guests left: Asdona Moral Compact
-* incident: tick 552056: letter [PositiveEvent] Guests left: Asdona Moral Compact
-* incident: tick 587336: letter [PositiveEvent] Guests left: The Shattered Empire
-* incident: tick 597416: letter [NegativeEvent] Sad wander: Handy
-* incident: tick 612536: letter [NegativeEvent] Insulting spree: Anita
-* incident: tick 662936: letter [NegativeEvent] Insulting spree: Erisen
-* incident: tick 673016: letter [PositiveEvent] Guests left: Trade Guild
-* incident: tick 703256: letter [PositiveEvent] Guests left: The Shattered Empire
-* incident: tick 748616: letter [PositiveEvent] Guests left: The Shattered Empire
-* incident: tick 748616: letter [PositiveEvent] Guests left: Trade Guild
-* incident: tick 758696: letter [PositiveEvent] Guests left: Trade Guild
-* incident: tick 804056: letter [PositiveEvent] Guests left: Trade Guild
-* incident: tick 806576: letter [PositiveEvent] Guests left: Trade Guild
-* incident: tick 809096: letter [PositiveEvent] Guests left: The Shattered Empire
-* incident: tick 819176: letter [NegativeEvent] Daze: Handy
-* incident: tick 869576: letter [PositiveEvent] Guests left: The Shattered Empire
-* incident: tick 917456: letter [NeutralEvent] Disturbing vision
-* incident: tick 940136: letter [PositiveEvent] Guests left: Vaszacama Union
+* cook check Rare: Cooking disabled=False priority=3 skill=4 manhunter/incapable=False
+* cook check Talia: Cooking disabled=False priority=3 skill=3 manhunter/incapable=False
+* cook check Wonder: Cooking disabled=False priority=3 skill=1 manhunter/incapable=False
+* kitchen bills added: 16 (do-until 3 plates, Everyday quality)
+* forced guest groups on day 0: 0 (no forced guests after this)
+* start tick 12716, first day boundary 60000, running 15 full days, colonists 3, map (250, 1, 250)
+* unlock step inn.m0 earned at tick 12613 = day -0.00 of the run (guest points 0.0, overnight 0, day visitors 0)
+* bill diag @15236: HH_Station_PrepCounter 'HH_Cook_FruitBowl' shouldNow=True suspended=False products=0/3 powered= usable=True
+*   workgiver HH_Station_PrepCounter for Rare: JOB DoBill
+*   workgiver HH_Station_PrepCounter for Talia: JOB DoBill
+*   workgiver HH_Station_PrepCounter for Wonder: JOB DoBill
+* bill diag @15236: HH_Station_StockPot 'HH_Cook_BerryCompote' shouldNow=True suspended=False products=0/3 powered= usable=True
+*   workgiver HH_Station_StockPot for Rare: JOB DoBill
+*   workgiver HH_Station_StockPot for Talia: JOB DoBill
+*   workgiver HH_Station_StockPot for Wonder: JOB DoBill
+* bill diag @15236: HH_Station_Grill 'HH_Cook_RoastCornOnTheCob' shouldNow=True suspended=False products=0/3 powered= usable=True
+* colonist Rare @15236: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[] hp=1.00
+* colonist Talia @15236: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Bite:6.0] hp=1.00
+* colonist Wonder @15236: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[] hp=1.00
+* bill diag @30356: HH_Station_PrepCounter 'HH_Cook_FruitBowl' shouldNow=True suspended=False products=0/3 powered= usable=True
+* bill diag @30356: HH_Station_StockPot 'HH_Cook_BerryCompote' shouldNow=True suspended=False products=0/3 powered= usable=True
+* bill diag @30356: HH_Station_Grill 'HH_Cook_RoastCornOnTheCob' shouldNow=True suspended=False products=0/3 powered= usable=True
+* bill diag @45476: HH_Station_PrepCounter 'HH_Cook_FruitBowl' shouldNow=True suspended=False products=0/3 powered= usable=True
+* bill diag @45476: HH_Station_StockPot 'HH_Cook_BerryCompote' shouldNow=True suspended=False products=0/3 powered= usable=True
+* bill diag @45476: HH_Station_Grill 'HH_Cook_RoastCornOnTheCob' shouldNow=True suspended=False products=0/3 powered= usable=True
+* bill diag @60596: HH_Station_PrepCounter 'HH_Cook_FruitBowl' shouldNow=True suspended=False products=0/3 powered= usable=True
+* bill diag @60596: HH_Station_StockPot 'HH_Cook_BerryCompote' shouldNow=True suspended=False products=0/3 powered= usable=True
+* bill diag @60596: HH_Station_Grill 'HH_Cook_RoastCornOnTheCob' shouldNow=True suspended=False products=0/3 powered= usable=True
+* bill diag @75716: HH_Station_PrepCounter 'HH_Cook_FruitBowl' shouldNow=True suspended=False products=0/3 powered= usable=True
+* bill diag @75716: HH_Station_StockPot 'HH_Cook_BerryCompote' shouldNow=True suspended=False products=0/3 powered= usable=True
+* bill diag @75716: HH_Station_Grill 'HH_Cook_RoastCornOnTheCob' shouldNow=True suspended=False products=0/3 powered= usable=True
+* colonist Rare @83276: spawned=True downed=False mental=False starving=False exhausted=True hediffs=[] hp=1.00
+* colonist Talia @83276: spawned=True downed=False mental=False starving=False exhausted=True hediffs=[Bite:6.0] hp=1.00
+* colonist Wonder @83276: spawned=True downed=False mental=False starving=False exhausted=True hediffs=[] hp=1.00
+* colonist Rare @108476: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[] hp=1.00
+* colonist Wonder @113516: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[] hp=1.00
+* colonist Talia @126116: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Bite:6.0] hp=1.00
+* unlock step inn.m1 earned at tick 195613 = day 3.05 of the run (guest points 3.0, overnight 1, day visitors 4)
+* unlock step bank.b1 earned at tick 195613 = day 3.05 of the run (guest points 3.0, overnight 1, day visitors 4)
+* unlock step bank.b2 earned at tick 195613 = day 3.05 of the run (guest points 3.0, overnight 1, day visitors 4)
+* unlock step bank.b3 earned at tick 195613 = day 3.05 of the run (guest points 3.0, overnight 1, day visitors 4)
+* colonist Talia @224396: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Bite:6.0,FoodPoisoning:1.0] hp=1.00
+* colonist Talia @229436: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Bite:6.0,FoodPoisoning:0.9] hp=1.00
+* colonist Talia @234476: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Bite:6.0,FoodPoisoning:0.8] hp=1.00
+* colonist Talia @239516: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Bite:6.0,FoodPoisoning:0.7] hp=1.00
+* colonist Talia @247076: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Bite:6.0,FoodPoisoning:0.6] hp=1.00
+* colonist Talia @252116: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Bite:6.0,FoodPoisoning:0.5] hp=1.00
+* colonist Talia @257156: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Bite:6.0,FoodPoisoning:0.4] hp=1.00
+* colonist Talia @264716: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Bite:6.0,FoodPoisoning:0.3] hp=1.00
+* colonist Talia @269756: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Bite:6.0,FoodPoisoning:0.2] hp=1.00
+* colonist Wonder @274796: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Heatstroke:0.1] hp=1.00
+* colonist Talia @277316: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Bite:6.0,FoodPoisoning:0.1] hp=1.00
+* colonist Talia @282356: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Bite:6.0,FoodPoisoning:0.0] hp=1.00
+* colonist Talia @284876: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Bite:6.0] hp=1.00
+* colonist Wonder @292436: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[Heatstroke:0.0] hp=1.00
+* colonist Wonder @294956: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[] hp=1.00
+* unlock step inn.m2 earned at tick 310613 = day 4.96 of the run (guest points 6.0, overnight 3, day visitors 6)
+* unlock step inn.m3 earned at tick 430613 = day 6.96 of the run (guest points 11.5, overnight 5, day visitors 13)
+* unlock step inn.underworld earned at tick 515613 = day 8.38 of the run (guest points 15.0, overnight 5, day visitors 20)
+* unlock step bank.b4 earned at tick 612863 = day 10.00 of the run (guest points 15.5, overnight 5, day visitors 21)
+* unlock step bank.b5 earned at tick 612863 = day 10.00 of the run (guest points 15.5, overnight 5, day visitors 21)
+* colonist Wonder @708236: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[HH_WellFed:0.5] hp=1.00
+* colonist Wonder @715796: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[] hp=1.00
+* colonist Rare @872036: spawned=True downed=False mental=False starving=False exhausted=True hediffs=[] hp=1.00
+* colonist Rare @882116: spawned=True downed=False mental=False starving=False exhausted=False hediffs=[] hp=1.00
+* guests arrived on 15 of 15 days; income 1518.0 silver over 16 ledger days (informational: Relaxed/fresh runs are measured, not asserted)
+* return visits of known guests: 0; threat pawns removed: 0; heat/cold assists: 0
+* colonists alive at the end: 3/3; upkeep: 42 generator refuels, 2 pantry restocks, 10 shelf stacks (tavern drinks, boutique goods), 21 starvation feeds
+* tick 15236: pantry had 7.1 nutrition, restocked (meals + raw food)
+* tick 58076: Rare was starving, fed once
+* tick 58076: Talia was starving, fed once
+* tick 58076: Wonder was starving, fed once
+* tick 93356: Rare was starving, fed once
+* tick 93356: Talia was starving, fed once
+* tick 93356: Wonder was starving, fed once
+* tick 128636: Talia was starving, fed once
+* tick 549476: Rare was starving, fed once
+* tick 554516: Wonder was starving, fed once
+* tick 567116: Talia was starving, fed once
+* tick 584756: Rare was starving, fed once
+* incident: tick 15236: letter [SL_ClawbackNotice] Welcome to Clawback Mutual: Roof Over Your Head
+* incident: tick 15236: letter [SL_ClawbackNotice] Welcome to Clawback Mutual: Rim Health Plan
+* incident: tick 15236: letter [SL_ClawbackNotice] Welcome to Clawback Mutual: Legal Shield
+* incident: tick 27836: letter [PositiveEvent] New lovers
+* incident: tick 90836: letter [NeutralEvent] Guests: Notus
+* incident: tick 131156: letter [PositiveEvent] Guests left: Notus
+* incident: tick 138716: letter [PositiveEvent] Day tourists
+* incident: tick 196676: letter [PositiveEvent] 4 steps unlocked
+* incident: tick 224396: letter [NegativeEvent] Zzztt...
+* incident: tick 229436: letter [NegativeEvent] Zzztt...
+* incident: tick 312596: letter [PositiveEvent] Unlocked: Word gets around
+* incident: tick 330236: letter [NegativeEvent] Zzztt...
+* incident: tick 335276: letter [SL_ClaimPossible] Claim possible: Roof Over Your Head
+* incident: tick 340316: letter [NegativeEvent] Zzztt...
+* incident: tick 431036: letter [PositiveEvent] Guests left: The Broken Imperium
+* incident: tick 431036: letter [PositiveEvent] Unlocked: Local buzz
+* incident: tick 516716: letter [PositiveEvent] Unlocked: Shady connections
+* incident: tick 559556: letter [PositiveEvent] Guests left: Tribe of Reibortox
+* incident: tick 614996: letter [PositiveEvent] 2 steps unlocked
+* incident: tick 801476: letter [PositiveEvent] Guests left: Notus
+* incident: tick 922436: letter [NeutralEvent] Disturbing vision

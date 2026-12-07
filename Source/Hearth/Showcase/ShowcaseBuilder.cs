@@ -324,6 +324,78 @@ namespace Hearth.Showcase
         }
 
         /// <summary>
+        /// 1.4.0 verification: a fresh small inn, the way a new player starts. A lobby with a front desk and ONE tavern sign (no counter, no shelf unless
+        /// <paramref name="counter"/>), two bedrooms with two single guest beds each (4 guest beds), no power, no bank, no research. Staffed with the map's colonists.
+        /// </summary>
+        public IEnumerable<int> BuildFresh(TestContext t, bool counter = false)
+        {
+            T = t; map = t.Map;
+            try
+            {
+                float h = GenLocalDate.HourFloat(map);
+                int delta = (int)(((11f - h + 24f) % 24f) * 2500f);
+                Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + delta);
+                map.weatherManager.TransitionTo(WeatherDefOf.Clear); map.weatherManager.curWeatherAge = 0;
+            }
+            catch (Exception e) { t.Note("time/weather: " + e.Message); }
+            var cols = Cols = map.mapPawns.FreeColonistsSpawned.ToList();
+            var c0 = cols.Count > 0 ? cols[0].Position : map.Center;
+            O = new IntVec3(Mathf.Clamp(c0.x - 6, 14, map.Size.x - 40), 0, Mathf.Clamp(c0.z - 4, 14, map.Size.z - 40));
+            t.Note("fresh inn origin " + O + " on map " + map.Size);
+            wallStuff = ThingDefOf.WoodLog; doorStuff = ThingDefOf.WoodLog;
+            foreach (var c in R(-6, -10, 20, 18))
+            {
+                if (!c.InBounds(map)) continue;
+                foreach (var th in c.GetThingList(map).ToList()) if (!(th is Pawn) && th.def.destroyable && !th.Destroyed) th.Destroy();
+                map.roofGrid.SetRoof(c, null); map.fogGrid.Unfog(c); map.snowGrid.SetDepth(c, 0f);
+                var tr = c.GetTerrain(map);
+                if (tr.IsWater || tr.passability == Traversability.Impassable || tr.defName.Contains("Rough") || tr.defName.Contains("Rock")) map.terrainGrid.SetTerrain(c, TerrainDefOf.Soil);
+            }
+            Floor(R(1, 1, 11, 13), Terr("WoodPlankFloor"));
+            for (int x = 0; x <= 12; x++) { Wall(x, 0); Wall(x, 7); Wall(x, 14); }
+            for (int z = 0; z <= 14; z++) { Wall(0, z); Wall(12, z); }
+            for (int z = 7; z <= 14; z++) Wall(6, z);
+            foreach (var (x, z) in new[] { (6, 0), (3, 7), (9, 7) })
+            {
+                foreach (var th in P(x, z).GetThingList(map).Where(q => q.def == ThingDefOf.Wall).ToList()) th.Destroy();
+                DoorAt(x, z);
+            }
+            foreach (var c in R(0, 0, 12, 14)) map.roofGrid.SetRoof(c, RoofDefOf.RoofConstructed);
+            Put("HH_FrontDesk", 5, 4, Rot4.North, ThingDefOf.WoodLog);
+            var sign = Put("HH_VenueSign", 8, 4, Rot4.South, ThingDefOf.WoodLog);
+            SetSign(sign, "HH_Venue_Tavern", "The Fresh Start");
+            if (counter) Put("HH_ShopCounter", 9, 5, Rot4.North);
+            int nBeds = 0;
+            foreach (var (x, z) in new[] { (1, 12), (4, 12), (7, 12), (10, 12) })
+            {
+                var bed = Put("Bed", x, z, Rot4.North) as Building_Bed;
+                if (bed != null) { GuestBeds.Comp(bed)?.SetGuestBed(true, false); nBeds++; }
+            }
+            map.regionAndRoomUpdater.RebuildAllRegionsAndRooms();
+            foreach (var c in R(-2, -2, 14, 16)) map.mapDrawer.MapMeshDirty(c, MapMeshFlagDefOf.Things | MapMeshFlagDefOf.Terrain | MapMeshFlagDefOf.Roofs | MapMeshFlagDefOf.Buildings);
+            yield return 120;
+            Venues.MarkDirty(map);
+            var rooms = new HashSet<Room>();
+            foreach (var c in R(1, 1, 11, 13)) { var rm = c.GetRoom(map); if (rm != null && !rm.PsychologicallyOutdoors && rooms.Add(rm)) rm.Temperature = 21f; }
+            t.Note($"fresh inn: {nBeds} guest beds, venues recognised {Venues.All(map).Count} ({string.Join(", ", Venues.All(map).Select(v => v.Comp.DisplayName + "/" + v.Comp.type?.defName))}), rooms {rooms.Count}, counter {counter}");
+            t.Check(nBeds == 4, "fresh inn has 4 guest beds: " + nBeds);
+            var hosting = DefDatabase<WorkTypeDef>.GetNamedSilentFail("HH_Hosting"); var serving = DefDatabase<WorkTypeDef>.GetNamedSilentFail("HH_Serving");
+            int slot = 0;
+            foreach (var p in cols)
+            {
+                try
+                {
+                    foreach (var w in new[] { hosting, serving, DefDatabase<WorkTypeDef>.GetNamedSilentFail("Cooking") })
+                        if (w != null && !p.WorkTypeIsDisabled(w)) p.workSettings.SetPriority(w, 1);
+                    p.Position = P(3 + slot * 2, 2); p.Notify_Teleported(false); slot++;
+                    p.needs.food.CurLevelPercentage = 0.9f; p.needs.rest.CurLevelPercentage = 0.9f;
+                }
+                catch (Exception e) { t.Note("staff setup: " + e.Message); }
+            }
+            t.Check(cols.Count > 0, "colonists on the map: " + cols.Count);
+        }
+
+        /// <summary>
         /// Keeps the tavern shelf in drinks and the boutique shelf in goods (the run measures the hotel, not the colony's hauling): adds a few stacks
         /// when a venue's stock runs low. Returns how many stacks were added.
         /// </summary>
