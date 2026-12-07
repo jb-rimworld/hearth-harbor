@@ -10,7 +10,7 @@
   "HH.Casino.HouseOfMap": "Casino of {0}",
   "HH.Casino.Drawer": "Drawer: {0}",
   "HH.Casino.TodayNet": "Today: {0}",
-  "HH.Casino.HouseTip": "Guests are playing with {0} silver right now. The house keeps a float of {1} silver; everything above it goes to the colony till when the casino closes.",
+  "HH.Casino.HouseTip": "Guests are playing with {0} silver right now. The house keeps no cash of its own: every midnight (and when a casino room closes) its result is settled with the colony till, winnings as takings, a loss paid from the till. The reserve of {1} silver only sets how high guests may bet.",
   "HH.Casino.Games": "Games: payout as played against payout as designed",
   "HH.Casino.ColGame": "Game",
   "HH.Casino.ColRounds": "Rounds",
