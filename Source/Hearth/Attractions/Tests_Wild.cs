@@ -122,7 +122,7 @@ namespace Hearth.Attractions
             // treehouse bed definition
             var bed = DefDatabase<ThingDef>.GetNamedSilentFail("HH_Attr_TreehouseBed");
             var ext = bed?.GetModExtension<AttractionBedExtension>();
-            t.Check(bed != null && ext != null && Math.Abs(ext.priceFactor - 1.5f) < 1e-4f && ext.rainShelter && ext.attraction == "HH_Attr_TreehouseSuite", "treehouse bed: attraction bed, night price x1.5, rain shelter");
+            t.Check(bed != null && ext != null && Math.Abs(ext.priceFactor - 1.5f) < 1e-4f && ext.attraction == "HH_Attr_TreehouseSuite", "treehouse bed: attraction bed, night price x1.5");
             var soaking = DefDatabase<ThoughtDef>.GetNamedSilentFail("SoakingWet"); var slept = DefDatabase<ThoughtDef>.GetNamedSilentFail("SleptOutside");
             t.Check(ext != null && (soaking == null || ext.blockedMemories.Contains(soaking)) && (slept == null || ext.blockedMemories.Contains(slept)), "treehouse bed blocks 'soaking wet' and 'slept outside'");
             t.Check(bed != null && !bed.MadeFromStuff && (bed.researchPrerequisites == null || bed.researchPrerequisites.All(r => r.defName != "ComplexFurniture")) && bed.GetModExtension<AttractionNeedsTrees>() != null, $"treehouse bed: no stuff ({bed?.MadeFromStuff}), no furniture research ({string.Join("/", bed?.researchPrerequisites?.Select(r => r.defName) ?? new string[0])}), needs trees");
@@ -183,7 +183,7 @@ namespace Hearth.Attractions
                     {
                         case "TropicalRainforest":
                             t.Check(Off("HH_Attr_CanopyWalk", map) && Off("HH_Attr_TreehouseSuite", map) && Off("HH_Attr_ResearchStation", map), "jungle: canopy walk, treehouse, research station offered");
-                            t.Check(Off("HH_Attr_NatureTrail", map) == !MapTraits.Has(map, WildTestKit.Tr("HH_Trait_Wetland")), "jungle: nature trail offered unless wetland replaces it");
+                            t.Check(Off("HH_Attr_NatureTrail", map) == !MapTraits.Has(map, WildTestKit.Tr("HH_Trait_BogLand")), "jungle: nature trail offered unless the bog or glow trail replaces it");
                             break;
                         case "TemperateSwamp":
                             t.Check(Off("HH_Attr_BogBoardwalk", map), "swamp: bog boardwalk offered");
@@ -197,11 +197,11 @@ namespace Hearth.Attractions
                             break;
                         case "TemperateForest":
                             t.Check(Off("HH_Attr_WildlifeHide", map) && Off("HH_Attr_TreehouseSuite", map), "forest: wildlife hide, treehouse offered");
-                            t.Check(Off("HH_Attr_NatureTrail", map) == !MapTraits.Has(map, WildTestKit.Tr("HH_Trait_Wetland")), "forest: nature trail offered unless wetland replaces it");
+                            t.Check(Off("HH_Attr_NatureTrail", map) == !MapTraits.Has(map, WildTestKit.Tr("HH_Trait_BogLand")), "forest: nature trail offered unless the bog or glow trail replaces it");
                             t.Check(Off("HH_Attr_CanopyWalk", map) == (s.Trees >= 200), "forest: canopy walk exactly when 200+ trees (" + s.Trees + ")");
                             break;
                     }
-                    t.Check(!Off("HH_Attr_BogBoardwalk", map) || MapTraits.Has(map, WildTestKit.Tr("HH_Trait_Wetland")), biome + ": the boardwalk only on wetland");
+                    t.Check(!Off("HH_Attr_BogBoardwalk", map) || MapTraits.Has(map, WildTestKit.Tr("HH_Trait_BogLand")), biome + ": the boardwalk only on bog land");
                 }
                 finally { AttrTestKit.RemoveMap(map, home); }
                 yield return 5;

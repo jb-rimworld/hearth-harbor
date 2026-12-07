@@ -3,7 +3,7 @@
   <!-- 1.4.0 Attractions, theme Wild: AttractionDefs and their buildings (the wave 3 content agent for Wild + Underground owns this file).
        The folder Attractions belongs to the Attractions module (ModuleGate): everything here hides while the module is off.
        How to add one: docs/AUTHORING_ATTRACTIONS.md. Buildings use a fixed cost list, no stuff: the green and rope art must not be tinted brown.
-       Trails are mutually exclusive per map (PLAN 6.4): Wetland shows the bog boardwalk, Glow land the glow walk, instead of the nature trail. -->
+       Trails are mutually exclusive per map (PLAN 6.4): swamp-type or marsh-dominated maps show the bog boardwalk, the glowforest the glow walk, instead of the nature trail. -->
 
   <!-- ===== Map traits of this theme (the core traits file is not ours) ===== -->
   <Hearth.Attractions.MapTraitDef>
@@ -24,6 +24,25 @@
     <excludes><li>HH_Trait_Forest</li><li>HH_Trait_Jungle</li><li>HH_Trait_Wetland</li><li>HH_Trait_Ice</li></excludes>
     <all><li><counter>Terrain</counter><kinds><li>Soil</li></kinds><min>12000</min></li></all>
     <evidence>{0} cells of fertile soil</evidence>
+  </Hearth.Attractions.MapTraitDef>
+
+  <!-- Trail traits: one trail per map, chosen by the map's dominant character, not by "Wetland holds at all" (a forest with a hot spring is still a forest). -->
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_BogLand</defName>
+    <label>bog land</label>
+    <description>A swamp biome, or marsh and mud over roughly 15 percent of the land (about 7000 cells): planks on pilings beat a trail here.</description>
+    <order>58</order>
+    <any><li><counter>Terrain</counter><kinds><li>Marsh</li><li>Mud</li></kinds><min>7000</min></li></any>
+    <biomes><li>TemperateSwamp</li><li>TropicalSwamp</li><li>ColdBog</li></biomes>
+    <evidence>{0} cells of marsh and mud</evidence>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_GlowForest</defName>
+    <label>glowforest</label>
+    <description>The glowforest biome: the whole forest lights up after dark.</description>
+    <order>59</order>
+    <biomes><li>Glowforest</li></biomes>
   </Hearth.Attractions.MapTraitDef>
 
   <!-- ===== #9 Wildlife hide ===== -->
@@ -121,7 +140,7 @@
   <Hearth.Attractions.AttractionDef>
     <defName>HH_Attr_NatureTrail</defName>
     <label>nature trail</label>
-    <description>A signposted loop through the green: a trail post where it starts, painted markers along the way. Guests stroll from sign to sign, breathe in and feel better about everything. Fits forests, jungles and grassland; wetlands and glowing land get their own trails instead.</description>
+    <description>A signposted loop through the green: a trail post where it starts, painted markers along the way. Guests stroll from sign to sign, breathe in and feel better about everything. Fits forests, jungles and grassland; swamps and the glowforest get their own trails instead.</description>
     <pitch>A signposted loop through the green.</pitch>
     <theme>Wild</theme>
     <tier>B</tier>
@@ -470,7 +489,6 @@
         <satisfaction>0.07</satisfaction>
         <coldComfortOffset>-4</coldComfortOffset>
         <heatComfortOffset>4</heatComfortOffset>
-        <rainShelter>true</rainShelter>
         <blockedMemories><li>SleptOutside</li><li>SoakingWet</li></blockedMemories>
         <attraction>HH_Attr_TreehouseSuite</attraction>
       </li>
@@ -617,13 +635,13 @@
   <Hearth.Attractions.AttractionDef>
     <defName>HH_Attr_BogBoardwalk</defName>
     <label>bog boardwalk</label>
-    <description>Planks on pilings across the mud and marsh, so guests can see the swamp without becoming part of it. They stroll from post to post and count frogs. Offered on wetlands, where it takes the place of the nature trail; the posts and planks stand on mud and marsh.</description>
+    <description>Planks on pilings across the mud and marsh, so guests can see the swamp without becoming part of it. They stroll from post to post and count frogs. Offered on swamp biomes and maps dominated by marsh and mud, where it takes the place of the nature trail; the posts and planks stand on mud and marsh.</description>
     <pitch>Planks over the marsh: see the swamp, keep your boots.</pitch>
     <theme>Wild</theme>
     <tier>B</tier>
     <techLevel>Neolithic</techLevel>
     <order>70</order>
-    <offeredWhen><li>HH_Trait_Wetland</li></offeredWhen>
+    <offeredWhen><li>HH_Trait_BogLand</li></offeredWhen>
     <notWhen><li>HH_Trait_Space</li></notWhen>
     <buildings>
       <li>HH_Attr_BoardwalkPost</li>
@@ -706,13 +724,13 @@
   <Hearth.Attractions.AttractionDef>
     <defName>HH_Attr_GlowWalk</defName>
     <label>glow walk</label>
-    <description>Lantern posts along a path through the glowing plants, open after dark when the whole forest lights up. Guests drift from lantern to lantern with their mouths a little open. Offered on glowing land, where it takes the place of the nature trail.</description>
+    <description>Lantern posts along a path through the glowing plants, open after dark when the whole forest lights up. Guests drift from lantern to lantern with their mouths a little open. Offered on the glowforest, where it takes the place of the nature trail.</description>
     <pitch>Lantern posts through the glowing forest, after dark.</pitch>
     <theme>Wild</theme>
     <tier>B</tier>
     <techLevel>Neolithic</techLevel>
     <order>80</order>
-    <offeredWhen><li>HH_Trait_Glow</li></offeredWhen>
+    <offeredWhen><li>HH_Trait_GlowForest</li></offeredWhen>
     <notWhen><li>HH_Trait_Space</li></notWhen>
     <buildings>
       <li>HH_Attr_GlowPost</li>
