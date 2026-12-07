@@ -3,7 +3,8 @@
   <!-- Lessons of the Hearth & Harbor Guide (4.10). Steps check themselves from game state; "manual" steps are ticked by the player.
        Other mods can add topics the same way. unlockedBy / check ids: always, hosting, guestBed, venueSign, venueReady, venueOpenNow, guestArrived,
        firstPayment, bankAccount, directDeposit, seenGuestsPage, seenGuestTab, venue:<VenueTypeDef>, not:<id>, manual; Underworld module: underworldVisible, uwPitArena, uwBoutSettled,
-       uwBackRoom, uwGangVisit, uwFence. -->
+       uwBackRoom, uwGangVisit, uwFence; 1.4.0 (GuideChecksV140): unlockFirstRegulars, attractionBuilt, attractionVisited, dayTouristReason,
+       dayTouristSeen, arcadeOpen, dbhHosting. -->
 
   <Hearth.GuideTopicDef>
     <defName>HH_Guide_OpeningDay</defName>
@@ -180,6 +181,164 @@
         <check>uwFence</check>
         <jump>tab:underworld</jump>
         <module>Underworld</module>
+      </li>
+    </steps>
+  </Hearth.GuideTopicDef>
+
+  <Hearth.GuideTopicDef>
+    <defName>HH_Guide_PaceUnlocks</defName>
+    <label>Pace and unlocks</label>
+    <description>How busy your inn gets and how its buildings open. Both are settings, and you can change them at any time.</description>
+    <module>Core</module>
+    <order>15</order>
+    <unlockedBy>guestArrived</unlockedBy>
+    <steps>
+      <li>
+        <id>pace</id>
+        <label>Pick a pace: Relaxed (the default), Standard, Busy or Custom.</label>
+        <description>Relaxed brings fewer and smaller overnight groups, spaced out, with quieter letters. Busy is the overnight pace of 1.3.1. The setting is at the top of the Inn page of the mod settings.</description>
+        <check>manual</check>
+        <jump>settings</jump>
+        <module>Inn</module>
+      </li>
+      <li>
+        <id>mode</id>
+        <label>Pick an unlock mode: Guests (the default), Tech level or Research.</label>
+        <description>Guests: hosting guests opens buildings step by step. Tech level: whatever fits your colony's tech level is open at once. Research: the research projects of Hearth &amp; Harbor, as before.</description>
+        <check>manual</check>
+        <jump>settings</jump>
+      </li>
+      <li>
+        <id>ladder</id>
+        <label>Reach the first unlock step, First regulars.</label>
+        <description>In the Guests mode every overnight guest who leaves in peace counts one guest point, every day visitor half a point. 3 points open Innkeeping and more attractions. The Unlocks page shows what comes next. In the other modes this step ticks itself.</description>
+        <check>unlockFirstRegulars</check>
+        <jump>tab:unlocks</jump>
+      </li>
+    </steps>
+  </Hearth.GuideTopicDef>
+
+  <Hearth.GuideTopicDef>
+    <defName>HH_Guide_Attractions</defName>
+    <label>Attractions</label>
+    <description>Sights that fit your map. Guests pay to visit them, colonists enjoy them for free.</description>
+    <module>Attractions</module>
+    <order>25</order>
+    <unlockedBy>guestArrived</unlockedBy>
+    <steps>
+      <li>
+        <id>page</id>
+        <label>Open the Attractions page and look at Your map.</label>
+        <description>Your map's traits (coast, snowy winters, forest, lava, caves …) decide what can be built here. Attractions that do not fit the map stay hidden.</description>
+        <check>manual</check>
+        <jump>tab:attractions</jump>
+        <module>Attractions</module>
+      </li>
+      <li>
+        <id>build</id>
+        <label>Build an attraction from Fits your map.</label>
+        <description>They are in the Attractions tab of the architect menu. Each needs the right ground around it, for example sand next to swimmable water for a beach stand. A locked one says what opens it.</description>
+        <check>attractionBuilt</check>
+        <jump>tab:attractions</jump>
+        <module>Attractions</module>
+      </li>
+      <li>
+        <id>visit</id>
+        <label>Let a guest pay for a visit.</label>
+        <description>Opening hours, weather and season count. A built attraction also brings day tourists.</description>
+        <check>attractionVisited</check>
+        <module>Attractions</module>
+      </li>
+    </steps>
+  </Hearth.GuideTopicDef>
+
+  <Hearth.GuideTopicDef>
+    <defName>HH_Guide_DayTourists</defName>
+    <label>Day tourists</label>
+    <description>Visitors who come for one thing, spend their silver and leave the same day. The pace and the setting "Day tourist rate" decide how many.</description>
+    <module>Inn</module>
+    <order>35</order>
+    <unlockedBy>dayTouristReason</unlockedBy>
+    <steps>
+      <li>
+        <id>reason</id>
+        <label>Give them a reason to come: a ready venue or a built attraction.</label>
+        <description>A casino, restaurant, tavern, shop, spa, cinema or arcade, or any attraction. A venue that is not ready draws nobody.</description>
+        <check>dayTouristReason</check>
+        <module>Inn</module>
+      </li>
+      <li>
+        <id>first</id>
+        <label>Wait for the first day tourists.</label>
+        <description>Each group comes for one purpose. Once it is done they stay a few hours more, make at most one more stop and go home. The first group gets a letter, later ones a summary message once a day.</description>
+        <check>dayTouristSeen</check>
+        <module>Inn</module>
+      </li>
+      <li>
+        <id>page</id>
+        <label>See how they did on the Guests page.</label>
+        <description>The Day tourists lines sum up today and yesterday, with the groups that found their place closed, full or too expensive.</description>
+        <check>manual</check>
+        <jump>tab:guests</jump>
+        <module>Inn</module>
+      </li>
+    </steps>
+  </Hearth.GuideTopicDef>
+
+  <Hearth.GuideTopicDef>
+    <defName>HH_Guide_Arcade</defName>
+    <label>The arcade</label>
+    <description>Guests pay per play on game machines, your own or another mod's.</description>
+    <module>CityLife</module>
+    <order>45</order>
+    <unlockedBy>arcadeOpen</unlockedBy>
+    <steps>
+      <li>
+        <id>sign</id>
+        <label>Put a venue sign in a room with game machines and pick Arcade.</label>
+        <description>Two play buildings make an arcade: arcade cabinets, pinball tables, or recreation buildings of the game and of other mods. It needs no staff.</description>
+        <check>venue:HH_Venue_Arcade</check>
+        <module>CityLife</module>
+      </li>
+      <li>
+        <id>staff</id>
+        <label>Optional: let a colonist with the Serving work type stand in the room.</label>
+        <description>Without one the arcade runs as self-service at a discount. With one guests pay the full price and enjoy it more.</description>
+        <check>manual</check>
+        <module>CityLife</module>
+      </li>
+      <li>
+        <id>paid</id>
+        <label>Use the "Paid for guests" switch on a machine to change who pays.</label>
+        <description>On by default inside an arcade, off elsewhere. Colonists always play for free.</description>
+        <check>manual</check>
+        <module>CityLife</module>
+      </li>
+    </steps>
+  </Hearth.GuideTopicDef>
+
+  <Hearth.GuideTopicDef>
+    <defName>HH_Guide_PaidRestrooms</defName>
+    <label>Paid restrooms</label>
+    <description>With Dubs Bad Hygiene, guests pay for toilets, showers and baths.</description>
+    <module>Inn</module>
+    <order>46</order>
+    <unlockedBy>dbhHosting</unlockedBy>
+    <steps>
+      <li>
+        <id>where</id>
+        <label>Put a toilet in a venue room, or in a small bathroom whose door opens into one.</label>
+        <description>Guests pay 2 silver for the toilet, 4 for a shower and 8 for a bath. Bathrooms of guest rooms stay free: they are in the room price. Each fixture has its own "Paid for guests" switch.</description>
+        <check>manual</check>
+        <module>Inn</module>
+      </li>
+      <li>
+        <id>broke</id>
+        <label>Decide what happens to guests who cannot pay.</label>
+        <description>By default they look elsewhere. Someone in urgent need uses it anyway, free and unhappy. The fees and this rule are on the Inn page of the mod settings.</description>
+        <check>manual</check>
+        <jump>settings</jump>
+        <module>Inn</module>
       </li>
     </steps>
   </Hearth.GuideTopicDef>
