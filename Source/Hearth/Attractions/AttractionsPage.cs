@@ -46,7 +46,7 @@ namespace Hearth.Attractions
                 if (off)
                 {
                     row.Fit = AttractionCatalog.Fit(d, map);
-                    var reasons = AttractionCatalog.Reasons(d, map).Select(x => x.trait.LabelCap + ": " + x.r.Evidence).ToList();
+                    var reasons = AttractionCatalog.Reasons(d, map).Select(x => AttractionsPage.EvidenceLine(x.trait.LabelCap, x.r.Evidence)).ToList();
                     row.Reason = reasons.Count > 0 ? string.Join("; ", reasons) : "HH.Attr.Page.Anywhere".TranslateOr("fits any map");
                     if (!row.Built) offered.Add(row);
                 }
@@ -106,10 +106,10 @@ namespace Hearth.Attractions
                 foreach (var (t, r) in m.Traits)
                 {
                     string label = t.LabelCap;
-                    float w = Mathf.Max(label.Length > 13 ? 150f : 90f, HUI.TextW(label) + (t.Icon != null ? 34f : 20f));   // UiStyle.Chip turns long labels Tiny below 150 px
+                    float w = Mathf.Max(90f, HUI.TextW(label) + (t.Icon != null ? 34f : 20f));   // wide enough for the label at the normal size: all chips share one font size
                     if (x + w > vw) { x = 0f; y += h + 4f; }
                     var cr = new Rect(x, y, w, h);
-                    UiStyle.Chip(cr, t.Icon != null ? "     " + label : label, false, t.LabelCap + ": " + r.Evidence + (t.description.NullOrEmpty() ? "" : "\n\n" + t.description));
+                    UiStyle.Chip(cr, t.Icon != null ? "     " + label : label, false, EvidenceLine(t.LabelCap, r.Evidence) + (t.description.NullOrEmpty() ? "" : "\n\n" + t.description), true, false);
                     if (t.Icon != null) GUI.DrawTexture(new Rect(cr.x + 4f, cr.y + 3f, 20f, 20f), t.Icon);
                     x += w + 6f;
                 }
@@ -129,7 +129,7 @@ namespace Hearth.Attractions
             {
                 bool open = AttractionCatalog.OpenNow(s, out string why);
                 string line = s.Def.LabelCap + " · " + (open ? "HH.Attr.Open".TranslateOr("Open") : "HH.Attr.ClosedBecause".TranslateOr("Closed: {0}", why))
-                    + " · " + "HH.Attr.Page.Stats".TranslateOr("{0} guest visits, {1} colonist visits, {2} silver", data?.Visits(s.Def.ActivityId) ?? 0, data?.ColonistVisits(s.Def.ActivityId) ?? 0, (data?.Revenue(s.Def.ActivityId) ?? Money.Zero).ToStringShort());
+                    + " · " + "HH.Attr.Page.Stats".TranslateOr("{0} guest visits, {1} colonist visits, {2} silver", data?.Visits(s.Def.ActivityId) ?? 0, data?.ColonistVisits(s.Def.ActivityId) ?? 0, UiStyle.SilverNice(data?.Revenue(s.Def.ActivityId) ?? Money.Zero));
                 float h = Mathf.Max(26f, HUI.TextH(line, vw - 70f));
                 var rr = new Rect(0f, y, vw, h);
                 if (Mouse.IsOver(rr)) Widgets.DrawHighlight(rr);
@@ -155,6 +155,16 @@ namespace Hearth.Attractions
             viewH = PageFrame.EndScroll(y);
         }
 
+        /// <summary>"Coast (map feature)" when the evidence only repeats the label, "Forest: temperate forest biome" otherwise, the bare label when there is no evidence.</summary>
+        public static string EvidenceLine(string label, string evidence)
+        {
+            if (evidence.NullOrEmpty()) return label;
+            string ev = evidence.Trim();
+            if (ev.StartsWith(label, StringComparison.CurrentCultureIgnoreCase) && ev.Length > label.Length && ev[label.Length] == ' ')
+                return label + " (" + ev.Substring(label.Length + 1) + ")";
+            return label + ": " + ev;
+        }
+
         static float Line(float y, float w, string text, Color c)
         {
             float h = HUI.TextH(text, w);
@@ -166,7 +176,7 @@ namespace Hearth.Attractions
         {
             var d = r.Def;
             string price = d.price.per == PricePer.Free || d.price.silver <= 0 ? "HH.Attr.Free".TranslateOr("free")
-                : Money.FromSilver(d.price.silver).ToStringShort() + (d.price.per == PricePer.Hour ? "HH.Attr.PerHour".TranslateOr(" per hour") : "");
+                : "HH.Attr.Page.PriceSilver".TranslateOr("{0} silver", UiStyle.SilverNice(Money.FromSilver(d.price.silver))) + (d.price.per == PricePer.Hour ? "HH.Attr.PerHour".TranslateOr(" per hour") : "");
             string title = d.LabelCap + "  ·  " + ("HH.Attr.Theme." + d.theme).TranslateOr(d.theme.ToString()) + " · " + "HH.Attr.Page.Tier".TranslateOr("tier {0}", d.TierLetter) + " · " + price;
             string sub = d.Pitch + "\n" + (elsewhere ? r.Reason : "HH.Attr.Page.Why".TranslateOr("Why here: {0}", r.Reason));
             float bw = 110f, ix = 0f;

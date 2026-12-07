@@ -1806,6 +1806,12 @@ namespace Hearth.Attractions
             {
                 AttrTestKit.UnlockAll();
 
+                // ---- page polish: the trait label is shown once, an empty evidence leaves no dangling colon, silver without .00
+                t.Check(AttractionsPage.EvidenceLine("Coast", "coast map feature") == "Coast (map feature)", "label repeated by the evidence: " + AttractionsPage.EvidenceLine("Coast", "coast map feature"));
+                t.Check(AttractionsPage.EvidenceLine("Forest", "temperate forest biome") == "Forest: temperate forest biome", "evidence with its own words: " + AttractionsPage.EvidenceLine("Forest", "temperate forest biome"));
+                t.Check(AttractionsPage.EvidenceLine("Cold-water swimming", "") == "Cold-water swimming" && AttractionsPage.EvidenceLine("X", null) == "X", "no evidence: the bare label, no colon");
+                t.Check(Hearth.Shell.UiStyle.SilverNice(Money.FromSilver(10)) == "10" && Hearth.Shell.UiStyle.SilverNice(Money.FromSilver(0)) == "0" && Hearth.Shell.UiStyle.SilverNice(Money.FromSilver(10.5)) == "10.50", "whole silver has no .00");
+
                 // ---- attrengine-2: a seat built next to a Sit attraction opens it within a couple of seconds, not after 2500 ticks
                 var fire = AttrTestKit.Def("HH_Attr_FireRing");
                 var site = fire == null ? null : AttrTestKit.BuildSiteOnce(t, fire, out plot, true, false);
