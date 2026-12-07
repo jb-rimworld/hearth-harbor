@@ -86,12 +86,12 @@ namespace Hearth.Attractions
         public override void OnGameStarted() { Reset(); }
         public override void OnGameLoaded() { Reset(); }
 
-        static void Reset()
+        internal static void Reset()
         {
             MapTraits.Clear();
             AttractionCatalog.ClearCache();
             AttrPatches.Clear();
-            CompAttractionBed.Spawned.Clear();   // beds of the game before (a static set; leaving to the menu despawns nothing)
+            CompAttractionBed.RebuildSpawned();   // beds of the game before are dropped, beds already spawned on the loaded map are kept (the load order must not matter)
             AttractionsPage.Invalidate();
             AttrPatches.InvalidateTab();
         }

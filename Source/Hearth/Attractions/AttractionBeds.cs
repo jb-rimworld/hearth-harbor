@@ -68,6 +68,9 @@ namespace Hearth.Attractions
             if (byDef.Count > 0) HLog.Info("Attractions", "Attraction beds: " + byDef.Count);
         }
 
+        public static int Count => byDef.Count;
+        public static bool IsBedDef(ThingDef d) => d != null && byDef.ContainsKey(d);
+
         /// <summary>The extension of a bed def, or null (also null while the module is off).</summary>
         public static AttractionBedExtension Of(ThingDef d)
         {
@@ -108,6 +111,27 @@ namespace Hearth.Attractions
         List<int> k1, v1;
 
         public AttractionBedExtension Ext => AttractionBeds.Of(parent?.def);
+
+        /// <summary>
+        /// Rebuilds the set from what stands on the maps. Independent of the order of load: the beds of a loaded map are spawned (and register
+        /// themselves) before or after the game component's LoadedGame, and a clear alone would lose every bed that came first.
+        /// </summary>
+        public static void RebuildSpawned()
+        {
+            Spawned.Clear();
+            if (Current.ProgramState != ProgramState.Playing || AttractionBeds.Count == 0) return;
+            foreach (var map in Find.Maps)
+            {
+                var all = map.listerThings.AllThings;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    var tc = all[i] as ThingWithComps;
+                    if (tc == null || !tc.Spawned || !AttractionBeds.IsBedDef(tc.def)) continue;
+                    var c = tc.GetComp<CompAttractionBed>();
+                    if (c != null) Spawned.Add(c);
+                }
+            }
+        }
 
         public override void PostSpawnSetup(bool respawningAfterLoad) { base.PostSpawnSetup(respawningAfterLoad); Spawned.Add(this); }
 

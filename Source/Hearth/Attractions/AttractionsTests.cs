@@ -1271,6 +1271,13 @@ namespace Hearth.Attractions
                 bed = AttrTestKit.Spawn(plot, def, plot.Center, Rot4.North);
                 var comp = bed.TryGetComp<CompAttractionBed>();
                 t.Check(comp != null && CompAttractionBed.Spawned.Contains(comp), "bed spawned with its comp");
+                // a load runs Reset() after the beds of the loaded map are spawned: they must stay in the set and stay priced (review final: attrengine-1)
+                AttractionsModule.Reset();
+                t.Check(comp != null && CompAttractionBed.Spawned.Contains(comp), "after Reset (OnGameLoaded after the beds respawned) the bed is still in the set");
+                t.Check(AttractionBeds.Of(bed.def) != null && Math.Abs(AttractionBeds.Of(bed.def).priceFactor - 1.3f) < 1e-4f && AttractionBeds.Of(bed.def).coldComfortOffset < 0f, "and still carries its price factor and comfort");
+                CompAttractionBed.Spawned.Clear();
+                AttractionsModule.Reset();
+                t.Check(comp != null && CompAttractionBed.Spawned.Contains(comp), "a set emptied before the load is rebuilt from the map");
 
                 var col = AttrTestKit.Colonist(t, plot);
                 float comfy0 = col.GetStatValue(StatDefOf.ComfyTemperatureMin);
