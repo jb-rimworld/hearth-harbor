@@ -37,9 +37,10 @@ namespace Hearth.Attractions
             {
                 col = AttrTestKit.Colonist(t, plot, attempt); if (col == null) break;
                 paid0 = AttrTestKit.Posted(memo); cv0 = data.ColonistVisits(d.ActivityId); run = new AttrVisitRun();
+                if (col.needs?.joy != null) col.needs.joy.CurLevel = 0.1f;   // a colonist with full joy ends the visit at once (JoyTickFullJoyAction.EndJob)
                 var cwhy = new Why();
-                foreach (var x in AttrTestKit.Visit(site, col, run, 7000, cwhy.Watch(col))) yield return x;
-                if (!(run.Settled && run.Outcome.Full)) t.Note(d.defName + ": colonist visit attempt " + (attempt + 1) + " did not complete (" + (run.Outcome.Reason ?? "no abort reason") + "): " + (cwhy.Lost ?? "the visit job ended itself early without a reason (stayed in the job until it ended)") + ", ticks " + run.Ticks);
+                foreach (var x in VisitPeek(site, col, run, 7000, cwhy)) yield return x;
+                if (!(run.Settled && run.Outcome.Full)) t.Note(d.defName + ": colonist visit attempt " + (attempt + 1) + " did not complete (" + (run.Outcome.Reason ?? "no abort reason") + "): " + (cwhy.Lost ?? "the visit job ended itself") + "; last seen: " + (cwhy.Peek ?? "never in the visit driver") + ", ticks " + run.Ticks);
             }
             t.Check(col != null && run.Started && run.Settled && run.Outcome.Full, d.defName + ": a colonist visits for free: started " + run.Started + ", settled " + run.Settled + ", full " + run.Outcome.Full + " " + run.Outcome.Reason);
             var th = AttrDefs.ThoughtOf(d);
@@ -65,6 +66,32 @@ namespace Hearth.Attractions
         }
 
         /// <summary>Like AttrTestKit.BuildSite, but the plot is levelled to plain soil first (the free square may lie on marsh, water or ice).</summary>
+        /// <summary>AttrTestKit.Visit in 10-tick steps that also peeks at the visit driver, so that an early end can be explained.</summary>
+        public static IEnumerable<int> VisitPeek(AttractionSiteRef site, Pawn p, AttrVisitRun r, int maxTicks, Why why)
+        {
+            int start = Find.TickManager.TicksGame;
+            r.Job = AttractionActivity.MakeJob(site, p);
+            if (r.Job == null) { why.Lost = "no visit job could be made for this pawn"; yield break; }
+            p.jobs.StartJob(r.Job, JobCondition.InterruptForced);
+            r.Started = p.CurJob == r.Job;
+            // Starting the job ends whatever the pawn was doing. A colonist with low joy has often begun a visit of its own by now, and that
+            // visit settles right here, at 0 ticks: it must not be taken for the outcome of the visit under test.
+            int settledBefore = JobDriver_AttractionVisit.Settled;
+            while (r.Ticks < maxTicks)
+            {
+                yield return 10; r.Ticks += 10;
+                if (p.jobs.curDriver is JobDriver_AttractionVisit drv)
+                {
+                    var f = typeof(JobDriver_AttractionVisit);
+                    object G(string n) => f.GetField(n, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)?.GetValue(drv);
+                    why.Peek = "elapsed " + G("elapsed") + " of " + G("wanted") + ", aborted " + G("aborted") + ", joy " + (p.needs?.joy?.CurLevel.ToString("0.00") ?? "-") + ", at " + p.Position + ", ticks " + r.Ticks;
+                }
+                if (JobDriver_AttractionVisit.Settled == settledBefore) continue;
+                var o = JobDriver_AttractionVisit.Recent.LastOrDefault(x => x.Pawn == p && x.Tick >= start);
+                if (o.Pawn == p && p.CurJob != r.Job) { r.Outcome = o; r.Settled = true; yield break; }
+            }
+        }
+
         public static bool NoRoom;
         public static int Tested, Skipped;
 
@@ -155,14 +182,14 @@ namespace Hearth.Attractions
         /// <summary>Records why a visit ended early: the first moment the pawn left the visit job, what it did instead, and its state then.</summary>
         public sealed class Why
         {
-            public string Lost; public int At;
+            public string Lost, Peek; public int At;
             public Action<AttrVisitRun> Watch(Pawn p) => r =>
             {
                 if (Lost != null || r.Job == null || p.CurJob == r.Job) return;
                 At = r.Ticks;
                 var ms = p.mindState?.mentalStateHandler?.CurStateDef;
                 Lost = "left the visit after " + r.Ticks + " ticks for " + (p.CurJob?.def.defName ?? "no job") + (p.Downed ? ", downed" : "") + (ms != null ? ", mental state " + ms.defName : "")
-                    + (p.Drafted ? ", drafted" : "") + $", food {p.needs?.food?.CurLevelPercentage:0.00} rest {p.needs?.rest?.CurLevelPercentage:0.00}, outdoors {p.Map?.mapTemperature.OutdoorTemp:0} °C";
+                    + (p.Drafted ? ", drafted" : "") + $", joy {p.needs?.joy?.CurLevel:0.00}, food {p.needs?.food?.CurLevelPercentage:0.00} rest {p.needs?.rest?.CurLevelPercentage:0.00}, outdoors {p.Map?.mapTemperature.OutdoorTemp:0} °C";
             };
         }
 
@@ -310,6 +337,7 @@ namespace Hearth.Attractions
             if (ss != null)
             {
                 var a = AttrTestKit.Colonist(t, splot, 0); var b = AttrTestKit.Colonist(t, splot, 1);
+                if (a?.needs?.joy != null) a.needs.joy.CurLevel = 0.1f; if (b?.needs?.joy != null) b.needs.joy.CurLevel = 0.1f;
                 if (a != null && b != null && a != b)
                 {
                     var ja = AttractionActivity.MakeJob(ss, b);
