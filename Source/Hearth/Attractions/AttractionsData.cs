@@ -43,6 +43,9 @@ namespace Hearth.Attractions
             if (paid.Micro != 0) { revenue.TryGetValue(id, out long r); revenue[id] = r + paid.Micro; }
         }
 
+        /// <summary>Takings of a paid visit (booked on arrival); the visit itself is counted by <see cref="Record"/> once it is settled.</summary>
+        public void AddRevenue(string id, Money paid) { if (paid.Micro != 0) { revenue.TryGetValue(id, out long r); revenue[id] = r + paid.Micro; } }
+
         public void Refund(string id, Money amount) { if (amount.Micro == 0) return; revenue.TryGetValue(id, out long r); revenue[id] = r - amount.Micro; }
 
         public int Visits(string id) => visits.TryGetValue(id, out int n) ? n : 0;

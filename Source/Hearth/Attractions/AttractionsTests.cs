@@ -1033,7 +1033,7 @@ namespace Hearth.Attractions
         }
 
         /// <summary>Something a swimmer must flee: an unarmed hostile human about 8 cells away (else a wild predator).</summary>
-        static Pawn SpawnDanger(Map map, IntVec3 near)
+        internal static Pawn SpawnDanger(Map map, IntVec3 near)
         {
             if (!CellFinder.TryFindRandomCellNear(near, map, 9, c => c.Standable(map) && c.DistanceTo(near) >= 5f && c.GetFirstPawn(map) == null, out var cell)) return null;
             Pawn p = null;
@@ -1389,6 +1389,298 @@ namespace Hearth.Attractions
                 }
             }
             finally { AttrTestKit.Restore(kept); st.End(); }
+        }
+    }
+
+
+    /// <summary>Review fixes, terrain side: sandstone is rock and no beach, natural caves only (not mined rooms), a condition on several kinds
+    /// counts the union of the cells and a not-kind subtracts exactly.</summary>
+    public sealed class AttrFixTerrainSuite : HearthTestSuite
+    {
+        public override string Name => "attr.fixterrain";
+        public override ModuleId Module => ModuleId.Attractions;
+        public override int MaxTicks => 6000;
+
+        public override IEnumerable<int> Run(TestContext t)
+        {
+            var map = t.Map; AttrPlot plot = null;
+            try
+            {
+                // ---- 1. sandstone is rock ----
+                foreach (var n in new[] { "Sandstone_Rough", "Sandstone_RoughHewn", "Sandstone_Smooth", "TileSandstone", "FlagstoneSandstone" })
+                {
+                    var d = DefDatabase<TerrainDef>.GetNamedSilentFail(n);
+                    if (d == null) { t.Note(n + " not in this game"); continue; }
+                    t.Check((TerrainClassifier.Of(d) & TerrainKind.Sand) == 0, n + " is not sand: " + TerrainClassifier.Of(d));
+                }
+                var sr = DefDatabase<TerrainDef>.GetNamedSilentFail("Sandstone_Rough");
+                if (sr != null) t.Check((TerrainClassifier.Of(sr) & TerrainKind.Rock) != 0, "Sandstone_Rough is rock");
+                t.Check((TerrainClassifier.Classify(new TerrainDef { defName = "RedSand_Test" }, null, null, null) & TerrainKind.Sand) != 0, "a modded 'RedSand' is sand");
+                t.Check((TerrainClassifier.Classify(new TerrainDef { defName = "Sandstone_Test" }, null, null, null) & TerrainKind.Sand) == 0, "a modded 'Sandstone_' is not sand");
+
+                plot = AttrTestKit.Plot(t, 6);
+                var water = DefDatabase<TerrainDef>.GetNamedSilentFail("WaterShallow"); var sandstone = sr ?? DefDatabase<TerrainDef>.GetNamedSilentFail("Sandstone_Smooth");
+                var sand = DefDatabase<TerrainDef>.GetNamedSilentFail("Sand");
+                if (plot != null && water != null && sandstone != null)
+                {
+                    var soil = DefDatabase<TerrainDef>.GetNamedSilentFail("Soil");
+                    foreach (var c in plot.WaterSide.Take(30)) plot.Paint(c, water);
+                    foreach (var c in plot.LandSide.Take(30)) plot.Paint(c, soil ?? sandstone);   // neutral ground first: the map's own sand there must not count
+                    MapTraits.MarkDirty(map); int b0 = MapTraits.ScanOf(map).Beach;
+                    foreach (var c in plot.LandSide.Take(30)) plot.Paint(c, sandstone);
+                    MapTraits.MarkDirty(map); int b1 = MapTraits.ScanOf(map).Beach;
+                    t.Check(b1 == b0, $"sandstone next to a pond is no beach: {b0} → {b1}");
+                    if (sand != null)
+                    {
+                        foreach (var c in plot.LandSide.Take(30)) plot.Paint(c, sand);
+                        MapTraits.MarkDirty(map); int b2 = MapTraits.ScanOf(map).Beach;
+                        t.Check(b2 > b1, $"control: real sand next to it is a beach: {b1} → {b2}");
+                    }
+                }
+                plot?.Clear(); plot = null;
+                yield return 1;
+
+                // ---- 2. natural caves only ----
+                plot = AttrTestKit.Plot(t, 6);
+                if (plot != null)
+                {
+                    var thick = RoofDefOf.RoofRockThick;
+                    MapTraits.MarkDirty(map); int c0 = MapTraits.ScanOf(map).CaveCells;
+                    foreach (var c in plot.Rect.Cells) { if (!plot.OldRoof.ContainsKey(c)) plot.OldRoof[c] = map.roofGrid.RoofAt(c); map.roofGrid.SetRoof(c, thick); }
+                    MapTraits.MarkDirty(map); int c1 = MapTraits.ScanOf(map).CaveCells;
+                    int open = ExpectedCaves(map, plot.Rect);
+                    t.Check(c1 - c0 == open && open > 0, $"walkable cells under a thick roof count: {c1 - c0} (expected {open})");
+                    var wall = AttrTestKit.Spawn(plot, ThingDefOf.Wall, plot.Center, Rot4.North);
+                    MapTraits.MarkDirty(map); int c2 = MapTraits.ScanOf(map).CaveCells;
+                    int open2 = ExpectedCaves(map, plot.Rect);
+                    t.Check(wall != null && c2 - c0 == open2 && open2 < open, $"cells around the colony's wall do not count (mined rooms are no caves): {c2 - c0} (expected {open2}, was {open})");
+                    plot.Clear(); plot = null;
+                }
+                yield return 1;
+
+                // ---- 3. several kinds count the union ----
+                var cond = new TraitCondition { counter = TraitCounter.Terrain, kinds = TerrainKind.Marsh | TerrainKind.Mud };
+                var fake = new MapScan();
+                fake.Combos[(int)TerrainKind.Marsh] = 150; fake.Combos[(int)TerrainKind.Mud] = 150;
+                t.Check(MapTraits.Value(null, fake, cond) == 300f, "150 marsh + 150 mud = 300 cells, not the larger kind: " + MapTraits.Value(null, fake, cond));
+                fake.Combos[(int)(TerrainKind.Marsh | TerrainKind.Mud)] = 50;
+                t.Check(MapTraits.Value(null, fake, cond) == 350f, "a cell with both kinds counts once: " + MapTraits.Value(null, fake, cond));
+                var sandIce = new MapScan();
+                sandIce.Combos[(int)TerrainKind.Sand] = 100; sandIce.Combos[(int)(TerrainKind.Sand | TerrainKind.Ice)] = 40;
+                t.Check(MapTraits.Value(null, sandIce, new TraitCondition { counter = TraitCounter.Terrain, kinds = TerrainKind.Sand, notKinds = TerrainKind.Ice }) == 100f, "sand but not ice: exactly the sand cells without ice");
+                t.Check(MapTraits.Value(null, sandIce, new TraitCondition { counter = TraitCounter.Terrain, kinds = TerrainKind.Sand | TerrainKind.Ice }) == 140f, "sand or ice: 140");
+                var real = MapTraits.ScanOf(map);
+                foreach (var mask in new[] { TerrainKind.Water | TerrainKind.Sand, TerrainKind.Marsh | TerrainKind.Mud | TerrainKind.Soil, TerrainKind.Rock | TerrainKind.Gravel })
+                {
+                    int direct = DirectUnion(map, mask, TerrainKind.None);
+                    float v = MapTraits.Value(map, real, new TraitCondition { counter = TraitCounter.Terrain, kinds = mask });
+                    t.Check(Math.Abs(v - direct) < 0.5f, $"{mask}: scan says {v}, a direct count of the map {direct}");
+                }
+                int dn = DirectUnion(map, TerrainKind.Soil | TerrainKind.Rock, TerrainKind.Water);
+                t.Check(Math.Abs(MapTraits.Value(map, real, new TraitCondition { counter = TraitCounter.Terrain, kinds = TerrainKind.Soil | TerrainKind.Rock, notKinds = TerrainKind.Water }) - dn) < 0.5f, "soil or rock but not water, exact: " + dn);
+            }
+            finally { plot?.Clear(); }
+            yield return 1;
+        }
+
+        /// <summary>The scan's own rule for caves: walkable, thick roof, further than <see cref="MapTraits.ClaimRadius"/> from a colony building. Inside <paramref name="rect"/> only.</summary>
+        static int ExpectedCaves(Map map, CellRect rect)
+        {
+            var near = new HashSet<IntVec3>();
+            foreach (var b in map.listerBuildings.allBuildingsColonist)
+                foreach (var c in GenAdj.OccupiedRect(b.Position, b.Rotation, b.def.size).ExpandedBy(MapTraits.ClaimRadius).ClipInsideMap(map)) near.Add(c);
+            int n = 0;
+            foreach (var c in rect.Cells) { var r = map.roofGrid.RoofAt(c); if (r != null && r.isThickRoof && c.Walkable(map) && !near.Contains(c)) n++; }
+            return n;
+        }
+
+        static int DirectUnion(Map map, TerrainKind any, TerrainKind none)
+        {
+            int n = 0; var tg = map.terrainGrid;
+            for (int i = 0; i < map.cellIndices.NumGridCells; i++)
+            {
+                var tr = tg.TerrainAt(i);
+                if (tr != null && !tr.natural) { var u = tg.UnderTerrainAt(i); if (u != null) tr = u; }
+                var k = TerrainClassifier.Of(tr);
+                if ((k & any) != 0 && (k & none) == 0) n++;
+            }
+            return n;
+        }
+    }
+
+    /// <summary>Review fixes, visit side: the refund follows the end of the visit (a destroyed core, not only flags the driver set; a guest who
+    /// leaves or flees is owed nothing), a swim cut short by danger after the half still counts, no swim is offered or charged with danger
+    /// about, visits are counted when settled (not at arrival), the def's joy kind is used.</summary>
+    public sealed class AttrFixVisitSuite : HearthTestSuite
+    {
+        public override string Name => "attr.fixvisit";
+        public override ModuleId Module => ModuleId.Attractions;
+        public override int MaxTicks => 60000;
+
+        public override IEnumerable<int> Run(TestContext t) => GuestTestKit.WithoutGuestBrain(Wrapped(t));
+
+        IEnumerable<int> Wrapped(TestContext t)
+        {
+            var st = UnlockTestState.Begin();
+            var kept = AttrTestKit.Quiet();
+            var plots = new List<AttrPlot>(); var extra = new List<Thing>(); var restore = new List<Action>();
+            try { foreach (var x in Body(t, plots, extra, restore)) yield return x; }
+            finally
+            {
+                foreach (var th in extra) if (th != null && !th.Destroyed) th.Destroy();
+                foreach (var r in restore) r();
+                foreach (var p in plots) p.Clear();
+                AttrTestKit.Restore(kept);
+                st.End();
+            }
+        }
+
+        /// <summary>A price of at least 12 silver, so that half of it in whole silver is something.</summary>
+        static void Pricey(AttractionSiteRef s) { var p = AttractionCatalog.VisitPrice(s); if (p.Silver > 0 && p.Silver < 12) s.Comp.priceFactor = (float)Math.Ceiling(12.0 / p.Silver); }
+
+        IEnumerable<int> Body(TestContext t, List<AttrPlot> plots, List<Thing> extra, List<Action> restore)
+        {
+            var map = t.Map; var data = AttractionsData.Instance;
+            AttrTestKit.UnlockAll();
+            var overlook = AttrTestKit.Def("HH_Attr_Overlook"); var swim = AttrTestKit.Def("HH_Attr_SwimArea");
+            string id = overlook.ActivityId; string memo = "Attraction: " + overlook.label, back = "Attraction refund: " + overlook.label;
+            long sum0 = Ledger.Current.SumAll();
+
+            // ---- 4 + 9. the core is destroyed during a paid visit: half back, not counted ----
+            var site = AttrTestKit.BuildSite(t, overlook, out var plot); if (plot != null) plots.Add(plot);
+            if (site == null) { t.Check(false, "overlook site"); yield break; }
+            Pricey(site);
+            var g = AttrTestKit.Guest(t, plot); var gi = g == null ? null : GuestApi.Info(g);
+            if (g == null || gi == null) { t.Check(false, "a guest"); yield break; }
+            var price = AttractionCatalog.VisitPrice(site);
+            var paid0 = AttrTestKit.Posted(memo); var back0 = AttrTestKit.Posted(back);
+            int v0 = data.Visits(id); var rev0 = data.Revenue(id); float cnt0 = UnlockLedger.Get("attractionVisits"); float sat0 = gi.Satisfaction;
+            bool killed = false; bool notCountedYet = false; var revAtArrival = Money.Zero;
+            var run = new AttrVisitRun();
+            foreach (var x in AttrTestKit.Visit(site, g, run, 4000, r =>
+            {
+                if (killed || !site.Comp.VisitorsNow.Contains(g)) return;
+                killed = true;
+                notCountedYet = data.Visits(id) == v0; revAtArrival = data.Revenue(id) - rev0;
+                site.Core.Destroy();
+            })) yield return x;
+            var paid = AttrTestKit.Posted(memo) - paid0; var refund = AttrTestKit.Posted(back) - back0;
+            t.Check(killed && notCountedYet, "the visit is not counted on arrival (only the takings are): visits " + data.Visits(id) + ", takings " + revAtArrival.ToStringShort());
+            t.Check(run.Settled && !run.Outcome.Full && run.Outcome.Refunded && run.Outcome.End != JobCondition.Succeeded, $"core destroyed during the visit: settled {run.Settled}, full {run.Outcome.Full}, refunded {run.Outcome.Refunded}, end {run.Outcome.End}, reason {run.Outcome.Reason}");
+            t.Check(paid.Micro > 0 && Math.Abs(refund.Micro) == Money.FromSilver(Math.Floor(paid.Silver * 0.5)).Micro && Math.Abs(refund.Micro) > 0, $"paid {paid.ToStringShort()}, half back in whole silver {refund.ToStringShort()}");
+            t.Check(data.Visits(id) == v0 && data.Revenue(id) == rev0 + price - new Money(Math.Abs(refund.Micro)), $"a refunded visit is no visit: visits {v0} → {data.Visits(id)}, takings {rev0.ToStringShort()} → {data.Revenue(id).ToStringShort()}");
+            t.Check(UnlockLedger.Get("attractionVisits") == cnt0 && gi.Satisfaction <= sat0 + 1e-6f && !data.OnCooldown(g, id, AttrSettings.CooldownTicks), "no unlock counter, no satisfaction, no cooldown for it");
+            t.Check(Ledger.Current.SumAll() == sum0, "ledger still balanced");
+
+            // ---- 4. a guest who leaves or flees of their own will is owed nothing ----
+            var site2 = AttrTestKit.BuildSite(t, overlook, out var plot2); if (plot2 != null) plots.Add(plot2);
+            if (site2 != null)
+            {
+                Pricey(site2);
+                var g2 = AttrTestKit.Guest(t, plot2);
+                t.Check(g2 != null && !JobDriver_AttractionVisit.LeftByChoice(g2), "a guest standing about has not left by choice");
+                if (g2 != null)
+                {
+                    var paid2 = AttrTestKit.Posted(memo); var back2 = AttrTestKit.Posted(back); int v2 = data.Visits(id);
+                    bool broke = false, tried = false;
+                    run = new AttrVisitRun();
+                    foreach (var x in AttrTestKit.Visit(site2, g2, run, 3000, r =>
+                    {
+                        if (tried || !site2.Comp.VisitorsNow.Contains(g2)) return;
+                        tried = true;
+                        foreach (var ms in new[] { MentalStateDefOf.PanicFlee, MentalStateDefOf.Wander_Sad, MentalStateDefOf.Wander_Psychotic })
+                            if (ms != null && g2.mindState.mentalStateHandler.TryStartMentalState(ms)) { broke = true; break; }
+                        if (broke && g2.CurJob != null && g2.CurJob.def == AttrDefs.Visit) g2.jobs.EndCurrentJob(JobCondition.InterruptForced);
+                    })) yield return x;
+                    if (!broke) t.Note("could not start a mental state on the guest; the flee case is covered by LeftByChoice only");
+                    else
+                    {
+                        t.Check(run.Settled && !run.Outcome.Full && !run.Outcome.Refunded, $"a guest in a mental break: settled {run.Settled}, full {run.Outcome.Full}, refunded {run.Outcome.Refunded}");
+                        t.Check((AttrTestKit.Posted(back) - back2).Micro == 0 && (AttrTestKit.Posted(memo) - paid2).Micro != 0 && data.Visits(id) == v2, "the money stays, nothing came back, no visit counted");
+                    }
+                    g2.mindState.mentalStateHandler.Reset();
+                }
+            }
+
+            // ---- 10. the def's joy kind ----
+            var kind = DefDatabase<JoyKindDef>.AllDefsListForReading.FirstOrDefault(k => k != AttrDefs.Joy);
+            var site3 = AttrTestKit.BuildSite(t, overlook, out var plot3); if (plot3 != null) plots.Add(plot3);
+            if (site3 != null && kind != null)
+            {
+                var jk0 = overlook.visit.joyKind; restore.Add(() => overlook.visit.joyKind = jk0);
+                overlook.visit.joyKind = kind;
+                var col = AttrTestKit.Colonist(t, plot3);
+                if (col?.needs?.joy != null)
+                {
+                    float j0 = col.needs.joy.CurLevel;
+                    run = new AttrVisitRun();
+                    foreach (var x in AttrTestKit.Visit(site3, col, run, 5000)) yield return x;
+                    t.Check(run.Settled && col.needs.joy.CurLevel > j0 + 0.01f, $"a colonist gains joy of the def's kind {kind.defName}: {j0:0.00} → {col.needs.joy.CurLevel:0.00}, settled {run.Settled}, full {run.Outcome.Full}");
+                }
+                overlook.visit.joyKind = jk0;
+            }
+
+            if (swim == null) { t.Note("no swim area def"); yield break; }
+            var sw = AttrTestKit.BuildSite(t, swim, out var wplot); if (wplot != null) plots.Add(wplot);
+            if (sw == null || sw.Comp.SwimCells.Count == 0) { t.Note("no swim site could be built"); yield break; }
+            var tk0 = swim.visit.ticks; bool req0 = swim.staff?.required ?? false;
+            restore.Add(() => { swim.visit.ticks = tk0; if (swim.staff != null) swim.staff.required = req0; });
+            swim.visit.ticks = new IntRange(1500, 1500); if (swim.staff != null) swim.staff.required = false;
+            Pricey(sw);
+            string smemo = "Attraction: " + swim.label, sback = "Attraction refund: " + swim.label; string sid = swim.ActivityId;
+
+            // ---- 5. a swim cut short by danger after the half is a partial success ----
+            var g3 = AttrTestKit.Guest(t, wplot); var gi3 = g3 == null ? null : GuestApi.Info(g3);
+            if (g3 != null && gi3 != null)
+            {
+                var sp0 = AttrTestKit.Posted(smemo); var sb0 = AttrTestKit.Posted(sback); int sv0 = data.Visits(sid); float sc0 = UnlockLedger.Get("attractionVisits"); float ss0 = gi3.Satisfaction;
+                Pawn hostile = null; float atDanger = 0f;
+                run = new AttrVisitRun();
+                foreach (var x in AttrTestKit.Visit(sw, g3, run, 9000, r =>
+                {
+                    var drv = g3.jobs?.curDriver as JobDriver_AttractionVisit;
+                    if (hostile == null && drv != null && drv.Progress >= 0.7f && AttrPatches.SwimmingNow.Contains(g3)) { atDanger = drv.Progress; hostile = AttrVisitSuite.SpawnDanger(map, g3.Position); if (hostile != null) extra.Add(hostile); }
+                })) yield return x;
+                if (hostile == null) t.Note("no danger could be spawned for the late-abort swim");
+                else
+                {
+                    t.Check(run.Settled && run.Outcome.Full && !run.Outcome.Refunded && !run.Outcome.Reason.NullOrEmpty(), $"swim cut short by danger at {atDanger:0.00}: counts as done: full {run.Outcome.Full}, refunded {run.Outcome.Refunded}, reason '{run.Outcome.Reason}'");
+                    t.Check((AttrTestKit.Posted(smemo) - sp0).Micro != 0 && (AttrTestKit.Posted(sback) - sb0).Micro == 0, "the money stays, no refund");
+                    t.Check(data.Visits(sid) == sv0 + 1 && UnlockLedger.Get("attractionVisits") == sc0 + 1f && gi3.Satisfaction > ss0 && data.OnCooldown(g3, sid, AttrSettings.CooldownTicks), $"visit counted once, unlock counter +1, satisfaction {ss0:0.000} → {gi3.Satisfaction:0.000}, cooldown set");
+                    t.Check(!AttrPatches.SwimmingNow.Contains(g3), "swim flag cleared");
+                    if (!hostile.Destroyed) hostile.Destroy();
+                    yield return 5;
+                }
+            }
+
+            // ---- 6. with danger about: not offered, not charged ----
+            var g4 = AttrTestKit.Guest(t, wplot); var gi4 = g4 == null ? null : GuestApi.Info(g4);
+            var sact = AttractionActivities.Of(swim);
+            HSettings.Set(AttrSettings.CooldownHours, 0f);   // the same visitor may be the one who just swam (restored with the quiet settings)
+            if (g4 != null && gi4 != null && sact != null)
+            {
+                float d0 = sact.Desire(g4, gi4);
+                var h2 = AttrVisitSuite.SpawnDanger(map, g4.Position); if (h2 != null) extra.Add(h2);
+                if (d0 <= 0f || h2 == null)
+                {
+                    bool open = AttractionCatalog.OpenNow(sw, out string ow);
+                    t.Note($"swim desire {d0:0.00} / danger {h2?.LabelShort}: the offer check needs both (open {open} {ow}, room {AttractionCatalog.HasRoom(sw, g4)}, budget {GuestApi.Budget(g4).ToStringShort()} vs {AttractionCatalog.VisitPrice(sw).ToStringShort()}, cooldown {data.OnCooldown(g4, sid, AttrSettings.CooldownTicks)}, may use {sw.Comp.guestsMayUse}, danger {JobDriver_AttractionVisit.SwimDanger(g4, out string dw)} {dw})");
+                }
+                else
+                {
+                    t.Check(JobDriver_AttractionVisit.SwimDanger(g4, out string dwhy), "danger is there: " + dwhy);
+                    t.Check(sact.Desire(g4, gi4) == 0f && sact.TryGiveJob(g4, gi4) == null, "no swim is offered with danger about");
+                    var sp1 = AttrTestKit.Posted(smemo); var sr1 = data.Revenue(sid); int sv1 = data.Visits(sid);
+                    run = new AttrVisitRun();   // sent anyway (a colonist's order, an old job): refused on arrival, nothing charged
+                    foreach (var x in AttrTestKit.Visit(sw, g4, run, 4000)) yield return x;
+                    t.Check(run.Settled && !run.Outcome.Full && !run.Outcome.Refunded && !run.Outcome.Reason.NullOrEmpty(), $"sent to swim anyway: turned back on arrival: full {run.Outcome.Full}, reason '{run.Outcome.Reason}'");
+                    t.Check((AttrTestKit.Posted(smemo) - sp1).Micro == 0 && data.Revenue(sid) == sr1 && data.Visits(sid) == sv1, "nothing charged, nothing counted");
+                    if (!h2.Destroyed) h2.Destroy();
+                    yield return 5;
+                    t.Check(sact.Desire(g4, gi4) > 0f, "danger gone: the swim is offered again");
+                }
+            }
+            yield return 1;
         }
     }
 

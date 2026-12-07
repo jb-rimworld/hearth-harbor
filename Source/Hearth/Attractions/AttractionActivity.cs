@@ -51,6 +51,7 @@ namespace Hearth.Attractions
             var data = AttractionsData.Instance;
             if (data != null && data.OnCooldown(guest, Id, AttrSettings.CooldownTicks)) return 0f;
             float best = 0f;
+            if (Def.visit.mode == VisitMode.Swim && JobDriver_AttractionVisit.SwimDanger(guest, out _)) return 0f;   // no swimming with a hostile or a predator about (PLAN 6.4)
             for (int i = 0; i < sites.Count; i++)
             {
                 var s = sites[i];
@@ -70,6 +71,7 @@ namespace Hearth.Attractions
         public Job TryGiveJob(Pawn guest, GuestInfo info)
         {
             var map = guest?.Map; if (map == null) return null;
+            if (Def.visit.mode == VisitMode.Swim && JobDriver_AttractionVisit.SwimDanger(guest, out _)) return null;
             foreach (var s in AttractionCatalog.SitesOf(Def, map).OrderBy(x => guest.Position.DistanceToSquared(x.Core.Position)))
             {
                 if (!s.Comp.guestsMayUse || !AttractionCatalog.OpenNow(s) || !AttractionCatalog.HasRoom(s, guest)) continue;
