@@ -230,6 +230,8 @@ namespace Hearth.City
 
         public static void ClearOverride(Thing t) { CityGameComponent.Instance?.PaidOverrides.Remove(t.thingIDNumber); }
 
+        public static bool ForeignTubsOn => HSettings.Find(ArcadeSettings.ForeignTubs) != null && HSettings.GetBool(ArcadeSettings.ForeignTubs);
+
         /// <summary>The default without an override.</summary>
         public static bool Default(Thing machine, Venue v)
         {
@@ -237,7 +239,8 @@ namespace Hearth.City
             if (v?.Type == null) return false;
             if (ArcadeDefs.IsArcadeType(v.Type)) return true;
             var info = ArcadeRules.Info(machine.def);
-            return info != null && info.Class == PlayClass.Tub && Hearth.Wellness.WellnessBilling.IsSpaVenueType(v.Type);
+            // a foreign tub in a spa is the spa's to bill (SpaPaidRoom) and only while "Foreign tubs count in a Spa" is on; with it off the arcade formula must not touch it
+            return info != null && info.Class == PlayClass.Tub && ForeignTubsOn && Hearth.Wellness.WellnessBilling.IsSpaVenueType(v.Type);
         }
 
         public static bool Effective(Thing machine, Venue v)

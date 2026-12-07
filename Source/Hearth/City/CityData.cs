@@ -51,7 +51,20 @@ namespace Hearth.City
         public int LastMovieNightTick = -99999;
         /// <summary>1.4.0: the owner's "Paid for guests" switch per building (thing id -> on/off), only where it differs from the default (arcade, spa tubs, venue restrooms).</summary>
         public Dictionary<int, bool> PaidOverrides = new Dictionary<int, bool>();
-        List<string> tk1, tk2, tk3; List<int> tv1, tv3; List<long> tv2; List<int> pk; List<bool> pv;
+        /// <summary>1.4.0: play and restroom jobs (job.loadID -> tick) a guest has already paid for, kept across save and load so a resumed job is never charged twice.</summary>
+        public Dictionary<int, int> PaidJobs = new Dictionary<int, int>();
+        List<string> tk1, tk2, tk3; List<int> tv1, tv3; List<long> tv2; List<int> pk; List<bool> pv; List<int> jk, jv;
+
+        public bool IsJobPaid(int loadID) => PaidJobs.ContainsKey(loadID);
+        public void MarkJobPaid(int loadID) { if (PaidJobs.Count > 1500) PrunePaidJobs(); PaidJobs[loadID] = Find.TickManager.TicksGame; }
+
+        /// <summary>Forget paid jobs older than the given age (a job never lasts that long) and any from the future (a reloaded older save).</summary>
+        public int PrunePaidJobs(int maxAgeTicks = 30000)
+        {
+            int now = Find.TickManager.TicksGame, n = 0;
+            foreach (var k in PaidJobs.Where(kv => now - kv.Value > maxAgeTicks || kv.Value > now).Select(kv => kv.Key).ToList()) { PaidJobs.Remove(k); n++; }
+            return n;
+        }
 
         public CityGameComponent(Game game) { }
 
@@ -96,6 +109,7 @@ namespace Hearth.City
             Scribe_Collections.Look(ref Contracts, "contracts", LookMode.Deep);
             Scribe_Values.Look(ref LastMovieNightTick, "lastMovieNightTick", -99999);
             Scribe_Collections.Look(ref PaidOverrides, "paidOverrides", LookMode.Value, LookMode.Value, ref pk, ref pv);
+            Scribe_Collections.Look(ref PaidJobs, "paidJobs", LookMode.Value, LookMode.Value, ref jk, ref jv);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (lastVisit == null) lastVisit = new Dictionary<string, int>();
@@ -103,6 +117,7 @@ namespace Hearth.City
                 if (counts == null) counts = new Dictionary<string, int>();
                 if (Contracts == null) Contracts = new List<BodyguardContract>();
                 if (PaidOverrides == null) PaidOverrides = new Dictionary<int, bool>();
+                if (PaidJobs == null) PaidJobs = new Dictionary<int, int>();
                 Contracts.RemoveAll(c => c == null || c.Guest == null);
             }
         }

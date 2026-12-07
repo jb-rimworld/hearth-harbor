@@ -63,6 +63,34 @@ namespace Hearth.City.Tests
             t.Check(!ArcadePricing.TryPrice(cab, null, out p, out cat) || p.Micro == 0 || p >= Money.FromSilver(2), "a class priced 0 is free (or clamps up to 2)");
             HSettings.Set(ArcadeSettings.BasePrice, old);
             cab.Destroy();
+
+            // a foreign tub in a spa: paid by default only while "Foreign tubs count in a Spa" is on (the spa bills it), never at the arcade formula with it off
+            var spaType = DefDatabase<VenueTypeDef>.GetNamedSilentFail("HH_Venue_Spa");
+            if (spaType == null) t.Note("HH_Venue_Spa missing: foreign tub check skipped");
+            else
+            {
+                var sInner = CityTestKit.FindArea(map, 9, 7, 3);
+                CityTestKit.BuildRoom(map, sInner);
+                var tub = CityTestKit.Spawn(map, "HH_ArcadeCabinet", new IntVec3(sInner.minX + 2, 0, sInner.maxZ), Rot4.South);   // stands in for a foreign tub
+                CityTestKit.Power(tub);
+                CityTestKit.Sign(map, new IntVec3(sInner.minX, 0, sInner.minZ), spaType);
+                map.regionAndRoomUpdater.RebuildAllRegionsAndRooms(); Venues.MarkDirty(map); CityScan.MarkDirty(map); ArcadeScan.Clear();
+                var sv = Venues.At(tub.Position, map);
+                t.Check(sv != null && Hearth.Wellness.WellnessBilling.IsSpaVenueType(sv.Type), "the test tub stands in a spa venue");
+                var pi = ArcadeRules.Info(tub.def); var oldClass = pi.Class; pi.Class = PlayClass.Tub;
+                bool oldForeign = PaidState.ForeignTubsOn;
+                try
+                {
+                    HSettings.Set(ArcadeSettings.ForeignTubs, 0f);
+                    t.Check(!PaidState.Default(tub, sv) && !PaidState.Effective(tub, sv), "foreign tubs off: a tub in a spa is not paid by default (no arcade formula)");
+                    HSettings.Set(ArcadeSettings.ForeignTubs, 1f);
+                    t.Check(PaidState.Default(tub, sv) && PaidState.Effective(tub, sv), "foreign tubs on: a tub in a spa is paid by default (the spa bills it)");
+                    t.Check(PaidRooms.For(sv, tub)?.Id == "spa", "and the spa's paid room handles it");
+                    HSettings.Set(ArcadeSettings.ForeignTubs, 0f);
+                    t.Check(PaidRooms.For(sv, tub)?.Id != "spa", "with the setting off the spa's paid room does not apply");
+                }
+                finally { pi.Class = oldClass; HSettings.Set(ArcadeSettings.ForeignTubs, oldForeign ? 1f : 0f); }
+            }
             yield return 1;
         }
     }
@@ -148,8 +176,16 @@ namespace Hearth.City.Tests
             for (int i = 0; i < 60 && ArcadePay.Charges == charges0; i++) yield return 20;   // the walk to the machine takes as long as it takes
             t.Check(ArcadePay.Charges == charges0 + 1, "charged once after the engagement time: " + (ArcadePay.Charges - charges0));
             t.Check(info.Spent - spent0 == due, $"charged the machine's price: {(info.Spent - spent0).Silver:0.0} of {due.Silver:0.0}");
+            // save and load: the in-memory latch is wiped (what OnGameLoaded does), the paid job is remembered in the saved component
+            int paidId = g.CurJob?.loadID ?? job.loadID;
+            t.Check(CityGameComponent.Instance != null && CityGameComponent.Instance.IsJobPaid(paidId), "the paid job is remembered in the saved state");
+            var spentBeforeLoad = info.Spent;
+            ArcadePay.Reset();
+            bool stillPlaying = g.CurJob?.loadID == paidId;
             yield return 300;
-            t.Check(ArcadePay.Charges <= charges0 + 1 || g.CurJob?.def.defName != "HH_ArcadePlay", "no second charge for the same play");
+            t.Check(!stillPlaying || (ArcadePay.Charges == 0 && info.Spent == spentBeforeLoad), "after a load the same job is not charged a second time: " + ArcadePay.Charges + " charges, spent " + (info.Spent - spentBeforeLoad).Silver);
+            if (!stillPlaying) t.Note("the play job had already ended before the simulated load: second-charge check not exercised");
+            t.Check(ArcadePay.Charges <= 1 || g.CurJob?.def.defName != "HH_ArcadePlay", "no second charge for the same play");
             if (g.CurJob != null) g.jobs.EndCurrentJob(JobCondition.InterruptForced);
 
             // a guest who cannot pay mid-way is sent off and unhappy
@@ -165,6 +201,39 @@ namespace Hearth.City.Tests
                 t.Check(ArcadePay.Refusals == ref0 + 1, "a guest who cannot pay is refused after the engagement time");
                 t.Check(info2.Satisfaction < sat0, "and leaves a little unhappier");
                 t.Check(g2.CurJob?.def.defName != "HH_ArcadePlay", "the play ends");
+            }
+
+            // "Unpaid guests keep off paid machines" off: the broke guest plays for free, no malus, no end of the play
+            if (g2 != null)
+            {
+                var info3 = GuestApi.Info(g2);
+                HSettings.Set(ArcadeSettings.OnlyPaid, 0f);
+                info3.Budget = Money.FromSilver(0.5); float sat1 = info3.Satisfaction; int ref1 = ArcadePay.Refusals, free1 = ArcadePay.FreeUses, ch1 = ArcadePay.Charges;
+                map.reservationManager.ReleaseAllForTarget(c2);
+                var j3 = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("HH_ArcadePlay"), c2, JoyGiver_HHArcade.StandCell(c2, g2));
+                g2.jobs.StartJob(j3, JobCondition.InterruptForced);
+                for (int i = 0; i < 60 && ArcadePay.FreeUses == free1; i++) yield return 20;
+                yield return 5;
+                t.Check(ArcadePay.FreeUses == free1 + 1, "OnlyPaid off: the broke guest's play is recorded as a free use: " + (ArcadePay.FreeUses - free1));
+                t.Check(ArcadePay.Refusals == ref1 && ArcadePay.Charges == ch1, "no refusal and no charge");
+                t.Check(info3.Satisfaction >= sat1 - 0.0001f, $"no malus: {sat1:0.000} to {info3.Satisfaction:0.000}");
+                t.Check(g2.CurJob == j3, "the play goes on");
+                if (g2.CurJob != null) g2.jobs.EndCurrentJob(JobCondition.InterruptForced);
+                HSettings.Set(ArcadeSettings.OnlyPaid, 1f);
+
+                // JobFor leads to the machine that was priced, even when another one is closer
+                var near = CellFinder.RandomClosewalkCellNear(pin.Position, map, 3);
+                g2.DeSpawn(); GenSpawn.Spawn(g2, near, map);
+                foreach (var m in new[] { c1, c2, pin }) map.reservationManager.ReleaseAllForTarget(m);
+                info3.Budget = Money.FromSilver(100);
+                var j7 = ArcadeActivity.JobFor(g2, c1, venue);
+                t.Check(j7 != null && ArcadeRules.TargetBuilding(j7) == c1, "JobFor targets the machine that was asked for (not the closest one): " + (j7 == null ? "no job" : ArcadeRules.TargetBuilding(j7)?.def.defName + " at " + ArcadeRules.TargetBuilding(j7)?.Position + " vs " + c1.Position));
+                var pw = c1.TryGetComp<CompPowerTrader>(); bool wasOn = pw != null && pw.PowerOn;
+                if (pw != null) pw.PowerOn = false;
+                var j8 = ArcadeActivity.JobFor(g2, c1, venue);
+                if (pw != null) pw.PowerOn = wasOn;
+                t.Check(j8 == null, "a machine that cannot be played gives no job (another machine is not slipped in)");
+                t.Check(ArcadeFilter.Machine == null && ArcadeFilter.Room == null, "the filter is cleared afterwards");
             }
 
             // colonists never pay; they get the arcade thought
