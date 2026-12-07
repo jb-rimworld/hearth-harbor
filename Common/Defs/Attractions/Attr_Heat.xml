@@ -2,4 +2,303 @@
 <Defs>
   <!-- 1.4.0 Attractions, theme Heat: AttractionDefs and their buildings (the wave 3 content agent for Heat owns this file).
        The folder Attractions belongs to the Attractions module (ModuleGate): everything here hides while the module is off. -->
+
+
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_DuneBoarding</defName>
+    <label>dune boarding</label>
+    <description>A rack of waxed boards at the foot of a big dune. Guests climb, slide down on their stomachs, shake out the sand and ask for another go. Needs sand in quantity; closed when it is too hot to touch.</description>
+    <pitch>Sandboards and a dune: climb, slide, repeat.</pitch>
+    <theme>Heat</theme>
+    <tier>B</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>10</order>
+    <offeredWhen><li>HH_Trait_Desert</li></offeredWhen>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings><li>HH_Attr_BoardRack</li></buildings>
+    <site><radius>9</radius><need><li><kinds><li>Sand</li></kinds><min>24</min></li></need></site>
+    <openWhen><maxOutdoorTemp>44</maxOutdoorTemp><daylightOnly>true</daylightOnly><hours>7~20</hours></openWhen>
+    <visit><mode>Wander</mode><ticks>1500~2500</ticks><capacity>6</capacity><stops>5</stops><stopTicks>80~160</stopTicks><satisfaction>0.05</satisfaction><scenery>0.03</scenery><faceCore>false</faceCore><hungerNudge>0.07</hungerNudge></visit>
+    <price><silver>6</silver></price>
+    <desire>0.55</desire>
+    <dayTripWeight>1</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_OasisShade</defName>
+    <label>oasis shade</label>
+    <description>A big striped canopy on four posts with loungers beneath it: the one place for miles where the sun does not win. Guests lie in the shade and pay for the privilege. Offered in deserts, arid shrubland and wherever summers run hot.</description>
+    <pitch>A shaded spot to wait out the sun.</pitch>
+    <theme>Heat</theme>
+    <tier>C</tier>
+    <techLevel>Medieval</techLevel>
+    <order>20</order>
+    <offeredWhenAny><li>HH_Trait_Desert</li><li>HH_Trait_Shrubland</li><li>HH_Trait_Hot</li></offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings><li>HH_Attr_ShadePavilion</li><li>HH_Attr_ShadeLounger</li></buildings>
+    <site><radius>6</radius></site>
+    <openWhen><minOutdoorTemp>20</minOutdoorTemp><hours>8~20</hours></openWhen>
+    <visit><mode>Sit</mode><ticks>1500~2400</ticks><capacity>6</capacity><satisfaction>0.05</satisfaction><scenery>0.03</scenery></visit>
+    <price><silver>6</silver></price>
+    <desire>0.55</desire>
+    <dayTripWeight>1.1</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_MudBath</defName>
+    <label>mud bath</label>
+    <description>A timber-rimmed pit of warm mud. Guests climb in, go quiet, climb out and emerge with a glow and a slightly suspicious smell. Offered on wetlands, volcanic ground and where the earth is hot.</description>
+    <pitch>A warm mud pit: a spa you dig yourself.</pitch>
+    <theme>Heat</theme>
+    <tier>C</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>30</order>
+    <offeredWhenAny><li>HH_Trait_Wetland</li><li>HH_Trait_Volcanic</li><li>HH_Trait_HotSpring</li></offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings><li>HH_Attr_MudPit</li></buildings>
+    <site><radius>5</radius></site>
+    <openWhen><minOutdoorTemp>5</minOutdoorTemp><hours>8~21</hours></openWhen>
+    <visit><mode>Interact</mode><ticks>1200~1900</ticks><capacity>3</capacity><satisfaction>0.07</satisfaction><scenery>0.01</scenery><hygieneNudge>0.12</hygieneNudge></visit>
+    <price><silver>14</silver></price>
+    <desire>0.55</desire>
+    <dayTripWeight>1</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_HotSpringBath</defName>
+    <label>hot spring bath</label>
+    <description>A tiled bath house beside a natural hot spring. Next to a steam geyser the bath house lays a warm pool of its own. Guests soak in any weather, come out pink and pay without complaint; there is no minimum temperature.</description>
+    <pitch>Soak in hot water, whatever the weather.</pitch>
+    <theme>Heat</theme>
+    <tier>C</tier>
+    <techLevel>Medieval</techLevel>
+    <order>40</order>
+    <offeredWhen><li>HH_Trait_HotSpring</li></offeredWhen>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings><li>HH_Attr_BathHouse</li></buildings>
+    <site><radius>6</radius><unroofed>false</unroofed><orNear>SteamGeyser</orNear><nearRadius>6</nearRadius><need><li><kinds><li>HotSpring</li></kinds><min>4</min></li></need></site>
+    <openWhen><minOutdoorTemp>-30</minOutdoorTemp><maxOutdoorTemp>45</maxOutdoorTemp><hours>6~23</hours></openWhen>
+    <visit><mode>Swim</mode><ticks>1800~2800</ticks><capacity>6</capacity><stops>3</stops><stopTicks>400~700</stopTicks><satisfaction>0.08</satisfaction><scenery>0.02</scenery><faceCore>false</faceCore><hungerNudge>0.05</hungerNudge><hygieneNudge>0.2</hygieneNudge></visit>
+    <price><silver>18</silver></price>
+    <desire>0.65</desire>
+    <dayTripWeight>1.3</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_LavaDeck</defName>
+    <label>lava deck</label>
+    <description>A basalt bunker with a glowing slit window, built at a respectful distance from molten rock. Guests stare into the glow, feel their eyebrows warm and pay well for the view. Needs lava or a lot of volcanic ground close by.</description>
+    <pitch>Watch lava from a very safe bunker.</pitch>
+    <theme>Heat</theme>
+    <tier>D</tier>
+    <techLevel>Industrial</techLevel>
+    <order>50</order>
+    <offeredWhenAny><li>HH_Trait_Lava</li><li>HH_Trait_Volcanic</li></offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings><li>HH_Attr_LavaBunker</li></buildings>
+    <site><radius>10</radius><need><li><kinds><li>Lava</li><li>Volcanic</li></kinds><min>12</min></li></need></site>
+    <openWhen><minOutdoorTemp>-30</minOutdoorTemp><hours>8~22</hours></openWhen>
+    <visit><mode>Watch</mode><ticks>1200~2000</ticks><capacity>6</capacity><satisfaction>0.09</satisfaction><scenery>0.03</scenery></visit>
+    <price><silver>25</silver></price>
+    <desire>0.7</desire>
+    <dayTripWeight>1.2</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_BoardRack</defName>
+    <label>board rack</label>
+    <description>A wooden rack of waxed sandboards. Take one, climb the dune, regret nothing.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/BoardRack</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>30</costStuffCount>
+    
+    <statBases><WorkToBuild>500</WorkToBuild><MaxHitPoints>70</MaxHitPoints><Flammability>0.8</Flammability><Beauty>1</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Heat</designatorDropdown>
+    <uiOrder>100</uiOrder>
+    
+    
+      <modExtensions>
+      <li Class="Hearth.Attractions.AttrTrailExtension"><color>(0.89,0.78,0.52,1)</color><everyTicks>8</everyTicks><scale>0.9</scale></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_ShadePavilion</defName>
+    <label>shade pavilion</label>
+    <description>A striped canopy on four posts, three by three. The loungers go underneath, within reach of it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/ShadePavilion</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(3,3)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>70</costStuffCount>
+    
+    <statBases><WorkToBuild>1600</WorkToBuild><MaxHitPoints>100</MaxHitPoints><Flammability>1</Flammability><Beauty>4</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Heat</designatorDropdown>
+    <uiOrder>110</uiOrder>
+    
+    
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_ShadeLounger</defName>
+    <label>shade lounger</label>
+    <description>A low lounger with a striped cushion. A seat of the oasis shade (place it near the pavilion).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/ShadeLounger</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>20</costStuffCount>
+    
+    <statBases><WorkToBuild>400</WorkToBuild><MaxHitPoints>50</MaxHitPoints><Flammability>1</Flammability><Comfort>0.7</Comfort><Beauty>1</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Heat</designatorDropdown>
+    <uiOrder>111</uiOrder>
+    <building><isSittable>true</isSittable></building>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_MudPit</defName>
+    <label>mud pit</label>
+    <description>A pit of warm mud with a timber rim and a folded towel. Core of a mud bath.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/MudPit</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,2)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.1</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>45</costStuffCount>
+    
+    <statBases><WorkToBuild>1000</WorkToBuild><MaxHitPoints>100</MaxHitPoints><Flammability>0.3</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Heat</designatorDropdown>
+    <uiOrder>120</uiOrder>
+    
+    
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_BathHouse</defName>
+    <label>bath house</label>
+    <description>A tiled bath house with steam vents, three by three. Build it beside a hot spring or within six cells of a steam geyser; near a geyser it lays a small warm pool next to itself.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/BathHouse</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(3,3)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>90</costStuffCount>
+    <costList><Steel>20</Steel></costList>
+    <statBases><WorkToBuild>2200</WorkToBuild><MaxHitPoints>220</MaxHitPoints><Flammability>0.3</Flammability><Beauty>4</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Heat</designatorDropdown>
+    <uiOrder>130</uiOrder>
+    
+    <comps><li Class="Hearth.Attractions.CompProperties_BathPool"><terrain>HH_HotSpringPool</terrain><cells>8</cells></li></comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_LavaBunker</defName>
+    <label>lava viewing bunker</label>
+    <description>A low basalt bunker with a glowing viewing slit, three by two. Stand behind the glass and enjoy the end of the world from a safe distance.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/LavaBunker</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(3,2)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    
+    <costList><Steel>60</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <statBases><WorkToBuild>2400</WorkToBuild><MaxHitPoints>300</MaxHitPoints><Flammability>0</Flammability><Beauty>4</Beauty><Mass>60</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Heat</designatorDropdown>
+    <uiOrder>140</uiOrder>
+    
+    
+  </ThingDef>
+
+  <!-- warm spring water laid by the bath house next to a steam geyser; the classifier reads "hotspring" in the name -->
+  <TerrainDef>
+    <defName>HH_HotSpringPool</defName>
+    <label>hot spring water</label>
+    <description>Shallow, warm, steaming water. Laid by a bath house next to a steam geyser.</description>
+    <texturePath>Things/HH/Attractions/HotSpringPool</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>335</renderPrecedence>
+    <pathCost>30</pathCost>
+    <statBases><Beauty>2</Beauty><Cleanliness>0</Cleanliness></statBases>
+    <passability>Standable</passability>
+    <fertility>0</fertility>
+    <takeFootprints>false</takeFootprints>
+  </TerrainDef>
 </Defs>
