@@ -98,7 +98,7 @@ namespace Silverline
             termDays = Math.Max(5, Math.Min(HSettings.GetInt("bank.loanMaxTermDays"), termDays));
             var principal = Money.FromSilver(coins);
             loan = NewLoan(principal, termDays, Bank?.loanSpread ?? 0.12);
-            Ledger.Current.Post(LoansAccount, Colony, principal, L.T("Memo.Loan", "Loan {0}", loan.Id), true);
+            BankUnlocks.PostQuiet(Ledger.Current, LoansAccount, Colony, principal, L.T("Memo.Loan", "Loan {0}", loan.Id), true);
             InvalidateCache();
             HLog.Info("Bank", $"Loan {loan.Id}: {coins} silver, {termDays} days, rate {YearlyLoanRate():P1}");
             return true;

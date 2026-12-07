@@ -9,17 +9,20 @@ using Hearth.Testing;
 using RimWorld;
 using Verse;
 using Verse.AI;
+using Verse.AI.Group;
 
 namespace Hearth.Guests
 {
     /// <summary>A draw a test registers: strength and opening run are set by the test, removed again with <see cref="Remove"/>.</summary>
-    sealed class V140dtDraw : IDayDraw, IDayDrawStrength, IDayDrawHours
+    sealed class V140dtDraw : IDayDraw, IDayDrawStrength, IDayDrawHours, IDayDrawSpot
     {
         public string Id { get; set; }
         public ModuleId Module => ModuleId.Inn;
         public VisitPurposeDef Purpose { get; set; }
         public float Str = 1f, Lo = 8f, Hi = 22f;
         public float Quality(Map map) => Str;
+        public IntVec3 SpotCell = IntVec3.Invalid;
+        public bool Spot(Map map, out IntVec3 cell) { cell = SpotCell; return cell.IsValid; }
         public float Capacity(Map map) => 0.3f;
         public bool OpenSoon(Map map) => true;
         public float Weight(Map map) => Str;
@@ -377,15 +380,68 @@ namespace Hearth.Guests
                 if (g4 != null)
                 {
                     var r = reg.Members(g4).First(); int now = Find.TickManager.TicksGame;
-                    Func<int, long, Verse.AI.Job> arm = (age, spentMicro) => { var j = JobMaker.MakeJob(JobDefOf.Wait, 60); r.FreeJob = j; r.FreeJobActivity = "city.park"; r.FreeJobStart = now - age; r.FreeJobSpentMicro = spentMicro; return j; };
+                    Func<int, long, Verse.AI.Job> arm = (age, spentMicro) => { var j = JobMaker.MakeJob(JobDefOf.Wait, 60); GuestRegistry.ArmFreeJob(r, j, "city.park", now - age); r.FreeJobSpentMicro = spentMicro; r.FreeJobEnd = Verse.AI.JobCondition.Succeeded; return j; };
                     arm(10, r.Spent.Micro); reg.CheckFreeActivity(r, now);
                     t.Check(!r.FocusIsDone && r.FreeJob == null, "an activity that ended at once counts for nothing");
                     arm(300, r.Spent.Micro - 1000); reg.CheckFreeActivity(r, now);
                     t.Check(!r.FocusIsDone, "an activity that cost money is left to the payment categories");
                     arm(300, r.Spent.Micro); reg.CheckFreeActivity(r, now);
                     t.Check(r.FocusIsDone, "a free activity of the purpose that ended marks the focus done");
+                    // review final (daytour-1): a free job that failed or was cut short, and a paid activity, do not count
+                    r.FocusDoneTick = -1;
+                    var jf = arm(300, r.Spent.Micro); r.FreeJobEnd = Verse.AI.JobCondition.Incompletable; reg.CheckFreeActivity(r, now);
+                    t.Check(!r.FocusIsDone, "a free job that failed (Incompletable) does not mark the focus done");
+                    jf = arm(300, r.Spent.Micro); r.FreeJobEnd = Verse.AI.JobCondition.InterruptForced; reg.CheckFreeActivity(r, now);
+                    t.Check(!r.FocusIsDone, "a free job that was interrupted does not mark the focus done");
+                    t.Check(!GuestRegistry.IsFreeActivity(new V140fxActivity { Id = "casino.play" }) && !GuestRegistry.IsFreeActivity(new V140fxActivity { Id = "city.arcade" }) && !GuestRegistry.IsFreeActivity(new V140fxActivity { Id = "wellness.spa" }) && GuestRegistry.IsFreeActivity(new V140fxActivity { Id = "city.park" }), "only genuinely free activities are watched (park yes; casino, arcade, spa no)");
+                    // the real end path: the Harmony postfix records the condition of the watched job
+                    var jr = JobMaker.MakeJob(JobDefOf.Wait, 600); GuestRegistry.ArmFreeJob(r, jr, "city.park", now - 300);
+                    GuestRegistry.FreeJobWatch.TryGetValue(jr, out var rec);
+                    t.Check(rec == r, "an armed free job is watched");
+                    GuestRegistry.DisarmFreeJob(r);
+                    t.Check(r.FreeJob == null && !GuestRegistry.FreeJobWatch.ContainsKey(jr), "disarming drops the watch");
                 }
                 else t.Check(false, "a city group arrived");
+
+                // ---- 8 (final review, daytour-2): a purpose group goes to its focus spot, not the front desk, unless check-in is on
+                InnUxKit.Pair site = null;
+                try
+                {
+                    site = InnUxKit.Build(map, ThingDefOf.Bed, 1, desk: true);
+                    var sp = V140dtDraw.Add("spot", "HH_Purpose_Culture"); sp.Lo = h - 1f; sp.Hi = h + 8f;
+                    var farCell = CellFinder.RandomClosewalkCellNear(map.Center + new IntVec3(25, 0, -25), map, 4);
+                    sp.SpotCell = farCell; DayModel.Invalidate(null);
+                    var desk = reg.FindDesk(map);
+                    t.Check(desk != null && desk.InteractionCell.DistanceTo(farCell) > 12f, "the test has a front desk far from the focus spot");
+                    bool oldCheckIn = HSettings.GetBool(DaySettings.CheckIn);
+                    Func<IntVec3> lordSpot = () =>
+                    {
+                        var gg = GuestArrival.TryFire(map, new GuestArrivalRequest { Faction = f, Size = 1, Kind = StayKind.DayVisitor, Purpose = culture, Focus = sp.Id, Silent = true, ForceBudget = Money.FromSilver(100) });
+                        var pawn = gg == null ? null : reg.Members(gg).FirstOrDefault()?.Pawn;
+                        return (pawn?.GetLord()?.LordJob as LordJob_HH_GuestStay)?.spot ?? IntVec3.Invalid;
+                    };
+                    HSettings.Set(DaySettings.CheckIn, 0f);
+                    var s1 = lordSpot();
+                    t.Check(s1.IsValid && s1 == farCell, $"day tourist with a purpose: the group's spot is the focus spot, not the desk ({s1} vs {farCell}, desk {desk?.InteractionCell})");
+                    HSettings.Set(DaySettings.CheckIn, 1f);
+                    var s2 = lordSpot();
+                    t.Check(desk != null && s2 == desk.InteractionCell, "with check-in on the desk is the spot again");
+                    HSettings.Set(DaySettings.CheckIn, oldCheckIn ? 1f : 0f);
+                    // overnight guests keep the desk
+                    HSettings.Set(DaySettings.CheckIn, 0f);
+                    var gn = GuestArrival.TryFire(map, new GuestArrivalRequest { Faction = f, Size = 1, Kind = StayKind.Overnight, Nights = 1, Silent = true, ForceBudget = Money.FromSilver(100) });
+                    var pn = gn == null ? null : reg.Members(gn).FirstOrDefault()?.Pawn;
+                    t.Check(desk != null && ((pn?.GetLord()?.LordJob as LordJob_HH_GuestStay)?.spot ?? IntVec3.Invalid) == desk.InteractionCell, "overnight guests still gather at the desk");
+                    HSettings.Set(DaySettings.CheckIn, oldCheckIn ? 1f : 0f);
+                }
+                finally { InnUxKit.Teardown(site, map); }
+
+                // ---- 9 (final review, daytour-3): City has no share setting (it cannot draw anyone), an old stored key is harmless
+                t.Check(HSettings.Find(DaySettings.WeightPrefix + "City") == null && !DaySettings.PurposeNames.Contains("City"), "no share slider for the City purpose");
+                HearthProfile.Current.Store.Set(DaySettings.WeightPrefix + "City", 3f);
+                t.Check(Math.Abs(DaySettings.PurposeShare(cityP) - 1f) < 0.001f, "a stored City share of an older save is ignored");
+                HearthProfile.Current.Store.Remove(DaySettings.WeightPrefix + "City");
+                t.Check(DayModel.States(map).All(s => s.Purpose != cityP), "the scheduler's day model never contains City (no draw)");
             }
             finally
             {

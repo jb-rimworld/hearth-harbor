@@ -198,7 +198,7 @@ namespace Hearth.City
             foreach (var g in __result) yield return g;
             if (!Modules.On(ModuleId.CityLife) || __instance.Faction != Faction.OfPlayer || !__instance.Spawned) yield break;
             Gizmo extra = null;
-            try { extra = PaidGizmo.For(__instance); } catch (Exception e) { HLog.Once("arcade.gizmo", LogLevel.Warn, "Arcade", "Paid-for-guests gizmo failed: " + e.Message); }
+            try { if (PaidGizmo.Relevant(__instance)) extra = PaidGizmo.For(__instance); } catch (Exception e) { HLog.Once("arcade.gizmo", LogLevel.Warn, "Arcade", "Paid-for-guests gizmo failed: " + e.Message); }
             if (extra != null) yield return extra;
         }
     }
@@ -206,6 +206,39 @@ namespace Hearth.City
     public static class PaidGizmo
     {
         public static bool Applies(Thing t) => ArcadeRules.IsPlayBuilding(t.def) || Hearth.Compat.Dbh.DbhFees.IsFeeFixture(t);
+
+        static int relFrame = -1, relMap = -1; static bool relHosting;
+
+        /// <summary>
+        /// N08: the switch shows only where it can matter: the building stands inside a venue, it already has an owner override, or the colony hosts guests
+        /// (a venue sign or a guest bed exists, or guests are on the map). A pool table in a colony that never hosts anyone gets no new button.
+        /// </summary>
+        public static bool Relevant(Thing t)
+        {
+            if (t == null || !t.Spawned) return false;
+            if (!Applies(t)) return false;
+            if (PaidState.TryOverride(t, out _)) return true;
+            var map = t.Map;
+            if (Venues.At(t.Position, map) != null) return true;
+            return ColonyHosts(map);
+        }
+
+        /// <summary>Venue signs, guest beds or guests on the map (looked at once per few frames: the gizmo row is drawn every frame).</summary>
+        public static bool ColonyHosts(Map map)
+        {
+            if (map == null) return false;
+            int f = UnityEngine.Time.frameCount;
+            if (relMap == map.uniqueID && f - relFrame < 30 && f >= relFrame) return relHosting;
+            relMap = map.uniqueID; relFrame = f;
+            bool yes = Venues.All(map).Count > 0;
+            if (!yes && Hearth.Shell.HearthUI.GuestBedProbe != null) yes = Guard.Run(ModuleId.Core, "Arcade.GuestBedProbe", () => Hearth.Shell.HearthUI.GuestBedProbe(map), false);
+            if (!yes && Hearth.Shell.HearthUI.GuestsViaInn) yes = GuestApi.GuestsOn(map).Any();
+            relHosting = yes;
+            return yes;
+        }
+
+        /// <summary>Forgets the cached answer (tests).</summary>
+        public static void ForgetHosting() { relMap = -1; relFrame = -1; }
 
         public static Gizmo For(Thing t)
         {

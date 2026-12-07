@@ -403,18 +403,19 @@ namespace Hearth
                     {
                         var s = StepOf(p);
                         if (s == null || !ResearchGate.IsOurs(p)) return false;
-                        if (!s.Earned) { open = false; why = WhyStep(s); return true; }
+                        if (!s.Earned) { open = false; why = Unlocks.WantWhy ? WhyStep(s) : null; return true; }
                         var pre = p.prerequisites;
                         if (pre != null)
                             for (int i = 0; i < pre.Count; i++)
                             {
                                 var q = pre[i];
                                 if (q == null || q.IsFinished || q == p || !ResearchGate.IsOurs(q)) continue;
+                                if (!Unlocks.WantWhy) { if (!Unlocks.IsOpen(q, map)) { open = false; return true; } continue; }
                                 var w = Unlocks.Why(q, map);
                                 if (w != null) { open = false; why = w; return true; }
                             }
                         var need = ColonyTech.Of(p);
-                        if (!ColonyTech.Allows(need)) { open = false; why = Unlocks.NeedsTech(need); }
+                        if (!ColonyTech.Allows(need)) { open = false; why = Unlocks.WantWhy ? Unlocks.NeedsTech(need) : null; }
                         return true;
                     }
                     case BuildableDef d:

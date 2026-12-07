@@ -90,6 +90,42 @@ namespace Hearth.Attractions
 namespace Hearth.Attractions
 {
     /// <summary>
+    /// A building that spawns or despawns within the site of an attraction (a seat, an add-on, a wall) makes its cached site stale, so a freshly built
+    /// log bench opens the fire ring within a couple of seconds. Early out while no attraction stands (the usual case); otherwise one loop over the
+    /// few cores and a distance test.
+    /// </summary>
+    static class SiteWatch
+    {
+        public static void Changed(Building b, Map map)
+        {
+            var live = CompAttraction.Live;
+            if (live.Count == 0 || map == null || b == null || !Modules.On(ModuleId.Attractions)) return;
+            var pos = b.Position;
+            for (int i = 0; i < live.Count; i++)
+            {
+                var c = live[i];
+                var p = c.parent;
+                if (p == null || p == b || p.Map != map) continue;
+                int r = c.WatchRadius;
+                if (Math.Abs(p.Position.x - pos.x) <= r && Math.Abs(p.Position.z - pos.z) <= r) c.MarkSiteStale();
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(Building), nameof(Building.SpawnSetup))]
+    static class Patch_AttrSiteWatch_Spawn
+    {
+        static void Postfix(Building __instance, Map map) => SiteWatch.Changed(__instance, map);
+    }
+
+    [HarmonyPatch(typeof(Building), nameof(Building.DeSpawn))]
+    static class Patch_AttrSiteWatch_DeSpawn
+    {
+        static void Prefix(Building __instance, out Map __state) { __state = __instance.Map; }
+        static void Postfix(Building __instance, Map __state) => SiteWatch.Changed(__instance, __state);
+    }
+
+    /// <summary>
     /// Removal safety: the bed comfort hediff is transient (renewed every 250 ticks while someone lies in an attraction bed, gone 400 ticks
     /// later), so it is never written into a save. A save loaded without the mod therefore meets no class of ours in a pawn's health.
     /// Deliberately not gated by the module switch: a switched-off module may still have a comfort hediff running out on someone.

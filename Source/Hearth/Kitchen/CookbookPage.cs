@@ -51,9 +51,9 @@ namespace Hearth.Kitchen
             if (DishKnowledge.IsKnown(d)) return null;
             var r = DishKnowledge.LevelResearch(d.level);
             string w = r != null && Unlocks.EffectiveMode != CoreResearchMode.Full ? Unlocks.Why(r) : null;
-            if (w != null) return ("HH.Kitchen.Cookbook.UnknownHintUnlock".TranslateOr("Not learned yet. It opens when {0}, or find a recipe book.")).Replace("{0}", w);
+            if (w != null) return ("HH.Kitchen.Cookbook.UnknownHintUnlock".TranslateOr("Not learned yet. {0}. Or find a cookbook.")).Replace("{0}", w.TrimEnd('.', ' '));   // Why() is a clause of its own ("Unlocks at Local buzz: 4/10 guest points")
             string how = r != null ? r.LabelCap.ToString() : "?";
-            return ("HH.Kitchen.Cookbook.UnknownHint".TranslateOr("Not learned yet. Research {0}, or find a recipe book.")).Replace("{0}", how);
+            return ("HH.Kitchen.Cookbook.UnknownHint".TranslateOr("Not learned yet. Research {0}, or find a cookbook.")).Replace("{0}", how);
         }
 
         public static void Draw(Rect rect)

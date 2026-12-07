@@ -25,6 +25,7 @@
   <HH.Kitchen.Cookbook.Known>{0} of {1} dishes known</HH.Kitchen.Cookbook.Known>
   <HH.Kitchen.Cookbook.Unknown>???</HH.Kitchen.Cookbook.Unknown>
   <HH.Kitchen.Cookbook.UnknownHint>Not learned yet. Research {0}, or find a cookbook.</HH.Kitchen.Cookbook.UnknownHint>
+  <HH.Kitchen.Cookbook.UnknownHintUnlock>Not learned yet. {0}. Or find a cookbook.</HH.Kitchen.Cookbook.UnknownHintUnlock>
   <HH.Kitchen.Cookbook.Level>Level {0}</HH.Kitchen.Cookbook.Level>
   <HH.Kitchen.Cookbook.NoRecipe>No recipe: {0}</HH.Kitchen.Cookbook.NoRecipe>
   <HH.Kitchen.Cookbook.Dark>Hidden: the dark menu is off.</HH.Kitchen.Cookbook.Dark>

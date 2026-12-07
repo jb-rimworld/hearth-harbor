@@ -300,5 +300,6 @@
     <passability>Standable</passability>
     <fertility>0</fertility>
     <takeFootprints>false</takeFootprints>
+    <holdSnowOrSand>false</holdSnowOrSand>
   </TerrainDef>
 </Defs>

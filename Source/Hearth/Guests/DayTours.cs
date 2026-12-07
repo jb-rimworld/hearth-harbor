@@ -19,8 +19,9 @@ namespace Hearth.Guests
         public const string Rate = "inn.dayRate", StayMin = "inn.dayStayMinHours", StayMax = "inn.dayStayMaxHours", LeaveWhenDone = "inn.dayLeaveWhenDone",
             PurposeBoost = "inn.dayPurposeBoost", RenownShare = "inn.dayRenownShare", RenownPerDayCap = "inn.dayRenownPerDayCap",
             ArrivalNotice = "inn.dayArrivalNotice", ReportMode = "inn.dayReportMode", CheckIn = "inn.dayCheckIn", WeightPrefix = "inn.dayWeight.";
-        /// <summary>The purposes that get their own share setting (new purposes of other mods count 1).</summary>
-        public static readonly string[] PurposeNames = { "Casino", "Dine", "Shop", "Spa", "Culture", "City", "Outdoors", "Arcade" };
+        /// <summary>The purposes that get their own share setting (new purposes of other mods count 1). "City" (a day in town: park, taxi) has a def but no draw yet, so nobody can come for it and it has no
+        /// share slider; a stored key of an older build is ignored and <see cref="PurposeShare"/> answers 1. Add it back together with a draw.</summary>
+        public static readonly string[] PurposeNames = { "Casino", "Dine", "Shop", "Spa", "Culture", "Outdoors", "Arcade" };
         const ModuleId M = ModuleId.Inn;
         const string Cat = "Day tourists";
 

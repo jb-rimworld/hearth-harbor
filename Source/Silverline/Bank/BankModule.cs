@@ -111,7 +111,7 @@ namespace Silverline
             if (have == expected) return 0;
             if (have > expected && c.Pending.Count == 0)
             {
-                led.Post(BankGameComp.Transit, BankGameComp.Colony, new Money(have - expected), "Caretaker: stray transit money returned");
+                BankUnlocks.PostQuiet(led, BankGameComp.Transit, BankGameComp.Colony, new Money(have - expected), "Caretaker: stray transit money returned");
                 Caretaker.Fixed("Bank.Transit", $"{have - expected} micro in transit without a transfer, returned to the account");
                 return 1;
             }

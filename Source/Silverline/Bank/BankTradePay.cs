@@ -33,7 +33,7 @@ namespace Silverline
             var amount = Money.FromSilver(coins);
             if (Balance - TradeReserve < amount + f) return false;
             if (!led.Post(Colony, "world", amount, memo)) return false;
-            if (f.Micro > 0 && led.Post(Colony, "world", f, feeMemo)) totalFeesMicro += f.Micro; else f = Money.Zero;
+            if (f.Micro > 0 && BankUnlocks.PostQuiet(led, Colony, "world", f, feeMemo)) totalFeesMicro += f.Micro; else f = Money.Zero;
             fee = f;
             InvalidateCache();
             return true;
@@ -44,8 +44,8 @@ namespace Silverline
         {
             var led = Ledger.Current;
             if (led == null || (coins <= 0 && fee.Micro <= 0)) return;
-            if (coins > 0) led.Post("world", Colony, Money.FromSilver(coins), memo, true);
-            if (fee.Micro > 0) { led.Post("world", Colony, fee, memo, true); totalFeesMicro = Math.Max(0, totalFeesMicro - fee.Micro); }
+            if (coins > 0) BankUnlocks.PostQuiet(led, "world", Colony, Money.FromSilver(coins), memo, true);
+            if (fee.Micro > 0) { BankUnlocks.PostQuiet(led, "world", Colony, fee, memo, true); totalFeesMicro = Math.Max(0, totalFeesMicro - fee.Micro); }
             InvalidateCache();
         }
     }

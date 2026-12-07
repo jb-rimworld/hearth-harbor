@@ -95,7 +95,7 @@ namespace Hearth.Attractions
             {
                 case VisitMode.Sit:
                     foreach (var seat in comp.Seats.OrderBy(x => x.Position.DistanceToSquared(p.Position)))
-                        if (seat.Spawned && p.CanReserveSittableOrSpot(seat.Position) && p.CanReach(seat, PathEndMode.OnCell, Danger.Some)) { spot = seat.Position; break; }
+                        if (seat.Spawned && seat.Position.InAllowedArea(p) && p.CanReserveSittableOrSpot(seat.Position) && p.CanReach(seat, PathEndMode.OnCell, Danger.Some)) { spot = seat.Position; break; }
                     break;
                 case VisitMode.Watch:
                 case VisitMode.Interact:
@@ -106,7 +106,7 @@ namespace Hearth.Attractions
                     {
                         var c = cells[(start + i) % cells.Count];
                         if (d.visit.mode == VisitMode.Interact && c.DistanceTo(s.Core.Position) > 2.9f) continue;
-                        if (p.CanReserveSittableOrSpot(c) && p.CanReach(c, PathEndMode.OnCell, Danger.Some)) { spot = c; break; }
+                        if (c.InAllowedArea(p) && p.CanReserveSittableOrSpot(c) && p.CanReach(c, PathEndMode.OnCell, Danger.Some)) { spot = c; break; }
                     }
                     break;
                 }
@@ -120,13 +120,13 @@ namespace Hearth.Attractions
                     if (d.visit.mode == VisitMode.Wander && d.buildings.Count > 1)
                     {
                         var loop = new List<IntVec3>();
-                        Func<Thing, IntVec3> near = th => pool.Where(c => c.DistanceTo(th.Position) <= 3.5f && p.CanReach(c, PathEndMode.OnCell, Danger.Some)).RandomElementWithFallback(IntVec3.Invalid);
+                        Func<Thing, IntVec3> near = th => pool.Where(c => c.DistanceTo(th.Position) <= 3.5f && c.InAllowedArea(p) && p.CanReach(c, PathEndMode.OnCell, Danger.Some)).RandomElementWithFallback(IntVec3.Invalid);
                         var start = near(s.Core); if (start.IsValid) loop.Add(start);
                         foreach (var th in GenRadial.RadialDistinctThingsAround(s.Core.Position, map, d.site.radius + 2, true))
                             if (th != s.Core && th.Faction == Faction.OfPlayer && d.buildings.Contains(th.def)) { var c = near(th); if (c.IsValid) loop.Add(c); }
                         if (loop.Count >= 2) { var back = near(s.Core); if (back.IsValid) loop.Add(back); picks = loop; }
                     }
-                    if (picks == null) picks = pool.InRandomOrder().Where(c => p.CanReach(c, PathEndMode.OnCell, Danger.Some)).Take(Math.Max(1, d.visit.stops)).ToList();
+                    if (picks == null) picks = pool.InRandomOrder().Where(c => c.InAllowedArea(p) && p.CanReach(c, PathEndMode.OnCell, Danger.Some)).Take(Math.Max(1, d.visit.stops)).ToList();
                     if (picks.Count == 0) break;
                     spot = picks[0];
                     queue = picks.Skip(1).Select(c => new LocalTargetInfo(c)).ToList();

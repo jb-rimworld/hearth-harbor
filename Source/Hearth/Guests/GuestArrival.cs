@@ -154,7 +154,9 @@ namespace Hearth.Guests
                     if (Modules.On(ModuleId.Underworld)) Hearth.Underworld.Underworld.MarkShady(p);
                 }
             var desk = reg.FindDesk(map);
-            IntVec3 spot = desk != null ? desk.InteractionCell : target;
+            // a day tourist with a purpose goes to its focus' spot, not to the front desk (unless the player asks for check-in); overnight guests and legacy day groups keep the desk
+            bool straightToFocus = req.Kind == StayKind.DayVisitor && req.Purpose != null && !HSettings.GetBool(DaySettings.CheckIn);
+            IntVec3 spot = desk != null && !straightToFocus ? desk.InteractionCell : target;
             LordMaker.MakeNewLord(f, new LordJob_HH_GuestStay(f, spot, group.Id), map, pawns);
             if (!req.Silent) Announce(map, group, pawns);
             HLog.Info("Inn", $"Guests arrived on {map}: {pawns.Count}× {f.Name}, {req.Kind}, nights {req.Nights}, by {(pod ? "drop pod" : "foot")}");

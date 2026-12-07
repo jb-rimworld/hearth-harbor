@@ -66,6 +66,8 @@ namespace Hearth.Guests
         public bool SecondaryDone;
         /// <summary>1.4.0 (not saved): the activity job of the guest's purpose that is running, when it started and what the guest had spent then; when it ends without spending, it was free and counts as the purpose done.</summary>
         public Verse.AI.Job FreeJob; public string FreeJobActivity; public int FreeJobStart; public long FreeJobSpentMicro;
+        /// <summary>1.4.0 (not saved): how the watched free job ended (None while it runs); only Succeeded marks the focus done.</summary>
+        public Verse.AI.JobCondition FreeJobEnd;
         /// <summary>Label of the gift left on leaving, if any.</summary>
         public string Gift;
         public int GoodwillPoints;

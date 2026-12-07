@@ -43,16 +43,16 @@
   <HH.Attr.ColonistsMayUseDesc>Colonists may use it for recreation (free).</HH.Attr.ColonistsMayUseDesc>
   <HH.Attr.Ev.AnimalRich>a biome rich in animals</HH.Attr.Ev.AnimalRich>
   <HH.Attr.Ev.Beach>{0} beach cells</HH.Attr.Ev.Beach>
-  <HH.Attr.Ev.Biome>biome: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.Biome>{0} biome</HH.Attr.Ev.Biome>
   <HH.Attr.Ev.CaveTile>a tile with caves</HH.Attr.Ev.CaveTile>
   <HH.Attr.Ev.Caves>{0} cave cells</HH.Attr.Ev.Caves>
   <HH.Attr.Ev.Coastal>a coastal tile</HH.Attr.Ev.Coastal>
   <HH.Attr.Ev.ColdMonths>{0} months below 0 °C</HH.Attr.Ev.ColdMonths>
   <HH.Attr.Ev.Hills>hilly terrain</HH.Attr.Ev.Hills>
   <HH.Attr.Ev.HotMonths>{0} months above 25 °C</HH.Attr.Ev.HotMonths>
-  <HH.Attr.Ev.Landmark>landmark: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.Landmark>{0} landmark</HH.Attr.Ev.Landmark>
   <HH.Attr.Ev.MinTemp>coldest month {0} °C</HH.Attr.Ev.MinTemp>
-  <HH.Attr.Ev.Mutator>map feature: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Mutator>{0} map feature</HH.Attr.Ev.Mutator>
   <HH.Attr.Ev.Pens>{0} animals in pens</HH.Attr.Ev.Pens>
   <HH.Attr.Ev.PlantRich>lush plant life</HH.Attr.Ev.PlantRich>
   <HH.Attr.Ev.Snow>snow on the ground</HH.Attr.Ev.Snow>
@@ -102,6 +102,7 @@
   <HH.Attr.Page.NoneBuilt>No attraction built yet.</HH.Attr.Page.NoneBuilt>
   <HH.Attr.Page.NotHere>not offered here</HH.Attr.Page.NotHere>
   <HH.Attr.Page.Show>Show</HH.Attr.Page.Show>
+  <HH.Attr.Page.PriceSilver>{0} silver</HH.Attr.Page.PriceSilver>
   <HH.Attr.Page.Stats>{0} guest visits, {1} colonist visits, {2} silver</HH.Attr.Page.Stats>
   <HH.Attr.Page.Sub>Sights that fit this map. Guests pay to visit them, colonists enjoy them for free.</HH.Attr.Page.Sub>
   <HH.Attr.Page.Tier>tier {0}</HH.Attr.Page.Tier>

@@ -267,13 +267,13 @@ namespace Hearth.Shell
         }
 
         /// <summary>A toggle-style button; selected ones get the amber highlight. Returns true when clicked.</summary>
-        public static bool Chip(Rect r, string label, bool selected, string tip = null, bool enabled = true)
+        public static bool Chip(Rect r, string label, bool selected, string tip = null, bool enabled = true, bool allowTiny = true)
         {
             if (selected) { Widgets.DrawBoxSolid(r, AmberSoft); GUI.color = Amber; Widgets.DrawBox(r); GUI.color = Color.white; }
             else if (Mouse.IsOver(r) && enabled) Widgets.DrawHighlight(r);
             else { GUI.color = Line; Widgets.DrawBox(r); GUI.color = Color.white; }
             var a = Text.Anchor; var fnt = Text.Font; Text.Anchor = TextAnchor.MiddleCenter;
-            if (label.Length > 13 && r.width < 150f) Text.Font = GameFont.Tiny;
+            if (allowTiny && label.Length > 13 && r.width < 150f) Text.Font = GameFont.Tiny;
             if (!enabled) GUI.color = DimGrey;
             Widgets.Label(r, label);
             GUI.color = Color.white; Text.Anchor = a; Text.Font = fnt;
@@ -282,6 +282,8 @@ namespace Hearth.Shell
         }
 
         public static string Silver(Money m) => m.ToStringShort();
+        /// <summary>Silver for prose: whole amounts without decimals ("10"), others with two ("10.50").</summary>
+        public static string SilverNice(Money m) => Math.Abs((double)m.Silver - Math.Round((double)m.Silver)) < 0.005 ? SilverWhole(m) : m.ToStringShort();
         public static string SilverWhole(Money m) => Mathf.RoundToInt((float)m.Silver).ToString("#,##0");
         public static string Ticks(int t) => t.ToStringTicksToPeriod();
 

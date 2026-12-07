@@ -24,7 +24,10 @@ namespace Hearth
         public bool Seeded;
         bool dirty = true;
 
-        public UnlockLedger(Game game) { Current = this; }
+        /// <summary>Moves whenever the earned steps change (earn, restore, load, new ledger): caches of unlock answers key on it.</summary>
+        public static int Stamp { get; private set; }
+
+        public UnlockLedger(Game game) { Current = this; Stamp++; }
 
         /// <summary>Counters every source of ours knows, so a counter that is still zero answers 0 instead of "nobody counts this".</summary>
         public static readonly HashSet<string> Known = new HashSet<string>
@@ -80,6 +83,7 @@ namespace Hearth
         {
             var l = Current; if (l == null || step == null || l.earned.ContainsKey(step)) return false;
             l.earned[step] = Find.TickManager?.TicksGame ?? 0;
+            Stamp++;
             return true;
         }
 
@@ -90,7 +94,7 @@ namespace Hearth
         public static void ResetForTests()
         {
             var l = Current; if (l == null) return;
-            l.counters.Clear(); l.perMap.Clear(); l.earned.Clear(); l.announced.Clear(); l.dirty = true;
+            l.counters.Clear(); l.perMap.Clear(); l.earned.Clear(); l.announced.Clear(); l.dirty = true; Stamp++;
         }
 
         /// <summary>Tests: a copy of the saved state, and putting it back.</summary>
@@ -102,7 +106,7 @@ namespace Hearth
         public static void Restore(object snap)
         {
             var l = Current; if (l == null || !(snap is ValueTuple<Dictionary<string, float>, Dictionary<string, int>, HashSet<string>, bool> s)) return;
-            l.counters = new Dictionary<string, float>(s.Item1); l.earned = new Dictionary<string, int>(s.Item2); l.announced = new HashSet<string>(s.Item3); l.Seeded = s.Item4; l.dirty = true;
+            l.counters = new Dictionary<string, float>(s.Item1); l.earned = new Dictionary<string, int>(s.Item2); l.announced = new HashSet<string>(s.Item3); l.Seeded = s.Item4; l.dirty = true; Stamp++;
         }
 
         // ---- ticking --------------------------------------------------------------------------------------------------------------------------
@@ -149,7 +153,7 @@ namespace Hearth
                 perMap = perMap ?? new List<MapCounters>(); perMap.RemoveAll(x => x == null);
                 earned = earned ?? new Dictionary<string, int>();
                 announced = new HashSet<string>(an ?? new List<string>());
-                Current = this; dirty = true;
+                Current = this; dirty = true; Stamp++;
             }
         }
 

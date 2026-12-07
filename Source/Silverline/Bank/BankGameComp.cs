@@ -152,7 +152,7 @@ namespace Silverline
             if (!def.Available) { why = L.T("Reason.BankUnavailable", "That bank is not open to you."); return false; }
             var fee = SwitchFee;
             if (Balance < fee) { why = L.T("Reason.SwitchFunds", "Moving the account costs {0} silver and the account does not hold that.", fee.ToStringShort()); return false; }
-            Ledger.Current.Post(Colony, "world", fee, "Fee: changed banks");
+            BankUnlocks.PostQuiet(Ledger.Current, Colony, "world", fee, "Fee: changed banks");
             totalFeesMicro += fee.Micro;
             bankDefName = def.defName;
             HLog.Info("Bank", "Switched bank to " + def.defName);
@@ -247,7 +247,7 @@ namespace Silverline
                 atmTakenMicro += amount.Micro;
             }
             var led = Ledger.Current;
-            if (fee.Micro > 0) { led.Post(Colony, "world", fee, L.T("Memo.WithdrawFee", "Fee: withdrawal")); totalFeesMicro += fee.Micro; }
+            if (fee.Micro > 0) { BankUnlocks.PostQuiet(led, Colony, "world", fee, L.T("Memo.WithdrawFee", "Fee: withdrawal")); totalFeesMicro += fee.Micro; }
             if (site != BankSite.Remote || HasInstantSite(map))
             {
                 led.Post(Colony, "world", amount, L.T("Memo.Withdraw", "Withdrawal (cash)"));
@@ -333,7 +333,7 @@ namespace Silverline
                 else
                 {
                     var map = Find.Maps.FirstOrDefault(m => m.uniqueID == p.MapId && m.IsPlayerHome) ?? Find.AnyPlayerHomeMap;
-                    if (map == null) { led.Post(Transit, Colony, p.Amount, "Withdrawal returned (no map)"); continue; }
+                    if (map == null) { BankUnlocks.PostQuiet(led, Transit, Colony, p.Amount, "Withdrawal returned (no map)"); continue; }
                     int coins = p.Amount.WholeSilver;
                     led.Post(Transit, "world", p.Amount, L.T("Memo.WithdrawCash", "Withdrawal (cash)"));
                     BankSilver.DropPods(map, BankSilver.PodTarget(map), coins);
@@ -384,8 +384,8 @@ namespace Silverline
             double f = FinanceMath.DailyFactor(BankSettings.AccountMultiple(bank?.interestMod ?? 1.0));
             var bal = Balance;
             var interest = FinanceMath.InterestForDay(bal, f);
-            if (interest.Micro > 0) { led.Post("world", Colony, interest, L.T("Memo.Interest", "Interest")); interestQuadrumMicro += interest.Micro; totalInterestMicro += interest.Micro; }
-            else if (interest.Micro < 0) { led.Post(Colony, "world", -interest, L.T("Memo.NegInterest", "Negative interest")); interestQuadrumMicro += interest.Micro; totalInterestMicro += interest.Micro; }
+            if (interest.Micro > 0) { BankUnlocks.PostQuiet(led, "world", Colony, interest, L.T("Memo.Interest", "Interest")); interestQuadrumMicro += interest.Micro; totalInterestMicro += interest.Micro; }
+            else if (interest.Micro < 0) { BankUnlocks.PostQuiet(led, Colony, "world", -interest, L.T("Memo.NegInterest", "Negative interest")); interestQuadrumMicro += interest.Micro; totalInterestMicro += interest.Micro; }
             // 2. interest on loans
             AccrueLoanInterest();
             Collections.Housekeeping(this);
@@ -407,7 +407,7 @@ namespace Silverline
             if (fee.Micro > 0)
             {
                 var pay = Money.Min(fee, Balance);
-                if (pay.Micro > 0) { led.Post(Colony, "world", pay, L.T("Memo.AccountFee", "Account fee")); totalFeesMicro += pay.Micro; }
+                if (pay.Micro > 0) { BankUnlocks.PostQuiet(led, Colony, "world", pay, L.T("Memo.AccountFee", "Account fee")); totalFeesMicro += pay.Micro; }
             }
             interestLastQuadrumMicro = interestQuadrumMicro; interestQuadrumMicro = 0;
             if (bank.seizureChancePerQuadrum > 0 && Balance.Micro > 0)
@@ -422,7 +422,7 @@ namespace Silverline
             var share = HSettings.Get("bank.seizureShare");
             var taken = Balance * share;
             if (taken.Micro <= 0) return Money.Zero;
-            Ledger.Current.Post(Colony, "world", taken, L.T("Memo.Seized", "Seized"));
+            BankUnlocks.PostQuiet(Ledger.Current, Colony, "world", taken, L.T("Memo.Seized", "Seized"));
             Find.LetterStack.ReceiveLetter(L.T("Letter.SeizedTitle", "Ledger audit"),
                 L.T("Letter.Seized", "A clerk from {0} regrets to inform you that {1} silver of your balance has been \"reallocated for administrative reasons\". There is no appeal form. There is, however, a very nice pen.", BankName, taken.ToStringShort()), LetterDefOf.NegativeEvent);
             InvalidateCache();
@@ -445,7 +445,7 @@ namespace Silverline
             lastBailoutTick = Now;
             var principal = Money.FromSilver(Math.Floor(amt));
             var l = NewLoan(principal, 60, 0.0, true);
-            Ledger.Current.Post(LoansAccount, Colony, principal, L.T("Memo.Bailout", "Bailout loan"), true);
+            BankUnlocks.PostQuiet(Ledger.Current, LoansAccount, Colony, principal, L.T("Memo.Bailout", "Bailout loan"), true);
             Find.LetterStack.ReceiveLetter(L.T("Letter.BailoutTitle", "Bailout"),
                 L.T("Letter.Bailout", "{0} has decided that you are, in fact, too big to fail, and has rescued you with an interest-free loan of {1} silver. It runs for 60 days. This is a loan, not a gift. Nobody ever reads that part.", BankName, principal.ToStringShort()), LetterDefOf.PositiveEvent);
             HLog.Info("Bank", $"Bailout of {principal} (net {net:0}, peak {peak:0})");

@@ -45,9 +45,26 @@ namespace Hearth.Attractions
         public bool StaffOnDuty => Find.TickManager.TicksGame - lastStaffTick < 400 && StaffPawn != null && StaffPawn.Spawned;
         public void StaffTick(Pawn p) { lastStaffTick = Find.TickManager.TicksGame; StaffPawn = p; }
 
+        /// <summary>The cores that stand on a map right now (a building that spawns or despawns nearby marks them stale, see <see cref="Patch_AttrSiteWatch"/>).</summary>
+        internal static readonly List<CompAttraction> Live = new List<CompAttraction>();
+
+        /// <summary>As <see cref="CompAttractionBed.RebuildSpawned"/>: the load order must not matter.</summary>
+        internal static void RebuildLive()
+        {
+            Live.Clear();
+            if (Current.ProgramState != ProgramState.Playing || Find.Maps == null) return;
+            foreach (var map in Find.Maps)
+                foreach (var th in map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial))
+                {
+                    var c = (th as ThingWithComps)?.GetComp<CompAttraction>();
+                    if (c != null && th.Spawned) Live.Add(c);
+                }
+        }
+
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
+            if (!Live.Contains(this)) Live.Add(this);
             if (openHour < 0 && Def != null) { openHour = Def.openWhen.hours.min; closeHour = Def.openWhen.hours.max; }
             AttractionCatalog.ClearCache();
             siteTick = -99999;
@@ -64,6 +81,7 @@ namespace Hearth.Attractions
 #endif
             AttractionCatalog.ClearCache();
             visitors.Clear();
+            Live.Remove(this);
         }
 
         public bool IsOpenHour(int hour)
@@ -86,16 +104,32 @@ namespace Hearth.Attractions
 
         public void MarkSiteDirty() => siteTick = -99999;
 
+        /// <summary>A building spawned or went away within the site: look again within two seconds instead of up to 2500 ticks (cheap: the next read does the scan, at most once per 120 ticks).</summary>
+        public void MarkSiteStale()
+        {
+            int now = Find.TickManager?.TicksGame ?? 0;
+            int earliest = now - SiteTtl + 120;
+            if (siteTick > earliest) siteTick = earliest;
+        }
+
+        /// <summary>A site that is closed is looked at again every 250 ticks (it may just have been completed); an open one every 2500.</summary>
+        int SiteTtl => siteOk ? 2500 : 250;
+
+        /// <summary>The site radius plus a little, for the "did something change near it" test.</summary>
+        internal int WatchRadius => (Def?.site != null ? Mathf.Clamp(Def.site.radius, 1, 15) : 15) + 2;
         void RefreshSite()
         {
             int now = Find.TickManager?.TicksGame ?? 0;
-            if (now - siteTick < 2500 && now >= siteTick) return;
+            if (now - siteTick < SiteTtl && now >= siteTick) return;
             siteTick = now;
             landCells.Clear(); needCells.Clear(); swimCells.Clear(); seats.Clear();
             var d = Def; var map = parent.Map;
             if (d == null || map == null) { siteOk = false; siteProblem = "-"; return; }
             var s = d.site; int r = Mathf.Clamp(s.radius, 1, 15);
             var counts = new int[s.need.Count];
+            // roofed cells belong to somebody's room (a bedroom, the kitchen): guests may stand there only when it is the core's own room, or, for attractions that
+            // are meant to stand under a roof (caves, the underground), under a natural roof
+            var coreRoom = parent.Position.Roofed(map) ? RegionAndRoomQuery.RoomAt(parent.Position, map) : null;
             foreach (var c in GenRadial.RadialCellsAround(parent.Position, r, true))
             {
                 if (!c.InBounds(map)) continue;
@@ -105,6 +139,7 @@ namespace Hearth.Attractions
                 if ((k & (TerrainKind.SwimSafe | TerrainKind.HotSpring)) != 0) { if (swimCells.Count < 200) swimCells.Add(c); continue; }
                 if ((k & (TerrainKind.Water | TerrainKind.Lava)) != 0) continue;
                 if (c.GetEdifice(map) != null) continue;
+                if (c.Roofed(map) && !RoofedCellOk(c, map, coreRoom, s)) continue;
                 if (landCells.Count < 200) landCells.Add(c);
             }
             siteOk = true; siteProblem = null;
@@ -130,6 +165,15 @@ namespace Hearth.Attractions
             if (siteOk && d.visit.mode == VisitMode.Swim && swimCells.Count == 0) { siteOk = false; siteProblem = "HH.Attr.Closed.NoSwim".TranslateOr("no safe water in reach"); }
             if (siteOk && (d.visit.mode == VisitMode.Watch || d.visit.mode == VisitMode.Wander || d.visit.mode == VisitMode.Interact) && landCells.Count == 0)
             { siteOk = false; siteProblem = "HH.Attr.Closed.NoRoom".TranslateOr("no free ground around it"); }
+        }
+
+        /// <summary>A roofed cell is a land cell for guests only in the core's own room, or under a natural roof when the attraction is meant to stand under one (site.unroofed false).</summary>
+        bool RoofedCellOk(IntVec3 c, Map map, Room coreRoom, AttractionSite s)
+        {
+            if (coreRoom != null && RegionAndRoomQuery.RoomAt(c, map) == coreRoom) return true;
+            if (s.unroofed) return false;
+            var roof = c.GetRoof(map);
+            return roof != null && roof.isNatural;
         }
 
         // ---- inspect, gizmos, overlay ----------------------------------------------------------------------------------------------------
