@@ -67,7 +67,7 @@ namespace Silverline
         public override IEnumerable<int> Run(TestContext t)
         {
             var c = BankGameComp.Current; var map = t.Map;
-            GalShotS.Init();
+            GalShotS.Init(); BT.FundLabel = "Transfer from the colony";
             HearthProfile.Current.Tier = 3f; BT.FinishResearch();
             c.TestReset(false);
             BT.Jump(60000 * 45); yield return 1; yield return 60;
@@ -85,7 +85,7 @@ namespace Silverline
             BT.AddSilver(t, 800);
             var w0 = new Window_Bank(map, BankSite.Remote, null); w0.forcePause = false; w0.absorbInputAroundWindow = false;
             Find.WindowStack.Add(w0); yield return 40;
-            foreach (var id in new[] { "lobby", "invest", "lottery" })
+            foreach (var id in new[] { "lobby", "loans", "invest", "lottery" })
             {
                 w0.TabId = id; yield return 40;
                 if (id == "invest") InvestTab.TestSetPage(0);
@@ -118,7 +118,9 @@ namespace Silverline
             comp.Sign(InsTest.Def("SL_RimHealth"), CoverTier.GoodEnough, null, 1000, null, null);
             InsTest110.SetAgeYears(pawn, 61); InsTest110.SetWorkHours(pawn, 7);
             // the overview of the colonists
-            Window_Clawback.Open(); yield return 5; InsuranceUI.ShowPage(4); yield return 40;
+            Window_Clawback.Open(); yield return 5; InsuranceUI.ShowPage(0); yield return 40;
+            foreach (var w in GalShotS.Take(t, "insurance_policies", 1.0f)) yield return w;
+            InsuranceUI.ShowPage(4); yield return 40;
             foreach (var w in GalShotS.Take(t, "insurance_overview", 1.0f)) yield return w;
             GalShotS.CloseAllWindows();
             InsTest.Set(InsSettings.ClaimModeKey, (float)ClaimMode.ByForm);

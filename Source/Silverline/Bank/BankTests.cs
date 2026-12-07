@@ -73,7 +73,8 @@ namespace Silverline
             foreach (var s in t.Map.listerThings.ThingsOfDef(ThingDefOf.Silver).ToList()) if (s.Spawned) s.Destroy();
         }
 
-        public static void Fund(Money amount) => Ledger.Current.Post("world", BankGameComp.Colony, amount, "test funding");
+        public static string FundLabel = "test funding";
+        public static void Fund(Money amount) => Ledger.Current.Post("world", BankGameComp.Colony, amount, FundLabel);
         public static Money LedgerSum => new Money(Ledger.Current.SumAll());
         public static void Jump(int ticks) => Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + ticks);
         public static bool Near(double a, double b, double tol) => Math.Abs(a - b) <= tol;

@@ -28,7 +28,7 @@ namespace Silverline
             var c = BankGameComp.Current;
             if (c != null && !c.HasAccount) c.OpenAccount(SL_BankDef.Default, false);
         }
-        public static void Fund(Money m) { Account(); Ledger.Current.Post("world", FinanceAccounts.Colony, m, "test funding"); }
+        public static void Fund(Money m) { Account(); Ledger.Current.Post("world", FinanceAccounts.Colony, m, BT.FundLabel); }
         public static bool Balanced => Ledger.Current.SumAll() == 0;
         public static Faction AnyFaction() => Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f => !f.IsPlayer && !f.Hidden && !f.defeated && f.def.humanlikeFaction && !f.def.permanentEnemy);
         public static AssetState Idx(FinanceGame g) => g.Asset("SL_Asset_Index");
