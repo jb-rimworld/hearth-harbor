@@ -118,13 +118,52 @@ namespace Hearth.Attractions
         // ---- plots and sites --------------------------------------------------------------------------------------------------------
 
         /// <summary>A free, reachable, unroofed square around a centre near the colony; water side north, land side south. Null if the map has no room.</summary>
+        /// <summary>Centres of plots that turned out unusable (wet, squeezed): <see cref="BuildSite"/> rolls again, and the search skips patches around them.</summary>
+        static readonly List<IntVec3> avoid = new List<IntVec3>();
+
+        /// <summary>Like <see cref="TestCells.TryFindFreeRect"/> (nearest free patch to the colony, 6..70 cells out), but never within 12 cells of an avoided centre.</summary>
+        static bool FindRect(Map map, int w, int h, out CellRect rect)
+        {
+            // the test map has a lot of marsh and water: dry ground first, any ground when there is none
+            if (FindRect(map, w, h, true, out rect) || FindRect(map, w, h, false, out rect)) return true;
+            // a forest has no clear patch of this size: take one that only trees and bushes stand on, and clear them
+            if (!FindRect(map, w, h, true, out rect, clearPlants: true)) return false;
+            foreach (var cell in rect.ExpandedBy(1)) foreach (var th in cell.GetThingList(map).ToList()) if (th is Plant) th.Destroy();
+            return true;
+        }
+
+        static bool OnlyPlantsBlock(IntVec3 c, Map map)
+        {
+            if (c.GetTerrain(map).passability == Traversability.Impassable) return false;
+            foreach (var th in c.GetThingList(map)) if (!(th is Plant) && th.def.passability != Traversability.Standable && th.def.category != ThingCategory.Filth) return false;
+            return true;
+        }
+
+        static bool FindRect(Map map, int w, int h, bool dryOnly, out CellRect rect, bool clearPlants = false)
+        {
+            rect = default; var center = TestCells.Anchor(map);
+            foreach (var c in GenRadial.RadialCellsAround(center, 70f, true))
+            {
+                if (c.DistanceTo(center) < 6f) continue;
+                if (avoid.Any(a => a.DistanceTo(c) < 12f)) continue;
+                var r = CellRect.CenteredOn(c, w, h);
+                if (!r.ExpandedBy(1).InBounds(map)) continue;
+                bool ok = true;
+                foreach (var cell in r.ExpandedBy(1))
+                    if (!(cell.Standable(map) || (clearPlants && OnlyPlantsBlock(cell, map))) || cell.GetFirstBuilding(map) != null || cell.Fogged(map) || (dryOnly && TerrainClassifier.Is(cell.GetTerrain(map), TerrainKind.Water | TerrainKind.Marsh | TerrainKind.Lava))) { ok = false; break; }
+                if (ok && !clearPlants && !TestCells.Reachable(map, center, r.CenterCell)) ok = false;   // with plants in the way, reachability is only known once they are gone
+                if (ok) { rect = r; return true; }
+            }
+            return false;
+        }
+
         public static AttrPlot Plot(TestContext t, int paintRadius = 6)
         {
             var map = t.Map;
             for (int r = paintRadius; r >= 3; r--)
             {
-                if (!TestCells.TryFindFreeRect(map, 2 * r + 3, 2 * r + 3, out var rect, 6, 70f)) continue;
-                var p = new AttrPlot { Map = map, Center = rect.CenterCell, PaintRadius = r, Rect = rect };
+                if (!FindRect(map, 2 * r + 3, 2 * r + 3, out var rect)) continue;
+                var p = new AttrPlot { Map = map, Center = rect.CenterCell, PaintRadius = r, Rect = rect }; p.Notes.Add($"plot radius {r} (asked {paintRadius}) at {rect.CenterCell}");
                 foreach (var c in rect.Cells)
                 {
                     var roof = map.roofGrid.RoofAt(c);
@@ -237,6 +276,37 @@ namespace Hearth.Attractions
         /// <summary>Paints the needs, spawns the core at the plot centre and every add-on once. The site is ready to visit (weather aside).</summary>
         public static AttractionSiteRef BuildSite(TestContext t, AttractionDef d, out AttrPlot plot, bool paint = true, bool addOns = true)
         {
+            // The test map has a lot of marsh and water: a plot can land squeezed or wet (no free ground, no seat, no swim water). Roll it again, with the reason noted.
+            AttractionSiteRef site = null; plot = null;
+            try
+            {
+                for (int i = 0; i < 20; i++)
+                {
+                    site = BuildSiteOnce(t, d, out plot, paint, addOns);
+                    if (plot == null) { if (i == 0) return null; break; }   // no free square (further out)
+                    string why = Squeezed(site, d);
+                    if (why == null) return site;
+                    t.Note($"{d.defName}: plot {i + 1} at {plot.Center} unusable ({why}); rolled again elsewhere");
+                    avoid.Add(plot.Center);
+                    plot.Clear(); plot = null; site = null;
+                }
+                t.Note(d.defName + ": no usable plot found; building the first one anyway");
+                avoid.Clear();
+                return BuildSiteOnce(t, d, out plot, paint, addOns);
+            }
+            finally { avoid.Clear(); }
+        }
+
+        /// <summary>Why a freshly built site cannot be visited for lack of ground, or null.</summary>
+        static string Squeezed(AttractionSiteRef site, AttractionDef d)
+        {
+            if (site == null) return "no site";
+            if (d.IsBed || d.site.need.Any(n => (n.Mask & ~Unsafe) == TerrainKind.None)) return null;   // needs the kit cannot paint: re-rolling would not help
+            return site.Comp.SiteOk ? null : site.Comp.SiteProblem ?? "site not usable";
+        }
+
+        static AttractionSiteRef BuildSiteOnce(TestContext t, AttractionDef d, out AttrPlot plot, bool paint, bool addOns)
+        {
             plot = Plot(t, Mathf.Clamp(d.site.radius, 4, 7));
             if (plot == null) return null;
             if (paint) PaintNeeds(plot, d);
@@ -287,6 +357,8 @@ namespace Hearth.Attractions
             if (g == null) return null;
             if (g.needs?.food != null) g.needs.food.CurLevel = g.needs.food.MaxLevel;
             if (g.needs?.rest != null) g.needs.rest.CurLevel = 1f;
+            // the visitor may stand far away or behind trees (an old guest of an earlier suite): stand them next to the plot, as colonists are
+            if (plot != null && g.Spawned && g.Position.DistanceTo(plot.Center) > 15f) Teleport(g, LandCellNear(plot));
             return g;
         }
 
@@ -295,7 +367,11 @@ namespace Hearth.Attractions
         {
             int start = Find.TickManager.TicksGame;
             r.Job = AttractionActivity.MakeJob(s, p);
-            if (r.Job == null) yield break;
+            if (r.Job == null)
+            {
+                Verse.Log.Message($"[HHTEST] attr visit: no job for {p.LabelShort} at {p.Position} (spawned {p.Spawned}, reach core {p.Spawned && p.CanReach(s.Core, PathEndMode.Touch, Danger.Some)}, core {s.Core.Position}, land {s.Comp.LandCells.Count}, dist {p.Position.DistanceTo(s.Core.Position):0}, mode {s.Def.visit.mode}, faction {p.Faction?.def.defName})");
+                yield break;
+            }
             p.jobs.StartJob(r.Job, JobCondition.InterruptForced);
             r.Started = p.CurJob == r.Job;
             while (r.Ticks < maxTicks)
