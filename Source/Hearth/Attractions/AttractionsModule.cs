@@ -33,7 +33,7 @@ namespace Hearth.Attractions
             HearthTabs.Register(new HearthTabPage
             {
                 Id = "attractions", LabelKey = "HH.Tab.Attractions", LabelEn = "Attractions", Module = ModuleId.Attractions, Order = 75,
-                Draw = AttractionsPage.Draw, Visible = AttractionsPage.Visible,
+                Draw = AttractionsPage.Draw, Visible = AttractionsPage.Visible, Icon = AttrIcons.Tab,
             });
             UnlockLadder.RegisterCounter("attractionVisits", "HH.Unlock.Counter.AttractionVisits", "attraction visits");
             Caretaker.Register(ModuleId.Attractions, "attr.swimmers", CheckSwimmers);
@@ -91,6 +91,7 @@ namespace Hearth.Attractions
             MapTraits.Clear();
             AttractionCatalog.ClearCache();
             AttrPatches.Clear();
+            CompAttraction.RebuildLive();
             CompAttractionBed.RebuildSpawned();   // beds of the game before are dropped, beds already spawned on the loaded map are kept (the load order must not matter)
             AttractionsPage.Invalidate();
             AttrPatches.InvalidateTab();

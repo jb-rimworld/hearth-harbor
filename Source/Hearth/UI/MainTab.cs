@@ -102,6 +102,8 @@ namespace Hearth.Shell
                 else if (Mouse.IsOver(row)) Widgets.DrawHighlight(row);
                 string lab = p.Label;
                 var lr = new Rect(row.x + 14f, row.y, row.width - 18f, row.height);
+                var ico = p.Icon != null ? Guard.Run(p.Module, "Tab.Icon." + p.Id, p.Icon, null) : null;
+                if (ico != null) { GUI.DrawTexture(new Rect(row.x + 10f, row.y + 8f, 20f, 20f), ico); lr.x += 26f; lr.width -= 26f; }
                 UiStyle.LabelColored(lr, lab, sel ? Color.white : UiStyle.Grey, TextAnchor.MiddleLeft);
                 if (HUI.TextW(lab) > lr.width) TooltipHandler.TipRegion(row, lab);
                 if (Widgets.ButtonInvisible(row)) SelectedPage = p.Id;

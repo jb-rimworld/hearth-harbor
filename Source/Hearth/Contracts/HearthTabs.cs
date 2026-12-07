@@ -21,6 +21,8 @@ namespace Hearth
         public Action<Rect> Draw;
         /// <summary>Optional: show the page only when this returns true (e.g. only if a casino exists).</summary>
         public Func<bool> Visible;
+        /// <summary>Optional small icon in the tab list (null result = none drawn).</summary>
+        public Func<UnityEngine.Texture2D> Icon;
         public string Label => LabelKey.TranslateOr(LabelEn ?? Id);
     }
 

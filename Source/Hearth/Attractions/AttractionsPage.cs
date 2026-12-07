@@ -92,6 +92,8 @@ namespace Hearth.Attractions
             var m = Model(map);
             var body = PageFrame.Header(rect, "HH.Attr.Page.Title".TranslateOr("Attractions"),
                 "HH.Attr.Page.Sub".TranslateOr("Sights that fit this map. Guests pay to visit them, colonists enjoy them for free."));
+            var hi = AttrIcons.Header;
+            if (hi != null) GUI.DrawTexture(new Rect(rect.xMax - 44f, rect.y, 40f, 40f), hi);
             float vw = PageFrame.BeginScroll(body, ref scroll, viewH);
             float y = 0f;
 
@@ -167,12 +169,16 @@ namespace Hearth.Attractions
                 : Money.FromSilver(d.price.silver).ToStringShort() + (d.price.per == PricePer.Hour ? "HH.Attr.PerHour".TranslateOr(" per hour") : "");
             string title = d.LabelCap + "  ·  " + ("HH.Attr.Theme." + d.theme).TranslateOr(d.theme.ToString()) + " · " + "HH.Attr.Page.Tier".TranslateOr("tier {0}", d.TierLetter) + " · " + price;
             string sub = d.Pitch + "\n" + (elsewhere ? r.Reason : "HH.Attr.Page.Why".TranslateOr("Why here: {0}", r.Reason));
-            float bw = 110f, tw = vw - bw - 8f;
+            float bw = 110f, ix = 0f;
+            var ti = AttrIcons.Theme(d.theme);
+            if (ti != null) ix = 28f;
+            float tw = vw - bw - 8f - ix;
             float h = Mathf.Max(48f, HUI.TextH(title, tw) + HUI.TextH(sub, tw, GameFont.Tiny) + 6f);
             var rr = new Rect(0f, y, vw, h);
             if (Mouse.IsOver(rr)) Widgets.DrawHighlight(rr);
-            UiStyle.LabelColored(new Rect(0f, y + 2f, tw, HUI.TextH(title, tw)), title, elsewhere ? UiStyle.Grey : Color.white);
-            UiStyle.LabelColored(new Rect(0f, y + 2f + HUI.TextH(title, tw), tw, h), sub, UiStyle.Grey, TextAnchor.UpperLeft, GameFont.Tiny);
+            if (ti != null) GUI.DrawTexture(new Rect(2f, y + 4f, 22f, 22f), ti);
+            UiStyle.LabelColored(new Rect(ix, y + 2f, tw, HUI.TextH(title, tw)), title, elsewhere ? UiStyle.Grey : Color.white);
+            UiStyle.LabelColored(new Rect(ix, y + 2f + HUI.TextH(title, tw), tw, h), sub, UiStyle.Grey, TextAnchor.UpperLeft, GameFont.Tiny);
             var br = new Rect(vw - bw, y + 4f, bw, 28f);
             if (!elsewhere)
             {

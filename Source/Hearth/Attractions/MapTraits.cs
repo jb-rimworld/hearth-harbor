@@ -279,6 +279,8 @@ namespace Hearth.Attractions
         public bool Complete;
         // chunked work
         internal int nextRow; internal int[] grid; internal int startedTick;
+        /// <summary>Phases after the terrain rows, each in chunks like the rows: 1 = beach rows, 2 = plant count (index into the plant list). 0 = still on the terrain rows.</summary>
+        internal int phase, beachRow, plantIdx;
         /// <summary>Cells next to the colony's buildings (mined rooms and tunnels are not natural caves); null once the scan is done.</summary>
         internal bool[] claimed;
         // trait cache
@@ -307,7 +309,7 @@ namespace Hearth.Attractions
         static readonly Dictionary<int, MapScan> pending = new Dictionary<int, MapScan>();
         /// <summary>Cells around a colony building that do not count as natural caves.</summary>
         public const int ClaimRadius = 3;
-        public const int RescanTicks = 60000, RowsPerStep = 24, DynamicTicks = 2500;
+        public const int RescanTicks = 60000, RowsPerStep = 24, DynamicTicks = 2500, PlantsPerStep = 6000;
         static List<MapTraitDef> traits;
         static readonly HashSet<ThingDef> watchedThings = new HashSet<ThingDef>();
         public static int ScansDone { get; private set; }
@@ -328,6 +330,24 @@ namespace Hearth.Attractions
         }
 
         public static void Clear() { scans.Clear(); pending.Clear(); traits = null; }
+
+#if HH_TESTS
+        /// <summary>Tests: a scan done in row chunks like the daily one; returns it and the number of steps it took.</summary>
+        internal static MapScan ChunkedScanForTests(Map map, out int steps)
+        {
+            var s = new MapScan { MapId = map.uniqueID };
+            Begin(map, s); steps = 1;
+            while (!Step(map, s, RowsPerStep)) steps++;
+            return s;
+        }
+        internal static MapScan SyncScanForTests(Map map)
+        {
+            var s = new MapScan { MapId = map.uniqueID };
+            Begin(map, s);
+            while (!Step(map, s, int.MaxValue)) { }
+            return s;
+        }
+#endif
 
         public static void MarkDirty(Map map) { if (map != null) { scans.Remove(map.uniqueID); pending.Remove(map.uniqueID); } }
 
@@ -379,7 +399,7 @@ namespace Hearth.Attractions
                         s.claimed[map.cellIndices.CellToIndex(c)] = true;
             }
             catch (Exception e) { HLog.Once("attr.scan.claimed", LogLevel.Warn, "Attractions", "Could not mark the colony's cells: " + e.Message); }
-            s.nextRow = 0; s.startedTick = Find.TickManager?.TicksGame ?? 0;
+            s.nextRow = 0; s.phase = 0; s.beachRow = 0; s.plantIdx = 0; s.startedTick = Find.TickManager?.TicksGame ?? 0;
             s.Cells = map.cellIndices.NumGridCells;
             // world facts (cheap)
             s.ColdMonths = s.WarmMonths = s.HotMonths = 0; s.MinMonthTemp = 99f;
@@ -424,24 +444,45 @@ namespace Hearth.Attractions
                     }
                 }
             s.nextRow = end;
-            if (end < size.z) return false;
-            // beach: sand next to swim-safe water
-            int r = 3;
-            for (int i = 0; i < s.grid.Length; i++)
+            if (s.phase == 0)
             {
-                if ((s.grid[i] & (int)TerrainKind.Sand) == 0) continue;
-                var c = ci.IndexToCell(i); bool near = false;
-                for (int dz = -r; dz <= r && !near; dz++)
-                    for (int dx = -r; dx <= r && !near; dx++)
-                    {
-                        var o = new IntVec3(c.x + dx, 0, c.z + dz);
-                        if (o.InBounds(map) && (s.grid[ci.CellToIndex(o)] & (int)TerrainKind.SwimSafe) != 0) near = true;
-                    }
-                if (near) s.Beach++;
+                if (end < size.z) return false;
+                s.phase = 1; s.Trees = 0;
+                if (rows != int.MaxValue) return false;   // the beach pass is a chunk of its own
             }
-            // trees and watched things
-            s.Trees = 0;
-            foreach (var p in map.listerThings.ThingsInGroup(ThingRequestGroup.Plant)) if (p.def.plant != null && p.def.plant.IsTree) s.Trees++;
+            // beach: sand next to swim-safe water, a band of rows per step
+            if (s.phase == 1)
+            {
+                int bend = rows == int.MaxValue ? size.z : Math.Min(size.z, s.beachRow + rows);
+                int r = 3;
+                for (int z = s.beachRow; z < bend; z++)
+                    for (int x = 0; x < size.x; x++)
+                    {
+                        int i = ci.CellToIndex(x, z);
+                        if ((s.grid[i] & (int)TerrainKind.Sand) == 0) continue;
+                        bool near = false;
+                        for (int dz = -r; dz <= r && !near; dz++)
+                        {
+                            int zz = z + dz; if (zz < 0 || zz >= size.z) continue;
+                            for (int dx = -r; dx <= r && !near; dx++)
+                            {
+                                int xx = x + dx;
+                                if (xx >= 0 && xx < size.x && (s.grid[ci.CellToIndex(xx, zz)] & (int)TerrainKind.SwimSafe) != 0) near = true;
+                            }
+                        }
+                        if (near) s.Beach++;
+                    }
+                s.beachRow = bend;
+                if (bend < size.z) return false;
+                s.phase = 2;
+                if (rows != int.MaxValue) return false;
+            }
+            // trees (a slice of the plant list per step) and watched things
+            var plants = map.listerThings.ThingsInGroup(ThingRequestGroup.Plant);
+            int pend = rows == int.MaxValue ? plants.Count : Math.Min(plants.Count, s.plantIdx + PlantsPerStep);
+            for (int i = s.plantIdx; i < pend; i++) { var p = plants[i]; if (p.def.plant != null && p.def.plant.IsTree) s.Trees++; }
+            s.plantIdx = pend;
+            if (pend < plants.Count) return false;
             s.Things.Clear();
             foreach (var d in watchedThings) { int n = map.listerThings.ThingsOfDef(d).Count; if (n > 0) s.Things[d] = n; }
             s.grid = null; s.claimed = null; s.Complete = true; s.DoneTick = Find.TickManager?.TicksGame ?? 0;

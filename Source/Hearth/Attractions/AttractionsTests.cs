@@ -305,7 +305,7 @@ namespace Hearth.Attractions
             return site.Comp.SiteOk ? null : site.Comp.SiteProblem ?? "site not usable";
         }
 
-        static AttractionSiteRef BuildSiteOnce(TestContext t, AttractionDef d, out AttrPlot plot, bool paint, bool addOns)
+        internal static AttractionSiteRef BuildSiteOnce(TestContext t, AttractionDef d, out AttrPlot plot, bool paint, bool addOns)
         {
             plot = Plot(t, Mathf.Clamp(d.site.radius, 4, 7));
             if (plot == null) return null;
@@ -884,6 +884,8 @@ namespace Hearth.Attractions
                 UnlockTestState.SetMode(CoreResearchMode.Guests);
                 if (Hearth.Compat.Hospitality.HospitalityFamily.AnyReplacedActive || Unlocks.EffectiveMode != CoreResearchMode.Guests)
                 { t.Note("Guests mode does not apply in this game (" + Unlocks.EffectiveMode + "); ladder checks skipped"); yield break; }
+                Unlocks.Poll(force: true);
+                UnlockLedger.ResetForTests();   // switching into Guests seeds from what already stands on the map; this check wants an empty ledger
                 Unlocks.Poll(force: true);
                 t.Check(!AttractionCatalog.Unlocked(beach) && !AttractionCatalog.Unlocked(swim), "Guests: B and C closed with nothing earned: " + AttractionCatalog.Why(beach));
                 string whyA = AttractionCatalog.Why(overlook);
@@ -1784,6 +1786,105 @@ namespace Hearth.Attractions
             if (comp != null) { comp.priceFactor = 1.25f; comp.openHour = 6; comp.closeHour = 22; }
             AttractionsData.Instance?.Record(d.ActivityId, Money.FromSilver(3), true);
             t.Check(comp != null, "an overlook with its comp stands in the saved game");
+        }
+    }
+
+    /// <summary>The verified defects of the final 1.4.0 review for the attraction engine: stale site (2), roofed room cells and the allowed area (3), the chunked scan (4).</summary>
+    public sealed class AttrFinalSuite : HearthTestSuite
+    {
+        public override string Name => "attr.final";
+        public override ModuleId Module => ModuleId.Attractions;
+        public override int MaxTicks => 4000;
+
+        public override IEnumerable<int> Run(TestContext t) => Body(t);
+
+        IEnumerable<int> Body(TestContext t)
+        {
+            var kept = AttrTestKit.Quiet(); var st = UnlockTestState.Begin();
+            var map = t.Map; AttrPlot plot = null; var extra = new List<Thing>(); Area_Allowed area = null; Pawn col = null; IntVec3 oldPos = IntVec3.Invalid;
+            try
+            {
+                AttrTestKit.UnlockAll();
+
+                // ---- attrengine-2: a seat built next to a Sit attraction opens it within a couple of seconds, not after 2500 ticks
+                var fire = AttrTestKit.Def("HH_Attr_FireRing");
+                var site = fire == null ? null : AttrTestKit.BuildSiteOnce(t, fire, out plot, true, false);
+                if (site == null) t.Note("no fire ring site");
+                else
+                {
+                    bool closed = !site.Comp.SiteOk;
+                    t.Check(closed && (site.Comp.SiteProblem ?? "").Length > 0, "a fire ring without a seat is closed: " + site.Comp.SiteProblem);
+                    var bench = fire.AddOns.FirstOrDefault(a => a.building != null && a.building.isSittable);
+                    var cell = bench == null ? IntVec3.Invalid : AttrTestKit.SpotFor(plot, bench, Rot4.North);
+                    if (closed && cell.IsValid)
+                    {
+                        AttrTestKit.Spawn(plot, bench, cell, Rot4.North);
+                        yield return 150;   // stale marker: looked at again after at most 120 ticks (the old cache: 2500)
+                        t.Check(site.Comp.SiteOk && site.Comp.Seats.Count >= 1, "the seat built nearby opened the site within 150 ticks (seats " + site.Comp.Seats.Count + ", " + site.Comp.SiteProblem + ")");
+                        extra.Add(null);
+                        // and when it goes away it closes again
+                        var th = plot.Things.LastOrDefault(x => x != null && x.def == bench);
+                        if (th != null && !th.Destroyed) { th.Destroy(); yield return 150; t.Check(!site.Comp.SiteOk, "the seat removed: closed again within 150 ticks"); }
+                    }
+                    else t.Note("fire ring: site was already open or no bench spot (" + closed + ", " + cell + ")");
+                }
+                plot?.Clear(); plot = null;
+
+                // ---- attrengine-3: land cells inside a roofed room that is not the core's are no spots; the allowed area is respected
+                var look = AttrTestKit.Def("HH_Attr_Overlook");
+                var osite = look == null ? null : AttrTestKit.BuildSiteOnce(t, look, out plot, true, true);
+                if (osite == null) t.Note("no overlook site");
+                else
+                {
+                    var c0 = osite.Core.Position;
+                    var ring = new CellRect(c0.x + 2, c0.z - 2, 5, 5);
+                    var inner = ring.ContractedBy(1);
+                    bool free = ring.Cells.All(c => c.InBounds(map) && c.Standable(map) && c.GetEdifice(map) == null);
+                    if (!free) t.Note("overlook: no free ring for the test room");
+                    else
+                    {
+                        foreach (var c in ring.EdgeCells) { var w = GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall, ThingDefOf.WoodLog), c, map); extra.Add(w); }
+                        foreach (var c in ring) map.roofGrid.SetRoof(c, RoofDefOf.RoofConstructed);
+                        map.regionAndRoomUpdater.RebuildAllRegionsAndRooms();
+                        osite.Comp.MarkSiteDirty();
+                        int inside = osite.Comp.LandCells.Count(c => inner.Contains(c)), roofedAny = osite.Comp.LandCells.Count(c => c.Roofed(map));
+                        t.Check(inside == 0 && roofedAny == 0, $"no land cell inside the roofed room next to the overlook ({inside} inside, {roofedAny} roofed of {osite.Comp.LandCells.Count})");
+                        t.Check(osite.Comp.LandCells.Count > 0, "the overlook still has open ground");
+                        foreach (var c in ring) map.roofGrid.SetRoof(c, null);
+                    }
+                    // the allowed area: a restricted colonist is never sent to a cell outside it
+                    osite.Comp.MarkSiteDirty();
+                    col = AttrTestKit.Colonist(t, plot);
+                    var cells = osite.Comp.LandCells;
+                    if (col != null && cells.Count > 3 && map.areaManager.TryMakeNewAllowed(out area))
+                    {
+                        var only = cells.First(c => c.DistanceTo(osite.Core.Position) > 2f);
+                        area.Clear(); area[only] = true;
+                        col.playerSettings.AreaRestrictionInPawnCurrentMap = area;
+                        var job = AttractionActivity.MakeJob(osite, col);
+                        t.Check(job != null && job.targetB.Cell == only, $"a restricted colonist is sent to the one cell of its area ({job?.targetB.Cell} vs {only})");
+                        area.Clear(); area[osite.Core.Position + new IntVec3(0, 0, 14)] = true;   // far outside
+                        var job2 = AttractionActivity.MakeJob(osite, col);
+                        t.Check(job2 == null, "and to no spot when its area holds none of the site's cells");
+                    }
+                    else t.Note("no colonist or area for the allowed-area check");
+                }
+
+                // ---- attrengine-4: the scan in chunks gives the same numbers as the synchronous one, and the beach and plant passes are chunks of their own
+                var sync = MapTraits.SyncScanForTests(map);
+                var chunked = MapTraits.ChunkedScanForTests(map, out int steps);
+                t.Check(sync.Beach == chunked.Beach && sync.Trees == chunked.Trees && sync.CaveCells == chunked.CaveCells && sync.ThickRoof == chunked.ThickRoof, $"chunked scan = synchronous scan (beach {chunked.Beach}, trees {chunked.Trees}, caves {chunked.CaveCells})");
+                int rowSteps = (map.Size.z + MapTraits.RowsPerStep - 1) / MapTraits.RowsPerStep;
+                t.Check(steps >= 2 * rowSteps, $"the beach pass takes its own chunks: {steps} steps for {rowSteps} terrain steps");
+            }
+            finally
+            {
+                foreach (var e in extra) if (e != null && !e.Destroyed) e.Destroy();
+                area?.Delete();
+                plot?.Clear();
+                map.regionAndRoomUpdater.RebuildAllRegionsAndRooms();
+                AttrTestKit.Restore(kept); st.End();
+            }
         }
     }
 }
