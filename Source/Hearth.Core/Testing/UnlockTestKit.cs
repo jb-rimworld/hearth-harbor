@@ -64,7 +64,14 @@ namespace Hearth.Testing
             ColonyTech.MarkDirty();
         }
 
-        public static void SetMode(CoreResearchMode m) { HSettings.Set(CoreSettings.ResearchModeKey, (float)m); Unlocks.Poll(); }
+        /// <summary>Sets the mode and polls. By default without the seed a real switch into Guests does (tests start from a ledger of their own and the map may hold leftovers of earlier suites); pass seed: true to test the switch itself.</summary>
+        public static void SetMode(CoreResearchMode m, bool seed = false)
+        {
+            HSettings.Set(CoreSettings.ResearchModeKey, (float)m);
+            bool was = Unlocks.SkipSeedOnSwitch;
+            Unlocks.SkipSeedOnSwitch = was || !seed;
+            try { Unlocks.Poll(); } finally { Unlocks.SkipSeedOnSwitch = was; }
+        }
 
         public static int Letters(Func<Letter, bool> which = null) => Find.LetterStack?.LettersListForReading.Count(l => which == null || which(l)) ?? 0;
         public static List<string> LetterTitles(int skip) => Find.LetterStack?.LettersListForReading.Skip(skip).Select(l => l.Label.ToString()).ToList() ?? new List<string>();

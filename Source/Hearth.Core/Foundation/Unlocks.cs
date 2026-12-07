@@ -322,6 +322,9 @@ namespace Hearth
 
         // ---- change detection ----
         static CoreResearchMode lastMode = (CoreResearchMode)(-1);
+#if HH_TESTS
+        public static bool SkipSeedOnSwitch;
+#endif
 
         /// <summary>Raises <see cref="Changed"/> (safe: one bad subscriber does not stop the others).</summary>
         public static void RaiseChanged()
@@ -354,7 +357,11 @@ namespace Hearth
             {
                 HLog.Info("Core", "Unlock mode is now " + m + (Mode != m ? " (chosen: " + Mode + ")" : ""));
                 // switching into Guests mid-game: what the colony already built or researched under another mode counts as earned (nothing is ever taken away)
-                if (m == CoreResearchMode.Guests && prev != CoreResearchMode.Guests)
+                if (m == CoreResearchMode.Guests && prev != CoreResearchMode.Guests
+#if HH_TESTS
+                    && !SkipSeedOnSwitch
+#endif
+                    )
                     Guard.Run(ModuleId.Core, "Unlocks.SeedOnSwitch", () => { var marked = UnlockLadder.Seed(); UnlockLadder.Evaluate(silent: true); if (marked.Count > 0) HLog.Info("Core", "Switch to Guests mode: " + marked.Count + " steps credited from what already stands or is researched"); });
                 RaiseChanged();
             }
