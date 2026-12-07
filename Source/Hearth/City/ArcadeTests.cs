@@ -254,5 +254,52 @@ namespace Hearth.City.Tests
             t.Check(Guard.Paused.Count() == 0, "no module paused");
         }
     }
+
+    /// <summary>Final review (crosscut-2): the "Paid for guests" switch shows only where it matters (N08).</summary>
+    public sealed class CityPaidGizmoSuite : HearthTestSuite
+    {
+        public override string Name => "city.arcade.gizmo";
+        public override ModuleId Module => ModuleId.CityLife;
+        public override int MaxTicks => 600;
+
+        public override IEnumerable<int> Run(TestContext t)
+        {
+            var map = t.Map;
+            var probe = Hearth.Shell.HearthUI.GuestBedProbe;
+            Thing table = null, sign = null;
+            try
+            {
+                var inner = CityTestKit.FindArea(map, 9, 7, 2);
+                CityTestKit.BuildRoom(map, inner);   // a venue needs an indoor room around its sign (BuildRoom clears the area, so it comes first)
+                table = CityTestKit.Spawn(map, "BilliardsTable", inner.CenterCell, Rot4.North);
+                if (table == null) { t.Note("no billiards table def"); yield break; }
+                Hearth.Shell.HearthUI.GuestBedProbe = null;
+                PaidGizmo.ForgetHosting();
+                if (Venues.All(map).Count > 0 || (Hearth.Shell.HearthUI.GuestsViaInn && GuestApi.GuestsOn(map).Any())) { t.Note("the test map already hosts something; the 'nothing hosted' case is skipped"); }
+                else
+                {
+                    t.Check(PaidGizmo.Applies(table) && !PaidGizmo.Relevant(table), "no venue, no guest bed, no guests: a pool table gets no paid-for-guests switch");
+                    PaidState.SetOverride(table, true);
+                    t.Check(PaidGizmo.Relevant(table), "an owner override keeps the switch (it must stay reachable)");
+                    PaidState.ClearOverride(table);
+                    t.Check(!PaidGizmo.Relevant(table), "override cleared: hidden again");
+                    Hearth.Shell.HearthUI.GuestBedProbe = m => true; PaidGizmo.ForgetHosting();
+                    t.Check(PaidGizmo.Relevant(table), "a colony with a guest bed: the switch shows");
+                    Hearth.Shell.HearthUI.GuestBedProbe = null; PaidGizmo.ForgetHosting();
+                    sign = CityTestKit.Sign(map, new IntVec3(inner.minX, 0, inner.minZ), ArcadeDefs.VenueArcade);
+                    map.regionAndRoomUpdater.RebuildAllRegionsAndRooms(); Venues.MarkDirty(map); PaidGizmo.ForgetHosting();
+                    t.Check(PaidGizmo.Relevant(table), "a colony with a venue sign: the switch shows");
+                }
+            }
+            finally
+            {
+                Hearth.Shell.HearthUI.GuestBedProbe = probe;
+                if (sign != null && !sign.Destroyed) sign.Destroy();
+                if (table != null && !table.Destroyed) table.Destroy();
+                Venues.MarkDirty(map); PaidGizmo.ForgetHosting();
+            }
+            yield return 1;
+        }
+    }
 }
 #endif
