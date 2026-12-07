@@ -816,5 +816,43 @@ namespace Hearth.Tests
             t.Check(true, "the loaded game ran 600 ticks");
         }
     }
+
+    /// <summary>Final review: the set of plates the venues forbade equals what loads (a plate that exists but is nowhere is let go when saving).</summary>
+    public sealed class VenueForbiddenSaveSuite : HearthTestSuite
+    {
+        public override string Name => "venues.forbiddensave";
+        public override ModuleId Module => ModuleId.ShopsFood;
+        public override int MaxTicks => 200;
+
+        public override IEnumerable<int> Run(TestContext t)
+        {
+            var comp = t.Map.GetComponent<VenueMapComp>();
+            if (comp == null) { t.Check(false, "VenueMapComp"); yield break; }
+            Thing lost = null, kept = null;
+            var set = comp.ForbiddenForTests; var before = new List<Thing>(set);
+            try
+            {
+                set.Clear();
+                lost = ThingMaker.MakeThing(ThingDefOf.MealSimple);   // exists, spawned nowhere (carried off by a guest who left)
+                kept = GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.MealSimple), t.FreeCellNearCenter(20), t.Map);
+                foreach (var th in new[] { lost, kept }) { var cf = th.TryGetComp<CompForbiddable>(); if (cf != null) cf.Forbidden = true; set.Add(th); }
+                string path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "hh_venue_forbidden.xml");
+                Scribe.saver.InitSaving(path, "hh");
+                comp.ExposeData();
+                Scribe.saver.FinalizeSaving();
+                try { System.IO.File.Delete(path); } catch (Exception) { }
+                t.Check(!set.Contains(lost) && set.Contains(kept), "saving drops the plate that is nowhere and keeps the spawned one");
+                t.Check(lost.TryGetComp<CompForbiddable>()?.Forbidden == false, "the dropped plate is no longer forbidden");
+                t.Check(kept.TryGetComp<CompForbiddable>()?.Forbidden == true, "the kept plate stays forbidden");
+            }
+            finally
+            {
+                set.Clear(); foreach (var x in before) set.Add(x);
+                if (kept != null && !kept.Destroyed) kept.Destroy();
+                lost?.Destroy();
+            }
+            yield return 1;
+        }
+    }
 }
 #endif

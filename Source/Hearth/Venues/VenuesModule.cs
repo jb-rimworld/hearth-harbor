@@ -131,7 +131,16 @@ namespace Hearth.ShopsFood
         public override void ExposeData()
         {
             // a plate eaten since the last sync (at most 250 ticks ago) is destroyed: a reference to it would load as null
-            if (Scribe.mode == LoadSaveMode.Saving) forbiddenByUs.RemoveWhere(t => t == null || t.Destroyed);
+            // and so is a plate that still exists but is no longer anywhere (carried off by a guest who left, in a discarded pawn): the saved set must equal what loads,
+            // so such a thing is let go (and unforbidden: nobody tracks it any more)
+            if (Scribe.mode == LoadSaveMode.Saving)
+                forbiddenByUs.RemoveWhere(t =>
+                {
+                    if (t == null || t.Destroyed) return true;
+                    if (t.SpawnedOrAnyParentSpawned) return false;
+                    var cf = t.TryGetComp<CompForbiddable>(); if (cf != null && cf.Forbidden) cf.Forbidden = false;
+                    return true;
+                });
             Scribe_Collections.Look(ref forbiddenByUs, "forbiddenByUs", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -202,6 +211,9 @@ namespace Hearth.ShopsFood
         }
 
         public int ForbiddenCount => forbiddenByUs.Count;
+#if HH_TESTS
+        internal HashSet<Thing> ForbiddenForTests => forbiddenByUs;
+#endif
         public bool IsForbiddenByUs(Thing t) => forbiddenByUs.Contains(t);
     }
 }
