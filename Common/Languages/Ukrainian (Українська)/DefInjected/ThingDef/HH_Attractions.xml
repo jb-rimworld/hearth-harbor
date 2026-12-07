@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Attr_BaitBucket.description>Відро з наживкою та інколи з рибою. Доповнення до рибальського пірса.</HH_Attr_BaitBucket.description>
+  <HH_Attr_BaitBucket.label>відро з наживкою</HH_Attr_BaitBucket.label>
+  <HH_Attr_BathHouse.description>Викладена плиткою купальня з паровими отворами, три на три. Будуйте її біля гарячого джерела або в шести клітинках від парового гейзера; біля гейзера вона створює поруч із собою невеликий теплий басейн.</HH_Attr_BathHouse.description>
+  <HH_Attr_BathHouse.label>купальня</HH_Attr_BathHouse.label>
+  <HH_Attr_BeachStand.description>Смугаста ятка на піску, де напрокат дають шезлонги та парасольки. Основа пляжної ятки: будуйте шезлонги навколо неї, ближче до води.</HH_Attr_BeachStand.description>
+  <HH_Attr_BeachStand.label>пляжна ятка</HH_Attr_BeachStand.label>
+  <HH_Attr_BirdFeeder.description>Будиночок із двосхилим дахом на стовпі та мисочкою з насінням. Птахи знаходять його протягом години, гості теж (ставте біля сховка).</HH_Attr_BirdFeeder.description>
+  <HH_Attr_BirdFeeder.label>годівничка для птахів</HH_Attr_BirdFeeder.label>
+  <HH_Attr_BoardRack.description>Дерев'яна стійка з навощеними сендбордами. Береш дошку, дереш на дюну, ні про що не шкодуєш.</HH_Attr_BoardRack.description>
+  <HH_Attr_BoardRack.label>стійка з дошками</HH_Attr_BoardRack.label>
+  <HH_Attr_BoardwalkPlank.description>Секція дощок, покладених на багнюку чи болото. Прогулянка йде по них (ставте біля стовпа містків).</HH_Attr_BoardwalkPlank.description>
+  <HH_Attr_BoardwalkPlank.label>дошки містків</HH_Attr_BoardwalkPlank.label>
+  <HH_Attr_BoardwalkPost.description>Осмолена паля з линвовою петлею та яскравим прапорцем, забита в багнюку. Основа болотяних містків.</HH_Attr_BoardwalkPost.description>
+  <HH_Attr_BoardwalkPost.label>стовп містків</HH_Attr_BoardwalkPost.label>
+  <HH_Attr_BrassTelescope.description>Великий латунний телескоп на триніжку. Доповнення до спостереження за зорями.</HH_Attr_BrassTelescope.description>
+  <HH_Attr_BrassTelescope.label>латунний телескоп</HH_Attr_BrassTelescope.label>
+  <HH_Attr_BridgeTower.description>Міцна дерев'яна платформа з линвовою лебідкою та ліхтарем, збудована між деревами. Основа прогулянки кронами; потрібно щонайменше п'ять дерев у восьми клітинках.</HH_Attr_BridgeTower.description>
+  <HH_Attr_BridgeTower.label>вежа линвового мосту</HH_Attr_BridgeTower.label>
+  <HH_Attr_BuoyLine.description>Линва з яскравими поплавками, що позначає безпечну воду для купання. Ставиться на мілководді біля рятувальної вишки.</HH_Attr_BuoyLine.description>
+  <HH_Attr_BuoyLine.label>лінія бакенів</HH_Attr_BuoyLine.label>
+  <HH_Attr_CaveLantern.description>Стовп із ліхтарем під ковпаком на залізній консолі, що освітлює шлях крізь темряву. Доповнення до екскурсії печерами (ставте біля стійки з ліхтарями); повз нього проходить кожен гість.</HH_Attr_CaveLantern.description>
+  <HH_Attr_CaveLantern.label>ліхтарний стовп печери</HH_Attr_CaveLantern.label>
+  <HH_Attr_CoinTelescope.description>Міцний телескоп на стовпі: одна монета, одна хвилина розглядання далеких речей. Доповнення до оглядового майданчика (ставте біля оглядового помосту).</HH_Attr_CoinTelescope.description>
+  <HH_Attr_CoinTelescope.label>телескоп на монети</HH_Attr_CoinTelescope.label>
+  <HH_Attr_DeckChair.description>Парусиновий шезлонг, щоб лежати на сонці. Місце пляжної ятки (ставте біля неї).</HH_Attr_DeckChair.description>
+  <HH_Attr_DeckChair.label>шезлонг</HH_Attr_DeckChair.label>
+  <HH_Attr_ExhibitSign.description>Табличка з відбитком лапи. Поставте її в огороджений загін або в будь-яку закриту кімнату з приборканими тваринами: це і є виставка.</HH_Attr_ExhibitSign.description>
+  <HH_Attr_ExhibitSign.label>табличка виставки</HH_Attr_ExhibitSign.label>
+  <HH_Attr_FieldStation.description>Станція під парусиновим дахом зі стійкою, планшетом і безліччю підписаних банок. Основа дослідницької станції: гості підходять до стійки й на короткий час стають науковцями.</HH_Attr_FieldStation.description>
+  <HH_Attr_FieldStation.label>польова станція</HH_Attr_FieldStation.label>
+  <HH_Attr_FireRingStones.description>Кільце каміння навколо багаття, що ніколи не догоряє. Основа вогнищного кола; будуйте навколо нього лавки з колод.</HH_Attr_FireRingStones.description>
+  <HH_Attr_FireRingStones.label>вогнищне коло</HH_Attr_FireRingStones.label>
+  <HH_Attr_FishingPierCore.description>Короткий дощатий пірс зі стовпами, линвою та стійкою для вудок. Основа рибальського пірса: будуйте його на березі, біля відкритої води.</HH_Attr_FishingPierCore.description>
+  <HH_Attr_FishingPierCore.label>рибальський пірс</HH_Attr_FishingPierCore.label>
+  <HH_Attr_GlowLantern.description>Скляна банка на низькій підставці з чимось світним усередині. Прогулянка зупиняється біля кожної (ставте біля стовпа ліхтарної стежки).</HH_Attr_GlowLantern.description>
+  <HH_Attr_GlowLantern.label>сяючий ліхтар</HH_Attr_GlowLantern.label>
+  <HH_Attr_GlowPost.description>Дерев'яний стовп із кронштейном і скляним ліхтарем, що горить зеленим золотом. Основа сяючої стежки: шлях починається й закінчується біля його світла.</HH_Attr_GlowPost.description>
+  <HH_Attr_GlowPost.label>стовп ліхтарної стежки</HH_Attr_GlowPost.label>
+  <HH_Attr_GuestIglooBed.description>Купол зі снігових блоків навколо хутряної постелі на двох. Тепло за будь-якої погоди й достатньо незвичайно, щоб стати атракцією. Позначте його як гостьове ліжко, як і будь-яке інше.</HH_Attr_GuestIglooBed.description>
+  <HH_Attr_GuestIglooBed.label>гостьове іглу</HH_Attr_GuestIglooBed.label>
+  <HH_Attr_GuideLectern.description>Похила кафедра з потертою мапою, дзвіночком і капелюхом, яким гід махає. Основа екскурсії руїнами: екскурсії починаються й закінчуються тут.</HH_Attr_GuideLectern.description>
+  <HH_Attr_GuideLectern.label>кафедра гіда</HH_Attr_GuideLectern.label>
+  <HH_Attr_KitePole.description>Високий стовп зі смугастим вітровказом, що повідомляє всім, куди сьогодні дме вітер. Прогулянка лугом повітряних зміїв огинає його (ставте біля ятки зміїв).</HH_Attr_KitePole.description>
+  <HH_Attr_KitePole.label>стовп із вітровказом</HH_Attr_KitePole.label>
+  <HH_Attr_KiteStall.description>Маленька ятка зі зміями на стійці та котушками мотузки на прилавку. Основа лугу повітряних зміїв: гості беруть тут змія напрокат і йдуть із ним бігати.</HH_Attr_KiteStall.description>
+  <HH_Attr_KiteStall.label>ятка повітряних зміїв</HH_Attr_KiteStall.label>
+  <HH_Attr_LanternRack.description>Стійка з ліхтарями під ковпаками та глиняними касками біля входу в печеру. Основа екскурсії печерами. Має стояти під гірським дахом, усередині печери.</HH_Attr_LanternRack.description>
+  <HH_Attr_LanternRack.label>стійка з ліхтарями</HH_Attr_LanternRack.label>
+  <HH_Attr_LavaBunker.description>Низький базальтовий бункер зі світним оглядовим вікном-щілиною, три на два. Станьте за склом і насолоджуйтеся кінцем світу з безпечної відстані.</HH_Attr_LavaBunker.description>
+  <HH_Attr_LavaBunker.label>оглядовий бункер біля лави</HH_Attr_LavaBunker.label>
+  <HH_Attr_LifeguardTower.description>Високий дерев'яний стілець із червоним хрестом. Основа місця для купання: гості плавають на мілководді навколо, а колоніст, що чергує тут (прийом гостей), дозволяє брати вищу ціну.</HH_Attr_LifeguardTower.description>
+  <HH_Attr_LifeguardTower.label>рятувальна вишка</HH_Attr_LifeguardTower.label>
+  <HH_Attr_LiftPylon.description>Сталева опора з тросовим колесом і кріслом. Гості йдуть до неї, їдуть угору подумки й спускаються на лижах. Ставте в межах досяжності схилу від лижної хатини.</HH_Attr_LiftPylon.description>
+  <HH_Attr_LiftPylon.label>опора витягу</HH_Attr_LiftPylon.label>
+  <HH_Attr_LogBench.description>Розколота колода на боці: вистачає на чотири лікті й безліч історій. Місце вогнищного кола (ставте біля нього).</HH_Attr_LogBench.description>
+  <HH_Attr_LogBench.label>лавка з колоди</HH_Attr_LogBench.label>
+  <HH_Attr_MudPit.description>Яма з теплою багнюкою, дерев'яним бортом і складеним рушником. Основа грязьової ванни.</HH_Attr_MudPit.description>
+  <HH_Attr_MudPit.label>грязьова яма</HH_Attr_MudPit.label>
+  <HH_Attr_ObservationHide.description>Низька дерев'яна хатина з дерновим дахом і вузькою щілиною для спостереження. Основа сховка для спостережень: гості збираються навколо й поводяться дуже тихо.</HH_Attr_ObservationHide.description>
+  <HH_Attr_ObservationHide.label>спостережний сховок</HH_Attr_ObservationHide.label>
+  <HH_Attr_Parasol.description>Велика смугаста парасоля на жердині. Тінь і колір для пляжної ятки (ставте біля неї).</HH_Attr_Parasol.description>
+  <HH_Attr_Parasol.label>парасоля від сонця</HH_Attr_Parasol.label>
+  <HH_Attr_PhotoBackdrop.description>Розписана дошка з пляжною сценою та двома отворами для облич. Основа місця для фото.</HH_Attr_PhotoBackdrop.description>
+  <HH_Attr_PhotoBackdrop.label>фотозадник</HH_Attr_PhotoBackdrop.label>
+  <HH_Attr_PicnicBlanket.description>Картата ковдра з кошиком. Місце майданчика для пікніка (ставте біля столу).</HH_Attr_PicnicBlanket.description>
+  <HH_Attr_PicnicBlanket.label>ковдра для пікніка</HH_Attr_PicnicBlanket.label>
+  <HH_Attr_PicnicTable.description>Дощатий стіл із лавою з кожного боку та картатою скатертиною. Основа майданчика для пікніка.</HH_Attr_PicnicTable.description>
+  <HH_Attr_PicnicTable.label>стіл для пікніка</HH_Attr_PicnicTable.label>
+  <HH_Attr_PlungeHole.description>Квадратна ополонка з драбиною. Не думайте, просто стрибайте. Ставте біля хатини для зігрівання, на льоду або на березі озера.</HH_Attr_PlungeHole.description>
+  <HH_Attr_PlungeHole.label>ополонка</HH_Attr_PlungeHole.label>
+  <HH_Attr_RopeBridge.description>Дошки між двома линвами, кілька кроків завдовжки й такі, що хитаються за задумом. Прогулянка проходить по ньому (ставте біля вежі).</HH_Attr_RopeBridge.description>
+  <HH_Attr_RopeBridge.label>линвовий міст</HH_Attr_RopeBridge.label>
+  <HH_Attr_RopeLadder.description>Линвова драбина з дерев'яними щаблями, що веде до будиночка на дереві. Суто декоративна й дуже очікувана (ставте біля ліжка).</HH_Attr_RopeLadder.description>
+  <HH_Attr_RopeLadder.label>линвова драбина</HH_Attr_RopeLadder.label>
+  <HH_Attr_RuinPlaque.description>Кам'яна табличка на стовпі з ретельно вигаданою історією місця. Екскурсія зупиняється тут (ставте біля кафедри).</HH_Attr_RuinPlaque.description>
+  <HH_Attr_RuinPlaque.label>табличка руїн</HH_Attr_RuinPlaque.label>
+  <HH_Attr_Scoreboard.description>Крейдяне табло на стовпі для сніжкового поля (ставте біля снігового форту). Прогулянка навколо поля проходить повз нього.</HH_Attr_Scoreboard.description>
+  <HH_Attr_Scoreboard.label>табло</HH_Attr_Scoreboard.label>
+  <HH_Attr_ShadeLounger.description>Низький шезлонг зі смугастою подушкою. Місце тіні оази (ставте біля павільйону).</HH_Attr_ShadeLounger.description>
+  <HH_Attr_ShadeLounger.label>шезлонг у тіні</HH_Attr_ShadeLounger.label>
+  <HH_Attr_ShadePavilion.description>Смугастий навіс на чотирьох стовпах, три на три. Шезлонги ставляться під нього, в межах досяжності.</HH_Attr_ShadePavilion.description>
+  <HH_Attr_ShadePavilion.label>тіньовий павільйон</HH_Attr_ShadePavilion.label>
+  <HH_Attr_SkiHut.description>Хатина з червоним дахом, де напрокат дають лижі й теоретично продають гарячий шоколад. Основа лижного схилу; опору витягу ставте вище по схилу.</HH_Attr_SkiHut.description>
+  <HH_Attr_SkiHut.label>лижна хатина</HH_Attr_SkiHut.label>
+  <HH_Attr_SnowFort.description>Низька вигнута стіна з утрамбованого снігу на дерев'яному каркасі, якраз такої висоти, щоб пригнутися. Основа сніжкового поля.</HH_Attr_SnowFort.description>
+  <HH_Attr_SnowFort.label>стіна снігового форту</HH_Attr_SnowFort.label>
+  <HH_Attr_SpecimenTable.description>Стіл із приколотими метеликами, засушеним листям і банками з чимось живим усередині. Доповнення дослідницької станції (ставте біля польової станції).</HH_Attr_SpecimenTable.description>
+  <HH_Attr_SpecimenTable.label>стіл для зразків</HH_Attr_SpecimenTable.label>
+  <HH_Attr_StarPlatform.description>Темна дерев'яна платформа з латунною зіркою в підлозі та поруччям довкола. Основа спостереження за зорями.</HH_Attr_StarPlatform.description>
+  <HH_Attr_StarPlatform.label>зоряна платформа</HH_Attr_StarPlatform.label>
+  <HH_Attr_TrailMarker.description>Невелика піраміда з каміння з намальованою міткою на верхньому камені. Прогулянка проходить повз кожну мітку (ставте їх біля стовпа стежки).</HH_Attr_TrailMarker.description>
+  <HH_Attr_TrailMarker.label>мітка стежки</HH_Attr_TrailMarker.label>
+  <HH_Attr_TrailPost.description>Міцний покажчик зі стрілкою там, де починається природна стежка. Основа природної стежки: гості вирушають звідси й сюди ж повертаються.</HH_Attr_TrailPost.description>
+  <HH_Attr_TrailPost.label>стовп стежки</HH_Attr_TrailPost.label>
+  <HH_Attr_TreehouseBed.description>Двоспальне ліжко на дощатій платформі серед гілля, з клаптевою ковдрою кольору листя. Гості платять за ніч тут на 50 % більше. Поки в ньому сплять, дощ лишається надворі (жодного змоклого одягу, жодного сну просто неба), а листя пом'якшує і спеку, і холод. Потрібні три дерева в п'яти клітинках.</HH_Attr_TreehouseBed.description>
+  <HH_Attr_TreehouseBed.label>ліжко на дереві</HH_Attr_TreehouseBed.label>
+  <HH_Attr_ViewingDeck.description>Піднятий дерев'яний поміст із поруччям, збудований там, де вид найкращий. Основа оглядового майданчика: гості стоять навколо й милуються краєвидом. Чим гарніше довкілля, тим щасливішими вони йдуть.</HH_Attr_ViewingDeck.description>
+  <HH_Attr_ViewingDeck.label>оглядовий поміст</HH_Attr_ViewingDeck.label>
+  <HH_Attr_ViewingRail.description>Дерев'яне поруччя на правильній висоті, щоб спиратися й показувати пальцем. Доповнення виставки тварин.</HH_Attr_ViewingRail.description>
+  <HH_Attr_ViewingRail.label>оглядове поруччя</HH_Attr_ViewingRail.label>
+  <HH_Attr_WarmUpHut.description>Крихітна дерев'яна хатина з пічкою для напівзамерзлих. Основа моржування: ополонку ставте поруч із нею.</HH_Attr_WarmUpHut.description>
+  <HH_Attr_WarmUpHut.label>хатина для зігрівання</HH_Attr_WarmUpHut.label>
+</LanguageData>

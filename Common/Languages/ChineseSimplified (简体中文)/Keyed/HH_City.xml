@@ -3,8 +3,6 @@
   <HH.Tab.City>城市生活</HH.Tab.City>
   <HH.City.TabTitle>城市生活</HH.City.TabTitle>
   <HH.City.TabResearch>研究：一级（电影院、沙龙、画廊）：{0}；二级（出租车、保安）：{1}</HH.City.TabResearch>
-  <HH.Enum.CityResearchMode.Full>完整</HH.Enum.CityResearchMode.Full>
-  <HH.Enum.CityResearchMode.Off>关闭（全部可用）</HH.Enum.CityResearchMode.Off>
   <HH.City.ScreenNoPower>没有电力：屏幕保持黑暗。</HH.City.ScreenNoPower>
   <HH.City.ScreenShowing>正在放映《{0}》（剩余{1}，{2}人观看）</HH.City.ScreenShowing>
   <HH.City.ScreenIdle>没有正在放映的电影。</HH.City.ScreenIdle>

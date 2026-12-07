@@ -39,4 +39,42 @@
   <HH_Guide_BackRoom.steps.3.label>Дочекайтеся першого візиту банди.</HH_Guide_BackRoom.steps.3.label>
   <HH_Guide_BackRoom.steps.4.description>Банди продають йому здобич і купують із його запасів. Платить він зі своєї каси.</HH_Guide_BackRoom.steps.4.description>
   <HH_Guide_BackRoom.steps.4.label>Збудуйте прилавок скупника.</HH_Guide_BackRoom.steps.4.label>
+  <HH_Guide_Arcade.description>Гості платять за кожну гру на ігрових автоматах: ваших чи з іншого мода.</HH_Guide_Arcade.description>
+  <HH_Guide_Arcade.label>Аркада</HH_Guide_Arcade.label>
+  <HH_Guide_Arcade.steps.0.description>Дві ігрові споруди утворюють аркаду: аркадні автомати, столи для пінболу або розважальні споруди з гри та інших модів. Персонал не потрібен.</HH_Guide_Arcade.steps.0.description>
+  <HH_Guide_Arcade.steps.0.label>Поставте вивіску закладу в кімнаті з ігровими автоматами й виберіть «Аркада».</HH_Guide_Arcade.steps.0.label>
+  <HH_Guide_Arcade.steps.1.description>Без нього аркада працює як самообслуговування зі знижкою. З ним гості платять повну ціну й отримують більше задоволення.</HH_Guide_Arcade.steps.1.description>
+  <HH_Guide_Arcade.steps.1.label>За бажанням: нехай у кімнаті стоїть колоніст із типом роботи «обслуговувати».</HH_Guide_Arcade.steps.1.label>
+  <HH_Guide_Arcade.steps.2.description>Усередині аркади увімкнено за замовчуванням, в інших місцях вимкнено. Колоністи завжди грають безкоштовно.</HH_Guide_Arcade.steps.2.description>
+  <HH_Guide_Arcade.steps.2.label>Перемикачем «Платно для гостей» на автоматі змінюйте, хто платить.</HH_Guide_Arcade.steps.2.label>
+  <HH_Guide_Attractions.description>Атракції, що пасують вашій карті. Гості платять за їх відвідування, колоністи насолоджуються ними безкоштовно.</HH_Guide_Attractions.description>
+  <HH_Guide_Attractions.label>Атракції</HH_Guide_Attractions.label>
+  <HH_Guide_Attractions.steps.0.description>Особливості вашої карти (узбережжя, сніжні зими, ліс, лава, печери …) вирішують, що тут можна збудувати. Атракції, які не підходять карті, лишаються прихованими.</HH_Guide_Attractions.steps.0.description>
+  <HH_Guide_Attractions.steps.0.label>Відкрийте сторінку «Атракції» й подивіться розділ «Ваша карта».</HH_Guide_Attractions.steps.0.label>
+  <HH_Guide_Attractions.steps.1.description>Вони в розділі «Атракції» меню архітектора. Кожній потрібна відповідна земля навколо, наприклад пісок біля води для купання біля пляжної ятки. Закрита атракція повідомляє, що її відкриває.</HH_Guide_Attractions.steps.1.description>
+  <HH_Guide_Attractions.steps.1.label>Збудуйте атракцію з розділу «Підходить вашій карті».</HH_Guide_Attractions.steps.1.label>
+  <HH_Guide_Attractions.steps.2.description>Враховуються години роботи, погода й сезон. Збудована атракція також приваблює денних туристів.</HH_Guide_Attractions.steps.2.description>
+  <HH_Guide_Attractions.steps.2.label>Дайте гостю заплатити за відвідування.</HH_Guide_Attractions.steps.2.label>
+  <HH_Guide_DayTourists.description>Відвідувачі, які приходять заради однієї справи, витрачають срібло й того ж дня йдуть. Скільки їх буде, вирішують темп і налаштування «Частота денних туристів».</HH_Guide_DayTourists.description>
+  <HH_Guide_DayTourists.label>Денні туристи</HH_Guide_DayTourists.label>
+  <HH_Guide_DayTourists.steps.0.description>Казино, ресторан, таверна, крамниця, спа, кінотеатр чи аркада або будь-яка атракція. Неготовий заклад нікого не приваблює.</HH_Guide_DayTourists.steps.0.description>
+  <HH_Guide_DayTourists.steps.0.label>Дайте їм привід прийти: готовий заклад або збудовану атракцію.</HH_Guide_DayTourists.steps.0.label>
+  <HH_Guide_DayTourists.steps.1.description>Кожна група приходить з однією метою. Коли мету досягнуто, вона лишається ще на кілька годин, робить не більше однієї зупинки й іде додому. Перша група отримує листа, наступні — зведене повідомлення раз на день.</HH_Guide_DayTourists.steps.1.description>
+  <HH_Guide_DayTourists.steps.1.label>Дочекайтеся перших денних туристів.</HH_Guide_DayTourists.steps.1.label>
+  <HH_Guide_DayTourists.steps.2.description>Рядки «Денні туристи» підбивають підсумок за сьогодні та вчора, зокрема щодо груп, які знайшли своє місце зачиненим, переповненим або надто дорогим.</HH_Guide_DayTourists.steps.2.description>
+  <HH_Guide_DayTourists.steps.2.label>Подивіться, як у них справи, на сторінці «Гості».</HH_Guide_DayTourists.steps.2.label>
+  <HH_Guide_PaceUnlocks.description>Наскільки жвавою буде ваша корчма та як відкриваються її споруди. І те, і те — налаштування, їх можна змінювати будь-коли.</HH_Guide_PaceUnlocks.description>
+  <HH_Guide_PaceUnlocks.label>Темп і розблокування</HH_Guide_PaceUnlocks.label>
+  <HH_Guide_PaceUnlocks.steps.0.description>«Спокійний» дає менше й менші нічні групи, з проміжками, і тихіші листи. «Жвавий» — нічний темп версії 1.3.1. Налаштування вгорі сторінки «Корчма й готель» у налаштуваннях мода.</HH_Guide_PaceUnlocks.steps.0.description>
+  <HH_Guide_PaceUnlocks.steps.0.label>Виберіть темп: «Спокійний» (за замовчуванням), «Стандартний», «Жвавий» або «Власний».</HH_Guide_PaceUnlocks.steps.0.label>
+  <HH_Guide_PaceUnlocks.steps.1.description>«Гості»: прийом гостей відкриває споруди крок за кроком. «Технологічний рівень»: одразу відкрито все, що відповідає технологічному рівню вашої колонії. «Дослідження»: дослідницькі проєкти Hearth &amp; Harbor, як раніше.</HH_Guide_PaceUnlocks.steps.1.description>
+  <HH_Guide_PaceUnlocks.steps.1.label>Виберіть режим розблокування: «Гості» (за замовчуванням), «Технологічний рівень» або «Дослідження».</HH_Guide_PaceUnlocks.steps.1.label>
+  <HH_Guide_PaceUnlocks.steps.2.description>У режимі «Гості» кожен нічний гість, що пішов з миром, приносить одне гостьове очко, кожен денний відвідувач — пів очка. 3 очки відкривають «Корчмарство» та нові атракції. Сторінка «Розблокування» показує, що буде далі. В інших режимах цей крок відзначається сам.</HH_Guide_PaceUnlocks.steps.2.description>
+  <HH_Guide_PaceUnlocks.steps.2.label>Досягніть першого ступеня розблокування, «Перші завсідники».</HH_Guide_PaceUnlocks.steps.2.label>
+  <HH_Guide_PaidRestrooms.description>З Dubs Bad Hygiene гості платять за туалети, душ і ванни.</HH_Guide_PaidRestrooms.description>
+  <HH_Guide_PaidRestrooms.label>Платні вбиральні</HH_Guide_PaidRestrooms.label>
+  <HH_Guide_PaidRestrooms.steps.0.description>Гості платять 2 срібла за туалет, 4 за душ і 8 за ванну. Ванні кімнати гостьових номерів лишаються безкоштовними: вони входять у ціну номера. У кожного приладу свій перемикач «Платно для гостей».</HH_Guide_PaidRestrooms.steps.0.description>
+  <HH_Guide_PaidRestrooms.steps.0.label>Поставте туалет у кімнаті закладу або в маленькій ванній, двері якої відчиняються в неї.</HH_Guide_PaidRestrooms.steps.0.label>
+  <HH_Guide_PaidRestrooms.steps.1.description>За замовчуванням вони шукають інше місце. Той, кому вже дуже терміново, усе одно ним скористається, безкоштовно й невдоволений. Збори та це правило — на сторінці «Корчма й готель» у налаштуваннях мода.</HH_Guide_PaidRestrooms.steps.1.description>
+  <HH_Guide_PaidRestrooms.steps.1.label>Вирішіть, що робити з гостями, які не можуть заплатити.</HH_Guide_PaidRestrooms.steps.1.label>
 </LanguageData>

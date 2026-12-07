@@ -30,4 +30,14 @@
   <HH_Venue_Salon.modExtensions.0.requirements.2.label>asientos para los huéspedes en espera</HH_Venue_Salon.modExtensions.0.requirements.2.label>
   <HH_Venue_Salon.modExtensions.0.requirements.3.hint>Una buena luz hace que la sala resulte acogedora al caer la noche.</HH_Venue_Salon.modExtensions.0.requirements.3.hint>
   <HH_Venue_Salon.modExtensions.0.requirements.3.label>una lámpara de pie</HH_Venue_Salon.modExtensions.0.requirements.3.label>
+  <HH_Venue_Arcade.description>Una sala de máquinas parpadeantes. Los huéspedes echan monedas en recreativas, mesas de pinball y lo que otros mods traigan a la fiesta, y juegan hasta quedarse sin suerte o sin plata. No hace falta personal; un colono con el tipo de trabajo Servir cerca mantiene los precios altos y a los huéspedes contentos.</HH_Venue_Arcade.description>
+  <HH_Venue_Arcade.label>salón recreativo</HH_Venue_Arcade.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.hint>Recreativas, mesas de pinball, televisores, pianos: todo lo de la lista de ocio con lo que puedan jugar los huéspedes. El ajuste de Vida urbana «Máquinas necesarias» fija cuántas.</HH_Venue_Arcade.modExtensions.0.requirements.0.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.label>máquinas de juego</HH_Venue_Arcade.modExtensions.0.requirements.0.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.hint>Las máquinas eléctricas necesitan energía. Sin ella se quedan a oscuras.</HH_Venue_Arcade.modExtensions.0.requirements.1.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.label>energía para las máquinas</HH_Venue_Arcade.modExtensions.0.requirements.1.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.hint>Un banco o taburete para los huéspedes que esperan su turno.</HH_Venue_Arcade.modExtensions.0.requirements.2.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.label>un sitio donde sentarse</HH_Venue_Arcade.modExtensions.0.requirements.2.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.hint>El neón queda bien, pero a los huéspedes también les gusta verse los pies.</HH_Venue_Arcade.modExtensions.0.requirements.3.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.label>una lámpara</HH_Venue_Arcade.modExtensions.0.requirements.3.label>
 </LanguageData>

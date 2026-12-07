@@ -39,4 +39,42 @@
   <HH_Guide_BackRoom.steps.3.label>Espere a primeira visita de uma gangue.</HH_Guide_BackRoom.steps.3.label>
   <HH_Guide_BackRoom.steps.4.description>As gangues vendem o saque a ele e compram do estoque dele. Ele paga com o próprio caixa.</HH_Guide_BackRoom.steps.4.description>
   <HH_Guide_BackRoom.steps.4.label>Construa um balcão do receptador.</HH_Guide_BackRoom.steps.4.label>
+  <HH_Guide_Arcade.description>Os hóspedes pagam por partida nas máquinas de jogo, as suas ou as de outro mod.</HH_Guide_Arcade.description>
+  <HH_Guide_Arcade.label>O fliperama</HH_Guide_Arcade.label>
+  <HH_Guide_Arcade.steps.0.description>Dois prédios de jogo formam um fliperama: arcades, mesas de pinball ou prédios de lazer do jogo e de outros mods. Não precisa de funcionários.</HH_Guide_Arcade.steps.0.description>
+  <HH_Guide_Arcade.steps.0.label>Coloque uma placa de estabelecimento num cômodo com máquinas de jogo e escolha Fliperama.</HH_Guide_Arcade.steps.0.label>
+  <HH_Guide_Arcade.steps.1.description>Sem funcionário, o fliperama funciona como autoatendimento com desconto. Com um, os hóspedes pagam o preço cheio e se divertem mais.</HH_Guide_Arcade.steps.1.description>
+  <HH_Guide_Arcade.steps.1.label>Opcional: deixe um colono com o tipo de trabalho Servir ficar no cômodo.</HH_Guide_Arcade.steps.1.label>
+  <HH_Guide_Arcade.steps.2.description>Ligado por padrão dentro de um fliperama, desligado fora dele. Os colonos sempre jogam de graça.</HH_Guide_Arcade.steps.2.description>
+  <HH_Guide_Arcade.steps.2.label>Use o botão «Pago pelos hóspedes» de uma máquina para mudar quem paga.</HH_Guide_Arcade.steps.2.label>
+  <HH_Guide_Attractions.description>Pontos de interesse que combinam com o seu mapa. Os hóspedes pagam para visitá-los; os colonos curtem de graça.</HH_Guide_Attractions.description>
+  <HH_Guide_Attractions.label>Atrações</HH_Guide_Attractions.label>
+  <HH_Guide_Attractions.steps.0.description>As características do seu mapa (costa, invernos com neve, floresta, lava, cavernas…) decidem o que pode ser construído aqui. Atrações que não combinam com o mapa ficam ocultas.</HH_Guide_Attractions.steps.0.description>
+  <HH_Guide_Attractions.steps.0.label>Abra a página Atrações e olhe Seu mapa.</HH_Guide_Attractions.steps.0.label>
+  <HH_Guide_Attractions.steps.1.description>Ficam na aba Atrações do menu do arquiteto. Cada uma precisa do terreno certo ao redor, por exemplo areia junto a uma água boa para nadar para uma barraca de praia. Uma atração bloqueada diz o que a libera.</HH_Guide_Attractions.steps.1.description>
+  <HH_Guide_Attractions.steps.1.label>Construa uma atração da lista Combina com o seu mapa.</HH_Guide_Attractions.steps.1.label>
+  <HH_Guide_Attractions.steps.2.description>Horário de funcionamento, clima e estação contam. Uma atração construída também traz turistas de um dia.</HH_Guide_Attractions.steps.2.description>
+  <HH_Guide_Attractions.steps.2.label>Deixe um hóspede pagar por uma visita.</HH_Guide_Attractions.steps.2.label>
+  <HH_Guide_DayTourists.description>Visitantes que vêm por uma coisa só, gastam a sua prata e vão embora no mesmo dia. O ritmo e a configuração «Frequência de turistas de um dia» decidem quantos.</HH_Guide_DayTourists.description>
+  <HH_Guide_DayTourists.label>Turistas de um dia</HH_Guide_DayTourists.label>
+  <HH_Guide_DayTourists.steps.0.description>Um cassino, restaurante, taverna, loja, spa, cinema ou fliperama, ou qualquer atração. Um estabelecimento que não está pronto não atrai ninguém.</HH_Guide_DayTourists.steps.0.description>
+  <HH_Guide_DayTourists.steps.0.label>Dê a eles um motivo para vir: um estabelecimento pronto ou uma atração construída.</HH_Guide_DayTourists.steps.0.label>
+  <HH_Guide_DayTourists.steps.1.description>Cada grupo vem com um propósito. Cumprido o objetivo, fica mais algumas horas, faz no máximo mais uma parada e vai para casa. O primeiro grupo recebe uma carta; os seguintes, uma mensagem-resumo uma vez por dia.</HH_Guide_DayTourists.steps.1.description>
+  <HH_Guide_DayTourists.steps.1.label>Espere pelos primeiros turistas de um dia.</HH_Guide_DayTourists.steps.1.label>
+  <HH_Guide_DayTourists.steps.2.description>As linhas de Turistas de um dia resumem hoje e ontem, com os grupos que acharam o seu lugar fechado, lotado ou caro demais.</HH_Guide_DayTourists.steps.2.description>
+  <HH_Guide_DayTourists.steps.2.label>Veja como se saíram na página Hóspedes.</HH_Guide_DayTourists.steps.2.label>
+  <HH_Guide_PaceUnlocks.description>Quão movimentada fica a sua hospedaria e como os prédios dela são liberados. Ambos são configurações e você pode mudá-las a qualquer momento.</HH_Guide_PaceUnlocks.description>
+  <HH_Guide_PaceUnlocks.label>Ritmo e desbloqueios</HH_Guide_PaceUnlocks.label>
+  <HH_Guide_PaceUnlocks.steps.0.description>Tranquilo traz menos grupos de pernoite, e menores, mais espaçados, com cartas mais calmas. Agitado é o ritmo de pernoite da 1.3.1. A configuração fica no topo da página Hospedaria das configurações do mod.</HH_Guide_PaceUnlocks.steps.0.description>
+  <HH_Guide_PaceUnlocks.steps.0.label>Escolha um ritmo: Tranquilo (o padrão), Padrão, Agitado ou Personalizado.</HH_Guide_PaceUnlocks.steps.0.label>
+  <HH_Guide_PaceUnlocks.steps.1.description>Hóspedes: receber hóspedes libera prédios passo a passo. Nível tecnológico: tudo o que combina com o nível tecnológico da sua colônia já está liberado. Pesquisa: os projetos de pesquisa de Hearth &amp; Harbor, como antes.</HH_Guide_PaceUnlocks.steps.1.description>
+  <HH_Guide_PaceUnlocks.steps.1.label>Escolha um modo de desbloqueio: Hóspedes (o padrão), Nível tecnológico ou Pesquisa.</HH_Guide_PaceUnlocks.steps.1.label>
+  <HH_Guide_PaceUnlocks.steps.2.description>No modo Hóspedes, cada hóspede que pernoita e vai embora em paz conta um ponto de hóspede, e cada visitante do dia, meio ponto. 3 pontos liberam Hospedagem e mais atrações. A página Desbloqueios mostra o que vem a seguir. Nos outros modos este passo se marca sozinho.</HH_Guide_PaceUnlocks.steps.2.description>
+  <HH_Guide_PaceUnlocks.steps.2.label>Alcance o primeiro degrau de desbloqueio, Primeiros clientes fiéis.</HH_Guide_PaceUnlocks.steps.2.label>
+  <HH_Guide_PaidRestrooms.description>Com Dubs Bad Hygiene, os hóspedes pagam por vasos sanitários, chuveiros e banheiras.</HH_Guide_PaidRestrooms.description>
+  <HH_Guide_PaidRestrooms.label>Banheiros pagos</HH_Guide_PaidRestrooms.label>
+  <HH_Guide_PaidRestrooms.steps.0.description>Os hóspedes pagam 2 de prata pelo vaso sanitário, 4 pelo chuveiro e 8 pela banheira. Os banheiros dos quartos de hóspedes continuam grátis: estão incluídos no preço do quarto. Cada peça tem o seu próprio botão «Pago pelos hóspedes».</HH_Guide_PaidRestrooms.steps.0.description>
+  <HH_Guide_PaidRestrooms.steps.0.label>Coloque um vaso sanitário num cômodo de estabelecimento, ou num banheiro pequeno cuja porta dê para um.</HH_Guide_PaidRestrooms.steps.0.label>
+  <HH_Guide_PaidRestrooms.steps.1.description>Por padrão, eles procuram outro lugar. Quem está com uma necessidade urgente usa mesmo assim, de graça e descontente. As tarifas e esta regra ficam na página Hospedaria das configurações do mod.</HH_Guide_PaidRestrooms.steps.1.description>
+  <HH_Guide_PaidRestrooms.steps.1.label>Decida o que acontece com os hóspedes que não podem pagar.</HH_Guide_PaidRestrooms.steps.1.label>
 </LanguageData>

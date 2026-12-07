@@ -39,4 +39,42 @@
   <HH_Guide_BackRoom.steps.3.label>Attendez la première visite d'un gang.</HH_Guide_BackRoom.steps.3.label>
   <HH_Guide_BackRoom.steps.4.description>Les gangs lui vendent leur butin et lui achètent dans son stock. Il paie avec sa propre caisse.</HH_Guide_BackRoom.steps.4.description>
   <HH_Guide_BackRoom.steps.4.label>Construisez un comptoir de receleur.</HH_Guide_BackRoom.steps.4.label>
+  <HH_Guide_Arcade.description>Les invités paient à chaque partie sur des bornes de jeu, les vôtres ou celles d'autres mods.</HH_Guide_Arcade.description>
+  <HH_Guide_Arcade.label>La salle d'arcade</HH_Guide_Arcade.label>
+  <HH_Guide_Arcade.steps.0.description>Deux bâtiments de jeu font une salle d'arcade : bornes d'arcade, flippers, ou bâtiments de loisirs du jeu et d'autres mods. Aucun personnel n'est nécessaire.</HH_Guide_Arcade.steps.0.description>
+  <HH_Guide_Arcade.steps.0.label>Placez une enseigne de commerce dans une pièce contenant des machines de jeu et choisissez Salle d'arcade.</HH_Guide_Arcade.steps.0.label>
+  <HH_Guide_Arcade.steps.1.description>Sans surveillant, la salle fonctionne en libre-service avec une remise. Avec un surveillant, les invités paient le prix fort et s'amusent davantage.</HH_Guide_Arcade.steps.1.description>
+  <HH_Guide_Arcade.steps.1.label>Facultatif : faites rester un colon ayant le type de travail Service dans la pièce.</HH_Guide_Arcade.steps.1.label>
+  <HH_Guide_Arcade.steps.2.description>Activé par défaut dans une salle d'arcade, désactivé ailleurs. Les colons jouent toujours gratuitement.</HH_Guide_Arcade.steps.2.description>
+  <HH_Guide_Arcade.steps.2.label>Utilisez l'interrupteur « Payant pour les invités » d'une machine pour changer qui paie.</HH_Guide_Arcade.steps.2.label>
+  <HH_Guide_Attractions.description>Des curiosités adaptées à votre carte. Les invités paient pour les visiter, les colons en profitent gratuitement.</HH_Guide_Attractions.description>
+  <HH_Guide_Attractions.label>Attractions</HH_Guide_Attractions.label>
+  <HH_Guide_Attractions.steps.0.description>Les traits de votre carte (côte, hivers enneigés, forêt, lave, grottes …) décident de ce qui peut être construit ici. Les attractions qui ne conviennent pas à la carte restent masquées.</HH_Guide_Attractions.steps.0.description>
+  <HH_Guide_Attractions.steps.0.label>Ouvrez la page Attractions et regardez Votre carte.</HH_Guide_Attractions.steps.0.label>
+  <HH_Guide_Attractions.steps.1.description>Elles se trouvent dans l'onglet Attractions du menu architecte. Chacune a besoin du bon terrain autour d'elle, par exemple du sable à côté d'une eau de baignade pour un stand de plage. Une attraction verrouillée indique ce qui la débloque.</HH_Guide_Attractions.steps.1.description>
+  <HH_Guide_Attractions.steps.1.label>Construisez une attraction dans Convient à votre carte.</HH_Guide_Attractions.steps.1.label>
+  <HH_Guide_Attractions.steps.2.description>Les horaires d'ouverture, la météo et la saison comptent. Une attraction construite attire aussi des touristes d'un jour.</HH_Guide_Attractions.steps.2.description>
+  <HH_Guide_Attractions.steps.2.label>Laissez un invité payer pour une visite.</HH_Guide_Attractions.steps.2.label>
+  <HH_Guide_DayTourists.description>Des visiteurs qui viennent pour une seule chose, dépensent leur argent et repartent le jour même. Le rythme et le réglage « Taux de touristes d'un jour » décident de leur nombre.</HH_Guide_DayTourists.description>
+  <HH_Guide_DayTourists.label>Touristes d'un jour</HH_Guide_DayTourists.label>
+  <HH_Guide_DayTourists.steps.0.description>Un casino, un restaurant, une taverne, une boutique, un spa, un cinéma ou une salle d'arcade, ou n'importe quelle attraction. Un commerce qui n'est pas prêt n'attire personne.</HH_Guide_DayTourists.steps.0.description>
+  <HH_Guide_DayTourists.steps.0.label>Donnez-leur une raison de venir : un commerce prêt ou une attraction construite.</HH_Guide_DayTourists.steps.0.label>
+  <HH_Guide_DayTourists.steps.1.description>Chaque groupe vient avec un but. Une fois celui-ci atteint, il reste encore quelques heures, fait au plus un arrêt de plus et rentre chez lui. Le premier groupe reçoit une lettre, les suivants un message récapitulatif une fois par jour.</HH_Guide_DayTourists.steps.1.description>
+  <HH_Guide_DayTourists.steps.1.label>Attendez les premiers touristes d'un jour.</HH_Guide_DayTourists.steps.1.label>
+  <HH_Guide_DayTourists.steps.2.description>Les lignes Touristes d'un jour résument aujourd'hui et hier, avec les groupes qui ont trouvé leur destination fermée, pleine ou trop chère.</HH_Guide_DayTourists.steps.2.description>
+  <HH_Guide_DayTourists.steps.2.label>Consultez la page Invités pour voir comment cela s'est passé.</HH_Guide_DayTourists.steps.2.label>
+  <HH_Guide_PaceUnlocks.description>Le niveau d'affluence de votre auberge et la façon dont ses bâtiments se débloquent. Les deux sont des réglages que vous pouvez modifier à tout moment.</HH_Guide_PaceUnlocks.description>
+  <HH_Guide_PaceUnlocks.label>Rythme et déblocages</HH_Guide_PaceUnlocks.label>
+  <HH_Guide_PaceUnlocks.steps.0.description>Détendu apporte moins de groupes pour la nuit, plus petits, espacés, avec des lettres plus calmes. Animé est le rythme nocturne de la version 1.3.1. Le réglage se trouve tout en haut de la page Auberge des réglages du mod.</HH_Guide_PaceUnlocks.steps.0.description>
+  <HH_Guide_PaceUnlocks.steps.0.label>Choisissez un rythme : Détendu (par défaut), Standard, Animé ou Personnalisé.</HH_Guide_PaceUnlocks.steps.0.label>
+  <HH_Guide_PaceUnlocks.steps.1.description>Invités : accueillir des invités débloque les bâtiments pas à pas. Niveau technologique : tout ce qui correspond au niveau technologique de votre colonie est débloqué d'emblée. Recherche : les projets de recherche de Hearth &amp; Harbor, comme avant.</HH_Guide_PaceUnlocks.steps.1.description>
+  <HH_Guide_PaceUnlocks.steps.1.label>Choisissez un mode de déblocage : Invités (par défaut), Niveau technologique ou Recherche.</HH_Guide_PaceUnlocks.steps.1.label>
+  <HH_Guide_PaceUnlocks.steps.2.description>En mode Invités, chaque invité de la nuit qui repart en paix compte pour un point d'invité, chaque visiteur d'un jour pour un demi-point. 3 points débloquent l'aubergisme et d'autres attractions. La page Déblocages montre la suite. Dans les autres modes, cette étape se coche toute seule.</HH_Guide_PaceUnlocks.steps.2.description>
+  <HH_Guide_PaceUnlocks.steps.2.label>Atteignez la première étape de déblocage, Premiers habitués.</HH_Guide_PaceUnlocks.steps.2.label>
+  <HH_Guide_PaidRestrooms.description>Avec Dubs Bad Hygiene, les invités paient pour les toilettes, les douches et les bains.</HH_Guide_PaidRestrooms.description>
+  <HH_Guide_PaidRestrooms.label>Sanitaires payants</HH_Guide_PaidRestrooms.label>
+  <HH_Guide_PaidRestrooms.steps.0.description>Les invités paient 2 d'argent pour les toilettes, 4 pour une douche et 8 pour un bain. Les salles de bain des chambres d'invités restent gratuites : elles sont comprises dans le prix de la chambre. Chaque équipement a son propre interrupteur « Payant pour les invités ».</HH_Guide_PaidRestrooms.steps.0.description>
+  <HH_Guide_PaidRestrooms.steps.0.label>Placez des toilettes dans une pièce de commerce, ou dans une petite salle de bain dont la porte donne sur l'une d'elles.</HH_Guide_PaidRestrooms.steps.0.label>
+  <HH_Guide_PaidRestrooms.steps.1.description>Par défaut, ils cherchent ailleurs. Celui qui en a un besoin urgent les utilise quand même, gratuitement et de mauvaise humeur. Les tarifs et cette règle se trouvent sur la page Auberge des réglages du mod.</HH_Guide_PaidRestrooms.steps.1.description>
+  <HH_Guide_PaidRestrooms.steps.1.label>Décidez ce qui arrive aux invités qui ne peuvent pas payer.</HH_Guide_PaidRestrooms.steps.1.label>
 </LanguageData>

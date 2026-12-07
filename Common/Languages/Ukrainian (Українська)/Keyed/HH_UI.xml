@@ -279,8 +279,6 @@
   <HH.Setting.core.picky>Вибагливі гості</HH.Setting.core.picky>
   <HH.Setting.core.picky.Desc>Гості очікують трохи більше від кожного проживання (очікування +0,1).</HH.Setting.core.picky.Desc>
   <HH.Setting.core.ironBank>Залізний банк</HH.Setting.core.ironBank>
-  <HH.Setting.core.noResearchGating>Без обмежень досліджень</HH.Setting.core.noResearchGating>
-  <HH.Setting.core.noResearchGating.Desc>Усе з дерев Hearth &amp; Harbor і Silverline доступне з самого початку.</HH.Setting.core.noResearchGating.Desc>
   <HH.Setting.core.peacefulUnderworld>Мирне підпілля</HH.Setting.core.peacefulUnderworld>
   <HH.Setting.core.showMath>Покажи мені математику</HH.Setting.core.showMath>
   <HH.Setting.core.showMath.Desc>Показує технічні налаштування і формули всюди.</HH.Setting.core.showMath.Desc>
@@ -328,4 +326,5 @@
   <HH.UI.Page.Sub.guests>Усі, хто живе в корчмі або приходить до неї. Натисніть рядок, щоб перейти до гостя; натисніть клітинку поводження, щоб його змінити.</HH.UI.Page.Sub.guests>
   <HH.UI.Page.Sub.overview>Сьогодні одним поглядом: гості, виручка та стан кожного закладу.</HH.UI.Page.Sub.overview>
   <HH.UI.Page.Sub.underworld>Що робить кожна частина задньої кімнати, пропозиції, що чекають на вас, шепіт і виручка.</HH.UI.Page.Sub.underworld>
+  <HH.UI.ModuleDesc.Attractions>Атракції під вашу карту: пляж, іглу, оглядовий майданчик, гаряче джерело та багато іншого, для гостей і колоністів.</HH.UI.ModuleDesc.Attractions>
 </LanguageData>

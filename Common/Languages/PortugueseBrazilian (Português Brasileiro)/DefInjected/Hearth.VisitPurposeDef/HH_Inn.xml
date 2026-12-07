@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Purpose_Arcade.description>Veio jogar nas máquinas do seu fliperama.</HH_Purpose_Arcade.description>
+  <HH_Purpose_Arcade.label>o fliperama</HH_Purpose_Arcade.label>
+  <HH_Purpose_Casino.description>Veio jogar nas mesas e máquinas.</HH_Purpose_Casino.description>
+  <HH_Purpose_Casino.label>noite de cassino</HH_Purpose_Casino.label>
+  <HH_Purpose_City.description>Veio passear pela cidade: parque, corridas de táxi, um pouco de tudo.</HH_Purpose_City.description>
+  <HH_Purpose_City.label>um dia na cidade</HH_Purpose_City.label>
+  <HH_Purpose_Culture.description>Veio pelo cinema, a galeria, o salão ou a capela.</HH_Purpose_Culture.description>
+  <HH_Purpose_Culture.label>cultura</HH_Purpose_Culture.label>
+  <HH_Purpose_Dine.description>Veio comer fora: taverna, restaurante, alta gastronomia.</HH_Purpose_Dine.description>
+  <HH_Purpose_Dine.label>uma boa refeição</HH_Purpose_Dine.label>
+  <HH_Purpose_Outdoors.description>Veio ver algo do seu mapa: praia, mirante, fonte termal e coisas assim.</HH_Purpose_Outdoors.description>
+  <HH_Purpose_Outdoors.label>o ar livre</HH_Purpose_Outdoors.label>
+  <HH_Purpose_Shop.description>Veio dar uma olhada nas lojas e no mercado.</HH_Purpose_Shop.description>
+  <HH_Purpose_Shop.label>compras</HH_Purpose_Shop.label>
+  <HH_Purpose_Spa.description>Veio se ensopar, suar e ser mimado.</HH_Purpose_Spa.description>
+  <HH_Purpose_Spa.label>um dia de spa</HH_Purpose_Spa.label>
+</LanguageData>

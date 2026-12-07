@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Arcade.NotWorking>{0} funktioniert nicht (Strom oder ausgeschaltet)</HH.Arcade.NotWorking>
+  <HH.Arcade.Paid>Für Gäste kostenpflichtig</HH.Arcade.Paid>
+  <HH.Arcade.PaidDesc>Gäste zahlen für die Nutzung. In einer Spielhalle (oder bei Wannen in einem Spa) standardmäßig an, anderswo aus. Kolonisten zahlen nie.</HH.Arcade.PaidDesc>
+  <HH.Dbh.CannotPay>Kostet {0} Silber.</HH.Dbh.CannotPay>
+  <HH.Dbh.Snippet.Broke.0>Konnte mir die Toilette nicht leisten. Manche Dinge sollten gratis sein.</HH.Dbh.Snippet.Broke.0>
+  <HH.Dbh.Snippet.Broke.1>Kein Geld mehr und dringend nötig. Der Wärter sah weg. Danke.</HH.Dbh.Snippet.Broke.1>
+  <HH.Dbh.Snippet.Paid.0>{0} Silber fürs Klo bezahlt. Ich werde es erwähnen.</HH.Dbh.Snippet.Paid.0>
+  <HH.Dbh.Snippet.Paid.1>Ein Kostenklo. {0} Silber. Jetzt habe ich alles gesehen.</HH.Dbh.Snippet.Paid.1>
+  <HH.Dbh.Snippet.Paid.2>Die Anlagen kosteten {0} Silber. Sauber waren sie immerhin.</HH.Dbh.Snippet.Paid.2>
+  <HH.Setting.city.arcadeAttendantBonus>Aufsichtsbonus</HH.Setting.city.arcadeAttendantBonus>
+  <HH.Setting.city.arcadeAttendantBonus.Desc>Ein Kolonist mit der Arbeitsart Bedienen im Spielhallenraum (die Aufsicht) hebt den Selbstbedienungsrabatt auf und fügt diesen Anteil zum Zufriedenheitsgewinn eines Gastes hinzu.</HH.Setting.city.arcadeAttendantBonus.Desc>
+  <HH.Setting.city.arcadeBasePrice>Spielhallenpreis pro Spiel</HH.Setting.city.arcadeBasePrice>
+  <HH.Setting.city.arcadeBasePrice.Desc>Was ein Gast für ein Spiel an einem Spielgerät zahlt (vor Qualitäts- und Stromfaktor des Geräts und Preisfaktor des Geschäfts). Der automatische Preis bleibt zwischen 2 und 30 Silber.</HH.Setting.city.arcadeBasePrice.Desc>
+  <HH.Setting.city.arcadeCooldownHours>Stunden zwischen Spielhallenbesuchen pro Gast</HH.Setting.city.arcadeCooldownHours>
+  <HH.Setting.city.arcadeCooldownHours.Desc>Ein Gast beginnt in dieser Zeit höchstens eine Spielhallen-Sitzung.</HH.Setting.city.arcadeCooldownHours.Desc>
+  <HH.Setting.city.arcadeCulturePrice>Spielhallenpreis: Musik und Ruhe</HH.Setting.city.arcadeCulturePrice>
+  <HH.Setting.city.arcadeCulturePrice.Desc>Grundpreis für Klaviere, Planetarien und andere ruhige oder kultivierte Zeitvertreibe.</HH.Setting.city.arcadeCulturePrice.Desc>
+  <HH.Setting.city.arcadeMediaPrice>Spielhallenpreis: Bildschirme und Geselliges</HH.Setting.city.arcadeMediaPrice>
+  <HH.Setting.city.arcadeMediaPrice.Desc>Grundpreis für Fernseher, Karaoke und andere gesellige oder Bildschirm-Geräte.</HH.Setting.city.arcadeMediaPrice.Desc>
+  <HH.Setting.city.arcadeMinMachines>Benötigte Geräte</HH.Setting.city.arcadeMinMachines>
+  <HH.Setting.city.arcadeMinMachines.Desc>Ein Raum zählt als Spielhalle, wenn er mindestens so viele Spielgebäude enthält.</HH.Setting.city.arcadeMinMachines.Desc>
+  <HH.Setting.city.arcadeOnlyPaid>Zahlungsunfähige Gäste meiden kostenpflichtige Geräte</HH.Setting.city.arcadeOnlyPaid>
+  <HH.Setting.city.arcadeOnlyPaid.Desc>Ein Gast, der ein Gerät in einem kostenpflichtigen Raum nicht bezahlen kann, nutzt es nicht umsonst.</HH.Setting.city.arcadeOnlyPaid.Desc>
+  <HH.Setting.city.arcadeSelfService>Selbstbedienungsrabatt der Spielhalle</HH.Setting.city.arcadeSelfService>
+  <HH.Setting.city.arcadeSelfService.Desc>Preisnachlass, wenn kein Kolonist mit der Arbeitsart Bedienen im Spielhallenraum ist.</HH.Setting.city.arcadeSelfService.Desc>
+  <HH.Setting.city.arcadeWeight>Gästeinteresse an der Spielhalle</HH.Setting.city.arcadeWeight>
+  <HH.Setting.city.arcadeWeight.Desc>Wie stark Gäste die Spielhalle im Vergleich zu anderen Aktivitäten wollen. 0 = nie.</HH.Setting.city.arcadeWeight.Desc>
+  <HH.Setting.compat.dbh.feeBath>Badegebühr</HH.Setting.compat.dbh.feeBath>
+  <HH.Setting.compat.dbh.feeBath.Desc>Was ein Gast für ein Bad zahlt (0 = gratis).</HH.Setting.compat.dbh.feeBath.Desc>
+  <HH.Setting.compat.dbh.feeScope>Wo die Gebühren gelten</HH.Setting.compat.dbh.feeScope>
+  <HH.Setting.compat.dbh.feeScope.Desc>Nur Geschäftsräume: Einrichtungen in einem Geschäftsraum oder in einem kleinen Bad, dessen Tür in einen solchen führt. Bäder von Gästezimmern bleiben kostenlos (sie sind im Zimmerpreis enthalten). Alle öffentlichen: jede Einrichtung außerhalb eines Schlafzimmers. Aus: keine Gebühren. Der eigene Schalter „Für Gäste kostenpflichtig“ eines Gebäudes hat Vorrang.</HH.Setting.compat.dbh.feeScope.Desc>
+  <HH.Setting.compat.dbh.feeShower>Duschgebühr</HH.Setting.compat.dbh.feeShower>
+  <HH.Setting.compat.dbh.feeShower.Desc>Was ein Gast für eine Dusche zahlt (0 = gratis).</HH.Setting.compat.dbh.feeShower.Desc>
+  <HH.Setting.compat.dbh.feeToilet>Toilettengebühr</HH.Setting.compat.dbh.feeToilet>
+  <HH.Setting.compat.dbh.feeToilet.Desc>Was ein Gast für einen Toilettengang zahlt (0 = gratis). Braucht Dubs Bad Hygiene.</HH.Setting.compat.dbh.feeToilet.Desc>
+  <HH.Setting.compat.dbh.guestNodes>Gäste nutzen Toiletten und Duschen</HH.Setting.compat.dbh.guestNodes>
+  <HH.Setting.compat.dbh.guestNodes.Desc>Fügt das Toiletten- und Waschverhalten von Dubs Bad Hygiene zu dem hinzu, was ein übernachtender Gast tut (sonst ignorieren Gäste die Sanitärtechnik).</HH.Setting.compat.dbh.guestNodes.Desc>
+  <HH.Setting.compat.dbh.refuseWhenBroke>Zahlungsunfähige Gäste suchen woanders</HH.Setting.compat.dbh.refuseWhenBroke>
+  <HH.Setting.compat.dbh.refuseWhenBroke.Desc>Ein Gast ohne Geld nutzt keine kostenpflichtige Einrichtung. Wer dringend muss, benutzt sie trotzdem, kostenlos und unglücklich.</HH.Setting.compat.dbh.refuseWhenBroke.Desc>
+  <HH.Setting.wellness.includeForeignTubs>Fremde Wannen, Becken und Saunen zählen in einem Spa</HH.Setting.wellness.includeForeignTubs>
+  <HH.Setting.wellness.includeForeignTubs.Desc>Whirlpools, Becken und Saunen aus anderen Mods (Dubs Bad Hygiene, Entertaining Ideas ...) in einem Spa-Geschäft werden Gästen angeboten und wie die eigenen Einrichtungen des Spas bepreist.</HH.Setting.wellness.includeForeignTubs.Desc>
+</LanguageData>

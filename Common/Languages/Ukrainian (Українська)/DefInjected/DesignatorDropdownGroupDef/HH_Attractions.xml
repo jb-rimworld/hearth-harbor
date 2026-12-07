@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_AttrGroup_Everywhere.description>Оглядові майданчики, місця для пікніків, вогнищні кола: атракції для будь-якої карти.</HH_AttrGroup_Everywhere.description>
+  <HH_AttrGroup_Everywhere.label>усюди</HH_AttrGroup_Everywhere.label>
+  <HH_AttrGroup_Heat.description>Дюни, оази, гарячі джерела та лава: атракції для гарячої землі.</HH_AttrGroup_Heat.description>
+  <HH_AttrGroup_Heat.label>спека</HH_AttrGroup_Heat.label>
+  <HH_AttrGroup_Shore.description>Пляжні ятки, місця для купання, пірси: атракції біля води.</HH_AttrGroup_Shore.description>
+  <HH_AttrGroup_Shore.label>берег</HH_AttrGroup_Shore.label>
+  <HH_AttrGroup_Snow.description>Снігові поля, іглу, схили: атракції для холодних карт.</HH_AttrGroup_Snow.description>
+  <HH_AttrGroup_Snow.label>сніг</HH_AttrGroup_Snow.label>
+  <HH_AttrGroup_Underground.description>Екскурсії печерами та руїнами.</HH_AttrGroup_Underground.description>
+  <HH_AttrGroup_Underground.label>під землею</HH_AttrGroup_Underground.label>
+  <HH_AttrGroup_Wild.description>Стежки, сховки, польові станції: атракції на природі.</HH_AttrGroup_Wild.description>
+  <HH_AttrGroup_Wild.label>дика природа</HH_AttrGroup_Wild.label>
+</LanguageData>

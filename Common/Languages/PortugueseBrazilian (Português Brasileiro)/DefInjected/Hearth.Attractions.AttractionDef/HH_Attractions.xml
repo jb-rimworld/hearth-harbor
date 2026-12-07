@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Attr_AnimalExhibit.description>Uma placa dentro de um cercado (ou de qualquer sala fechada) transforma os animais domesticados da colônia em atração. Os hóspedes olham de qualquer ponto a até quatro casas que tenha visão; cercas não bloqueiam. Quatro de prata, mais duas por cada espécie lá dentro, até seis espécies. Cercados vazios não são exposições.</HH_Attr_AnimalExhibit.description>
+  <HH_Attr_AnimalExhibit.label>exposição de animais</HH_Attr_AnimalExhibit.label>
+  <HH_Attr_AnimalExhibit.pitch>Seus animais domesticados atrás de uma cerca: quatro de prata mais duas por espécie.</HH_Attr_AnimalExhibit.pitch>
+  <HH_Attr_BeachStand.description>Uma barraca listrada na areia que aluga espreguiçadeiras e guarda-sóis. Os hóspedes tomam sol à beira d'água por algumas moedas de prata; os colonos entram de graça, de fininho. Precisa de uma praia: areia junto a uma água segura para nadar.</HH_Attr_BeachStand.description>
+  <HH_Attr_BeachStand.label>barraca de praia</HH_Attr_BeachStand.label>
+  <HH_Attr_BeachStand.pitch>Espreguiçadeiras na sua praia: os hóspedes pagam para tomar sol.</HH_Attr_BeachStand.pitch>
+  <HH_Attr_BogBoardwalk.description>Tábuas sobre estacas atravessando a lama e o brejo, para ver o pântano sem virar parte dele. Os hóspedes passeiam de poste em poste e contam sapos. Oferecida em biomas de pântano e em mapas dominados por brejo e lama, onde substitui a trilha natural; os postes e tábuas ficam sobre a lama e o brejo.</HH_Attr_BogBoardwalk.description>
+  <HH_Attr_BogBoardwalk.label>passarela do brejo</HH_Attr_BogBoardwalk.label>
+  <HH_Attr_BogBoardwalk.pitch>Tábuas sobre o brejo: veja o pântano sem perder as botas.</HH_Attr_BogBoardwalk.pitch>
+  <HH_Attr_CanopyWalk.description>Uma torre de madeira e uma ponte de corda que atravessa as copas das árvores, bem acima de qualquer coisa que morda. Os hóspedes cruzam balançando, com as duas mãos na corda e uma expressão de pura alegria. Oferecida em selvas e em florestas com pelo menos 200 árvores; a torre precisa de árvores por perto.</HH_Attr_CanopyWalk.description>
+  <HH_Attr_CanopyWalk.label>passeio nas copas</HH_Attr_CanopyWalk.label>
+  <HH_Attr_CanopyWalk.pitch>Uma ponte de corda pelas copas das árvores.</HH_Attr_CanopyWalk.pitch>
+  <HH_Attr_CaveTour.description>Um suporte de lanternas na boca da caverna, capacetes pendurados em ganchos e um guia com muitas opiniões sobre estalactites. Os hóspedes percorrem as cavernas em fila atrás de uma lanterna; pendurar um poste de lanterna aqui e ali os mantém animados. Um colono de guia (Hosting) aumenta o preço em 40 %. Oferecido em mapas com cavernas; o suporte fica sob a montanha.</HH_Attr_CaveTour.description>
+  <HH_Attr_CaveTour.label>passeio por cavernas</HH_Attr_CaveTour.label>
+  <HH_Attr_CaveTour.pitch>Uma caminhada guiada pelas cavernas à luz de lanternas.</HH_Attr_CaveTour.pitch>
+  <HH_Attr_CaveTour.staff.label>guia</HH_Attr_CaveTour.staff.label>
+  <HH_Attr_DuneBoarding.description>Um suporte de pranchas enceradas ao pé de uma duna grande. Os hóspedes sobem, descem deslizando de barriga, sacodem a areia e pedem mais uma. Precisa de areia em quantidade; fecha quando está quente demais para tocar.</HH_Attr_DuneBoarding.description>
+  <HH_Attr_DuneBoarding.label>sandboard nas dunas</HH_Attr_DuneBoarding.label>
+  <HH_Attr_DuneBoarding.pitch>Pranchas e uma duna: subir, deslizar, repetir.</HH_Attr_DuneBoarding.pitch>
+  <HH_Attr_FireRing.description>Um círculo de pedras com uma fogueira no meio e troncos para sentar. Aberta só à noite e de noitinha: os hóspedes se reúnem, olham as chamas e contam mentiras. O fogo fica aceso enquanto a roda existir, porque ninguém nunca foi convidado a trazer lenha.</HH_Attr_FireRing.description>
+  <HH_Attr_FireRing.label>roda de fogueira</HH_Attr_FireRing.label>
+  <HH_Attr_FireRing.pitch>Uma fogueira à noite com bancos de tronco: histórias, mentiras, quatro de prata.</HH_Attr_FireRing.pitch>
+  <HH_Attr_FishingPier.description>Um píer de tábuas com varas encostadas no corrimão e um balde de isca. Os hóspedes ficam por ali, segurando uma vara e esperando. Seis de prata pela espera e por um ou outro peixe. Construa na orla; precisa de água aberta ao alcance.</HH_Attr_FishingPier.description>
+  <HH_Attr_FishingPier.label>píer de pesca</HH_Attr_FishingPier.label>
+  <HH_Attr_FishingPier.pitch>Varas, isca e um quebra-mar tranquilo: seis de prata pela espera.</HH_Attr_FishingPier.pitch>
+  <HH_Attr_GlowWalk.description>Postes de lanterna ao longo de uma trilha entre as plantas luminosas, aberta depois do escurecer, quando a floresta inteira se acende. Os hóspedes flutuam de lanterna em lanterna com a boca meio aberta. Oferecida na floresta luminosa, onde substitui a trilha natural.</HH_Attr_GlowWalk.description>
+  <HH_Attr_GlowWalk.label>caminhada luminosa</HH_Attr_GlowWalk.label>
+  <HH_Attr_GlowWalk.pitch>Postes de lanterna pela floresta luminosa, depois do escurecer.</HH_Attr_GlowWalk.pitch>
+  <HH_Attr_GuestIgloo.description>Um iglu de verdade, feito de blocos de neve, com uma cama de peles dentro: uma cama de hóspedes com história. Mantém quem dorme aquecido até -40 graus, ninguém acorda resfriado nele e os hóspedes pagam um adicional pela estadia incomum. Use como qualquer cama de hóspedes (o botão da hospedaria funciona); os colonos também podem dormir nele.</HH_Attr_GuestIgloo.description>
+  <HH_Attr_GuestIgloo.label>iglu para hóspedes</HH_Attr_GuestIgloo.label>
+  <HH_Attr_GuestIgloo.pitch>Uma cama de hóspedes feita de neve: quente, estranha e com adicional.</HH_Attr_GuestIgloo.pitch>
+  <HH_Attr_HotSpringBath.description>Uma casa de banhos de azulejos ao lado de uma fonte termal natural. Junto a um gêiser de vapor, a casa de banhos forma uma piscina morna própria. Os hóspedes se ensopam com qualquer clima, saem rosados e pagam sem reclamar; não há temperatura mínima.</HH_Attr_HotSpringBath.description>
+  <HH_Attr_HotSpringBath.label>banho termal</HH_Attr_HotSpringBath.label>
+  <HH_Attr_HotSpringBath.pitch>Mergulhe na água quente, faça o tempo que fizer.</HH_Attr_HotSpringBath.pitch>
+  <HH_Attr_KiteMeadow.description>Uma barraca que aluga pipas e um trecho de campo aberto sem nada no caminho. Os hóspedes correm com a linha na mão e uma pipa balançando acima deles, e a pipa sempre ganha. Oferecido em pradarias e em terras férteis abertas sem floresta; aberto à luz do dia.</HH_Attr_KiteMeadow.description>
+  <HH_Attr_KiteMeadow.label>campo de pipas</HH_Attr_KiteMeadow.label>
+  <HH_Attr_KiteMeadow.pitch>Pipas alugadas sobre terreno aberto: os hóspedes correm, as pipas ganham.</HH_Attr_KiteMeadow.pitch>
+  <HH_Attr_LavaDeck.description>Um bunker de basalto com uma janela em fresta incandescente, construído a uma distância respeitosa da rocha derretida. Os hóspedes encaram o brilho, sentem as sobrancelhas esquentarem e pagam bem pela vista. Precisa de lava ou de muito terreno vulcânico por perto.</HH_Attr_LavaDeck.description>
+  <HH_Attr_LavaDeck.label>mirante de lava</HH_Attr_LavaDeck.label>
+  <HH_Attr_LavaDeck.pitch>Observe a lava de um bunker muito seguro.</HH_Attr_LavaDeck.pitch>
+  <HH_Attr_MudBath.description>Um poço de lama morna com borda de madeira. Os hóspedes entram, ficam quietos, saem e emergem radiantes, com um cheiro levemente suspeito. Oferecido em terras alagadas, terreno vulcânico e onde o chão é quente.</HH_Attr_MudBath.description>
+  <HH_Attr_MudBath.label>banho de lama</HH_Attr_MudBath.label>
+  <HH_Attr_MudBath.pitch>Um poço de lama morna: um spa que você mesmo cava.</HH_Attr_MudBath.pitch>
+  <HH_Attr_NatureTrail.description>Um circuito sinalizado pelo verde: um poste onde começa e marcações pintadas pelo caminho. Os hóspedes passeiam de placa em placa, respiram fundo e se sentem melhor com tudo. Combina com florestas, selvas e pradarias; pântanos e a floresta luminosa ganham as suas próprias trilhas.</HH_Attr_NatureTrail.description>
+  <HH_Attr_NatureTrail.label>trilha natural</HH_Attr_NatureTrail.label>
+  <HH_Attr_NatureTrail.pitch>Um circuito sinalizado pelo verde.</HH_Attr_NatureTrail.pitch>
+  <HH_Attr_OasisShade.description>Um grande toldo listrado sobre quatro postes com espreguiçadeiras embaixo: o único lugar por quilômetros onde o sol não vence. Os hóspedes se deitam na sombra e pagam pelo privilégio. Oferecida em desertos, arbustais áridos e onde quer que os verões sejam quentes.</HH_Attr_OasisShade.description>
+  <HH_Attr_OasisShade.label>sombra de oásis</HH_Attr_OasisShade.label>
+  <HH_Attr_OasisShade.pitch>Um canto de sombra para esperar o sol passar.</HH_Attr_OasisShade.pitch>
+  <HH_Attr_Overlook.description>Um deque elevado de madeira com guarda-corpo e a melhor vista do mapa. Os hóspedes param, olham, respiram fundo e jogam uma moeda no telescópio. Combina com qualquer mapa.</HH_Attr_Overlook.description>
+  <HH_Attr_Overlook.label>mirante</HH_Attr_Overlook.label>
+  <HH_Attr_Overlook.pitch>Um deque com vista: os hóspedes param, olham e suspiram de satisfação.</HH_Attr_Overlook.pitch>
+  <HH_Attr_PhotoSpot.description>Uma tábua pintada com buracos para rostos: fique atrás, sorria, clique. De uso gratuito, e as fotos chegam em casa e aumentam um pouco o renome da colônia. O flash está incluído.</HH_Attr_PhotoSpot.description>
+  <HH_Attr_PhotoSpot.label>ponto de fotos</HH_Attr_PhotoSpot.label>
+  <HH_Attr_PhotoSpot.pitch>Uma tábua com buracos para o rosto: grátis, e as fotos espalham o seu nome.</HH_Attr_PhotoSpot.pitch>
+  <HH_Attr_PicnicGrounds.description>Uma mesa de tábuas com toalha xadrez e uma manta sobre a grama. Os hóspedes não trazem nada e pagam cinco de prata pelo privilégio de comer ao ar livre. Combina com qualquer mapa com um pedaço de terreno aberto.</HH_Attr_PicnicGrounds.description>
+  <HH_Attr_PicnicGrounds.label>área de piquenique</HH_Attr_PicnicGrounds.label>
+  <HH_Attr_PicnicGrounds.pitch>Uma mesa e uma manta: os hóspedes comem ao ar livre e chamam de férias.</HH_Attr_PicnicGrounds.pitch>
+  <HH_Attr_PolarPlunge.description>Uma cabana para se aquecer com um buraco aberto no gelo ao lado. Os hóspedes entram correndo, gritam, saem correndo e se sentam perto do fogão com uma manta e o rosto bem vermelho. Os colonos também fazem isso, de graça e por motivos próprios. Funciona sobre gelo (não precisa de água aberta) e em mapas nevados com um lago; aberta enquanto estiver realmente frio.</HH_Attr_PolarPlunge.description>
+  <HH_Attr_PolarPlunge.label>mergulho polar</HH_Attr_PolarPlunge.label>
+  <HH_Attr_PolarPlunge.pitch>Pule no buraco do gelo e depois se aqueça na cabana.</HH_Attr_PolarPlunge.pitch>
+  <HH_Attr_ResearchStation.description>Uma estação de campo com uma mesa de espécimes, potes e uma prancheta para tudo o que rasteja ou floresce. Os hóspedes pagam para ajudar; cada visita concluída acrescenta um pouco à sua pesquisa atual (15 pontos por padrão, algumas visitas por dia; 0 desativa nas configurações). Os colonos estudam de graça. Combina com florestas, selvas, terras alagadas, terra luminosa e mapas ricos em fauna.</HH_Attr_ResearchStation.description>
+  <HH_Attr_ResearchStation.label>estação de pesquisa</HH_Attr_ResearchStation.label>
+  <HH_Attr_ResearchStation.pitch>Uma estação de campo: os hóspedes estudam e a sua pesquisa ganha um empurrãozinho.</HH_Attr_ResearchStation.pitch>
+  <HH_Attr_RuinTour.description>Um atril de guia à beira dos muros antigos e uma placa informativa com uma quantidade confiante de detalhes. Os hóspedes seguem um guia pelas ruínas, assentem diante de cada muro e perguntam se ainda há algo vivo lá dentro. Um colono de guia (Hosting) aumenta o preço em 40 %. Oferecido em mapas com ruínas antigas; o atril pode ficar sob um teto em ruínas.</HH_Attr_RuinTour.description>
+  <HH_Attr_RuinTour.label>passeio pelas ruínas</HH_Attr_RuinTour.label>
+  <HH_Attr_RuinTour.pitch>Uma caminhada guiada pelas ruínas antigas.</HH_Attr_RuinTour.pitch>
+  <HH_Attr_RuinTour.staff.label>guia</HH_Attr_RuinTour.staff.label>
+  <HH_Attr_SkiSlope.description>Uma cabana de esqui ao pé de uma encosta e um pilar de teleférico no topo. Os hóspedes sobem, descem zunindo numa nuvem de neve em pó e pagam por hora. Precisa de invernos com neve e de montanhas ou colinas grandes; aberta só enquanto houver neve e não estiver um frio terrível.</HH_Attr_SkiSlope.description>
+  <HH_Attr_SkiSlope.label>pista de esqui</HH_Attr_SkiSlope.label>
+  <HH_Attr_SkiSlope.pitch>Esqui por dinheiro: uma encosta, uma cabana e um teleférico.</HH_Attr_SkiSlope.pitch>
+  <HH_Attr_SnowballField.description>Um muro baixo de neve compactada e um placar: tudo de que uma guerra de bolas de neve precisa. Os hóspedes correm, se abaixam e atiram enquanto houver neve no chão; os colonos entram de graça. Oferecido em mapas com invernos nevados, aberto enquanto houver neve.</HH_Attr_SnowballField.description>
+  <HH_Attr_SnowballField.label>campo de bola de neve</HH_Attr_SnowballField.label>
+  <HH_Attr_SnowballField.pitch>Guerras de bola de neve enquanto houver neve no chão.</HH_Attr_SnowballField.pitch>
+  <HH_Attr_Stargazing.description>Uma plataforma escura com um telescópio de latão sob um céu sem nada no caminho. Aberta à noite, oferecida onde o ar é seco ou frio e as estrelas estão perto. Os hóspedes ficam ali parados, dizem «ooh» e perguntam qual delas é Marte.</HH_Attr_Stargazing.description>
+  <HH_Attr_Stargazing.label>observação de estrelas</HH_Attr_Stargazing.label>
+  <HH_Attr_Stargazing.pitch>Céus noturnos de uma plataforma com um telescópio: seis de prata por olhada.</HH_Attr_Stargazing.pitch>
+  <HH_Attr_SwimArea.description>Uma torre de salva-vidas e uma linha de boias marcam um trecho seguro de águas rasas. Os hóspedes nadam entre as boias quando está quente o bastante (18 °C ou mais); com um colono de plantão na torre, pagam mais. Todo mundo sai da água na hora quando um predador ou invasor se aproxima.</HH_Attr_SwimArea.description>
+  <HH_Attr_SwimArea.label>área de banho</HH_Attr_SwimArea.label>
+  <HH_Attr_SwimArea.pitch>Banho seguro na sua orla, só nos dias quentes.</HH_Attr_SwimArea.pitch>
+  <HH_Attr_SwimArea.staff.label>salva-vidas</HH_Attr_SwimArea.staff.label>
+  <HH_Attr_TreehouseSuite.description>Uma cama de casal sobre uma plataforma frondosa no alto das árvores, alcançada por uma escada de corda. Os hóspedes que pernoitam pagam um adicional de 50 % pela estadia e lembram dela com carinho; a plataforma protege da chuva e ninguém conta como dormir ao relento. Oferecida em florestas e selvas, e a cama precisa de árvores por perto.</HH_Attr_TreehouseSuite.description>
+  <HH_Attr_TreehouseSuite.label>suíte na árvore</HH_Attr_TreehouseSuite.label>
+  <HH_Attr_TreehouseSuite.pitch>Uma cama nas copas: noites com adicional, ninguém dorme ao relento.</HH_Attr_TreehouseSuite.pitch>
+  <HH_Attr_WildlifeHide.description>Uma cabana baixa de madeira com telhado de grama, uma fresta para espiar e um comedouro de pássaros para os vizinhos passarem. Os hóspedes ficam parados, sussurram e se empolgam demais com um pardal. Combina com mapas cheios de animais, árvores, grama ou mato seco; aberta à luz do dia, com chuva ou não.</HH_Attr_WildlifeHide.description>
+  <HH_Attr_WildlifeHide.label>esconderijo de observação</HH_Attr_WildlifeHide.label>
+  <HH_Attr_WildlifeHide.pitch>Um esconderijo com comedouro de pássaros: os hóspedes sussurram para os pardais.</HH_Attr_WildlifeHide.pitch>
+</LanguageData>

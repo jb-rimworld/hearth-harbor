@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Arcade.NotWorking>{0} não está funcionando (sem energia ou desligado)</HH.Arcade.NotWorking>
+  <HH.Arcade.Paid>Pago pelos hóspedes</HH.Arcade.Paid>
+  <HH.Arcade.PaidDesc>Os hóspedes pagam para usar. Ligado por padrão dentro de um fliperama (ou de um spa, no caso de banheiras); desligado fora deles. Os colonos nunca pagam.</HH.Arcade.PaidDesc>
+  <HH.Dbh.CannotPay>Custa {0} de prata.</HH.Dbh.CannotPay>
+  <HH.Dbh.Snippet.Broke.0>Não deu para pagar o banheiro. Algumas coisas deveriam ser de graça.</HH.Dbh.Snippet.Broke.0>
+  <HH.Dbh.Snippet.Broke.1>Sem moedas e com urgência. O atendente olhou para o outro lado. Obrigado.</HH.Dbh.Snippet.Broke.1>
+  <HH.Dbh.Snippet.Paid.0>Paguei {0} de prata para usar o banheiro. Vou comentar.</HH.Dbh.Snippet.Paid.0>
+  <HH.Dbh.Snippet.Paid.1>Banheiro pago. {0} de prata. Agora eu já vi de tudo.</HH.Dbh.Snippet.Paid.1>
+  <HH.Dbh.Snippet.Paid.2>As instalações custam {0} de prata. Limpas, pelo menos.</HH.Dbh.Snippet.Paid.2>
+  <HH.Setting.city.arcadeAttendantBonus>Bônus do atendente</HH.Setting.city.arcadeAttendantBonus>
+  <HH.Setting.city.arcadeAttendantBonus.Desc>Um colono com o tipo de trabalho Servir no cômodo do fliperama (o atendente) elimina o desconto de autoatendimento e soma esta parte ao ganho de satisfação do hóspede.</HH.Setting.city.arcadeAttendantBonus.Desc>
+  <HH.Setting.city.arcadeBasePrice>Preço do fliperama por partida</HH.Setting.city.arcadeBasePrice>
+  <HH.Setting.city.arcadeBasePrice.Desc>O que um hóspede paga por uma partida numa máquina de jogo (antes do fator de qualidade e energia da máquina e do fator de preço do estabelecimento). O preço automático fica entre 2 e 30 de prata.</HH.Setting.city.arcadeBasePrice.Desc>
+  <HH.Setting.city.arcadeCooldownHours>Horas entre visitas ao fliperama por hóspede</HH.Setting.city.arcadeCooldownHours>
+  <HH.Setting.city.arcadeCooldownHours.Desc>Um hóspede começa no máximo uma sessão de fliperama neste intervalo.</HH.Setting.city.arcadeCooldownHours.Desc>
+  <HH.Setting.city.arcadeCulturePrice>Preço do fliperama: música e calma</HH.Setting.city.arcadeCulturePrice>
+  <HH.Setting.city.arcadeCulturePrice.Desc>Preço base de pianos, planetários mecânicos e outros passatempos calmos ou cultos.</HH.Setting.city.arcadeCulturePrice.Desc>
+  <HH.Setting.city.arcadeMediaPrice>Preço do fliperama: telas e convívio</HH.Setting.city.arcadeMediaPrice>
+  <HH.Setting.city.arcadeMediaPrice.Desc>Preço base de televisões, karaokê e outras máquinas sociais ou de tela.</HH.Setting.city.arcadeMediaPrice.Desc>
+  <HH.Setting.city.arcadeMinMachines>Máquinas necessárias</HH.Setting.city.arcadeMinMachines>
+  <HH.Setting.city.arcadeMinMachines.Desc>Um cômodo conta como fliperama quando tem pelo menos este número de prédios de jogo.</HH.Setting.city.arcadeMinMachines.Desc>
+  <HH.Setting.city.arcadeOnlyPaid>Hóspedes sem dinheiro evitam máquinas pagas</HH.Setting.city.arcadeOnlyPaid>
+  <HH.Setting.city.arcadeOnlyPaid.Desc>Um hóspede que não pode pagar por uma máquina num cômodo pago não a usa de graça.</HH.Setting.city.arcadeOnlyPaid.Desc>
+  <HH.Setting.city.arcadeSelfService>Desconto de autoatendimento do fliperama</HH.Setting.city.arcadeSelfService>
+  <HH.Setting.city.arcadeSelfService.Desc>Redução de preço quando não há nenhum colono com o tipo de trabalho Servir no cômodo do fliperama.</HH.Setting.city.arcadeSelfService.Desc>
+  <HH.Setting.city.arcadeWeight>Interesse dos hóspedes no fliperama</HH.Setting.city.arcadeWeight>
+  <HH.Setting.city.arcadeWeight.Desc>O quanto os hóspedes querem o fliperama em comparação com outras atividades. 0 = nunca.</HH.Setting.city.arcadeWeight.Desc>
+  <HH.Setting.compat.dbh.feeBath>Tarifa do banho</HH.Setting.compat.dbh.feeBath>
+  <HH.Setting.compat.dbh.feeBath.Desc>O que um hóspede paga por um banho (0 = grátis).</HH.Setting.compat.dbh.feeBath.Desc>
+  <HH.Setting.compat.dbh.feeScope>Onde as tarifas valem</HH.Setting.compat.dbh.feeScope>
+  <HH.Setting.compat.dbh.feeScope.Desc>Só cômodos de estabelecimento: peças num cômodo de estabelecimento, ou num banheiro pequeno cuja porta dá para um. Os banheiros dos quartos de hóspedes continuam grátis (estão no preço do quarto). Tudo público: cada peça fora de um quarto. Desligado: sem tarifas. O botão «Pago pelos hóspedes» de cada prédio tem prioridade sobre esta configuração.</HH.Setting.compat.dbh.feeScope.Desc>
+  <HH.Setting.compat.dbh.feeShower>Tarifa do chuveiro</HH.Setting.compat.dbh.feeShower>
+  <HH.Setting.compat.dbh.feeShower.Desc>O que um hóspede paga por um chuveiro (0 = grátis).</HH.Setting.compat.dbh.feeShower.Desc>
+  <HH.Setting.compat.dbh.feeToilet>Tarifa do vaso sanitário</HH.Setting.compat.dbh.feeToilet>
+  <HH.Setting.compat.dbh.feeToilet.Desc>O que um hóspede paga por uma ida ao vaso sanitário (0 = grátis). Precisa de Dubs Bad Hygiene.</HH.Setting.compat.dbh.feeToilet.Desc>
+  <HH.Setting.compat.dbh.guestNodes>Hóspedes usam vasos sanitários e chuveiros</HH.Setting.compat.dbh.guestNodes>
+  <HH.Setting.compat.dbh.guestNodes.Desc>Acrescenta o comportamento de banheiro e higiene do Dubs Bad Hygiene ao que um hóspede faz durante a estadia (senão os hóspedes ignoram o encanamento).</HH.Setting.compat.dbh.guestNodes.Desc>
+  <HH.Setting.compat.dbh.refuseWhenBroke>Hóspedes sem dinheiro procuram outro lugar</HH.Setting.compat.dbh.refuseWhenBroke>
+  <HH.Setting.compat.dbh.refuseWhenBroke.Desc>Um hóspede sem dinheiro não usa uma peça paga. Quem está com uma necessidade urgente usa mesmo assim, de graça e descontente.</HH.Setting.compat.dbh.refuseWhenBroke.Desc>
+  <HH.Setting.wellness.includeForeignTubs>Banheiras, piscinas e saunas de outros mods contam num spa</HH.Setting.wellness.includeForeignTubs>
+  <HH.Setting.wellness.includeForeignTubs.Desc>Banheiras de hidromassagem, piscinas e saunas de outros mods (Dubs Bad Hygiene, Entertaining Ideas...) dentro de um estabelecimento de spa são oferecidas aos hóspedes e cobradas como as instalações do próprio spa.</HH.Setting.wellness.includeForeignTubs.Desc>
+</LanguageData>

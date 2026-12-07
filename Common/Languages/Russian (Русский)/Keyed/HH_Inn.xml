@@ -344,4 +344,34 @@
   <HH.Setting.inn.groupDevGizmos>Объединить наши кнопки разработчика</HH.Setting.inn.groupDevGizmos>
   <HH.Setting.inn.groupDevGizmos.Desc>В режиме разработчика кнопки DEV зданий Hearth &amp; Harbor сворачиваются в одну кнопку «Dev: Hearth &amp; Harbor», чтобы ряд кнопок оставался читаемым. Кнопки ванили и других модов никогда не затрагиваются.</HH.Setting.inn.groupDevGizmos.Desc>
   <HH.Inn.Event.RoomyBed>Получил просторную двуспальную кровать в полном своём распоряжении.</HH.Inn.Event.RoomyBed>
+  <HH.Enum.CorePace.Busy>Оживлённый</HH.Enum.CorePace.Busy>
+  <HH.Enum.CorePace.Custom>Свой</HH.Enum.CorePace.Custom>
+  <HH.Enum.CorePace.Relaxed>Спокойный</HH.Enum.CorePace.Relaxed>
+  <HH.Enum.CorePace.Standard>Стандартный</HH.Enum.CorePace.Standard>
+  <HH.Inn.Day.Best>Больше всех потратил: {0}</HH.Inn.Day.Best>
+  <HH.Inn.Day.Done>Сделали то, ради чего пришли ({0}).</HH.Inn.Day.Done>
+  <HH.Inn.Day.FirstLetter>Прибыли ваши первые дневные туристы: {0} из {1}. Цель их визита: {2}; через несколько часов они уйдут домой. Дневные туристы приходят в ваши открытые заведения и к достопримечательностям; чем их больше и чем они лучше, тем больше туристов. О каждой группе вас уведомлять не будут: раз в день сводное сообщение расскажет, как всё прошло. Закрывайте и открывайте заведения, чтобы управлять тем, кто приходит.</HH.Inn.Day.FirstLetter>
+  <HH.Inn.Day.FirstLetterLabel>Дневные туристы</HH.Inn.Day.FirstLetterLabel>
+  <HH.Inn.Day.Message>Дневных туристов вчера: {0}</HH.Inn.Day.Message>
+  <HH.Inn.Day.NoneCame>никто не получил желаемого</HH.Inn.Day.NoneCame>
+  <HH.Inn.Day.OpenOverview>Подробности: страница «Гости», «Дневные туристы».</HH.Inn.Day.OpenOverview>
+  <HH.Inn.Day.Section>Дневные туристы</HH.Inn.Day.Section>
+  <HH.Inn.Day.Skipped>пропущено: закрыто {0}, переполнено {1}, слишком дорого {2}</HH.Inn.Day.Skipped>
+  <HH.Inn.Day.Summary>групп: {0} ({1}), гостей: {2}, потрачено серебра: {3}, известность {4}</HH.Inn.Day.Summary>
+  <HH.Inn.Day.Today>сегодня</HH.Inn.Day.Today>
+  <HH.Inn.Day.Yesterday>вчера</HH.Inn.Day.Yesterday>
+  <HH.Inn.Forecast.DayFor>визит на день: {0}</HH.Inn.Forecast.DayFor>
+  <HH.Inn.Leaving.Done>Уходят домой: сделали то, ради чего пришли</HH.Inn.Leaving.Done>
+  <HH.Inn.Leaving.Nothing>Уходят домой: делать здесь нечего</HH.Inn.Leaving.Nothing>
+  <HH.Inn.Leaving.Spent>Уходят домой: дневные деньги потрачены</HH.Inn.Leaving.Spent>
+  <HH.Inn.Price.AttractionBed>достопримечательность</HH.Inn.Price.AttractionBed>
+  <HH.Inn.RoomClass.Unusual>необычный ночлег</HH.Inn.RoomClass.Unusual>
+  <HH.Pace.Live>Примерно одна новая ночная группа раз в {0} дн., дневные посетители раз в {1} дн. (сейчас, на этой карте).</HH.Pace.Live>
+  <HH.Pace.LiveNever>Ночные гости пока не запланированы: нет свободной гостевой кровати или гостиница не открылась.</HH.Pace.LiveNever>
+  <HH.Pace.Preview>{0}: ночные ×{1}, дневные посетители ×{2}, не более {3} дневных посетителей одновременно.</HH.Pace.Preview>
+  <HH.Setting.core.pace>Темп</HH.Setting.core.pace>
+  <HH.Setting.core.pace.Desc>Насколько оживлённой будет ваша гостиница. «Спокойный»: меньше и меньше ночных групп, с интервалами, тихие письма, спокойнее дневной поток и криминальный мир. «Стандартный»: нечто среднее. «Оживлённый»: ночной темп версии 1.3.1. «Свой»: учитываются только ползунки ниже. Посетителей и торговцев, которых присылает рассказчик, это не затрагивает.</HH.Setting.core.pace.Desc>
+  <HH.Setting.inn.dayMaxPresent>Больше всего дневных посетителей одновременно (темп «Свой»)</HH.Setting.inn.dayMaxPresent>
+  <HH.Setting.inn.dayMaxPresent.Desc>Только с темпом «Свой»: наибольшее число дневных посетителей на карте одновременно. «Спокойный» использует 6, «Стандартный» 9, «Оживлённый» 12.</HH.Setting.inn.dayMaxPresent.Desc>
+  <HH.UI.Card.Pace>Темп</HH.UI.Card.Pace>
 </LanguageData>

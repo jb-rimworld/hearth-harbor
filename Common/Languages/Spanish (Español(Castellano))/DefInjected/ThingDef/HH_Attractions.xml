@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Attr_BaitBucket.description>Un cubo con cebo y, a veces, un pez. Complemento del muelle de pesca.</HH_Attr_BaitBucket.description>
+  <HH_Attr_BaitBucket.label>cubo de cebo</HH_Attr_BaitBucket.label>
+  <HH_Attr_BathHouse.description>Una casa de baños de azulejos con salidas de vapor, de tres por tres. Constrúyela junto a una fuente termal o a seis casillas de un géiser de vapor; cerca de un géiser forma a su lado una pequeña piscina tibia.</HH_Attr_BathHouse.description>
+  <HH_Attr_BathHouse.label>casa de baños</HH_Attr_BathHouse.label>
+  <HH_Attr_BeachStand.description>Un puesto a rayas en la arena que alquila tumbonas y sombrillas. El núcleo de un puesto de playa: construye tumbonas a su alrededor, cerca del agua.</HH_Attr_BeachStand.description>
+  <HH_Attr_BeachStand.label>puesto de playa</HH_Attr_BeachStand.label>
+  <HH_Attr_BirdFeeder.description>Una casita con tejado a dos aguas sobre un poste, con un plato de semillas. Los pájaros la encuentran en menos de una hora, y los huéspedes también (colócala cerca del observatorio).</HH_Attr_BirdFeeder.description>
+  <HH_Attr_BirdFeeder.label>comedero de pájaros</HH_Attr_BirdFeeder.label>
+  <HH_Attr_BoardRack.description>Un expositor de madera con tablas de sandboard enceradas. Coge una, sube la duna, no te arrepientas de nada.</HH_Attr_BoardRack.description>
+  <HH_Attr_BoardRack.label>expositor de tablas</HH_Attr_BoardRack.label>
+  <HH_Attr_BoardwalkPlank.description>Un tramo de tablones colocados sobre el barro o la ciénaga. El paseo los sigue (colócalos cerca del poste de la pasarela).</HH_Attr_BoardwalkPlank.description>
+  <HH_Attr_BoardwalkPlank.label>tablones de pasarela</HH_Attr_BoardwalkPlank.label>
+  <HH_Attr_BoardwalkPost.description>Un pilote alquitranado con una soga en lazo y una bandera vistosa, clavado en el barro. El núcleo de una pasarela de ciénaga.</HH_Attr_BoardwalkPost.description>
+  <HH_Attr_BoardwalkPost.label>poste de pasarela</HH_Attr_BoardwalkPost.label>
+  <HH_Attr_BrassTelescope.description>Un gran telescopio de latón sobre un trípode. Complemento de la observación de estrellas.</HH_Attr_BrassTelescope.description>
+  <HH_Attr_BrassTelescope.label>telescopio de latón</HH_Attr_BrassTelescope.label>
+  <HH_Attr_BridgeTower.description>Una robusta plataforma de madera con un cabrestante de cuerda y una linterna, construida entre los árboles. El núcleo de un paseo por las copas; necesita al menos cinco árboles en un radio de ocho casillas.</HH_Attr_BridgeTower.description>
+  <HH_Attr_BridgeTower.label>torre del puente de cuerda</HH_Attr_BridgeTower.label>
+  <HH_Attr_BuoyLine.description>Una cuerda con flotadores brillantes que marca las aguas seguras para nadar. Se coloca en aguas poco profundas cerca de la torre de socorrista.</HH_Attr_BuoyLine.description>
+  <HH_Attr_BuoyLine.label>línea de boyas</HH_Attr_BuoyLine.label>
+  <HH_Attr_CaveLantern.description>Un poste con una linterna encapuchada en un brazo de hierro que alumbra el camino en la oscuridad. Complemento de la visita a cuevas (colócalo cerca del soporte de linternas); todos los huéspedes pasan por él.</HH_Attr_CaveLantern.description>
+  <HH_Attr_CaveLantern.label>poste de linterna de cueva</HH_Attr_CaveLantern.label>
+  <HH_Attr_CoinTelescope.description>Un telescopio robusto sobre un poste: una moneda, un minuto mirando cosas lejanas. Complemento del mirador (colócalo cerca de la plataforma de observación).</HH_Attr_CoinTelescope.description>
+  <HH_Attr_CoinTelescope.label>telescopio de monedas</HH_Attr_CoinTelescope.label>
+  <HH_Attr_DeckChair.description>Una tumbona de lona para tomar el sol. Asiento del puesto de playa (colócala cerca del puesto).</HH_Attr_DeckChair.description>
+  <HH_Attr_DeckChair.label>tumbona</HH_Attr_DeckChair.label>
+  <HH_Attr_ExhibitSign.description>Un cartel con una huella de pata. Ponlo dentro de un corral vallado o de cualquier sala cerrada con animales domesticados: esa es la exposición.</HH_Attr_ExhibitSign.description>
+  <HH_Attr_ExhibitSign.label>cartel de exposición</HH_Attr_ExhibitSign.label>
+  <HH_Attr_FieldStation.description>Una estación con techo de lona, un mostrador, un portapapeles y muchos tarros etiquetados. El núcleo de una estación de investigación: los huéspedes se acercan al mostrador y se convierten, brevemente, en científicos.</HH_Attr_FieldStation.description>
+  <HH_Attr_FieldStation.label>estación de campo</HH_Attr_FieldStation.label>
+  <HH_Attr_FireRingStones.description>Un círculo de piedras alrededor de un fuego que parece no apagarse nunca. El núcleo de un círculo de fogata; construye bancos de troncos a su alrededor.</HH_Attr_FireRingStones.description>
+  <HH_Attr_FireRingStones.label>círculo de fogata</HH_Attr_FireRingStones.label>
+  <HH_Attr_FishingPierCore.description>Un pequeño muelle de tablones con postes, una soga y un soporte de cañas. El núcleo de un muelle de pesca: constrúyelo en la orilla, cerca de aguas abiertas.</HH_Attr_FishingPierCore.description>
+  <HH_Attr_FishingPierCore.label>muelle de pesca</HH_Attr_FishingPierCore.label>
+  <HH_Attr_GlowLantern.description>Un tarro de cristal sobre un soporte bajo con algo luminoso dentro. El paseo se detiene en cada uno (colócalos cerca del poste del sendero de linternas).</HH_Attr_GlowLantern.description>
+  <HH_Attr_GlowLantern.label>linterna luminosa</HH_Attr_GlowLantern.label>
+  <HH_Attr_GlowPost.description>Un poste de madera con un brazo y una linterna de cristal que arde en verde dorado. El núcleo de un paseo luminoso: el camino empieza y termina en su luz.</HH_Attr_GlowPost.description>
+  <HH_Attr_GlowPost.label>poste del sendero de linternas</HH_Attr_GlowPost.label>
+  <HH_Attr_GuestIglooBed.description>Una cúpula de bloques de nieve alrededor de una cama de pieles para dos. Lo bastante cálida para cualquier clima, lo bastante rara para ser una atracción. Márcala como cama de huéspedes como cualquier otra cama.</HH_Attr_GuestIglooBed.description>
+  <HH_Attr_GuestIglooBed.label>iglú para huéspedes</HH_Attr_GuestIglooBed.label>
+  <HH_Attr_GuideLectern.description>Un atril inclinado con un mapa gastado, una campana y un sombrero que el guía agita. El núcleo de una visita a ruinas: las visitas empiezan y terminan aquí.</HH_Attr_GuideLectern.description>
+  <HH_Attr_GuideLectern.label>atril del guía</HH_Attr_GuideLectern.label>
+  <HH_Attr_KitePole.description>Un poste alto con una manga de viento a rayas que dice a todos dónde sopla el viento hoy. El paseo del prado de cometas pasa junto a él (colócalo cerca del puesto de cometas).</HH_Attr_KitePole.description>
+  <HH_Attr_KitePole.label>poste de manga de viento</HH_Attr_KitePole.label>
+  <HH_Attr_KiteStall.description>Un puestito con cometas colgadas de un soporte y carretes de hilo en el mostrador. El núcleo de un prado de cometas: los huéspedes alquilan una cometa aquí y salen a correr con ella.</HH_Attr_KiteStall.description>
+  <HH_Attr_KiteStall.label>puesto de cometas</HH_Attr_KiteStall.label>
+  <HH_Attr_LanternRack.description>Un soporte con linternas encapuchadas y cascos de arcilla junto a la boca de la cueva. El núcleo de una visita a cuevas. Tiene que estar bajo el techo de la montaña, dentro de la cueva.</HH_Attr_LanternRack.description>
+  <HH_Attr_LanternRack.label>soporte de linternas</HH_Attr_LanternRack.label>
+  <HH_Attr_LavaBunker.description>Un búnker bajo de basalto con una rendija de observación resplandeciente, de tres por dos. Ponte tras el cristal y disfruta del fin del mundo desde una distancia segura.</HH_Attr_LavaBunker.description>
+  <HH_Attr_LavaBunker.label>búnker de observación de lava</HH_Attr_LavaBunker.label>
+  <HH_Attr_LifeguardTower.description>Una silla alta de madera con una cruz roja. El núcleo de una zona de baño: los huéspedes nadan en las aguas poco profundas a su alrededor, y un colono de servicio aquí (trabajo de anfitrión) vale un precio más alto.</HH_Attr_LifeguardTower.description>
+  <HH_Attr_LifeguardTower.label>torre de socorrista</HH_Attr_LifeguardTower.label>
+  <HH_Attr_LiftPylon.description>Un pilón de acero con una polea de cable y una silla. Los huéspedes caminan hasta él, suben en espíritu y bajan esquiando. Colócalo al alcance de la pendiente desde la cabaña de esquí.</HH_Attr_LiftPylon.description>
+  <HH_Attr_LiftPylon.label>pilón de remonte</HH_Attr_LiftPylon.label>
+  <HH_Attr_LogBench.description>Un tronco partido sobre un costado, bueno para cuatro codos y muchas historias. Asiento del círculo de fogata (colócalo cerca del círculo).</HH_Attr_LogBench.description>
+  <HH_Attr_LogBench.label>banco de troncos</HH_Attr_LogBench.label>
+  <HH_Attr_MudPit.description>Un foso de barro tibio con borde de madera y una toalla doblada. Núcleo de un baño de barro.</HH_Attr_MudPit.description>
+  <HH_Attr_MudPit.label>foso de barro</HH_Attr_MudPit.label>
+  <HH_Attr_ObservationHide.description>Una cabaña baja de madera con techo de césped y una rendija estrecha para mirar. El núcleo de un observatorio de fauna: los huéspedes se reúnen a su alrededor y guardan un silencio absoluto.</HH_Attr_ObservationHide.description>
+  <HH_Attr_ObservationHide.label>observatorio</HH_Attr_ObservationHide.label>
+  <HH_Attr_Parasol.description>Una gran sombrilla a rayas sobre un palo. Sombra y color para el puesto de playa (colócala cerca del puesto).</HH_Attr_Parasol.description>
+  <HH_Attr_Parasol.label>sombrilla</HH_Attr_Parasol.label>
+  <HH_Attr_PhotoBackdrop.description>Un tablero pintado con una escena de playa y dos agujeros para las caras. El núcleo de un rincón de fotos.</HH_Attr_PhotoBackdrop.description>
+  <HH_Attr_PhotoBackdrop.label>fondo de fotos</HH_Attr_PhotoBackdrop.label>
+  <HH_Attr_PicnicBlanket.description>Una manta de cuadros con una cesta encima. Asiento de la zona de picnic (colócala cerca de la mesa).</HH_Attr_PicnicBlanket.description>
+  <HH_Attr_PicnicBlanket.label>manta de picnic</HH_Attr_PicnicBlanket.label>
+  <HH_Attr_PicnicTable.description>Una mesa de tablones con un banco a cada lado y un mantel de cuadros. El núcleo de la zona de picnic.</HH_Attr_PicnicTable.description>
+  <HH_Attr_PicnicTable.label>mesa de picnic</HH_Attr_PicnicTable.label>
+  <HH_Attr_PlungeHole.description>Un agujero cuadrado en el hielo con una escalera. No lo pienses, tírate. Colócalo cerca de la cabaña para entrar en calor, sobre hielo o en la orilla del lago.</HH_Attr_PlungeHole.description>
+  <HH_Attr_PlungeHole.label>agujero para chapuzones</HH_Attr_PlungeHole.label>
+  <HH_Attr_RopeBridge.description>Tablones entre dos cuerdas, de unos pasos de largo y que se balancean a propósito. El paseo lo cruza (colócalo cerca de la torre).</HH_Attr_RopeBridge.description>
+  <HH_Attr_RopeBridge.label>puente de cuerda</HH_Attr_RopeBridge.label>
+  <HH_Attr_RopeLadder.description>Una escalera de cuerda con peldaños de madera que sube a la casa del árbol. Puramente decorativa, y muy esperada (colócala cerca de la cama).</HH_Attr_RopeLadder.description>
+  <HH_Attr_RopeLadder.label>escalera de cuerda</HH_Attr_RopeLadder.label>
+  <HH_Attr_RuinPlaque.description>Una placa de piedra sobre un poste con una historia del lugar cuidadosamente inventada. La visita se detiene aquí (colócala cerca del atril).</HH_Attr_RuinPlaque.description>
+  <HH_Attr_RuinPlaque.label>placa de las ruinas</HH_Attr_RuinPlaque.label>
+  <HH_Attr_Scoreboard.description>Un marcador de tiza sobre un poste para el campo de bolas de nieve (colócalo cerca del fuerte de nieve). El paseo alrededor del campo pasa junto a él.</HH_Attr_Scoreboard.description>
+  <HH_Attr_Scoreboard.label>marcador</HH_Attr_Scoreboard.label>
+  <HH_Attr_ShadeLounger.description>Una tumbona baja con un cojín a rayas. Asiento de la sombra de oasis (colócala cerca del pabellón).</HH_Attr_ShadeLounger.description>
+  <HH_Attr_ShadeLounger.label>tumbona a la sombra</HH_Attr_ShadeLounger.label>
+  <HH_Attr_ShadePavilion.description>Un toldo a rayas sobre cuatro postes, de tres por tres. Las tumbonas van debajo, a su alcance.</HH_Attr_ShadePavilion.description>
+  <HH_Attr_ShadePavilion.label>pabellón de sombra</HH_Attr_ShadePavilion.label>
+  <HH_Attr_SkiHut.description>Una cabaña de tejado rojo que alquila esquís y, en teoría, vende chocolate caliente. El núcleo de una pista de esquí; pon el pilón de remonte cuesta arriba.</HH_Attr_SkiHut.description>
+  <HH_Attr_SkiHut.label>cabaña de esquí</HH_Attr_SkiHut.label>
+  <HH_Attr_SnowFort.description>Un muro bajo y curvo de nieve compactada sobre un armazón de madera, justo lo bastante alto para agacharse detrás. El núcleo de un campo de bolas de nieve.</HH_Attr_SnowFort.description>
+  <HH_Attr_SnowFort.label>muro de fuerte de nieve</HH_Attr_SnowFort.label>
+  <HH_Attr_SpecimenTable.description>Una mesa de mariposas clavadas con alfileres, hojas prensadas y tarros con algo vivo dentro. Complemento de la estación de investigación (colócala cerca de la estación de campo).</HH_Attr_SpecimenTable.description>
+  <HH_Attr_SpecimenTable.label>mesa de especímenes</HH_Attr_SpecimenTable.label>
+  <HH_Attr_StarPlatform.description>Una plataforma oscura de madera con una estrella de latón en el suelo y una barandilla alrededor. El núcleo de la observación de estrellas.</HH_Attr_StarPlatform.description>
+  <HH_Attr_StarPlatform.label>plataforma estelar</HH_Attr_StarPlatform.label>
+  <HH_Attr_TrailMarker.description>Un pequeño mojón de piedras con una marca pintada en la piedra superior. El paseo pasa por cada marcador (colócalos cerca del poste del sendero).</HH_Attr_TrailMarker.description>
+  <HH_Attr_TrailMarker.label>marcador de sendero</HH_Attr_TrailMarker.label>
+  <HH_Attr_TrailPost.description>Un robusto poste indicador con una flecha donde empieza un sendero natural. El núcleo de un sendero natural: los huéspedes parten de aquí y vuelven aquí.</HH_Attr_TrailPost.description>
+  <HH_Attr_TrailPost.label>poste de sendero</HH_Attr_TrailPost.label>
+  <HH_Attr_TreehouseBed.description>Una cama doble sobre una plataforma de tablones entre las ramas, con una colcha del color de las hojas. Los huéspedes pagan un 50 % más por una noche aquí. Mientras alguien duerme en ella, la lluvia se queda fuera (ni empapado ni durmiendo a la intemperie) y las hojas suavizan tanto el calor como el frío. Necesita tres árboles en un radio de cinco casillas.</HH_Attr_TreehouseBed.description>
+  <HH_Attr_TreehouseBed.label>cama en el árbol</HH_Attr_TreehouseBed.label>
+  <HH_Attr_ViewingDeck.description>Una plataforma elevada de madera con barandilla, construida donde mejor es la vista. El núcleo de un mirador: los huéspedes se quedan a su alrededor disfrutando del paisaje. Cuanto más bonito el entorno, más contentos se van.</HH_Attr_ViewingDeck.description>
+  <HH_Attr_ViewingDeck.label>plataforma de observación</HH_Attr_ViewingDeck.label>
+  <HH_Attr_ViewingRail.description>Una barandilla de madera a la altura justa para apoyarse y señalar. Complemento de la exposición de animales.</HH_Attr_ViewingRail.description>
+  <HH_Attr_ViewingRail.label>barandilla de observación</HH_Attr_ViewingRail.label>
+  <HH_Attr_WarmUpHut.description>Una diminuta cabaña de madera con una estufa para los medio congelados. El núcleo de un chapuzón polar: pon el agujero para chapuzones a su lado.</HH_Attr_WarmUpHut.description>
+  <HH_Attr_WarmUpHut.label>cabaña para entrar en calor</HH_Attr_WarmUpHut.label>
+</LanguageData>

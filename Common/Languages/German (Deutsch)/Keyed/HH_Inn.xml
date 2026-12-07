@@ -344,4 +344,34 @@
   <HH.Setting.inn.groupDevGizmos>Unsere Dev-Schaltflächen gruppieren</HH.Setting.inn.groupDevGizmos>
   <HH.Setting.inn.groupDevGizmos.Desc>Im Dev-Modus werden die DEV-Schaltflächen der Hearth-&amp;-Harbor-Gebäude in einer Schaltfläche „Dev: Hearth &amp; Harbor“ zusammengefasst, damit die Gizmo-Leiste lesbar bleibt. Schaltflächen von Vanilla und anderen Mods bleiben unberührt.</HH.Setting.inn.groupDevGizmos.Desc>
   <HH.Inn.Event.RoomyBed>Hatte ein geräumiges Doppelbett ganz für sich allein.</HH.Inn.Event.RoomyBed>
+  <HH.Enum.CorePace.Busy>Betriebsam</HH.Enum.CorePace.Busy>
+  <HH.Enum.CorePace.Custom>Benutzerdefiniert</HH.Enum.CorePace.Custom>
+  <HH.Enum.CorePace.Relaxed>Entspannt</HH.Enum.CorePace.Relaxed>
+  <HH.Enum.CorePace.Standard>Standard</HH.Enum.CorePace.Standard>
+  <HH.Inn.Day.Best>Größter Geldausgeber: {0}</HH.Inn.Day.Best>
+  <HH.Inn.Day.Done>Haben getan, weswegen sie kamen ({0}).</HH.Inn.Day.Done>
+  <HH.Inn.Day.FirstLetter>Deine ersten Tagesgäste sind eingetroffen: {0} aus {1}. Sie kamen nur wegen {2} und gehen in ein paar Stunden wieder heim. Tagesgäste kommen für deine geöffneten Geschäfte und Attraktionen; je mehr und je besser sie sind, desto mehr kommen. Du wirst nicht über jede Gruppe informiert: Eine Zusammenfassung pro Tag sagt dir, wie es lief. Schließe oder öffne ein Geschäft, um zu steuern, wer kommt.</HH.Inn.Day.FirstLetter>
+  <HH.Inn.Day.FirstLetterLabel>Tagesgäste</HH.Inn.Day.FirstLetterLabel>
+  <HH.Inn.Day.Message>Tagesgäste gestern: {0}</HH.Inn.Day.Message>
+  <HH.Inn.Day.NoneCame>keiner hat bekommen, weswegen er kam</HH.Inn.Day.NoneCame>
+  <HH.Inn.Day.OpenOverview>Details: Seite Gäste, Tagesgäste.</HH.Inn.Day.OpenOverview>
+  <HH.Inn.Day.Section>Tagesgäste</HH.Inn.Day.Section>
+  <HH.Inn.Day.Skipped>übersprungen: {0} geschlossen, {1} voll, {2} zu teuer</HH.Inn.Day.Skipped>
+  <HH.Inn.Day.Summary>{0} Gruppen ({1}), {2} Gäste, {3} Silber ausgegeben, Renommee {4}</HH.Inn.Day.Summary>
+  <HH.Inn.Day.Today>heute</HH.Inn.Day.Today>
+  <HH.Inn.Day.Yesterday>gestern</HH.Inn.Day.Yesterday>
+  <HH.Inn.Forecast.DayFor>Tagesbesuch: {0}</HH.Inn.Forecast.DayFor>
+  <HH.Inn.Leaving.Done>Geht heim: hat bekommen, weswegen er kam</HH.Inn.Leaving.Done>
+  <HH.Inn.Leaving.Nothing>Geht heim: hier gibt es nichts zu tun</HH.Inn.Leaving.Nothing>
+  <HH.Inn.Leaving.Spent>Geht heim: das Tagesgeld ist ausgegeben</HH.Inn.Leaving.Spent>
+  <HH.Inn.Price.AttractionBed>Attraktion</HH.Inn.Price.AttractionBed>
+  <HH.Inn.RoomClass.Unusual>ungewöhnliche Übernachtung</HH.Inn.RoomClass.Unusual>
+  <HH.Pace.Live>Etwa alle {0} Tage eine neue Übernachtungsgruppe, alle {1} Tage Tagesbesucher (jetzt, auf dieser Karte).</HH.Pace.Live>
+  <HH.Pace.LiveNever>Noch keine Übernachtungsgäste geplant: kein freies Gästebett, oder das Gasthaus hat nicht geöffnet.</HH.Pace.LiveNever>
+  <HH.Pace.Preview>{0}: Übernachtung ×{1}, Tagesbesucher ×{2}, höchstens {3} Tagesbesucher gleichzeitig.</HH.Pace.Preview>
+  <HH.Setting.core.pace>Tempo</HH.Setting.core.pace>
+  <HH.Setting.core.pace.Desc>Wie voll dein Gasthaus wird. Entspannt: weniger und kleinere Übernachtungsgruppen, zeitlich gestreut, ruhigere Briefe, ruhigeres Tagesgeschäft und ruhigere Unterwelt. Standard: dazwischen. Betriebsam: das Übernachtungstempo von 1.3.1. Benutzerdefiniert: Nur die Regler unten zählen. Vom Erzähler gesandte Besucher und Händler sind nicht betroffen.</HH.Setting.core.pace.Desc>
+  <HH.Setting.inn.dayMaxPresent>Höchstzahl Tagesbesucher gleichzeitig (Tempo Benutzerdefiniert)</HH.Setting.inn.dayMaxPresent>
+  <HH.Setting.inn.dayMaxPresent.Desc>Nur beim Tempo Benutzerdefiniert: die meisten Tagesbesucher gleichzeitig auf einer Karte. Entspannt nutzt 6, Standard 9, Betriebsam 12.</HH.Setting.inn.dayMaxPresent.Desc>
+  <HH.UI.Card.Pace>Tempo</HH.UI.Card.Pace>
 </LanguageData>

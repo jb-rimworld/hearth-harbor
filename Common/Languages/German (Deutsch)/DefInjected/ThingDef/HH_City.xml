@@ -10,4 +10,8 @@
   <HH_TaxiStand.description>Ein aufgemaltes Stück Boden, ein Wegweiser und eine Rufsäule. Abreisende Gäste, die nicht bis zum Kartenrand laufen wollen, rufen hier einen kleinen Shuttle und bezahlen die Fahrt; manche ankommenden Gäste werden standesgemäß am Taxistand abgesetzt. Braucht freien Himmel darüber, damit das Taxi landen kann.</HH_TaxiStand.description>
   <HH_TaxiIncoming.label>Taxi (ankommend)</HH_TaxiIncoming.label>
   <HH_TaxiLeaving.label>Taxi (abfahrend)</HH_TaxiLeaving.label>
+  <HH_ArcadeCabinet.description>Ein hoher Automat mit leuchtendem Bildschirm, zwei Joysticks und einem Münzeinwurf, der schon bessere Jahrzehnte gesehen hat. Kolonisten spielen zum Spaß; Gäste zahlen pro Spiel. Braucht Strom.</HH_ArcadeCabinet.description>
+  <HH_ArcadeCabinet.label>Spielautomat</HH_ArcadeCabinet.label>
+  <HH_PinballTable.description>Ein schwerer Tisch mit Flippern, Bumpern und Glasdeckel. Lauter als nötig. Kolonisten spielen zum Spaß; Gäste zahlen pro Spiel. Braucht Strom.</HH_PinballTable.description>
+  <HH_PinballTable.label>Flipper</HH_PinballTable.label>
 </LanguageData>

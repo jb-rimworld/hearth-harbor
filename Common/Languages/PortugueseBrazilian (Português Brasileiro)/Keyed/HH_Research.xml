@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Setting.core.researchMode>Modo de pesquisa</HH.Setting.core.researchMode>
-  <HH.Setting.core.researchMode.Desc>Completo: as árvores de pesquisa de Hearth &amp; Harbor e Silverline controlam as construções e os recursos. Desligado: tudo está disponível desde o início.</HH.Setting.core.researchMode.Desc>
-  <HH.Enum.CoreResearchMode.Full>Completo</HH.Enum.CoreResearchMode.Full>
-  <HH.Enum.CoreResearchMode.Off>Desligado</HH.Enum.CoreResearchMode.Off>
+  <HH.Setting.core.researchMode>Modo de desbloqueio</HH.Setting.core.researchMode>
+  <HH.Setting.core.researchMode.Desc>Como os prédios e recursos de Hearth &amp; Harbor e Silverline são liberados. Hóspedes: receber hóspedes os libera passo a passo (sem a Hospedaria, volta para Nível tecnológico). Nível tecnológico: tudo o que combina com o nível tecnológico da sua colônia já está liberado; o que está acima ainda precisa de pesquisa desse nível. Pesquisa: são necessários os projetos de pesquisa de Hearth &amp; Harbor e Silverline, como antes. Independente de predefinições e dificuldade.</HH.Setting.core.researchMode.Desc>
+  <HH.Enum.CoreResearchMode.Full>Pesquisa</HH.Enum.CoreResearchMode.Full>
+  <HH.Enum.CoreResearchMode.Off>Nível tecnológico</HH.Enum.CoreResearchMode.Off>
   <HH.Gate.ModuleOff>Módulo desligado: {0}</HH.Gate.ModuleOff>
   <HH.Gate.ModuleOffInspect>isto não faz nada até o módulo ser ligado de novo.</HH.Gate.ModuleOffInspect>
   <HH.Gate.CannotPlace>Indisponível: {0} está desligado neste jogo.</HH.Gate.CannotPlace>
@@ -16,4 +16,62 @@
   <HH.Module.Underworld>Submundo</HH.Module.Underworld>
   <HH.Module.Bank>Banco (Silverline)</HH.Module.Bank>
   <HH.Module.AiFlavour>Toque de IA</HH.Module.AiFlavour>
+  <HH.Enum.CoreResearchMode.Guests>Hóspedes</HH.Enum.CoreResearchMode.Guests>
+  <HH.Module.Attractions>Atrações</HH.Module.Attractions>
+  <HH.UI.Page.Unlocks>Desbloqueios</HH.UI.Page.Unlocks>
+  <HH.Unlock.AfterStep>depois de {0}</HH.Unlock.AfterStep>
+  <HH.Unlock.Counter.BankDays>dias com conta</HH.Unlock.Counter.BankDays>
+  <HH.Unlock.Counter.DayVisitors>visitantes do dia</HH.Unlock.Counter.DayVisitors>
+  <HH.Unlock.Counter.GuestPoints>pontos de hóspede</HH.Unlock.Counter.GuestPoints>
+  <HH.Unlock.Counter.HostingReady>uma cama de hóspede ou placa de estabelecimento</HH.Unlock.Counter.HostingReady>
+  <HH.Unlock.Counter.Overnight>hóspedes de pernoite</HH.Unlock.Counter.Overnight>
+  <HH.Unlock.Counter.Stars>★ renome</HH.Unlock.Counter.Stars>
+  <HH.Unlock.Counter.Turnover>prata movimentada pela conta</HH.Unlock.Counter.Turnover>
+  <HH.Unlock.Fallback.Hospitality>Hospitality funciona junto com Hearth &amp; Harbor</HH.Unlock.Fallback.Hospitality>
+  <HH.Unlock.Fallback.InnOff>o módulo Hospedaria está desligado neste jogo</HH.Unlock.Fallback.InnOff>
+  <HH.Unlock.Fallback.NoGuests>os hóspedes de Hearth &amp; Harbor não estão instalados</HH.Unlock.Fallback.NoGuests>
+  <HH.Unlock.Gate.Underworld>o submundo está desligado ou oculto pelo nível de conteúdo</HH.Unlock.Gate.Underworld>
+  <HH.Unlock.GateClosed>não disponível neste jogo</HH.Unlock.GateClosed>
+  <HH.Unlock.Group.Bank>Banco (Silverline)</HH.Unlock.Group.Bank>
+  <HH.Unlock.Group.Inn>Hóspedes</HH.Unlock.Group.Inn>
+  <HH.Unlock.Letter.Footer>O painel de desbloqueios (aba principal, Desbloqueios) mostra o que vem a seguir.</HH.Unlock.Letter.Footer>
+  <HH.Unlock.Letter.Title>Desbloqueado: {0}</HH.Unlock.Letter.Title>
+  <HH.Unlock.Letter.TitleMany>{0} etapas desbloqueadas</HH.Unlock.Letter.TitleMany>
+  <HH.Unlock.Migration.Intro>Hearth &amp; Harbor 1.4 traz um novo ritmo para os hóspedes e uma nova forma de desbloquear prédios.</HH.Unlock.Migration.Intro>
+  <HH.Unlock.Migration.IntroBank>Silverline 1.4 traz uma nova forma de desbloquear o banco.</HH.Unlock.Migration.IntroBank>
+  <HH.Unlock.Migration.Kept>Nada do que você construiu ou pesquisou foi tirado: a pesquisa concluída continua concluída, e todas as etapas que a sua colônia já alcançou estão abertas ({0}).</HH.Unlock.Migration.Kept>
+  <HH.Unlock.Migration.ModeGuests>Modo de desbloqueio: agora Hóspedes. Receber hóspedes libera prédios passo a passo, dentro do nível tecnológico da sua colônia; nada de Hearth &amp; Harbor precisa mais de pesquisa.</HH.Unlock.Migration.ModeGuests>
+  <HH.Unlock.Migration.ModeKept>Modo de desbloqueio: {0} (sua configuração, mantida).</HH.Unlock.Migration.ModeKept>
+  <HH.Unlock.Migration.ModeNew>Modo de desbloqueio: agora {0}. Tudo o que combina com o nível tecnológico da sua colônia está liberado; nada precisa mais de pesquisa.</HH.Unlock.Migration.ModeNew>
+  <HH.Unlock.Migration.PaceKept>Ritmo: {0} (sua configuração, mantida).</HH.Unlock.Migration.PaceKept>
+  <HH.Unlock.Migration.PaceNew>Ritmo: agora {0}. Chegam menos hóspedes de uma vez; Agitado é o ritmo da 1.3.</HH.Unlock.Migration.PaceNew>
+  <HH.Unlock.Migration.Title>{0} 1.4</HH.Unlock.Migration.Title>
+  <HH.Unlock.Migration.Where>Altere os dois nas configurações do mod (Opções, Configurações de mods, Hearth &amp; Harbor). A aba Desbloqueios mostra o que vem a seguir.</HH.Unlock.Migration.Where>
+  <HH.Unlock.Migration.WhereBank>Altere nas configurações do mod (Opções, Configurações de mods, Silverline).</HH.Unlock.Migration.WhereBank>
+  <HH.Unlock.NeedsResearch>Precisa de pesquisa: {0}</HH.Unlock.NeedsResearch>
+  <HH.Unlock.NeedsTech>Precisa de qualquer pesquisa de {0}</HH.Unlock.NeedsTech>
+  <HH.Unlock.NextLine>Próximo desbloqueio: {0} – {1}{2}</HH.Unlock.NextLine>
+  <HH.Unlock.NoNeeds>pronto</HH.Unlock.NoNeeds>
+  <HH.Unlock.NotYet>Ainda não desbloqueado</HH.Unlock.NotYet>
+  <HH.Unlock.Or>ou</HH.Unlock.Or>
+  <HH.Unlock.Page.Fallback>Neste momento o modo Hóspedes funciona como Nível tecnológico: {0}.</HH.Unlock.Page.Fallback>
+  <HH.Unlock.Page.Mode>Modo de desbloqueio: {0} (altere nas configurações do mod).</HH.Unlock.Page.Mode>
+  <HH.Unlock.Page.Sub>No modo Hóspedes, receber hóspedes libera Hearth &amp; Harbor passo a passo, dentro do nível tecnológico da sua colônia. Nada aqui precisa de pesquisa.</HH.Unlock.Page.Sub>
+  <HH.Unlock.Page.Tech>nível tecnológico da colônia: {0}</HH.Unlock.Page.Tech>
+  <HH.Unlock.Page.Tier>(nível de atrações {0})</HH.Unlock.Page.Tier>
+  <HH.Unlock.ShowPanel>Mostrar desbloqueios</HH.Unlock.ShowPanel>
+  <HH.Unlock.Step.B1>Conta bancária</HH.Unlock.Step.B1>
+  <HH.Unlock.Step.B2>Depósitos constantes</HH.Unlock.Step.B2>
+  <HH.Unlock.Step.B3>Bom pagador</HH.Unlock.Step.B3>
+  <HH.Unlock.Step.B4>Cliente de confiança</HH.Unlock.Step.B4>
+  <HH.Unlock.Step.B5>Conta grande</HH.Unlock.Step.B5>
+  <HH.Unlock.Step.M0>Boas-vindas</HH.Unlock.Step.M0>
+  <HH.Unlock.Step.M1>Primeiros clientes fiéis</HH.Unlock.Step.M1>
+  <HH.Unlock.Step.M2>A fama se espalha</HH.Unlock.Step.M2>
+  <HH.Unlock.Step.M3>Burburinho local</HH.Unlock.Step.M3>
+  <HH.Unlock.Step.M4>Casa conhecida</HH.Unlock.Step.M4>
+  <HH.Unlock.Step.M5>Destino</HH.Unlock.Step.M5>
+  <HH.Unlock.Step.M6>Famosa</HH.Unlock.Step.M6>
+  <HH.Unlock.Step.Underworld>Contatos suspeitos</HH.Unlock.Step.Underworld>
+  <HH.Unlock.WhyStep>Desbloqueia em {0}: {1}</HH.Unlock.WhyStep>
 </LanguageData>

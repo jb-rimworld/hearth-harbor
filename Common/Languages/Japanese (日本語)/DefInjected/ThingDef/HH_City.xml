@@ -10,4 +10,8 @@
   <HH_TaxiStand.description>塗装された四角い地面、標識柱、呼び出しボックス。マップの端まで歩くのが嫌な出発する客は、ここで小型シャトルを呼び、料金を払います。到着する客の一部はこの乗り場で優雅に降ろされます。タクシーが着陸できるよう、上空が開けている必要があります。</HH_TaxiStand.description>
   <HH_TaxiIncoming.label>タクシー（到着）</HH_TaxiIncoming.label>
   <HH_TaxiLeaving.label>タクシー（出発）</HH_TaxiLeaving.label>
+  <HH_ArcadeCabinet.description>光る画面、スティック2本、そしてもっといい時代を知っていそうなコイン投入口のついた背の高い筐体。入植者は楽しみで遊び、客は1ゲームごとに支払います。電力が必要です。</HH_ArcadeCabinet.description>
+  <HH_ArcadeCabinet.label>アーケード筐体</HH_ArcadeCabinet.label>
+  <HH_PinballTable.description>フリッパー、バンパー、ガラスの蓋のついた重いテーブル。必要以上にうるさいです。入植者は楽しみで遊び、客は1ゲームごとに支払います。電力が必要です。</HH_PinballTable.description>
+  <HH_PinballTable.label>ピンボールテーブル</HH_PinballTable.label>
 </LanguageData>

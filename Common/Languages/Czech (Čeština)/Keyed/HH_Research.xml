@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Setting.core.researchMode>Režim výzkumu</HH.Setting.core.researchMode>
-  <HH.Setting.core.researchMode.Desc>Plný: výzkumné stromy Hearth &amp; Harbor a Silverline zamykají své stavby a funkce. Vypnuto: všechno je dostupné od začátku.</HH.Setting.core.researchMode.Desc>
-  <HH.Enum.CoreResearchMode.Full>Plný</HH.Enum.CoreResearchMode.Full>
-  <HH.Enum.CoreResearchMode.Off>Vypnuto</HH.Enum.CoreResearchMode.Off>
+  <HH.Setting.core.researchMode>Režim odemykání</HH.Setting.core.researchMode>
+  <HH.Setting.core.researchMode.Desc>Jak se otevírají budovy a funkce Hearth &amp; Harbor a Silverline. Hosté: hostění hostů je odemyká krok za krokem (bez Hostince se vrací k Technologické úrovni). Technologická úroveň: vše, co odpovídá technologické úrovni tvé kolonie, je otevřeno hned; obsah nad ní stále vyžaduje výzkum dané úrovně. Výzkum: jsou potřeba výzkumné projekty Hearth &amp; Harbor a Silverline jako dřív. Nezávisí na předvolbách ani obtížnosti.</HH.Setting.core.researchMode.Desc>
+  <HH.Enum.CoreResearchMode.Full>Výzkum</HH.Enum.CoreResearchMode.Full>
+  <HH.Enum.CoreResearchMode.Off>Technologická úroveň</HH.Enum.CoreResearchMode.Off>
   <HH.Gate.ModuleOff>Modul vypnut: {0}</HH.Gate.ModuleOff>
   <HH.Gate.ModuleOffInspect>nedělá nic, dokud se modul znovu nezapne.</HH.Gate.ModuleOffInspect>
   <HH.Gate.CannotPlace>Nedostupné: {0} je v této hře vypnuté.</HH.Gate.CannotPlace>
@@ -16,4 +16,62 @@
   <HH.Module.Underworld>Podsvětí</HH.Module.Underworld>
   <HH.Module.Bank>Banka (Silverline)</HH.Module.Bank>
   <HH.Module.AiFlavour>AI příchuť</HH.Module.AiFlavour>
+  <HH.Enum.CoreResearchMode.Guests>Hosté</HH.Enum.CoreResearchMode.Guests>
+  <HH.Module.Attractions>Atrakce</HH.Module.Attractions>
+  <HH.UI.Page.Unlocks>Odemykání</HH.UI.Page.Unlocks>
+  <HH.Unlock.AfterStep>po: {0}</HH.Unlock.AfterStep>
+  <HH.Unlock.Counter.BankDays>dní s účtem</HH.Unlock.Counter.BankDays>
+  <HH.Unlock.Counter.DayVisitors>denní návštěvníci</HH.Unlock.Counter.DayVisitors>
+  <HH.Unlock.Counter.GuestPoints>body hostů</HH.Unlock.Counter.GuestPoints>
+  <HH.Unlock.Counter.HostingReady>hostovská postel nebo tabule podniku</HH.Unlock.Counter.HostingReady>
+  <HH.Unlock.Counter.Overnight>hosté na přenocování</HH.Unlock.Counter.Overnight>
+  <HH.Unlock.Counter.Stars>★ pověst</HH.Unlock.Counter.Stars>
+  <HH.Unlock.Counter.Turnover>stříbro přes účet</HH.Unlock.Counter.Turnover>
+  <HH.Unlock.Fallback.Hospitality>Hospitality běží vedle Hearth &amp; Harbor</HH.Unlock.Fallback.Hospitality>
+  <HH.Unlock.Fallback.InnOff>modul Hostinec je v této hře vypnutý</HH.Unlock.Fallback.InnOff>
+  <HH.Unlock.Fallback.NoGuests>hosté z Hearth &amp; Harbor nejsou nainstalováni</HH.Unlock.Fallback.NoGuests>
+  <HH.Unlock.Gate.Underworld>podsvětí je vypnuté nebo skryté úrovní obsahu</HH.Unlock.Gate.Underworld>
+  <HH.Unlock.GateClosed>v této hře není k dispozici</HH.Unlock.GateClosed>
+  <HH.Unlock.Group.Bank>Banka (Silverline)</HH.Unlock.Group.Bank>
+  <HH.Unlock.Group.Inn>Hosté</HH.Unlock.Group.Inn>
+  <HH.Unlock.Letter.Footer>Panel odemykání (hlavní karta, Odemykání) ukazuje, co přijde dál.</HH.Unlock.Letter.Footer>
+  <HH.Unlock.Letter.Title>Odemčeno: {0}</HH.Unlock.Letter.Title>
+  <HH.Unlock.Letter.TitleMany>Odemčeno kroků: {0}</HH.Unlock.Letter.TitleMany>
+  <HH.Unlock.Migration.Intro>Hearth &amp; Harbor 1.4 přináší nové tempo pro hosty a nový způsob odemykání budov.</HH.Unlock.Migration.Intro>
+  <HH.Unlock.Migration.IntroBank>Silverline 1.4 přináší nový způsob odemykání banky.</HH.Unlock.Migration.IntroBank>
+  <HH.Unlock.Migration.Kept>Nic z toho, co jsi postavil nebo vyzkoumal, ti nebylo odebráno: dokončený výzkum zůstává dokončený a každý krok, kterého tvá kolonie už dosáhla, je otevřen ({0}).</HH.Unlock.Migration.Kept>
+  <HH.Unlock.Migration.ModeGuests>Režim odemykání: nyní Hosté. Hostění hostů odemyká budovy krok za krokem, v rámci technologické úrovně tvé kolonie; nic z Hearth &amp; Harbor už nevyžaduje výzkum.</HH.Unlock.Migration.ModeGuests>
+  <HH.Unlock.Migration.ModeKept>Režim odemykání: {0} (tvé nastavení, zachováno).</HH.Unlock.Migration.ModeKept>
+  <HH.Unlock.Migration.ModeNew>Režim odemykání: nyní {0}. Vše, co odpovídá technologické úrovni tvé kolonie, je otevřeno; nic už nevyžaduje výzkum.</HH.Unlock.Migration.ModeNew>
+  <HH.Unlock.Migration.PaceKept>Tempo: {0} (tvé nastavení, zachováno).</HH.Unlock.Migration.PaceKept>
+  <HH.Unlock.Migration.PaceNew>Tempo: nyní {0}. Přichází méně hostů najednou; Rušné je tempo verze 1.3.</HH.Unlock.Migration.PaceNew>
+  <HH.Unlock.Migration.Title>{0} 1.4</HH.Unlock.Migration.Title>
+  <HH.Unlock.Migration.Where>Obojí změníš v nastavení modu (Možnosti, Nastavení modů, Hearth &amp; Harbor). Karta Odemykání ukazuje, co přijde dál.</HH.Unlock.Migration.Where>
+  <HH.Unlock.Migration.WhereBank>Změníš to v nastavení modu (Možnosti, Nastavení modů, Silverline).</HH.Unlock.Migration.WhereBank>
+  <HH.Unlock.NeedsResearch>Vyžaduje výzkum: {0}</HH.Unlock.NeedsResearch>
+  <HH.Unlock.NeedsTech>Vyžaduje jakýkoli výzkum úrovně {0}</HH.Unlock.NeedsTech>
+  <HH.Unlock.NextLine>Další odemknutí: {0} – {1}{2}</HH.Unlock.NextLine>
+  <HH.Unlock.NoNeeds>připraveno</HH.Unlock.NoNeeds>
+  <HH.Unlock.NotYet>Zatím neodemčeno</HH.Unlock.NotYet>
+  <HH.Unlock.Or>nebo</HH.Unlock.Or>
+  <HH.Unlock.Page.Fallback>Právě teď režim Hosté funguje jako Technologická úroveň: {0}.</HH.Unlock.Page.Fallback>
+  <HH.Unlock.Page.Mode>Režim odemykání: {0} (změníš ho v nastavení modu).</HH.Unlock.Page.Mode>
+  <HH.Unlock.Page.Sub>V režimu Hosté hostění hostů odemyká Hearth &amp; Harbor krok za krokem, v rámci technologické úrovně tvé kolonie. Nic tu nevyžaduje výzkum.</HH.Unlock.Page.Sub>
+  <HH.Unlock.Page.Tech>technologická úroveň kolonie: {0}</HH.Unlock.Page.Tech>
+  <HH.Unlock.Page.Tier>(úroveň atrakcí {0})</HH.Unlock.Page.Tier>
+  <HH.Unlock.ShowPanel>Zobrazit odemykání</HH.Unlock.ShowPanel>
+  <HH.Unlock.Step.B1>Bankovní účet</HH.Unlock.Step.B1>
+  <HH.Unlock.Step.B2>Pravidelné vklady</HH.Unlock.Step.B2>
+  <HH.Unlock.Step.B3>Úvěruschopný</HH.Unlock.Step.B3>
+  <HH.Unlock.Step.B4>Důvěryhodný zákazník</HH.Unlock.Step.B4>
+  <HH.Unlock.Step.B5>Velký účet</HH.Unlock.Step.B5>
+  <HH.Unlock.Step.M0>Uvítání</HH.Unlock.Step.M0>
+  <HH.Unlock.Step.M1>První štamgasti</HH.Unlock.Step.M1>
+  <HH.Unlock.Step.M2>Zpráva se šíří</HH.Unlock.Step.M2>
+  <HH.Unlock.Step.M3>Místní šum</HH.Unlock.Step.M3>
+  <HH.Unlock.Step.M4>Známý dům</HH.Unlock.Step.M4>
+  <HH.Unlock.Step.M5>Cíl cesty</HH.Unlock.Step.M5>
+  <HH.Unlock.Step.M6>Slavný</HH.Unlock.Step.M6>
+  <HH.Unlock.Step.Underworld>Pochybné styky</HH.Unlock.Step.Underworld>
+  <HH.Unlock.WhyStep>Odemkne se v kroku {0}: {1}</HH.Unlock.WhyStep>
 </LanguageData>

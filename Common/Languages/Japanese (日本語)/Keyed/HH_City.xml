@@ -3,8 +3,6 @@
   <HH.Tab.City>都市生活</HH.Tab.City>
   <HH.City.TabTitle>都市生活</HH.City.TabTitle>
   <HH.City.TabResearch>研究: レベル1（映画館、サロン、ギャラリー）: {0}; レベル2（タクシー、警備）: {1}</HH.City.TabResearch>
-  <HH.Enum.CityResearchMode.Full>全部</HH.Enum.CityResearchMode.Full>
-  <HH.Enum.CityResearchMode.Off>オフ（すべて利用可能）</HH.Enum.CityResearchMode.Off>
   <HH.City.ScreenNoPower>電力がないため、スクリーンは暗いままです。</HH.City.ScreenNoPower>
   <HH.City.ScreenShowing>「{0}」を上映中（残り{1}、視聴者{2}人）</HH.City.ScreenShowing>
   <HH.City.ScreenIdle>上映中の映画はありません。</HH.City.ScreenIdle>

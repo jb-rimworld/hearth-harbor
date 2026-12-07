@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.AlwaysOpen>всегда</HH.Attr.AlwaysOpen>
+  <HH.Attr.Closed.Cold>слишком холодно ({0} &lt; {1})</HH.Attr.Closed.Cold>
+  <HH.Attr.Closed.Dark>только при дневном свете</HH.Attr.Closed.Dark>
+  <HH.Attr.Closed.Hot>слишком жарко ({0} &gt; {1})</HH.Attr.Closed.Hot>
+  <HH.Attr.Closed.Hours>вне часов работы ({0})</HH.Attr.Closed.Hours>
+  <HH.Attr.Closed.Module>модуль выключен</HH.Attr.Closed.Module>
+  <HH.Attr.Closed.Night>только ночью</HH.Attr.Closed.Night>
+  <HH.Attr.Closed.NoRoom>нет свободной земли вокруг</HH.Attr.Closed.NoRoom>
+  <HH.Attr.Closed.NoSeat>место для сидения ещё не построено</HH.Attr.Closed.NoSeat>
+  <HH.Attr.Closed.NoSwim>нет безопасной воды поблизости</HH.Attr.Closed.NoSwim>
+  <HH.Attr.Closed.Roof>нужно открытое небо</HH.Attr.Closed.Roof>
+  <HH.Attr.Closed.Site>участок лишился: {0} ({1}/{2} клеток)</HH.Attr.Closed.Site>
+  <HH.Attr.Closed.Staff>нет дежурного: {0}</HH.Attr.Closed.Staff>
+  <HH.Attr.Closed.Trait>сейчас нужно: {0}</HH.Attr.Closed.Trait>
+  <HH.Attr.Closed.Weather>плохая погода ({0})</HH.Attr.Closed.Weather>
+  <HH.Attr.ClosedBecause>Закрыто: {0}</HH.Attr.ClosedBecause>
+  <HH.Attr.ColonistsMayUse>Колонисты могут пользоваться</HH.Attr.ColonistsMayUse>
+  <HH.Attr.ColonistsMayUseDesc>Колонисты могут пользоваться этим для отдыха (бесплатно).</HH.Attr.ColonistsMayUseDesc>
+  <HH.Attr.Ev.AnimalRich>биом, богатый животными</HH.Attr.Ev.AnimalRich>
+  <HH.Attr.Ev.Beach>клеток пляжа: {0}</HH.Attr.Ev.Beach>
+  <HH.Attr.Ev.Biome>биом: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.CaveTile>тайл с пещерами</HH.Attr.Ev.CaveTile>
+  <HH.Attr.Ev.Caves>клеток пещер: {0}</HH.Attr.Ev.Caves>
+  <HH.Attr.Ev.Coastal>прибрежный тайл</HH.Attr.Ev.Coastal>
+  <HH.Attr.Ev.ColdMonths>месяцев ниже 0 °C: {0}</HH.Attr.Ev.ColdMonths>
+  <HH.Attr.Ev.Hills>холмистая местность</HH.Attr.Ev.Hills>
+  <HH.Attr.Ev.HotMonths>месяцев выше 25 °C: {0}</HH.Attr.Ev.HotMonths>
+  <HH.Attr.Ev.Landmark>ориентир: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.MinTemp>самый холодный месяц: {0} °C</HH.Attr.Ev.MinTemp>
+  <HH.Attr.Ev.Mutator>особенность карты: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Pens>животных в загонах: {0}</HH.Attr.Ev.Pens>
+  <HH.Attr.Ev.PlantRich>пышная растительность</HH.Attr.Ev.PlantRich>
+  <HH.Attr.Ev.Snow>снег на земле</HH.Attr.Ev.Snow>
+  <HH.Attr.Ev.Terrain>{1}: {0} клеток</HH.Attr.Ev.Terrain>
+  <HH.Attr.Ev.ThickRoof>клеток под горной крышей: {0}</HH.Attr.Ev.ThickRoof>
+  <HH.Attr.Ev.Things>{0} на карте</HH.Attr.Ev.Things>
+  <HH.Attr.Ev.Trees>деревьев: {0}</HH.Attr.Ev.Trees>
+  <HH.Attr.Ev.WarmMonths>месяцев выше 15 °C: {0}</HH.Attr.Ev.WarmMonths>
+  <HH.Attr.Ev.Wild>диких животных: {0}</HH.Attr.Ev.Wild>
+  <HH.Attr.Free>бесплатно</HH.Attr.Free>
+  <HH.Attr.GuestsMayUse>Открыто для гостей</HH.Attr.GuestsMayUse>
+  <HH.Attr.GuestsMayUseDesc>Гости могут посещать эту достопримечательность и платить за неё.</HH.Attr.GuestsMayUseDesc>
+  <HH.Attr.Hint>На этой карте подошла бы такая достопримечательность: {0}{1}. Гостям она бы очень понравилась: см. страницу «Достопримечательности».</HH.Attr.Hint>
+  <HH.Attr.HoursGizmo>Часы: {0}</HH.Attr.HoursGizmo>
+  <HH.Attr.HoursGizmoDesc>Переключает часы работы: всегда, 6–22, 8–20, 18–6.</HH.Attr.HoursGizmoDesc>
+  <HH.Attr.Inspect>посещений: {0}, серебра: {1} · цена {2}</HH.Attr.Inspect>
+  <HH.Attr.Kind.DeepWater>глубокая вода</HH.Attr.Kind.DeepWater>
+  <HH.Attr.Kind.Glow>светящаяся земля</HH.Attr.Kind.Glow>
+  <HH.Attr.Kind.Gravel>гравий</HH.Attr.Kind.Gravel>
+  <HH.Attr.Kind.HotSpring>горячий источник</HH.Attr.Kind.HotSpring>
+  <HH.Attr.Kind.Ice>лёд</HH.Attr.Kind.Ice>
+  <HH.Attr.Kind.Lava>лава</HH.Attr.Kind.Lava>
+  <HH.Attr.Kind.Marsh>болото</HH.Attr.Kind.Marsh>
+  <HH.Attr.Kind.Mud>грязь</HH.Attr.Kind.Mud>
+  <HH.Attr.Kind.Ocean>морская вода</HH.Attr.Kind.Ocean>
+  <HH.Attr.Kind.River>речная вода</HH.Attr.Kind.River>
+  <HH.Attr.Kind.Rock>камень</HH.Attr.Kind.Rock>
+  <HH.Attr.Kind.Sand>песок</HH.Attr.Kind.Sand>
+  <HH.Attr.Kind.Soil>почва</HH.Attr.Kind.Soil>
+  <HH.Attr.Kind.StillFresh>стоячая пресная вода</HH.Attr.Kind.StillFresh>
+  <HH.Attr.Kind.SwimSafe>безопасная для купания вода</HH.Attr.Kind.SwimSafe>
+  <HH.Attr.Kind.Toxic>токсичная вода</HH.Attr.Kind.Toxic>
+  <HH.Attr.Kind.Volcanic>вулканическая земля</HH.Attr.Kind.Volcanic>
+  <HH.Attr.Kind.Water>вода</HH.Attr.Kind.Water>
+  <HH.Attr.NoBuilding>нет постройки</HH.Attr.NoBuilding>
+  <HH.Attr.NoFit>Эта карта ей больше не подходит.</HH.Attr.NoFit>
+  <HH.Attr.Open>Открыто</HH.Attr.Open>
+  <HH.Attr.Page.Anywhere>подходит для любой карты</HH.Attr.Page.Anywhere>
+  <HH.Attr.Page.Build>Построить</HH.Attr.Page.Build>
+  <HH.Attr.Page.Built>Построено</HH.Attr.Page.Built>
+  <HH.Attr.Page.Elsewhere>Не на этой карте (включён показ всех)</HH.Attr.Page.Elsewhere>
+  <HH.Attr.Page.Fits>Подходит вашей карте</HH.Attr.Page.Fits>
+  <HH.Attr.Page.More>Ещё здесь ({0})</HH.Attr.Page.More>
+  <HH.Attr.Page.Needs>нужно: {0}</HH.Attr.Page.Needs>
+  <HH.Attr.Page.NoFits>Всё подходящее построено.</HH.Attr.Page.NoFits>
+  <HH.Attr.Page.NoTraits>Ничего особенного: общие достопримечательности подходят для любой карты.</HH.Attr.Page.NoTraits>
+  <HH.Attr.Page.NoneBuilt>Ни одной достопримечательности ещё не построено.</HH.Attr.Page.NoneBuilt>
+  <HH.Attr.Page.NotHere>здесь не предлагается</HH.Attr.Page.NotHere>
+  <HH.Attr.Page.Show>Показывать</HH.Attr.Page.Show>
+  <HH.Attr.Page.Stats>посещений гостей: {0}, посещений колонистов: {1}, серебра: {2}</HH.Attr.Page.Stats>
+  <HH.Attr.Page.Sub>Достопримечательности под эту карту. Гости платят за их посещение, колонисты наслаждаются ими бесплатно.</HH.Attr.Page.Sub>
+  <HH.Attr.Page.Tier>уровень {0}</HH.Attr.Page.Tier>
+  <HH.Attr.Page.Title>Достопримечательности</HH.Attr.Page.Title>
+  <HH.Attr.Page.Why>Почему здесь: {0}</HH.Attr.Page.Why>
+  <HH.Attr.Page.YourMap>Ваша карта</HH.Attr.Page.YourMap>
+  <HH.Attr.PerHour> в час</HH.Attr.PerHour>
+  <HH.Attr.Place.NearCore>Должна стоять в пределах {0} клеток от: {1}</HH.Attr.Place.NearCore>
+  <HH.Attr.Place.Need>Нужно {0} клеток ({1}) в пределах {2} клеток (здесь {3})</HH.Attr.Place.Need>
+  <HH.Attr.Place.Roof>Нужно открытое небо</HH.Attr.Place.Roof>
+  <HH.Attr.PriceGizmo>Цена ×{0}</HH.Attr.PriceGizmo>
+  <HH.Attr.PriceGizmoDesc>Переключает коэффициент цены этой достопримечательности (сейчас {0}).</HH.Attr.PriceGizmoDesc>
+  <HH.Attr.Removal>Достопримечательности: снято эффектов комфорта: {0}; постройки остаются на местах.</HH.Attr.Removal>
+  <HH.Attr.Report.Sit>отдыхает здесь: {0}.</HH.Attr.Report.Sit>
+  <HH.Attr.Report.Swim>купается: {0}.</HH.Attr.Report.Swim>
+  <HH.Attr.Report.Wander>развлекается: {0}.</HH.Attr.Report.Wander>
+  <HH.Attr.Report.Watch>любуется: {0}.</HH.Attr.Report.Watch>
+  <HH.Attr.Review.1>Очень понравилось: {0}.</HH.Attr.Review.1>
+  <HH.Attr.Review.2>{0} — лучшее, что было за день.</HH.Attr.Review.2>
+  <HH.Attr.Review.3>Вернусь ещё раз, хотя бы ради «{0}».</HH.Attr.Review.3>
+  <HH.Attr.Review.Bed>Ночевал в «{0}»: незабываемо.</HH.Attr.Review.Bed>
+  <HH.Attr.StaffOff>Нет дежурного: {0}</HH.Attr.StaffOff>
+  <HH.Attr.StaffOn>{0} на посту: {1}</HH.Attr.StaffOn>
+  <HH.Attr.Swim.Danger>рядом: {0}</HH.Attr.Swim.Danger>
+  <HH.Attr.Swim.Hurt>истекает кровью</HH.Attr.Swim.Hurt>
+  <HH.Attr.Theme.Everywhere>везде</HH.Attr.Theme.Everywhere>
+  <HH.Attr.Theme.Heat>жара</HH.Attr.Theme.Heat>
+  <HH.Attr.Theme.Shore>берег</HH.Attr.Theme.Shore>
+  <HH.Attr.Theme.Snow>снег</HH.Attr.Theme.Snow>
+  <HH.Attr.Theme.Underground>под землёй</HH.Attr.Theme.Underground>
+  <HH.Attr.Theme.Wild>дикая природа</HH.Attr.Theme.Wild>
+  <HH.Setting.attr.colonistsUse>Колонисты пользуются достопримечательностями</HH.Setting.attr.colonistsUse>
+  <HH.Setting.attr.colonistsUse.Desc>Колонисты используют построенные достопримечательности как бесплатный отдых, если за место никто не платит.</HH.Setting.attr.colonistsUse.Desc>
+  <HH.Setting.attr.cooldownHours>Часов между визитами на гостя</HH.Setting.attr.cooldownHours>
+  <HH.Setting.attr.cooldownHours.Desc>Гость посещает одну и ту же достопримечательность не чаще одного раза за это время.</HH.Setting.attr.cooldownHours.Desc>
+  <HH.Setting.attr.dayTrips>Достопримечательности привлекают дневные поездки</HH.Setting.attr.dayTrips>
+  <HH.Setting.attr.dayTrips.Desc>Построенные достопримечательности становятся поводом для дневных туристов приехать (нужен темп гостиницы с дневными поездками).</HH.Setting.attr.dayTrips.Desc>
+  <HH.Setting.attr.desireScale>Интерес гостей к достопримечательностям</HH.Setting.attr.desireScale>
+  <HH.Setting.attr.desireScale.Desc>Определяет, насколько сильно гости хотят посещать достопримечательности. 0 = никогда.</HH.Setting.attr.desireScale.Desc>
+  <HH.Setting.attr.hints>Подсказка по карте</HH.Setting.attr.hints>
+  <HH.Setting.attr.hints.Desc>Одно сообщение на карту, после прихода первых гостей, с названием достопримечательности, подходящей этой карте.</HH.Setting.attr.hints.Desc>
+  <HH.Setting.attr.priceFactor>Цены достопримечательностей</HH.Setting.attr.priceFactor>
+  <HH.Setting.attr.priceFactor.Desc>Умножает цену каждой достопримечательности (постройка каждой из них всё равно может задать свой коэффициент).</HH.Setting.attr.priceFactor.Desc>
+  <HH.Setting.attr.priceTolerance>Ценовая терпимость гостей (достопримечательности)</HH.Setting.attr.priceTolerance>
+  <HH.Setting.attr.priceTolerance.Desc>Сколько гости готовы платить за достопримечательности по сравнению с эталонной ценой. Следует за ползунком сложности; 1 = стандарт.</HH.Setting.attr.priceTolerance.Desc>
+  <HH.Setting.attr.researchPerVisit>Исследование за учебный визит</HH.Setting.attr.researchPerVisit>
+  <HH.Setting.attr.researchPerVisit.Desc>Очки исследования, которые гость добавляет, посетив исследовательскую достопримечательность (исследовательская станция, раскоп). Не более четырёх визитов в день.</HH.Setting.attr.researchPerVisit.Desc>
+  <HH.Setting.attr.showAll>Показывать все достопримечательности</HH.Setting.attr.showAll>
+  <HH.Setting.attr.showAll.Desc>Показывает достопримечательности, не подходящие карте, в меню архитектора и на странице (для тестов и скриншотов).</HH.Setting.attr.showAll.Desc>
+  <HH.Setting.attr.weatherMatters>Погода и сезон имеют значение</HH.Setting.attr.weatherMatters>
+  <HH.Setting.attr.weatherMatters.Desc>Достопримечательности закрываются в дождь, холод или жару согласно своим правилам. Выкл.: учитываются только часы работы.</HH.Setting.attr.weatherMatters.Desc>
+  <HH.Tab.Attractions>Достопримечательности</HH.Tab.Attractions>
+  <HH.Unlock.Counter.AttractionVisits>посещений достопримечательностей</HH.Unlock.Counter.AttractionVisits>
+</LanguageData>

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Enum.BankResearchMode.Full>Plný</HH.Enum.BankResearchMode.Full>
-  <HH.Enum.BankResearchMode.Off>Vypnuto</HH.Enum.BankResearchMode.Off>
   <HH.Enum.ClaimMode.Automatic>Automaticky</HH.Enum.ClaimMode.Automatic>
   <HH.Enum.ClaimMode.ByForm>Podle formuláře</HH.Enum.ClaimMode.ByForm>
   <HH.Enum.FundDestination.ToDeity>Ke božstvu</HH.Enum.FundDestination.ToDeity>
@@ -57,8 +55,6 @@
   <HH.Setting.bank.podMinHours.Desc>Výběry bez pokladny nebo bankomatu přijdou přepravní kapslí až po aspoň tolika hodinách.</HH.Setting.bank.podMinHours.Desc>
   <HH.Setting.bank.profit>M banky za herní rok (ziskovost)</HH.Setting.bank.profit>
   <HH.Setting.bank.profit.Desc>Jak moc investované peníze v průměru rostou za herní rok (60 dní). Toto je vlastní M banky: řídí úrok účtu a úrokové sazby úvěrů. M investic (stránka Investice) řídí trhy; účet nikdy nevyplatí víc než Mattress Plus při tom M. Držte obě hodnoty blízko sebe. 1,0 = plus/minus nula, 1,2 = +20 % ročně, 0 = peníze zmizí. Logaritmická škála 0,01 až 100; pro přesnou hodnotu napište číslo. Sleduje posuvník obtížnosti, dokud ji nenastavíte sami.</HH.Setting.bank.profit.Desc>
-  <HH.Setting.bank.researchMode>Výzkum bankovnictví</HH.Setting.bank.researchMode>
-  <HH.Setting.bank.researchMode.Desc>Plný: bankomaty, noční trezory, pobočky a úvěry vyžadují svůj výzkum. Vypnuto: vše je dostupné od začátku. (Globální režim výzkumu v základním nastavení dělá totéž pro všechny moduly.)</HH.Setting.bank.researchMode.Desc>
   <HH.Setting.bank.seizureShare>Podíl zabavený Černou knihou</HH.Setting.bank.seizureShare>
   <HH.Setting.bank.seizureShare.Desc>Pokud Černá kniha zabaví váš účet (1 % riziko za čtvrtletí), zmizí tento podíl zůstatku.</HH.Setting.bank.seizureShare.Desc>
   <HH.Setting.bank.sounds>Zvuky bankovní nabídky</HH.Setting.bank.sounds>
@@ -173,8 +169,6 @@
   <HH.Setting.city.parkRestTicks.Desc>Jak dlouho někdo sedí na lavičce v parku.</HH.Setting.city.parkRestTicks.Desc>
   <HH.Setting.city.priceTolerance>Cenová tolerance hostů</HH.Setting.city.priceTolerance>
   <HH.Setting.city.priceTolerance.Desc>Kolik jsou hosté ochotni zaplatit za městské služby ve srovnání s referenční cenou. Řídí se posuvníkem obtížnosti; 1 = standard.</HH.Setting.city.priceTolerance.Desc>
-  <HH.Setting.city.researchMode>Režim výzkumu</HH.Setting.city.researchMode>
-  <HH.Setting.city.researchMode.Desc>Plný: projekty městského života musí být nejprve vyzkoumány. Vypnuto: všechno z městského života je dostupné hned.</HH.Setting.city.researchMode.Desc>
   <HH.Setting.city.salonCooldownHours>Hodiny mezi střihy na hosta</HH.Setting.city.salonCooldownHours>
   <HH.Setting.city.salonCooldownHours.Desc>Host dostane nejvýš jeden nový účes za tuto dobu.</HH.Setting.city.salonCooldownHours.Desc>
   <HH.Setting.city.salonDyePrice>Příplatek za barvení</HH.Setting.city.salonDyePrice>
@@ -319,8 +313,6 @@
   <HH.Setting.insurance.pensionMaxWorkHours.Desc>Počet hodin denně, během nichž smí poživatel důchodu mít v rozvrhu nastaveno Práci. Vše, Radost, Spánek a Meditace se počítají jako volný čas.</HH.Setting.insurance.pensionMaxWorkHours.Desc>
   <HH.Setting.insurance.pensionRule>Pravidlo práce pro důchodce</HH.Setting.insurance.pensionRule>
   <HH.Setting.insurance.pensionRule.Desc>Kdo pobírá denní důchod (Zlaté roky, Dostačující nebo Prémiový, věk 60+), smí v rozvrhu pracovat jen pár hodin denně. Vynutit: stávka stojí důchod (2. stupeň: důchod za toto období, 3. stupeň: nárok). Jen varovat: dopisy a upozornění, bez postihu. Vypnuto: žádné pravidlo.</HH.Setting.insurance.pensionRule.Desc>
-  <HH.Setting.insurance.requireResearch>Pojištění vyžaduje výzkum</HH.Setting.insurance.requireResearch>
-  <HH.Setting.insurance.requireResearch.Desc>Pojistky se odemknou výzkumnými projekty SL_Insurance (Holé minimum, Dostačující) a SL_Actuarial (Prémiový, Toulavost). Vypnuto: vše je dostupné najednou.</HH.Setting.insurance.requireResearch.Desc>
   <HH.Setting.insurance.retentionDialogs>Dialogy zadržení</HH.Setting.insurance.retentionDialogs>
   <HH.Setting.insurance.retentionDialogs.Desc>Kolikrát vás Desmond Tally (vedoucí specialista na udržení klientů) přesvědčí, abyste nevypověděli. Standardní pokoj: jedna poctivá nabídka.</HH.Setting.insurance.retentionDialogs.Desc>
   <HH.Setting.insurance.salesPressure>Tlak prodeje</HH.Setting.insurance.salesPressure>
@@ -545,7 +537,7 @@
   <HH.Setting.underworld.pit.scoreLimit.Desc>Zápasy s hostem, kolonistou nebo otrokem se bojují o body: bojovník prohrává, když poškození, které by utrpěl, dosáhne tolikanásobku jeho zdravotní míry. Nikdo se nezraní.</HH.Setting.underworld.pit.scoreLimit.Desc>
   <HH.Setting.underworld.smuggler.offerHours>Hodiny, po které loď pašeráka čeká</HH.Setting.underworld.smuggler.offerHours>
   <HH.Setting.underworld.smuggler.offerHours.Desc>Loď, které do této doby neodpovíte, odpluje. Nic dalšího se nestane.</HH.Setting.underworld.smuggler.offerHours.Desc>
-  <HH.Enum.BankTradePayMode.Ask>Nejdřív se zeptat</HH.Enum.BankTradePayMode.Ask>
+  <HH.Enum.BankTradePayMode.Ask>Zeptat se</HH.Enum.BankTradePayMode.Ask>
   <HH.Enum.BankTradePayMode.Auto>Automaticky</HH.Enum.BankTradePayMode.Auto>
   <HH.Enum.BankTradePayMode.Off>Vypnuto</HH.Enum.BankTradePayMode.Off>
   <HH.Setting.bank.tradePay>Platit obchody z účtu</HH.Setting.bank.tradePay>
@@ -559,4 +551,50 @@
   <HH.Setting.bank.tradeReserve>Ponechat na účtu při obchodování</HH.Setting.bank.tradeReserve>
   <HH.Setting.bank.tradeReserve.Desc>Obchod nikdy nesníží účet pod tuto částku (splátky půjček a pojistné stále potřebují peníze).</HH.Setting.bank.tradeReserve.Desc>
   <HH.SettingCat.Trade>Obchod</HH.SettingCat.Trade>
+  <HH.Enum.DayArrivalNotice.All>Všichni</HH.Enum.DayArrivalNotice.All>
+  <HH.Enum.DayArrivalNotice.Off>Vypnuto</HH.Enum.DayArrivalNotice.Off>
+  <HH.Enum.DayArrivalNotice.Special>Zvláštní</HH.Enum.DayArrivalNotice.Special>
+  <HH.Enum.DayReportMode.Digest>Souhrn</HH.Enum.DayReportMode.Digest>
+  <HH.Enum.DayReportMode.Letter>Dopis</HH.Enum.DayReportMode.Letter>
+  <HH.Enum.DayReportMode.Message>Zpráva</HH.Enum.DayReportMode.Message>
+  <HH.Enum.DayReportMode.Off>Vypnuto</HH.Enum.DayReportMode.Off>
+  <HH.Setting.inn.dayArrivalNotice>Příchody denních návštěvníků</HH.Setting.inn.dayArrivalNotice>
+  <HH.Setting.inn.dayArrivalNotice.Desc>Zda se denní skupina ohlásí: nikdy, jen zvláštní skupiny (VIP, velké party), nebo každá skupina. Úplně první denní návštěvník vždy dostane jeden dopis.</HH.Setting.inn.dayArrivalNotice.Desc>
+  <HH.Setting.inn.dayCheckIn>Denní návštěvníci používají recepci</HH.Setting.inn.dayCheckIn>
+  <HH.Setting.inn.dayCheckIn.Desc>Denní návštěvníci jdou rovnou do svého podniku. Zapni, aby se museli nejdřív přihlásit na recepci.</HH.Setting.inn.dayCheckIn.Desc>
+  <HH.Setting.inn.dayLeaveWhenDone>Odejít po dokončení</HH.Setting.inn.dayLeaveWhenDone>
+  <HH.Setting.inn.dayLeaveWhenDone.Desc>Denní skupina odjede domů pár hodin poté, co udělala, kvůli čemu přišla (nebo když utratila peníze), nejvýš po jedné další zastávce cestou.</HH.Setting.inn.dayLeaveWhenDone.Desc>
+  <HH.Setting.inn.dayPurposeBoost>Posílení zaměření</HH.Setting.inn.dayPurposeBoost>
+  <HH.Setting.inn.dayPurposeBoost.Desc>Jak silně přesná atrakce nebo podnik, kvůli kterému skupina přišla, převáží ostatní aktivity téhož účelu.</HH.Setting.inn.dayPurposeBoost.Desc>
+  <HH.Setting.inn.dayRate>Četnost denních návštěvníků</HH.Setting.inn.dayRate>
+  <HH.Setting.inn.dayRate.Desc>Násobitel toho, jak často denní návštěvníci chodí do tvých kasin, restaurací, obchodů, lázní a atrakcí. 0 je zastaví. Tvé tempo se přičítá navíc.</HH.Setting.inn.dayRate.Desc>
+  <HH.Setting.inn.dayRenownPerDayCap>Nejvíc pověsti za den od denních skupin</HH.Setting.inn.dayRenownPerDayCap>
+  <HH.Setting.inn.dayRenownPerDayCap.Desc>Denní skupiny dohromady mohou zvýšit tvou pověst nejvýš o tolik za den.</HH.Setting.inn.dayRenownPerDayCap.Desc>
+  <HH.Setting.inn.dayRenownShare>Pověst od denních skupin</HH.Setting.inn.dayRenownShare>
+  <HH.Setting.inn.dayRenownShare.Desc>Denní skupiny mění tvou pověst o tento podíl toho, co by změnila skupina na přenocování. Brání tomu, aby víc turistů donekonečna zvyšovalo pověst a s ní zase víc turistů.</HH.Setting.inn.dayRenownShare.Desc>
+  <HH.Setting.inn.dayReportMode>Zprávy o denních návštěvnících</HH.Setting.inn.dayReportMode>
+  <HH.Setting.inn.dayReportMode.Desc>Jak se denní skupiny hlásí: jedna souhrnná zpráva denně (výchozí), zpráva za každou, dopis za každou, nebo vůbec. Bohatí hosté, skandály a kritici stále dostanou dopis.</HH.Setting.inn.dayReportMode.Desc>
+  <HH.Setting.inn.dayStayMaxHours>Denní návštěvníci zůstanou nejvýš (hodin)</HH.Setting.inn.dayStayMaxHours>
+  <HH.Setting.inn.dayStayMaxHours.Desc>Žádná denní skupina nezůstane déle, ať říká její účel cokoli.</HH.Setting.inn.dayStayMaxHours.Desc>
+  <HH.Setting.inn.dayStayMinHours>Denní návštěvníci zůstanou nejméně (hodin)</HH.Setting.inn.dayStayMinHours>
+  <HH.Setting.inn.dayStayMinHours.Desc>Žádná denní skupina nezůstane kratší dobu, ať říká její účel cokoli.</HH.Setting.inn.dayStayMinHours.Desc>
+  <HH.Setting.inn.dayWeight.Arcade>Podíl denních návštěvníků: herna</HH.Setting.inn.dayWeight.Arcade>
+  <HH.Setting.inn.dayWeight.Arcade.Desc>Jak silně účel herna láká denní návštěvníky oproti ostatním. 0 = nikdo kvůli ní nepřijde.</HH.Setting.inn.dayWeight.Arcade.Desc>
+  <HH.Setting.inn.dayWeight.Casino>Podíl denních návštěvníků: kasino</HH.Setting.inn.dayWeight.Casino>
+  <HH.Setting.inn.dayWeight.Casino.Desc>Jak silně účel kasino láká denní návštěvníky oproti ostatním. 0 = nikdo kvůli němu nepřijde.</HH.Setting.inn.dayWeight.Casino.Desc>
+  <HH.Setting.inn.dayWeight.City>Podíl denních návštěvníků: město</HH.Setting.inn.dayWeight.City>
+  <HH.Setting.inn.dayWeight.City.Desc>Jak silně účel město láká denní návštěvníky oproti ostatním. 0 = nikdo kvůli němu nepřijde.</HH.Setting.inn.dayWeight.City.Desc>
+  <HH.Setting.inn.dayWeight.Culture>Podíl denních návštěvníků: kultura</HH.Setting.inn.dayWeight.Culture>
+  <HH.Setting.inn.dayWeight.Culture.Desc>Jak silně účel kultura láká denní návštěvníky oproti ostatním. 0 = nikdo kvůli ní nepřijde.</HH.Setting.inn.dayWeight.Culture.Desc>
+  <HH.Setting.inn.dayWeight.Dine>Podíl denních návštěvníků: stolování</HH.Setting.inn.dayWeight.Dine>
+  <HH.Setting.inn.dayWeight.Dine.Desc>Jak silně účel stolování láká denní návštěvníky oproti ostatním. 0 = nikdo kvůli němu nepřijde.</HH.Setting.inn.dayWeight.Dine.Desc>
+  <HH.Setting.inn.dayWeight.Outdoors>Podíl denních návštěvníků: příroda</HH.Setting.inn.dayWeight.Outdoors>
+  <HH.Setting.inn.dayWeight.Outdoors.Desc>Jak silně účel příroda láká denní návštěvníky oproti ostatním. 0 = nikdo kvůli ní nepřijde.</HH.Setting.inn.dayWeight.Outdoors.Desc>
+  <HH.Setting.inn.dayWeight.Shop>Podíl denních návštěvníků: nákupy</HH.Setting.inn.dayWeight.Shop>
+  <HH.Setting.inn.dayWeight.Shop.Desc>Jak silně účel nákupy láká denní návštěvníky oproti ostatním. 0 = nikdo kvůli nim nepřijde.</HH.Setting.inn.dayWeight.Shop.Desc>
+  <HH.Setting.inn.dayWeight.Spa>Podíl denních návštěvníků: lázně</HH.Setting.inn.dayWeight.Spa>
+  <HH.Setting.inn.dayWeight.Spa.Desc>Jak silně účel lázně láká denní návštěvníky oproti ostatním. 0 = nikdo kvůli nim nepřijde.</HH.Setting.inn.dayWeight.Spa.Desc>
+  <HH.SettingCat.Arcade>Herna</HH.SettingCat.Arcade>
+  <HH.SettingCat.Daytourists>Denní návštěvníci</HH.SettingCat.Daytourists>
+  <HH.SettingCat.Pace>Tempo</HH.SettingCat.Pace>
 </LanguageData>

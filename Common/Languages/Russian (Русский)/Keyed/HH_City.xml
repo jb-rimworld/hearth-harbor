@@ -3,8 +3,6 @@
   <HH.Tab.City>Городская жизнь</HH.Tab.City>
   <HH.City.TabTitle>Городская жизнь</HH.City.TabTitle>
   <HH.City.TabResearch>Исследование: уровень 1 (кинотеатр, салон, галерея): {0}; уровень 2 (такси, охрана): {1}</HH.City.TabResearch>
-  <HH.Enum.CityResearchMode.Full>Полностью</HH.Enum.CityResearchMode.Full>
-  <HH.Enum.CityResearchMode.Off>Выкл. (всё доступно)</HH.Enum.CityResearchMode.Off>
   <HH.City.ScreenNoPower>Нет энергии: экран остаётся тёмным.</HH.City.ScreenNoPower>
   <HH.City.ScreenShowing>Идёт «{0}» (осталось {1}, смотрят: {2})</HH.City.ScreenShowing>
   <HH.City.ScreenIdle>Фильм не идёт.</HH.City.ScreenIdle>

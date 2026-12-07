@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Arcade.NotWorking>{0} не работает (нет питания или выключен)</HH.Arcade.NotWorking>
+  <HH.Arcade.Paid>Платно для гостей</HH.Arcade.Paid>
+  <HH.Arcade.PaidDesc>Гости платят за пользование. По умолчанию включено в аркаде (или в спа, для ванн), в остальных местах выключено. Колонисты не платят никогда.</HH.Arcade.PaidDesc>
+  <HH.Dbh.CannotPay>Стоит {0} серебра.</HH.Dbh.CannotPay>
+  <HH.Dbh.Snippet.Broke.0>Не хватило на уборную. Некоторые вещи должны быть бесплатными.</HH.Dbh.Snippet.Broke.0>
+  <HH.Dbh.Snippet.Broke.1>Монеты кончились, а нужда острая. Смотритель отвернулся. Спасибо.</HH.Dbh.Snippet.Broke.1>
+  <HH.Dbh.Snippet.Paid.0>Заплатил {0} серебра за туалет. Я об этом упомяну.</HH.Dbh.Snippet.Paid.0>
+  <HH.Dbh.Snippet.Paid.1>Платный туалет. {0} серебра. Теперь я видел всё.</HH.Dbh.Snippet.Paid.1>
+  <HH.Dbh.Snippet.Paid.2>Удобства стоят {0} серебра. Зато чисто.</HH.Dbh.Snippet.Paid.2>
+  <HH.Setting.city.arcadeAttendantBonus>Бонус смотрителя</HH.Setting.city.arcadeAttendantBonus>
+  <HH.Setting.city.arcadeAttendantBonus.Desc>Колонист с типом работы «подача» в аркаде (смотритель) отменяет скидку за самообслуживание и добавляет эту долю к приросту удовлетворения гостя.</HH.Setting.city.arcadeAttendantBonus.Desc>
+  <HH.Setting.city.arcadeBasePrice>Цена аркады за игру</HH.Setting.city.arcadeBasePrice>
+  <HH.Setting.city.arcadeBasePrice.Desc>Сколько гость платит за одну игру на автомате (до учёта качества автомата, коэффициента питания и коэффициента цены заведения). Автоматическая цена держится в пределах от 2 до 30 серебра.</HH.Setting.city.arcadeBasePrice.Desc>
+  <HH.Setting.city.arcadeCooldownHours>Часов между визитами в аркаду на гостя</HH.Setting.city.arcadeCooldownHours>
+  <HH.Setting.city.arcadeCooldownHours.Desc>Гость начинает не более одного сеанса в аркаде за это время.</HH.Setting.city.arcadeCooldownHours.Desc>
+  <HH.Setting.city.arcadeCulturePrice>Цена в аркаде: музыка и покой</HH.Setting.city.arcadeCulturePrice>
+  <HH.Setting.city.arcadeCulturePrice.Desc>Базовая цена для пианино, планетариев и других спокойных или культурных занятий.</HH.Setting.city.arcadeCulturePrice.Desc>
+  <HH.Setting.city.arcadeMediaPrice>Цена в аркаде: экраны и общение</HH.Setting.city.arcadeMediaPrice>
+  <HH.Setting.city.arcadeMediaPrice.Desc>Базовая цена для телевизоров, караоке и других социальных или экранных автоматов.</HH.Setting.city.arcadeMediaPrice.Desc>
+  <HH.Setting.city.arcadeMinMachines>Нужно автоматов</HH.Setting.city.arcadeMinMachines>
+  <HH.Setting.city.arcadeMinMachines.Desc>Комната считается аркадой, если в ней не меньше стольких игровых построек.</HH.Setting.city.arcadeMinMachines.Desc>
+  <HH.Setting.city.arcadeOnlyPaid>Неплательщики не пользуются платными автоматами</HH.Setting.city.arcadeOnlyPaid>
+  <HH.Setting.city.arcadeOnlyPaid.Desc>Гость, который не может заплатить за автомат в платной комнате, не пользуется им бесплатно.</HH.Setting.city.arcadeOnlyPaid.Desc>
+  <HH.Setting.city.arcadeSelfService>Скидка аркады за самообслуживание</HH.Setting.city.arcadeSelfService>
+  <HH.Setting.city.arcadeSelfService.Desc>Снижение цены, когда в комнате аркады нет колониста с типом работы «подача».</HH.Setting.city.arcadeSelfService.Desc>
+  <HH.Setting.city.arcadeWeight>Интерес гостей к аркаде</HH.Setting.city.arcadeWeight>
+  <HH.Setting.city.arcadeWeight.Desc>Насколько сильно гости хотят в аркаду по сравнению с другими занятиями. 0 = никогда.</HH.Setting.city.arcadeWeight.Desc>
+  <HH.Setting.compat.dbh.feeBath>Плата за ванну</HH.Setting.compat.dbh.feeBath>
+  <HH.Setting.compat.dbh.feeBath.Desc>Сколько гость платит за одну ванну (0 = бесплатно).</HH.Setting.compat.dbh.feeBath.Desc>
+  <HH.Setting.compat.dbh.feeScope>Где действуют сборы</HH.Setting.compat.dbh.feeScope>
+  <HH.Setting.compat.dbh.feeScope.Desc>«Только комнаты заведений»: приборы в комнате заведения или в маленькой ванной, дверь которой открывается в неё. Ванные гостевых номеров остаются бесплатными (они входят в цену номера). «Все общие»: каждый прибор вне спальни. «Выкл.»: сборов нет. Собственный переключатель «Платно для гостей» у постройки важнее этой настройки.</HH.Setting.compat.dbh.feeScope.Desc>
+  <HH.Setting.compat.dbh.feeShower>Плата за душ</HH.Setting.compat.dbh.feeShower>
+  <HH.Setting.compat.dbh.feeShower.Desc>Сколько гость платит за один душ (0 = бесплатно).</HH.Setting.compat.dbh.feeShower.Desc>
+  <HH.Setting.compat.dbh.feeToilet>Плата за туалет</HH.Setting.compat.dbh.feeToilet>
+  <HH.Setting.compat.dbh.feeToilet.Desc>Сколько гость платит за одно посещение туалета (0 = бесплатно). Нужен Dubs Bad Hygiene.</HH.Setting.compat.dbh.feeToilet.Desc>
+  <HH.Setting.compat.dbh.guestNodes>Гости пользуются туалетами и душами</HH.Setting.compat.dbh.guestNodes>
+  <HH.Setting.compat.dbh.guestNodes.Desc>Добавляет туалетное и гигиеническое поведение Dubs Bad Hygiene к тому, что делает проживающий гость (иначе гости игнорируют сантехнику).</HH.Setting.compat.dbh.guestNodes.Desc>
+  <HH.Setting.compat.dbh.refuseWhenBroke>Гости, которые не могут заплатить, ищут другое место</HH.Setting.compat.dbh.refuseWhenBroke>
+  <HH.Setting.compat.dbh.refuseWhenBroke.Desc>Гость без денег не пользуется платным прибором. Тот, кому совсем невтерпёж, всё равно им воспользуется, бесплатно и недовольный.</HH.Setting.compat.dbh.refuseWhenBroke.Desc>
+  <HH.Setting.wellness.includeForeignTubs>Чужие ванны, бассейны и сауны считаются в спа</HH.Setting.wellness.includeForeignTubs>
+  <HH.Setting.wellness.includeForeignTubs.Desc>Джакузи, бассейны и сауны из других модов (Dubs Bad Hygiene, Entertaining Ideas ...) внутри заведения «спа» предлагаются гостям и оцениваются так же, как собственные удобства спа.</HH.Setting.wellness.includeForeignTubs.Desc>
+</LanguageData>

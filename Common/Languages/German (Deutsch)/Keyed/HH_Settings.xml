@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Enum.BankResearchMode.Full>Voll</HH.Enum.BankResearchMode.Full>
-  <HH.Enum.BankResearchMode.Off>Aus</HH.Enum.BankResearchMode.Off>
   <HH.Enum.ClaimMode.Automatic>Automatisch</HH.Enum.ClaimMode.Automatic>
   <HH.Enum.ClaimMode.ByForm>Per Formular</HH.Enum.ClaimMode.ByForm>
   <HH.Enum.FundDestination.ToDeity>An die Gottheit</HH.Enum.FundDestination.ToDeity>
@@ -57,8 +55,6 @@
   <HH.Setting.bank.podMinHours.Desc>Abhebungen ohne Schalter oder Geldautomaten kommen frühestens nach dieser Zeit per Landekapsel.</HH.Setting.bank.podMinHours.Desc>
   <HH.Setting.bank.profit>Bank-M pro Spieljahr (Rendite)</HH.Setting.bank.profit>
   <HH.Setting.bank.profit.Desc>Wie stark angelegtes Geld im Schnitt pro Spieljahr (60 Tage) wächst. Das ist das eigene M der Bank: Es bestimmt den Kontozins und die Kreditzinsen. Das Anlage-M (Seite Geldanlagen) bestimmt die Märkte; das Konto zahlt bei diesem M nie mehr als Matratze Plus. Halte beide nah beieinander. 1,0 = plus/minus nichts, 1,2 = +20 % im Jahr, 0 = das Geld verschwindet. Logarithmische Skala von 0,01 bis 100; gib eine Zahl für den genauen Wert ein. Folgt dem Schwierigkeitsregler, bis du es selbst festlegst.</HH.Setting.bank.profit.Desc>
-  <HH.Setting.bank.researchMode>Bankforschung</HH.Setting.bank.researchMode>
-  <HH.Setting.bank.researchMode.Desc>Voll: Geldautomaten, Nachttresore, Filialen und Kredite brauchen ihre Forschung. Aus: Alles ist von Anfang an verfügbar. (Der globale Forschungsmodus in den Kerneinstellungen bewirkt dasselbe für jedes Modul.)</HH.Setting.bank.researchMode.Desc>
   <HH.Setting.bank.seizureShare>Beschlagnahmeanteil des Black Ledger</HH.Setting.bank.seizureShare>
   <HH.Setting.bank.seizureShare.Desc>Wenn das Black Ledger dein Konto beschlagnahmt (1 % Risiko pro Quadrum), ist dieser Anteil des Guthabens weg.</HH.Setting.bank.seizureShare.Desc>
   <HH.Setting.bank.sounds>Menügeräusche der Bank</HH.Setting.bank.sounds>
@@ -173,8 +169,6 @@
   <HH.Setting.city.parkRestTicks.Desc>Wie lange jemand auf einer Parkbank sitzt.</HH.Setting.city.parkRestTicks.Desc>
   <HH.Setting.city.priceTolerance>Preistoleranz der Gäste</HH.Setting.city.priceTolerance>
   <HH.Setting.city.priceTolerance.Desc>Wie viel Gäste für städtische Dienste im Vergleich zum Referenzpreis zu zahlen bereit sind. Folgt dem Schwierigkeitsregler; 1 = Standard.</HH.Setting.city.priceTolerance.Desc>
-  <HH.Setting.city.researchMode>Forschungsmodus</HH.Setting.city.researchMode>
-  <HH.Setting.city.researchMode.Desc>Voll: Die Projekte des Stadtlebens müssen erforscht werden. Aus: Alles im Stadtleben ist sofort verfügbar.</HH.Setting.city.researchMode.Desc>
   <HH.Setting.city.salonCooldownHours>Stunden zwischen Haarschnitten pro Gast</HH.Setting.city.salonCooldownHours>
   <HH.Setting.city.salonCooldownHours.Desc>Ein Gast bekommt in dieser Zeit höchstens einen neuen Look.</HH.Setting.city.salonCooldownHours.Desc>
   <HH.Setting.city.salonDyePrice>Aufpreis fürs Färben</HH.Setting.city.salonDyePrice>
@@ -319,8 +313,6 @@
   <HH.Setting.insurance.pensionMaxWorkHours.Desc>Stunden pro Tag, die ein Rentner im Zeitplan auf Arbeit stellen darf. Beliebig, Freizeit, Schlafen und Meditation zählen als Freizeit.</HH.Setting.insurance.pensionMaxWorkHours.Desc>
   <HH.Setting.insurance.pensionRule>Arbeitsregel für Rentner</HH.Setting.insurance.pensionRule>
   <HH.Setting.insurance.pensionRule.Desc>Wer eine Tagesrente bezieht (Goldene Jahre, Gut genug oder Premium, ab 60), darf im Zeitplan nur wenige Stunden pro Tag arbeiten. Durchsetzen: Verstöße kosten die Rente (2.: die Rente dieses Zeitraums, 3.: der Anspruch). Nur warnen: Briefe und Alarm, keine Strafe. Aus: keine Regel.</HH.Setting.insurance.pensionRule.Desc>
-  <HH.Setting.insurance.requireResearch>Versicherung braucht Forschung</HH.Setting.insurance.requireResearch>
-  <HH.Setting.insurance.requireResearch.Desc>Policen werden mit den Forschungsprojekten SL_Insurance (Das Nötigste, Gut genug) und SL_Actuarial (Premium, Fernweh) freigeschaltet. Aus: alles ist sofort verfügbar.</HH.Setting.insurance.requireResearch.Desc>
   <HH.Setting.insurance.retentionDialogs>Halteversuche</HH.Setting.insurance.retentionDialogs>
   <HH.Setting.insurance.retentionDialogs.Desc>Wie oft Desmond Tally (Senior Retention Specialist) versucht, dir die Kündigung auszureden. Standardzimmer: ein ehrliches Angebot.</HH.Setting.insurance.retentionDialogs.Desc>
   <HH.Setting.insurance.salesPressure>Verkaufsdruck</HH.Setting.insurance.salesPressure>
@@ -545,7 +537,7 @@
   <HH.Setting.underworld.pit.scoreLimit.Desc>Kämpfe mit einem Gast, Kolonisten oder Sklaven gehen um Punkte: Ein Kämpfer verliert, wenn der Schaden, den er genommen hätte, so viele Punkte mal seine Gesundheitsskala erreicht. Niemand wird verletzt.</HH.Setting.underworld.pit.scoreLimit.Desc>
   <HH.Setting.underworld.smuggler.offerHours>Stunden, die das Boot eines Schmugglers wartet</HH.Setting.underworld.smuggler.offerHours>
   <HH.Setting.underworld.smuggler.offerHours.Desc>Ein Boot, dem du in dieser Zeit nicht antwortest, fährt ab; sonst passiert nichts.</HH.Setting.underworld.smuggler.offerHours.Desc>
-  <HH.Enum.BankTradePayMode.Ask>Erst fragen</HH.Enum.BankTradePayMode.Ask>
+  <HH.Enum.BankTradePayMode.Ask>Fragen</HH.Enum.BankTradePayMode.Ask>
   <HH.Enum.BankTradePayMode.Auto>Automatisch</HH.Enum.BankTradePayMode.Auto>
   <HH.Enum.BankTradePayMode.Off>Aus</HH.Enum.BankTradePayMode.Off>
   <HH.Setting.bank.tradePay>Handel vom Konto bezahlen</HH.Setting.bank.tradePay>
@@ -559,4 +551,50 @@
   <HH.Setting.bank.tradeReserve>Beim Handel im Konto lassen</HH.Setting.bank.tradeReserve>
   <HH.Setting.bank.tradeReserve.Desc>Ein Handel nimmt dem Konto nie mehr als bis zu diesem Betrag (Kreditraten und Versicherungsprämien brauchen weiter Geld).</HH.Setting.bank.tradeReserve.Desc>
   <HH.SettingCat.Trade>Handel</HH.SettingCat.Trade>
+  <HH.Enum.DayArrivalNotice.All>Alle</HH.Enum.DayArrivalNotice.All>
+  <HH.Enum.DayArrivalNotice.Off>Aus</HH.Enum.DayArrivalNotice.Off>
+  <HH.Enum.DayArrivalNotice.Special>Besondere</HH.Enum.DayArrivalNotice.Special>
+  <HH.Enum.DayReportMode.Digest>Zusammenfassung</HH.Enum.DayReportMode.Digest>
+  <HH.Enum.DayReportMode.Letter>Brief</HH.Enum.DayReportMode.Letter>
+  <HH.Enum.DayReportMode.Message>Nachricht</HH.Enum.DayReportMode.Message>
+  <HH.Enum.DayReportMode.Off>Aus</HH.Enum.DayReportMode.Off>
+  <HH.Setting.inn.dayArrivalNotice>Ankunft von Tagesgästen</HH.Setting.inn.dayArrivalNotice>
+  <HH.Setting.inn.dayArrivalNotice.Desc>Ob sich eine Tagesgruppe ankündigt: nie, nur besondere Gruppen (VIPs, große Gesellschaften) oder jede Gruppe. Der allererste Tagesgast bekommt immer einen Brief.</HH.Setting.inn.dayArrivalNotice.Desc>
+  <HH.Setting.inn.dayCheckIn>Tagesgäste nutzen die Rezeption</HH.Setting.inn.dayCheckIn>
+  <HH.Setting.inn.dayCheckIn.Desc>Tagesgäste gehen direkt zu ihrem Geschäft. Einschalten, damit sie sich zuerst an der Rezeption anmelden müssen.</HH.Setting.inn.dayCheckIn.Desc>
+  <HH.Setting.inn.dayLeaveWhenDone>Gehen, wenn erledigt</HH.Setting.inn.dayLeaveWhenDone>
+  <HH.Setting.inn.dayLeaveWhenDone.Desc>Eine Tagesgruppe geht ein paar Stunden, nachdem sie getan hat, weswegen sie kam, heim (oder wenn ihr Geld ausgegeben ist), nach höchstens einem weiteren Halt unterwegs.</HH.Setting.inn.dayLeaveWhenDone.Desc>
+  <HH.Setting.inn.dayPurposeBoost>Fokus-Bonus</HH.Setting.inn.dayPurposeBoost>
+  <HH.Setting.inn.dayPurposeBoost.Desc>Wie stark die genaue Attraktion oder das genaue Geschäft, für die eine Gruppe kam, die anderen Aktivitäten desselben Zwecks aussticht.</HH.Setting.inn.dayPurposeBoost.Desc>
+  <HH.Setting.inn.dayRate>Tagesgast-Rate</HH.Setting.inn.dayRate>
+  <HH.Setting.inn.dayRate.Desc>Multiplikator dafür, wie oft Tagesgäste wegen deiner Casinos, Restaurants, Läden, Spas und Attraktionen kommen. 0 stoppt sie. Dein Tempo kommt obendrauf.</HH.Setting.inn.dayRate.Desc>
+  <HH.Setting.inn.dayRenownPerDayCap>Höchstes Renommee pro Tag von Tagesgruppen</HH.Setting.inn.dayRenownPerDayCap>
+  <HH.Setting.inn.dayRenownPerDayCap.Desc>Tagesgruppen zusammen können dein Renommee pro Tag um höchstens so viel steigern.</HH.Setting.inn.dayRenownPerDayCap.Desc>
+  <HH.Setting.inn.dayRenownShare>Renommee von Tagesgruppen</HH.Setting.inn.dayRenownShare>
+  <HH.Setting.inn.dayRenownShare.Desc>Tagesgruppen verändern dein Renommee um diesen Anteil dessen, was eine Übernachtungsgruppe bewirken würde. Verhindert, dass mehr Tagesgäste das Renommee und damit noch mehr Tagesgäste endlos steigern.</HH.Setting.inn.dayRenownShare.Desc>
+  <HH.Setting.inn.dayReportMode>Berichte über Tagesgäste</HH.Setting.inn.dayReportMode>
+  <HH.Setting.inn.dayReportMode.Desc>Wie Tagesgruppen gemeldet werden: eine Zusammenfassung pro Tag (Standard), je eine Nachricht, je ein Brief oder gar nicht. Reiche Gäste, Skandale und Kritiker bekommen weiterhin einen Brief.</HH.Setting.inn.dayReportMode.Desc>
+  <HH.Setting.inn.dayStayMaxHours>Tagesgäste bleiben höchstens (Stunden)</HH.Setting.inn.dayStayMaxHours>
+  <HH.Setting.inn.dayStayMaxHours.Desc>Keine Tagesgruppe bleibt länger als das, egal was ihr Zweck sagt.</HH.Setting.inn.dayStayMaxHours.Desc>
+  <HH.Setting.inn.dayStayMinHours>Tagesgäste bleiben mindestens (Stunden)</HH.Setting.inn.dayStayMinHours>
+  <HH.Setting.inn.dayStayMinHours.Desc>Keine Tagesgruppe bleibt kürzer als das, egal was ihr Zweck sagt.</HH.Setting.inn.dayStayMinHours.Desc>
+  <HH.Setting.inn.dayWeight.Arcade>Anteil der Tagesgäste: Spielhalle</HH.Setting.inn.dayWeight.Arcade>
+  <HH.Setting.inn.dayWeight.Arcade.Desc>Wie stark der Zweck Spielhalle Tagesgäste im Vergleich zu den anderen anzieht. 0 = niemand kommt deswegen.</HH.Setting.inn.dayWeight.Arcade.Desc>
+  <HH.Setting.inn.dayWeight.Casino>Anteil der Tagesgäste: Casino</HH.Setting.inn.dayWeight.Casino>
+  <HH.Setting.inn.dayWeight.Casino.Desc>Wie stark der Zweck Casino Tagesgäste im Vergleich zu den anderen anzieht. 0 = niemand kommt deswegen.</HH.Setting.inn.dayWeight.Casino.Desc>
+  <HH.Setting.inn.dayWeight.City>Anteil der Tagesgäste: Stadt</HH.Setting.inn.dayWeight.City>
+  <HH.Setting.inn.dayWeight.City.Desc>Wie stark der Zweck Stadt Tagesgäste im Vergleich zu den anderen anzieht. 0 = niemand kommt deswegen.</HH.Setting.inn.dayWeight.City.Desc>
+  <HH.Setting.inn.dayWeight.Culture>Anteil der Tagesgäste: Kultur</HH.Setting.inn.dayWeight.Culture>
+  <HH.Setting.inn.dayWeight.Culture.Desc>Wie stark der Zweck Kultur Tagesgäste im Vergleich zu den anderen anzieht. 0 = niemand kommt deswegen.</HH.Setting.inn.dayWeight.Culture.Desc>
+  <HH.Setting.inn.dayWeight.Dine>Anteil der Tagesgäste: Essen</HH.Setting.inn.dayWeight.Dine>
+  <HH.Setting.inn.dayWeight.Dine.Desc>Wie stark der Zweck Essen Tagesgäste im Vergleich zu den anderen anzieht. 0 = niemand kommt deswegen.</HH.Setting.inn.dayWeight.Dine.Desc>
+  <HH.Setting.inn.dayWeight.Outdoors>Anteil der Tagesgäste: Natur</HH.Setting.inn.dayWeight.Outdoors>
+  <HH.Setting.inn.dayWeight.Outdoors.Desc>Wie stark der Zweck Natur Tagesgäste im Vergleich zu den anderen anzieht. 0 = niemand kommt deswegen.</HH.Setting.inn.dayWeight.Outdoors.Desc>
+  <HH.Setting.inn.dayWeight.Shop>Anteil der Tagesgäste: Einkaufen</HH.Setting.inn.dayWeight.Shop>
+  <HH.Setting.inn.dayWeight.Shop.Desc>Wie stark der Zweck Einkaufen Tagesgäste im Vergleich zu den anderen anzieht. 0 = niemand kommt deswegen.</HH.Setting.inn.dayWeight.Shop.Desc>
+  <HH.Setting.inn.dayWeight.Spa>Anteil der Tagesgäste: Spa</HH.Setting.inn.dayWeight.Spa>
+  <HH.Setting.inn.dayWeight.Spa.Desc>Wie stark der Zweck Spa Tagesgäste im Vergleich zu den anderen anzieht. 0 = niemand kommt deswegen.</HH.Setting.inn.dayWeight.Spa.Desc>
+  <HH.SettingCat.Arcade>Spielhalle</HH.SettingCat.Arcade>
+  <HH.SettingCat.Daytourists>Tagesgäste</HH.SettingCat.Daytourists>
+  <HH.SettingCat.Pace>Tempo</HH.SettingCat.Pace>
 </LanguageData>

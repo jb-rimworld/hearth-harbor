@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Trait_Beach.description>泳げる安全な水に接した砂地。</HH_Trait_Beach.description>
+  <HH_Trait_Beach.label>ビーチ</HH_Trait_Beach.label>
+  <HH_Trait_BogLand.description>沼地バイオーム、または陸地の約15%（約7000マス）を湿地と泥が占めるマップ: ここでは遊歩道より杭の上の板道が優ります。</HH_Trait_BogLand.description>
+  <HH_Trait_BogLand.evidence>湿地と泥が{0}マス</HH_Trait_BogLand.evidence>
+  <HH_Trait_BogLand.label>湿原</HH_Trait_BogLand.label>
+  <HH_Trait_Cave.description>天然の洞窟: 山の下の開けた地面。</HH_Trait_Cave.description>
+  <HH_Trait_Cave.label>洞窟</HH_Trait_Cave.label>
+  <HH_Trait_ClearSky.description>乾いた空気と少ない雲: ここでは星が近く見えます。</HH_Trait_ClearSky.description>
+  <HH_Trait_ClearSky.label>澄んだ空</HH_Trait_ClearSky.label>
+  <HH_Trait_Coast.description>海がこのマップの一部です。</HH_Trait_Coast.description>
+  <HH_Trait_Coast.label>海岸</HH_Trait_Coast.label>
+  <HH_Trait_ColdSwim.description>雪の降る冬と泳げる水: 寒中水泳の穴が生まれるのを待っています。</HH_Trait_ColdSwim.description>
+  <HH_Trait_ColdSwim.label>冷水水泳</HH_Trait_ColdSwim.label>
+  <HH_Trait_DenseForest.description>木が200本以上ある森: 林冠を歩けるほど深い森です。</HH_Trait_DenseForest.description>
+  <HH_Trait_DenseForest.evidence>木が{0}本</HH_Trait_DenseForest.evidence>
+  <HH_Trait_DenseForest.label>深い森</HH_Trait_DenseForest.label>
+  <HH_Trait_Desert.description>乾いた土地、砂丘、砂。</HH_Trait_Desert.description>
+  <HH_Trait_Desert.label>砂漠</HH_Trait_Desert.label>
+  <HH_Trait_Forest.description>マップ上に木がたくさんあります。</HH_Trait_Forest.description>
+  <HH_Trait_Forest.label>森</HH_Trait_Forest.label>
+  <HH_Trait_Glow.description>光る植物と土が夜を照らします。</HH_Trait_Glow.description>
+  <HH_Trait_Glow.label>光る土地</HH_Trait_Glow.label>
+  <HH_Trait_GlowForest.description>光る森バイオーム: 日没後は森全体が光ります。</HH_Trait_GlowForest.description>
+  <HH_Trait_GlowForest.label>光る森</HH_Trait_GlowForest.label>
+  <HH_Trait_Grassland.description>地平線まで広がる開けた草地。</HH_Trait_Grassland.description>
+  <HH_Trait_Grassland.label>草原</HH_Trait_Grassland.label>
+  <HH_Trait_Hills.description>登る価値のある斜面がある丘陵タイル。</HH_Trait_Hills.description>
+  <HH_Trait_Hills.label>大きな丘</HH_Trait_Hills.label>
+  <HH_Trait_Hot.description>年間で少なくとも4か月、平均気温が25℃を超えます。</HH_Trait_Hot.description>
+  <HH_Trait_Hot.label>暑い気候</HH_Trait_Hot.label>
+  <HH_Trait_HotSpring.description>地面から湧く熱いお湯: 温泉の地形か蒸気間欠泉。</HH_Trait_HotSpring.description>
+  <HH_Trait_HotSpring.label>温泉</HH_Trait_HotSpring.label>
+  <HH_Trait_Ice.description>足元は氷: 氷床、海氷、凍った地面。</HH_Trait_Ice.description>
+  <HH_Trait_Ice.label>氷</HH_Trait_Ice.label>
+  <HH_Trait_Jungle.description>梢まで暑く、湿って、緑におおわれています。</HH_Trait_Jungle.description>
+  <HH_Trait_Jungle.label>ジャングル</HH_Trait_Jungle.label>
+  <HH_Trait_Lake.description>流れのない淡水: 湖か池。</HH_Trait_Lake.description>
+  <HH_Trait_Lake.label>湖</HH_Trait_Lake.label>
+  <HH_Trait_Landmark.description>このタイルは名前のある名所です。</HH_Trait_Landmark.description>
+  <HH_Trait_Landmark.label>名所</HH_Trait_Landmark.label>
+  <HH_Trait_Lava.description>マップ上に溶けた岩があります。安全な距離から見れば壮観です。</HH_Trait_Lava.description>
+  <HH_Trait_Lava.label>溶岩</HH_Trait_Lava.label>
+  <HH_Trait_Mountain.description>マップ上の山: 厚い屋根の下の岩か、山岳タイル。</HH_Trait_Mountain.description>
+  <HH_Trait_Mountain.label>山</HH_Trait_Mountain.label>
+  <HH_Trait_OpenLand.description>森も湿地もジャングルもない広々とした土地: 凧を持って走り回れる余地があります。</HH_Trait_OpenLand.description>
+  <HH_Trait_OpenLand.evidence>肥沃な土が{0}マス</HH_Trait_OpenLand.evidence>
+  <HH_Trait_OpenLand.label>開けた肥沃な土地</HH_Trait_OpenLand.label>
+  <HH_Trait_Pen.description>囲いの中の入植地の動物: 展示になるのを待っています。</HH_Trait_Pen.description>
+  <HH_Trait_Pen.label>動物の囲い</HH_Trait_Pen.label>
+  <HH_Trait_River.description>マップを川が流れています。</HH_Trait_River.description>
+  <HH_Trait_River.label>川</HH_Trait_River.label>
+  <HH_Trait_Ruins.description>昔の建造物: ガイドツアーの価値があります。</HH_Trait_Ruins.description>
+  <HH_Trait_Ruins.label>古代遺跡</HH_Trait_Ruins.label>
+  <HH_Trait_Shrubland.description>広い空の下の乾いた低木地。</HH_Trait_Shrubland.description>
+  <HH_Trait_Shrubland.label>低木地帯</HH_Trait_Shrubland.label>
+  <HH_Trait_SnowNow.description>今このマップには、雪合戦やそり遊びに十分な雪が積もっています。</HH_Trait_SnowNow.description>
+  <HH_Trait_SnowNow.label>積雪あり</HH_Trait_SnowNow.label>
+  <HH_Trait_Space.description>軌道または宇宙のマップ: 屋外の名所はありません。</HH_Trait_Space.description>
+  <HH_Trait_Space.label>宇宙</HH_Trait_Space.label>
+  <HH_Trait_SwimWater.description>人が泳げる浅くて清潔な水（有毒でなく、湿地でなく、深くない）。</HH_Trait_SwimWater.description>
+  <HH_Trait_SwimWater.label>泳げる水</HH_Trait_SwimWater.label>
+  <HH_Trait_Volcanic.description>冷えて固まった溶岩と火山岩。</HH_Trait_Volcanic.description>
+  <HH_Trait_Volcanic.label>火山性の土地</HH_Trait_Volcanic.label>
+  <HH_Trait_Wetland.description>湿地、泥、葦。</HH_Trait_Wetland.description>
+  <HH_Trait_Wetland.label>湿地帯</HH_Trait_Wetland.label>
+  <HH_Trait_Wildlife.description>観察できる野生動物がたくさんいます。</HH_Trait_Wildlife.description>
+  <HH_Trait_Wildlife.label>野生動物</HH_Trait_Wildlife.label>
+  <HH_Trait_WinterSnow.description>1年のうち少なくとも3か月は氷点下: 毎年雪が降ります。</HH_Trait_WinterSnow.description>
+  <HH_Trait_WinterSnow.label>雪の降る冬</HH_Trait_WinterSnow.label>
+</LanguageData>

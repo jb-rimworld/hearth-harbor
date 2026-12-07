@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Arcade.NotWorking>{0} no funciona (sin energía o apagada)</HH.Arcade.NotWorking>
+  <HH.Arcade.Paid>Cobrado a huéspedes</HH.Arcade.Paid>
+  <HH.Arcade.PaidDesc>Los huéspedes pagan por usarlo. Activado por defecto dentro de un salón recreativo (o de un spa, para las bañeras); desactivado en el resto. Los colonos nunca pagan.</HH.Arcade.PaidDesc>
+  <HH.Dbh.CannotPay>Cuesta {0} de plata.</HH.Dbh.CannotPay>
+  <HH.Dbh.Snippet.Broke.0>No pude pagar el aseo. Algunas cosas deberían ser gratis.</HH.Dbh.Snippet.Broke.0>
+  <HH.Dbh.Snippet.Broke.1>Sin monedas y con una necesidad urgente. El encargado miró para otro lado. Gracias.</HH.Dbh.Snippet.Broke.1>
+  <HH.Dbh.Snippet.Paid.0>Pagué {0} de plata por usar el inodoro. Lo mencionaré.</HH.Dbh.Snippet.Paid.0>
+  <HH.Dbh.Snippet.Paid.1>Un inodoro de pago. {0} de plata. Ya lo he visto todo.</HH.Dbh.Snippet.Paid.1>
+  <HH.Dbh.Snippet.Paid.2>Los servicios cuestan {0} de plata. Eso sí, limpios.</HH.Dbh.Snippet.Paid.2>
+  <HH.Setting.city.arcadeAttendantBonus>Bonificación del encargado</HH.Setting.city.arcadeAttendantBonus>
+  <HH.Setting.city.arcadeAttendantBonus.Desc>Un colono con el tipo de trabajo Servir en la sala del salón recreativo (el encargado) elimina el descuento de autoservicio y suma esta parte a la satisfacción que gana un huésped.</HH.Setting.city.arcadeAttendantBonus.Desc>
+  <HH.Setting.city.arcadeBasePrice>Precio del salón recreativo por partida</HH.Setting.city.arcadeBasePrice>
+  <HH.Setting.city.arcadeBasePrice.Desc>Lo que paga un huésped por una partida en una máquina de juego (antes del factor de calidad y energía de la máquina y del factor de precio del local). El precio automático se mantiene entre 2 y 30 de plata.</HH.Setting.city.arcadeBasePrice.Desc>
+  <HH.Setting.city.arcadeCooldownHours>Horas entre visitas al salón recreativo por huésped</HH.Setting.city.arcadeCooldownHours>
+  <HH.Setting.city.arcadeCooldownHours.Desc>Un huésped empieza como mucho una sesión de salón recreativo en este tiempo.</HH.Setting.city.arcadeCooldownHours.Desc>
+  <HH.Setting.city.arcadeCulturePrice>Precio del salón: música y calma</HH.Setting.city.arcadeCulturePrice>
+  <HH.Setting.city.arcadeCulturePrice.Desc>Precio base de pianos, planetarios mecánicos y otros pasatiempos tranquilos o cultos.</HH.Setting.city.arcadeCulturePrice.Desc>
+  <HH.Setting.city.arcadeMediaPrice>Precio del salón: pantallas y convivencia</HH.Setting.city.arcadeMediaPrice>
+  <HH.Setting.city.arcadeMediaPrice.Desc>Precio base de televisores, karaoke y otras máquinas sociales o de pantalla.</HH.Setting.city.arcadeMediaPrice.Desc>
+  <HH.Setting.city.arcadeMinMachines>Máquinas necesarias</HH.Setting.city.arcadeMinMachines>
+  <HH.Setting.city.arcadeMinMachines.Desc>Una sala cuenta como salón recreativo cuando tiene al menos este número de edificios de juego.</HH.Setting.city.arcadeMinMachines.Desc>
+  <HH.Setting.city.arcadeOnlyPaid>Los huéspedes sin dinero no usan máquinas de pago</HH.Setting.city.arcadeOnlyPaid>
+  <HH.Setting.city.arcadeOnlyPaid.Desc>Un huésped que no puede pagar una máquina en una sala de pago no la usa gratis.</HH.Setting.city.arcadeOnlyPaid.Desc>
+  <HH.Setting.city.arcadeSelfService>Descuento de autoservicio del salón recreativo</HH.Setting.city.arcadeSelfService>
+  <HH.Setting.city.arcadeSelfService.Desc>Rebaja de precio cuando no hay ningún colono con el tipo de trabajo Servir en la sala del salón recreativo.</HH.Setting.city.arcadeSelfService.Desc>
+  <HH.Setting.city.arcadeWeight>Interés de los huéspedes por el salón recreativo</HH.Setting.city.arcadeWeight>
+  <HH.Setting.city.arcadeWeight.Desc>Cuánto quieren los huéspedes el salón recreativo en comparación con otras actividades. 0 = nunca.</HH.Setting.city.arcadeWeight.Desc>
+  <HH.Setting.compat.dbh.feeBath>Tarifa del baño</HH.Setting.compat.dbh.feeBath>
+  <HH.Setting.compat.dbh.feeBath.Desc>Lo que paga un huésped por un baño (0 = gratis).</HH.Setting.compat.dbh.feeBath.Desc>
+  <HH.Setting.compat.dbh.feeScope>Dónde se aplican las tarifas</HH.Setting.compat.dbh.feeScope>
+  <HH.Setting.compat.dbh.feeScope.Desc>Solo salas de local: instalaciones en una sala de local, o en un baño pequeño cuya puerta da a una. Los baños de las habitaciones de huéspedes siguen siendo gratis (van en el precio de la habitación). Todo lo público: cada instalación fuera de un dormitorio. Desactivado: sin tarifas. El interruptor «Cobrado a huéspedes» de cada edificio tiene prioridad sobre este ajuste.</HH.Setting.compat.dbh.feeScope.Desc>
+  <HH.Setting.compat.dbh.feeShower>Tarifa de la ducha</HH.Setting.compat.dbh.feeShower>
+  <HH.Setting.compat.dbh.feeShower.Desc>Lo que paga un huésped por una ducha (0 = gratis).</HH.Setting.compat.dbh.feeShower.Desc>
+  <HH.Setting.compat.dbh.feeToilet>Tarifa del inodoro</HH.Setting.compat.dbh.feeToilet>
+  <HH.Setting.compat.dbh.feeToilet.Desc>Lo que paga un huésped por una visita al inodoro (0 = gratis). Necesita Dubs Bad Hygiene.</HH.Setting.compat.dbh.feeToilet.Desc>
+  <HH.Setting.compat.dbh.guestNodes>Los huéspedes usan inodoros y duchas</HH.Setting.compat.dbh.guestNodes>
+  <HH.Setting.compat.dbh.guestNodes.Desc>Añade el comportamiento de inodoro y aseo de Dubs Bad Hygiene a lo que hace un huésped durante su estancia (si no, los huéspedes ignoran las tuberías).</HH.Setting.compat.dbh.guestNodes.Desc>
+  <HH.Setting.compat.dbh.refuseWhenBroke>Los huéspedes sin dinero buscan otro sitio</HH.Setting.compat.dbh.refuseWhenBroke>
+  <HH.Setting.compat.dbh.refuseWhenBroke.Desc>Un huésped sin dinero no usa una instalación de pago. Quien tiene una necesidad urgente la usa igualmente, gratis y a disgusto.</HH.Setting.compat.dbh.refuseWhenBroke.Desc>
+  <HH.Setting.wellness.includeForeignTubs>Bañeras, piscinas y saunas de otros mods cuentan en un spa</HH.Setting.wellness.includeForeignTubs>
+  <HH.Setting.wellness.includeForeignTubs.Desc>Las bañeras de hidromasaje, piscinas y saunas de otros mods (Dubs Bad Hygiene, Entertaining Ideas...) dentro de un local de spa se ofrecen a los huéspedes y se cobran como las instalaciones propias del spa.</HH.Setting.wellness.includeForeignTubs.Desc>
+</LanguageData>

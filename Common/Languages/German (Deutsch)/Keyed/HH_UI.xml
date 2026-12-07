@@ -298,8 +298,6 @@
   <HH.Setting.core.picky.Desc>Gäste erwarten bei jedem Aufenthalt etwas mehr (Erwartung +0,1).</HH.Setting.core.picky.Desc>
   <HH.Setting.core.ironBank>Eiserne Bank</HH.Setting.core.ironBank>
   <HH.Setting.core.ironBank.Desc>Das Inkasso läuft immer bis zur höchsten Stufe, egal bei welcher Schwierigkeit. Niemand stundet deine Raten stillschweigend.</HH.Setting.core.ironBank.Desc>
-  <HH.Setting.core.noResearchGating>Keine Forschungssperre</HH.Setting.core.noResearchGating>
-  <HH.Setting.core.noResearchGating.Desc>Alles in den Hearth &amp; Harbor- und Silverline-Bäumen ist von Anfang an verfügbar.</HH.Setting.core.noResearchGating.Desc>
   <HH.Setting.core.peacefulUnderworld>Friedliche Unterwelt</HH.Setting.core.peacefulUnderworld>
   <HH.Setting.core.peacefulUnderworld.Desc>Dunkle Betriebe laufen ohne Gewalt. Das schließt die Kampfgrube ganz, auch Kämpfe um Punkte, und beendet Verhöre, Menschenjagd, die Organklinik und Schutzgeld. Hinterzimmer, Hehler und Drogenlounge bleiben.</HH.Setting.core.peacefulUnderworld.Desc>
   <HH.Setting.core.showMath>Zeig mir die Mathematik</HH.Setting.core.showMath>
@@ -328,4 +326,5 @@
   <HH.UI.Page.Sub.guests>Alle, die in deinem Gasthof übernachten oder ihn besuchen. Klicke auf eine Zeile, um zum Gast zu springen; klicke auf die Betreuungszelle, um sie zu ändern.</HH.UI.Page.Sub.guests>
   <HH.UI.Page.Sub.overview>Der heutige Tag auf einen Blick: Gäste, Einnahmen und der Zustand jedes Geschäfts.</HH.UI.Page.Sub.overview>
   <HH.UI.Page.Sub.underworld>Was jeder Teil des Hinterzimmers gerade tut, Angebote, die auf dich warten, Flüsterruf und Einnahmen.</HH.UI.Page.Sub.underworld>
+  <HH.UI.ModuleDesc.Attractions>Sehenswürdigkeiten, die zu deiner Karte passen: Strand, Iglu, Aussichtspunkt, heiße Quelle und mehr, für Gäste und Kolonisten.</HH.UI.ModuleDesc.Attractions>
 </LanguageData>

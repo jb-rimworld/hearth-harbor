@@ -3,8 +3,6 @@
   <HH.Tab.City>도시 생활</HH.Tab.City>
   <HH.City.TabTitle>도시 생활</HH.City.TabTitle>
   <HH.City.TabResearch>연구: 1단계 (영화관, 미용실, 갤러리): {0}; 2단계 (택시, 경호): {1}</HH.City.TabResearch>
-  <HH.Enum.CityResearchMode.Full>전체</HH.Enum.CityResearchMode.Full>
-  <HH.Enum.CityResearchMode.Off>끔 (모든 항목 사용 가능)</HH.Enum.CityResearchMode.Off>
   <HH.City.ScreenNoPower>전력이 없어 화면이 꺼져 있습니다.</HH.City.ScreenNoPower>
   <HH.City.ScreenShowing>"{0}" 상영 중 (남은 시간 {1}, 관람객 {2}명)</HH.City.ScreenShowing>
   <HH.City.ScreenIdle>상영 중인 영화가 없습니다.</HH.City.ScreenIdle>

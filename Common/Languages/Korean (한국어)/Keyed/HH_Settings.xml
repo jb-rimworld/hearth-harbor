@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Enum.BankResearchMode.Full>전체</HH.Enum.BankResearchMode.Full>
-  <HH.Enum.BankResearchMode.Off>끔</HH.Enum.BankResearchMode.Off>
   <HH.Enum.ClaimMode.Automatic>자동</HH.Enum.ClaimMode.Automatic>
   <HH.Enum.ClaimMode.ByForm>양식별</HH.Enum.ClaimMode.ByForm>
   <HH.Enum.FundDestination.ToDeity>신에게</HH.Enum.FundDestination.ToDeity>
@@ -57,8 +55,6 @@
   <HH.Setting.bank.podMinHours.Desc>창구나 ATM 없이 하는 인출은 최소한 이 시간이 지나야 드롭 포드로 옵니다.</HH.Setting.bank.podMinHours.Desc>
   <HH.Setting.bank.profit>은행 M (연간 수익성)</HH.Setting.bank.profit>
   <HH.Setting.bank.profit.Desc>투자된 돈이 게임 1년(60일) 동안 평균적으로 얼마나 늘어나는지 정합니다. 이것은 은행 자체의 M으로, 계좌 이자와 대출 금리를 결정합니다. 투자 M(투자 페이지)은 시장을 움직이며, 계좌는 그 M에서 Mattress Plus보다 많이 주지 않습니다. 두 값은 가깝게 맞춰 두세요. 1.0 = 증감 없음, 1.2 = 연 +20 %, 0 = 돈이 사라짐. 로그 척도 0.01~100. 정확한 값은 숫자를 직접 입력하세요. 직접 설정하기 전까지는 난이도 슬라이더를 따릅니다.</HH.Setting.bank.profit.Desc>
-  <HH.Setting.bank.researchMode>은행 연구</HH.Setting.bank.researchMode>
-  <HH.Setting.bank.researchMode.Desc>전체: ATM, 야간 금고, 지점, 대출에 연구가 필요합니다. 끔: 처음부터 모두 사용할 수 있습니다. (핵심 설정의 전역 연구 모드도 모든 모듈에 같은 작용을 합니다.)</HH.Setting.bank.researchMode.Desc>
   <HH.Setting.bank.seizureShare>블랙 레저 압류 비율</HH.Setting.bank.seizureShare>
   <HH.Setting.bank.seizureShare.Desc>블랙 레저가 계좌를 압류하면(분기당 1 % 위험), 잔고의 이 비율만큼이 사라집니다.</HH.Setting.bank.seizureShare.Desc>
   <HH.Setting.bank.sounds>은행 메뉴 소리</HH.Setting.bank.sounds>
@@ -173,8 +169,6 @@
   <HH.Setting.city.parkRestTicks.Desc>공원 벤치에 누군가 앉아 있는 시간.</HH.Setting.city.parkRestTicks.Desc>
   <HH.Setting.city.priceTolerance>손님의 가격 허용도</HH.Setting.city.priceTolerance>
   <HH.Setting.city.priceTolerance.Desc>기준 가격에 비해 도시 서비스 요금을 손님이 얼마나 기꺼이 내는지. 난이도 슬라이더를 따른다; 1 = 표준.</HH.Setting.city.priceTolerance.Desc>
-  <HH.Setting.city.researchMode>연구 모드</HH.Setting.city.researchMode>
-  <HH.Setting.city.researchMode.Desc>전체: 도시 생활 프로젝트를 연구해야 한다. 꺼짐: 도시 생활의 모든 것을 즉시 쓸 수 있다.</HH.Setting.city.researchMode.Desc>
   <HH.Setting.city.salonCooldownHours>손님별 머리 손질 간격 (시간)</HH.Setting.city.salonCooldownHours>
   <HH.Setting.city.salonCooldownHours.Desc>손님은 이 시간 동안 새 스타일을 최대 한 번 받는다.</HH.Setting.city.salonCooldownHours.Desc>
   <HH.Setting.city.salonDyePrice>염색 추가 요금</HH.Setting.city.salonDyePrice>
@@ -319,8 +313,6 @@
   <HH.Setting.insurance.pensionMaxWorkHours.Desc>연금 수급자가 일과표에서 근무로 설정할 수 있는 하루 시간입니다. 활동, 기쁨, 수면, 명상은 자유 시간으로 칩니다.</HH.Setting.insurance.pensionMaxWorkHours.Desc>
   <HH.Setting.insurance.pensionRule>연금 근무 규칙</HH.Setting.insurance.pensionRule>
   <HH.Setting.insurance.pensionRule.Desc>매일 연금을 받는 사람(60세 이상, Golden Years, Good Enough 또는 Premium)은 일과표에서 하루 몇 시간만 일할 수 있습니다. 강제: 파업하면 연금이 깎입니다 (2회째는 이번 기간 연금, 3회째는 권리 전체). 경고만: 편지와 알림만 가고 벌칙은 없습니다. 끔: 규칙 없음.</HH.Setting.insurance.pensionRule.Desc>
-  <HH.Setting.insurance.requireResearch>보험에는 연구가 필요</HH.Setting.insurance.requireResearch>
-  <HH.Setting.insurance.requireResearch.Desc>정책은 연구 프로젝트 SL_Insurance (Bare Minimum, Good Enough)와 SL_Actuarial (Premium, Wanderlust)로 열립니다. 끄면 모든 정책을 한 번에 이용할 수 있습니다.</HH.Setting.insurance.requireResearch.Desc>
   <HH.Setting.insurance.retentionDialogs>해지 만류 대화</HH.Setting.insurance.retentionDialogs>
   <HH.Setting.insurance.retentionDialogs.Desc>데즈먼드 탈리(수석 고객 유지 담당)가 해지를 몇 번이나 말리는지. 표준 객실: 정직한 제안 한 번.</HH.Setting.insurance.retentionDialogs.Desc>
   <HH.Setting.insurance.salesPressure>영업 압박</HH.Setting.insurance.salesPressure>
@@ -545,7 +537,7 @@
   <HH.Setting.underworld.pit.scoreLimit.Desc>손님, 식민지 주민, 노예와의 대결은 점수로 겨룹니다: 받았을 피해가 이 점수에 건강 배율을 곱한 값에 이르면 패배합니다. 아무도 다치지 않습니다.</HH.Setting.underworld.pit.scoreLimit.Desc>
   <HH.Setting.underworld.smuggler.offerHours>밀수선이 기다리는 시간(시간)</HH.Setting.underworld.smuggler.offerHours>
   <HH.Setting.underworld.smuggler.offerHours.Desc>이 시간 안에 답하지 않은 배는 떠나며, 다른 일은 일어나지 않습니다.</HH.Setting.underworld.smuggler.offerHours.Desc>
-  <HH.Enum.BankTradePayMode.Ask>먼저 묻기</HH.Enum.BankTradePayMode.Ask>
+  <HH.Enum.BankTradePayMode.Ask>묻기</HH.Enum.BankTradePayMode.Ask>
   <HH.Enum.BankTradePayMode.Auto>자동</HH.Enum.BankTradePayMode.Auto>
   <HH.Enum.BankTradePayMode.Off>끔</HH.Enum.BankTradePayMode.Off>
   <HH.Setting.bank.tradePay>계좌에서 거래 대금 지불</HH.Setting.bank.tradePay>
@@ -559,4 +551,50 @@
   <HH.Setting.bank.tradeReserve>거래 시 계좌에 남겨 둘 금액</HH.Setting.bank.tradeReserve>
   <HH.Setting.bank.tradeReserve.Desc>거래로 계좌가 이 금액 아래로 내려가는 일은 없습니다 (대출 상환금과 보험료에도 돈이 필요합니다).</HH.Setting.bank.tradeReserve.Desc>
   <HH.SettingCat.Trade>거래</HH.SettingCat.Trade>
+  <HH.Enum.DayArrivalNotice.All>모두</HH.Enum.DayArrivalNotice.All>
+  <HH.Enum.DayArrivalNotice.Off>끄기</HH.Enum.DayArrivalNotice.Off>
+  <HH.Enum.DayArrivalNotice.Special>특별한 경우만</HH.Enum.DayArrivalNotice.Special>
+  <HH.Enum.DayReportMode.Digest>요약</HH.Enum.DayReportMode.Digest>
+  <HH.Enum.DayReportMode.Letter>편지</HH.Enum.DayReportMode.Letter>
+  <HH.Enum.DayReportMode.Message>메시지</HH.Enum.DayReportMode.Message>
+  <HH.Enum.DayReportMode.Off>끄기</HH.Enum.DayReportMode.Off>
+  <HH.Setting.inn.dayArrivalNotice>당일 방문객 도착 알림</HH.Setting.inn.dayArrivalNotice>
+  <HH.Setting.inn.dayArrivalNotice.Desc>당일 일행이 도착을 알릴지 정합니다: 알리지 않음, 특별한 일행(VIP, 대규모 단체)만, 또는 모든 일행. 첫 당일 방문객에게는 언제나 편지가 한 통 옵니다.</HH.Setting.inn.dayArrivalNotice.Desc>
+  <HH.Setting.inn.dayCheckIn>당일 방문객이 프런트 데스크를 이용</HH.Setting.inn.dayCheckIn>
+  <HH.Setting.inn.dayCheckIn.Desc>당일 방문객은 곧장 목적지 영업장으로 갑니다. 켜면 먼저 프런트 데스크에서 체크인하게 합니다.</HH.Setting.inn.dayCheckIn.Desc>
+  <HH.Setting.inn.dayLeaveWhenDone>볼일 끝나면 떠남</HH.Setting.inn.dayLeaveWhenDone>
+  <HH.Setting.inn.dayLeaveWhenDone.Desc>당일 일행은 목적을 이룬(또는 돈을 다 쓴) 몇 시간 뒤에, 가는 길에 한 군데만 더 들르고 돌아갑니다.</HH.Setting.inn.dayLeaveWhenDone.Desc>
+  <HH.Setting.inn.dayPurposeBoost>목적 우선도</HH.Setting.inn.dayPurposeBoost>
+  <HH.Setting.inn.dayPurposeBoost.Desc>일행이 목적으로 찾아온 명소나 영업장이 같은 목적의 다른 활동보다 얼마나 우선되는지 정합니다.</HH.Setting.inn.dayPurposeBoost.Desc>
+  <HH.Setting.inn.dayRate>당일 방문객 빈도</HH.Setting.inn.dayRate>
+  <HH.Setting.inn.dayRate.Desc>당일 방문객이 카지노, 식당, 상점, 스파, 명소를 보고 찾아오는 빈도에 곱하는 배율입니다. 0이면 오지 않습니다. 속도 설정이 여기에 더해집니다.</HH.Setting.inn.dayRate.Desc>
+  <HH.Setting.inn.dayRenownPerDayCap>하루 당일 일행의 명성 상한</HH.Setting.inn.dayRenownPerDayCap>
+  <HH.Setting.inn.dayRenownPerDayCap.Desc>당일 일행 전체가 하루에 올릴 수 있는 명성은 이 값까지입니다.</HH.Setting.inn.dayRenownPerDayCap.Desc>
+  <HH.Setting.inn.dayRenownShare>당일 일행의 명성</HH.Setting.inn.dayRenownShare>
+  <HH.Setting.inn.dayRenownShare.Desc>당일 일행은 숙박 일행이 일으킬 변동의 이 비율만큼 명성을 바꿉니다. 관광객이 늘면 명성이 오르고 그래서 관광객이 또 늘어나는 끝없는 순환을 막아 줍니다.</HH.Setting.inn.dayRenownShare.Desc>
+  <HH.Setting.inn.dayReportMode>당일 방문객 보고</HH.Setting.inn.dayReportMode>
+  <HH.Setting.inn.dayReportMode.Desc>당일 일행을 보고하는 방식입니다: 하루 한 번 요약 메시지(기본), 일행마다 메시지, 일행마다 편지, 또는 보고 안 함. 부유한 손님, 스캔들, 평론가에게는 계속 편지가 옵니다.</HH.Setting.inn.dayReportMode.Desc>
+  <HH.Setting.inn.dayStayMaxHours>당일 방문객 최장 체류(시간)</HH.Setting.inn.dayStayMaxHours>
+  <HH.Setting.inn.dayStayMaxHours.Desc>목적이 무엇이든 당일 일행은 이보다 오래 머물지 않습니다.</HH.Setting.inn.dayStayMaxHours.Desc>
+  <HH.Setting.inn.dayStayMinHours>당일 방문객 최단 체류(시간)</HH.Setting.inn.dayStayMinHours>
+  <HH.Setting.inn.dayStayMinHours.Desc>목적이 무엇이든 당일 일행은 이보다 짧게 머물지 않습니다.</HH.Setting.inn.dayStayMinHours.Desc>
+  <HH.Setting.inn.dayWeight.Arcade>당일 방문객 비율: 오락실</HH.Setting.inn.dayWeight.Arcade>
+  <HH.Setting.inn.dayWeight.Arcade.Desc>오락실이라는 목적이 다른 목적과 비교해 당일 방문객을 얼마나 끌어들이는지 정합니다. 0 = 그것을 보고 오는 사람이 없음.</HH.Setting.inn.dayWeight.Arcade.Desc>
+  <HH.Setting.inn.dayWeight.Casino>당일 방문객 비율: 카지노</HH.Setting.inn.dayWeight.Casino>
+  <HH.Setting.inn.dayWeight.Casino.Desc>카지노라는 목적이 다른 목적과 비교해 당일 방문객을 얼마나 끌어들이는지 정합니다. 0 = 그것을 보고 오는 사람이 없음.</HH.Setting.inn.dayWeight.Casino.Desc>
+  <HH.Setting.inn.dayWeight.City>당일 방문객 비율: 시내</HH.Setting.inn.dayWeight.City>
+  <HH.Setting.inn.dayWeight.City.Desc>시내라는 목적이 다른 목적과 비교해 당일 방문객을 얼마나 끌어들이는지 정합니다. 0 = 그것을 보고 오는 사람이 없음.</HH.Setting.inn.dayWeight.City.Desc>
+  <HH.Setting.inn.dayWeight.Culture>당일 방문객 비율: 문화</HH.Setting.inn.dayWeight.Culture>
+  <HH.Setting.inn.dayWeight.Culture.Desc>문화라는 목적이 다른 목적과 비교해 당일 방문객을 얼마나 끌어들이는지 정합니다. 0 = 그것을 보고 오는 사람이 없음.</HH.Setting.inn.dayWeight.Culture.Desc>
+  <HH.Setting.inn.dayWeight.Dine>당일 방문객 비율: 식사</HH.Setting.inn.dayWeight.Dine>
+  <HH.Setting.inn.dayWeight.Dine.Desc>식사라는 목적이 다른 목적과 비교해 당일 방문객을 얼마나 끌어들이는지 정합니다. 0 = 그것을 보고 오는 사람이 없음.</HH.Setting.inn.dayWeight.Dine.Desc>
+  <HH.Setting.inn.dayWeight.Outdoors>당일 방문객 비율: 야외</HH.Setting.inn.dayWeight.Outdoors>
+  <HH.Setting.inn.dayWeight.Outdoors.Desc>야외라는 목적이 다른 목적과 비교해 당일 방문객을 얼마나 끌어들이는지 정합니다. 0 = 그것을 보고 오는 사람이 없음.</HH.Setting.inn.dayWeight.Outdoors.Desc>
+  <HH.Setting.inn.dayWeight.Shop>당일 방문객 비율: 쇼핑</HH.Setting.inn.dayWeight.Shop>
+  <HH.Setting.inn.dayWeight.Shop.Desc>쇼핑이라는 목적이 다른 목적과 비교해 당일 방문객을 얼마나 끌어들이는지 정합니다. 0 = 그것을 보고 오는 사람이 없음.</HH.Setting.inn.dayWeight.Shop.Desc>
+  <HH.Setting.inn.dayWeight.Spa>당일 방문객 비율: 스파</HH.Setting.inn.dayWeight.Spa>
+  <HH.Setting.inn.dayWeight.Spa.Desc>스파라는 목적이 다른 목적과 비교해 당일 방문객을 얼마나 끌어들이는지 정합니다. 0 = 그것을 보고 오는 사람이 없음.</HH.Setting.inn.dayWeight.Spa.Desc>
+  <HH.SettingCat.Arcade>오락실</HH.SettingCat.Arcade>
+  <HH.SettingCat.Daytourists>당일 방문객</HH.SettingCat.Daytourists>
+  <HH.SettingCat.Pace>속도</HH.SettingCat.Pace>
 </LanguageData>

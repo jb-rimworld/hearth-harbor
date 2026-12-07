@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Arcade.NotWorking>{0} ne fonctionne pas (courant ou éteint)</HH.Arcade.NotWorking>
+  <HH.Arcade.Paid>Payant pour les invités</HH.Arcade.Paid>
+  <HH.Arcade.PaidDesc>Les invités paient pour l'utiliser. Activé par défaut dans une salle d'arcade (ou dans un spa, pour les bains) ; désactivé ailleurs. Les colons ne paient jamais.</HH.Arcade.PaidDesc>
+  <HH.Dbh.CannotPay>Coûte {0} d'argent.</HH.Dbh.CannotPay>
+  <HH.Dbh.Snippet.Broke.0>Je n'ai pas pu me payer les toilettes. Certaines choses devraient être gratuites.</HH.Dbh.Snippet.Broke.0>
+  <HH.Dbh.Snippet.Broke.1>Plus un sou et un besoin urgent. Le préposé a détourné le regard. Merci.</HH.Dbh.Snippet.Broke.1>
+  <HH.Dbh.Snippet.Paid.0>Payé {0} d'argent pour les toilettes. Je le ferai savoir.</HH.Dbh.Snippet.Paid.0>
+  <HH.Dbh.Snippet.Paid.1>Des toilettes payantes. {0} d'argent. Maintenant, j'ai tout vu.</HH.Dbh.Snippet.Paid.1>
+  <HH.Dbh.Snippet.Paid.2>Les installations coûtaient {0} d'argent. Propres, au moins.</HH.Dbh.Snippet.Paid.2>
+  <HH.Setting.city.arcadeAttendantBonus>Bonus du surveillant</HH.Setting.city.arcadeAttendantBonus>
+  <HH.Setting.city.arcadeAttendantBonus.Desc>Un colon ayant le type de travail Service dans la salle d'arcade (le surveillant) supprime la remise de libre-service et ajoute cette part au gain de satisfaction d'un invité.</HH.Setting.city.arcadeAttendantBonus.Desc>
+  <HH.Setting.city.arcadeBasePrice>Prix de l'arcade par partie</HH.Setting.city.arcadeBasePrice>
+  <HH.Setting.city.arcadeBasePrice.Desc>Ce qu'un invité paie pour une partie sur une machine de jeu (avant le facteur de qualité et d'alimentation de la machine et le facteur de prix du commerce). Le prix automatique reste entre 2 et 30 d'argent.</HH.Setting.city.arcadeBasePrice.Desc>
+  <HH.Setting.city.arcadeCooldownHours>Heures entre deux visites d'arcade par invité</HH.Setting.city.arcadeCooldownHours>
+  <HH.Setting.city.arcadeCooldownHours.Desc>Un invité commence au plus une session d'arcade pendant ce laps de temps.</HH.Setting.city.arcadeCooldownHours.Desc>
+  <HH.Setting.city.arcadeCulturePrice>Prix de l'arcade : musique et calme</HH.Setting.city.arcadeCulturePrice>
+  <HH.Setting.city.arcadeCulturePrice.Desc>Prix de base des pianos, des planétaires et des autres passe-temps calmes ou cultivés.</HH.Setting.city.arcadeCulturePrice.Desc>
+  <HH.Setting.city.arcadeMediaPrice>Prix de l'arcade : écrans et sorties entre amis</HH.Setting.city.arcadeMediaPrice>
+  <HH.Setting.city.arcadeMediaPrice.Desc>Prix de base des télévisions, du karaoké et des autres machines sociales ou à écran.</HH.Setting.city.arcadeMediaPrice.Desc>
+  <HH.Setting.city.arcadeMinMachines>Machines requises</HH.Setting.city.arcadeMinMachines>
+  <HH.Setting.city.arcadeMinMachines.Desc>Une pièce compte comme salle d'arcade lorsqu'elle contient au moins autant de bâtiments de jeu.</HH.Setting.city.arcadeMinMachines.Desc>
+  <HH.Setting.city.arcadeOnlyPaid>Les invités sans argent évitent les machines payantes</HH.Setting.city.arcadeOnlyPaid>
+  <HH.Setting.city.arcadeOnlyPaid.Desc>Un invité qui ne peut pas payer une machine dans une salle payante ne l'utilise pas gratuitement.</HH.Setting.city.arcadeOnlyPaid.Desc>
+  <HH.Setting.city.arcadeSelfService>Remise de libre-service de l'arcade</HH.Setting.city.arcadeSelfService>
+  <HH.Setting.city.arcadeSelfService.Desc>Réduction de prix lorsqu'aucun colon ayant le type de travail Service ne se trouve dans la salle d'arcade.</HH.Setting.city.arcadeSelfService.Desc>
+  <HH.Setting.city.arcadeWeight>Intérêt des invités pour l'arcade</HH.Setting.city.arcadeWeight>
+  <HH.Setting.city.arcadeWeight.Desc>À quel point les invités veulent l'arcade par rapport aux autres activités. 0 = jamais.</HH.Setting.city.arcadeWeight.Desc>
+  <HH.Setting.compat.dbh.feeBath>Tarif du bain</HH.Setting.compat.dbh.feeBath>
+  <HH.Setting.compat.dbh.feeBath.Desc>Ce qu'un invité paie pour un bain (0 = gratuit).</HH.Setting.compat.dbh.feeBath.Desc>
+  <HH.Setting.compat.dbh.feeScope>Où les tarifs s'appliquent</HH.Setting.compat.dbh.feeScope>
+  <HH.Setting.compat.dbh.feeScope.Desc>Pièces de commerce seulement : les équipements dans une pièce de commerce, ou dans une petite salle de bain dont la porte donne sur l'une d'elles. Les salles de bain des chambres d'invités restent gratuites (elles sont comprises dans le prix de la chambre). Tous les lieux publics : chaque équipement hors d'une chambre. Désactivé : aucun tarif. L'interrupteur « Payant pour les invités » d'un bâtiment est prioritaire.</HH.Setting.compat.dbh.feeScope.Desc>
+  <HH.Setting.compat.dbh.feeShower>Tarif de la douche</HH.Setting.compat.dbh.feeShower>
+  <HH.Setting.compat.dbh.feeShower.Desc>Ce qu'un invité paie pour une douche (0 = gratuit).</HH.Setting.compat.dbh.feeShower.Desc>
+  <HH.Setting.compat.dbh.feeToilet>Tarif des toilettes</HH.Setting.compat.dbh.feeToilet>
+  <HH.Setting.compat.dbh.feeToilet.Desc>Ce qu'un invité paie pour un passage aux toilettes (0 = gratuit). Nécessite Dubs Bad Hygiene.</HH.Setting.compat.dbh.feeToilet.Desc>
+  <HH.Setting.compat.dbh.guestNodes>Les invités utilisent les toilettes et les douches</HH.Setting.compat.dbh.guestNodes>
+  <HH.Setting.compat.dbh.guestNodes.Desc>Ajoute le comportement de toilette et de lavage de Dubs Bad Hygiene à ce que fait un invité en séjour (sinon, les invités ignorent la plomberie).</HH.Setting.compat.dbh.guestNodes.Desc>
+  <HH.Setting.compat.dbh.refuseWhenBroke>Les invités sans argent cherchent ailleurs</HH.Setting.compat.dbh.refuseWhenBroke>
+  <HH.Setting.compat.dbh.refuseWhenBroke.Desc>Un invité sans argent n'utilise pas un équipement payant. Celui qui en a un besoin urgent l'utilise quand même, gratuitement et de mauvaise humeur.</HH.Setting.compat.dbh.refuseWhenBroke.Desc>
+  <HH.Setting.wellness.includeForeignTubs>Les bains, bassins et saunas d'autres mods comptent dans un spa</HH.Setting.wellness.includeForeignTubs>
+  <HH.Setting.wellness.includeForeignTubs.Desc>Les bains à remous, bassins et saunas d'autres mods (Dubs Bad Hygiene, Entertaining Ideas ...) situés dans un commerce de type spa sont proposés aux invités et tarifés comme les propres équipements du spa.</HH.Setting.wellness.includeForeignTubs.Desc>
+</LanguageData>

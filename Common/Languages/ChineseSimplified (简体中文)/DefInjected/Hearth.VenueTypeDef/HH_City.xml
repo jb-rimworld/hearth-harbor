@@ -30,4 +30,14 @@
   <HH_Venue_Salon.modExtensions.0.requirements.2.label>供等候客人使用的座位</HH_Venue_Salon.modExtensions.0.requirements.2.label>
   <HH_Venue_Salon.modExtensions.0.requirements.3.hint>光线充足的房间在天黑后显得更温馨。</HH_Venue_Salon.modExtensions.0.requirements.3.hint>
   <HH_Venue_Salon.modExtensions.0.requirements.3.label>一盏落地灯</HH_Venue_Salon.modExtensions.0.requirements.3.label>
+  <HH_Venue_Arcade.description>一间闪烁着机器的房间。访客往街机柜、弹珠台以及其他模组带来的任何东西里投币，一直玩到手气或银币耗尽。不需要员工；有服务工作类型的殖民者在附近，能让价格保持高位，让访客保持开心。</HH_Venue_Arcade.description>
+  <HH_Venue_Arcade.label>游戏厅</HH_Venue_Arcade.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.hint>街机柜、弹珠台、电视、钢琴：休闲列表中任何访客能玩的东西。需要多少台由“城市生活”设置中的“所需机器数”决定。</HH_Venue_Arcade.modExtensions.0.requirements.0.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.label>游戏机</HH_Venue_Arcade.modExtensions.0.requirements.0.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.hint>电动机器需要电力。没电它们就是黑的。</HH_Venue_Arcade.modExtensions.0.requirements.1.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.label>机器用电</HH_Venue_Arcade.modExtensions.0.requirements.1.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.hint>给等着轮到自己的访客准备的长椅或凳子。</HH_Venue_Arcade.modExtensions.0.requirements.2.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.label>坐的地方</HH_Venue_Arcade.modExtensions.0.requirements.2.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.hint>霓虹灯很好看，但访客也想看见自己的脚。</HH_Venue_Arcade.modExtensions.0.requirements.3.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.label>一盏灯</HH_Venue_Arcade.modExtensions.0.requirements.3.label>
 </LanguageData>

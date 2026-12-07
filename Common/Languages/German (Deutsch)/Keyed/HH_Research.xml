@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Setting.core.researchMode>Forschungsmodus</HH.Setting.core.researchMode>
-  <HH.Setting.core.researchMode.Desc>Voll: Die Forschungsbäume von Hearth &amp; Harbor und Silverline schalten ihre Gebäude und Funktionen frei. Aus: Alles ist von Anfang an verfügbar.</HH.Setting.core.researchMode.Desc>
-  <HH.Enum.CoreResearchMode.Full>Voll</HH.Enum.CoreResearchMode.Full>
-  <HH.Enum.CoreResearchMode.Off>Aus</HH.Enum.CoreResearchMode.Off>
+  <HH.Setting.core.researchMode>Freischaltmodus</HH.Setting.core.researchMode>
+  <HH.Setting.core.researchMode.Desc>Wie sich Gebäude und Funktionen von Hearth &amp; Harbor und Silverline öffnen. Gäste: Gäste zu bewirten öffnet sie Schritt für Schritt (ohne das Gasthaus gilt stattdessen Technologiestufe). Technologiestufe: Alles, was zur Technologiestufe deiner Kolonie passt, ist sofort offen; Inhalte darüber brauchen weiterhin Forschung dieser Stufe. Forschung: Die Forschungsprojekte von Hearth &amp; Harbor und Silverline sind nötig, wie bisher. Unabhängig von Voreinstellungen und Schwierigkeit.</HH.Setting.core.researchMode.Desc>
+  <HH.Enum.CoreResearchMode.Full>Forschung</HH.Enum.CoreResearchMode.Full>
+  <HH.Enum.CoreResearchMode.Off>Technologiestufe</HH.Enum.CoreResearchMode.Off>
   <HH.Gate.ModuleOff>Modul aus: {0}</HH.Gate.ModuleOff>
   <HH.Gate.ModuleOffInspect>tut nichts, bis das Modul wieder eingeschaltet wird.</HH.Gate.ModuleOffInspect>
   <HH.Gate.CannotPlace>Nicht verfügbar: {0} ist in diesem Spiel ausgeschaltet.</HH.Gate.CannotPlace>
@@ -16,4 +16,62 @@
   <HH.Module.Underworld>Unterwelt</HH.Module.Underworld>
   <HH.Module.Bank>Bank (Silverline)</HH.Module.Bank>
   <HH.Module.AiFlavour>KI-Würze</HH.Module.AiFlavour>
+  <HH.Enum.CoreResearchMode.Guests>Gäste</HH.Enum.CoreResearchMode.Guests>
+  <HH.Module.Attractions>Attraktionen</HH.Module.Attractions>
+  <HH.UI.Page.Unlocks>Freischaltungen</HH.UI.Page.Unlocks>
+  <HH.Unlock.AfterStep>nach {0}</HH.Unlock.AfterStep>
+  <HH.Unlock.Counter.BankDays>Tage mit Konto</HH.Unlock.Counter.BankDays>
+  <HH.Unlock.Counter.DayVisitors>Tagesbesucher</HH.Unlock.Counter.DayVisitors>
+  <HH.Unlock.Counter.GuestPoints>Gästepunkte</HH.Unlock.Counter.GuestPoints>
+  <HH.Unlock.Counter.HostingReady>ein Gästebett oder Geschäftsschild</HH.Unlock.Counter.HostingReady>
+  <HH.Unlock.Counter.Overnight>Übernachtungsgäste</HH.Unlock.Counter.Overnight>
+  <HH.Unlock.Counter.Stars>★ Renommee</HH.Unlock.Counter.Stars>
+  <HH.Unlock.Counter.Turnover>Silber über das Konto</HH.Unlock.Counter.Turnover>
+  <HH.Unlock.Fallback.Hospitality>Hospitality läuft neben Hearth &amp; Harbor</HH.Unlock.Fallback.Hospitality>
+  <HH.Unlock.Fallback.InnOff>das Gasthaus-Modul ist in diesem Spiel ausgeschaltet</HH.Unlock.Fallback.InnOff>
+  <HH.Unlock.Fallback.NoGuests>die Gäste von Hearth &amp; Harbor sind nicht installiert</HH.Unlock.Fallback.NoGuests>
+  <HH.Unlock.Gate.Underworld>die Unterwelt ist ausgeschaltet oder durch die Inhaltsstufe verborgen</HH.Unlock.Gate.Underworld>
+  <HH.Unlock.GateClosed>in diesem Spiel nicht verfügbar</HH.Unlock.GateClosed>
+  <HH.Unlock.Group.Bank>Bank (Silverline)</HH.Unlock.Group.Bank>
+  <HH.Unlock.Group.Inn>Gäste</HH.Unlock.Group.Inn>
+  <HH.Unlock.Letter.Footer>Das Freischaltungs-Fenster (Haupt-Reiter, Freischaltungen) zeigt, was als Nächstes kommt.</HH.Unlock.Letter.Footer>
+  <HH.Unlock.Letter.Title>Freigeschaltet: {0}</HH.Unlock.Letter.Title>
+  <HH.Unlock.Letter.TitleMany>{0} Stufen freigeschaltet</HH.Unlock.Letter.TitleMany>
+  <HH.Unlock.Migration.Intro>Hearth &amp; Harbor 1.4 bringt ein neues Tempo für Gäste und eine neue Art, Gebäude freizuschalten.</HH.Unlock.Migration.Intro>
+  <HH.Unlock.Migration.IntroBank>Silverline 1.4 bringt eine neue Art, die Bank freizuschalten.</HH.Unlock.Migration.IntroBank>
+  <HH.Unlock.Migration.Kept>Nichts, was du gebaut oder erforscht hast, wurde weggenommen: Abgeschlossene Forschung bleibt abgeschlossen, und jede Stufe, die deine Kolonie schon erreicht hat, ist offen ({0}).</HH.Unlock.Migration.Kept>
+  <HH.Unlock.Migration.ModeGuests>Freischaltmodus: jetzt Gäste. Gäste zu bewirten öffnet Gebäude Schritt für Schritt, im Rahmen der Technologiestufe deiner Kolonie; nichts von Hearth &amp; Harbor braucht mehr Forschung.</HH.Unlock.Migration.ModeGuests>
+  <HH.Unlock.Migration.ModeKept>Freischaltmodus: {0} (deine Einstellung, beibehalten).</HH.Unlock.Migration.ModeKept>
+  <HH.Unlock.Migration.ModeNew>Freischaltmodus: jetzt {0}. Alles, was zur Technologiestufe deiner Kolonie passt, ist offen; nichts braucht mehr Forschung.</HH.Unlock.Migration.ModeNew>
+  <HH.Unlock.Migration.PaceKept>Tempo: {0} (deine Einstellung, beibehalten).</HH.Unlock.Migration.PaceKept>
+  <HH.Unlock.Migration.PaceNew>Tempo: jetzt {0}. Es kommen weniger Gäste auf einmal; Betriebsam ist das Tempo von 1.3.</HH.Unlock.Migration.PaceNew>
+  <HH.Unlock.Migration.Title>{0} 1.4</HH.Unlock.Migration.Title>
+  <HH.Unlock.Migration.Where>Ändere beides in den Mod-Einstellungen (Optionen, Mod-Einstellungen, Hearth &amp; Harbor). Der Reiter Freischaltungen zeigt, was als Nächstes kommt.</HH.Unlock.Migration.Where>
+  <HH.Unlock.Migration.WhereBank>Ändere es in den Mod-Einstellungen (Optionen, Mod-Einstellungen, Silverline).</HH.Unlock.Migration.WhereBank>
+  <HH.Unlock.NeedsResearch>Braucht Forschung: {0}</HH.Unlock.NeedsResearch>
+  <HH.Unlock.NeedsTech>Braucht beliebige {0}-Forschung</HH.Unlock.NeedsTech>
+  <HH.Unlock.NextLine>Nächste Freischaltung: {0} – {1}{2}</HH.Unlock.NextLine>
+  <HH.Unlock.NoNeeds>bereit</HH.Unlock.NoNeeds>
+  <HH.Unlock.NotYet>Noch nicht freigeschaltet</HH.Unlock.NotYet>
+  <HH.Unlock.Or>oder</HH.Unlock.Or>
+  <HH.Unlock.Page.Fallback>Im Moment funktioniert der Modus Gäste wie Technologiestufe: {0}.</HH.Unlock.Page.Fallback>
+  <HH.Unlock.Page.Mode>Freischaltmodus: {0} (in den Mod-Einstellungen änderbar).</HH.Unlock.Page.Mode>
+  <HH.Unlock.Page.Sub>Im Modus Gäste öffnet das Bewirten von Gästen Hearth &amp; Harbor Schritt für Schritt, im Rahmen der Technologiestufe deiner Kolonie. Hier braucht nichts Forschung.</HH.Unlock.Page.Sub>
+  <HH.Unlock.Page.Tech>Technologiestufe der Kolonie: {0}</HH.Unlock.Page.Tech>
+  <HH.Unlock.Page.Tier>(Attraktionsstufe {0})</HH.Unlock.Page.Tier>
+  <HH.Unlock.ShowPanel>Freischaltungen anzeigen</HH.Unlock.ShowPanel>
+  <HH.Unlock.Step.B1>Bankkonto</HH.Unlock.Step.B1>
+  <HH.Unlock.Step.B2>Stetige Einzahlungen</HH.Unlock.Step.B2>
+  <HH.Unlock.Step.B3>Kreditwürdig</HH.Unlock.Step.B3>
+  <HH.Unlock.Step.B4>Vertrauenswürdiger Kunde</HH.Unlock.Step.B4>
+  <HH.Unlock.Step.B5>Großes Konto</HH.Unlock.Step.B5>
+  <HH.Unlock.Step.M0>Willkommen</HH.Unlock.Step.M0>
+  <HH.Unlock.Step.M1>Erste Stammgäste</HH.Unlock.Step.M1>
+  <HH.Unlock.Step.M2>Es spricht sich herum</HH.Unlock.Step.M2>
+  <HH.Unlock.Step.M3>Lokales Gespräch</HH.Unlock.Step.M3>
+  <HH.Unlock.Step.M4>Bekanntes Haus</HH.Unlock.Step.M4>
+  <HH.Unlock.Step.M5>Reiseziel</HH.Unlock.Step.M5>
+  <HH.Unlock.Step.M6>Berühmt</HH.Unlock.Step.M6>
+  <HH.Unlock.Step.Underworld>Zwielichtige Verbindungen</HH.Unlock.Step.Underworld>
+  <HH.Unlock.WhyStep>Wird freigeschaltet bei {0}: {1}</HH.Unlock.WhyStep>
 </LanguageData>

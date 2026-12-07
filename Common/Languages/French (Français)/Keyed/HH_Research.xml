@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Setting.core.researchMode>Mode de recherche</HH.Setting.core.researchMode>
-  <HH.Setting.core.researchMode.Desc>Complet : les arbres de recherche de Hearth &amp; Harbor et de Silverline conditionnent leurs bâtiments et fonctions. Désactivé : tout est disponible dès le départ.</HH.Setting.core.researchMode.Desc>
-  <HH.Enum.CoreResearchMode.Full>Complet</HH.Enum.CoreResearchMode.Full>
-  <HH.Enum.CoreResearchMode.Off>Désactivé</HH.Enum.CoreResearchMode.Off>
+  <HH.Setting.core.researchMode>Mode de déblocage</HH.Setting.core.researchMode>
+  <HH.Setting.core.researchMode.Desc>La façon dont les bâtiments et fonctions de Hearth &amp; Harbor et de Silverline se débloquent. Invités : accueillir des invités les débloque pas à pas (sans l'auberge, on bascule sur Niveau technologique). Niveau technologique : tout ce qui correspond au niveau technologique de votre colonie est débloqué d'emblée ; ce qui est au-dessus exige encore la recherche de ce niveau. Recherche : les projets de recherche de Hearth &amp; Harbor et de Silverline sont nécessaires, comme avant. Indépendant des préréglages et de la difficulté.</HH.Setting.core.researchMode.Desc>
+  <HH.Enum.CoreResearchMode.Full>Recherche</HH.Enum.CoreResearchMode.Full>
+  <HH.Enum.CoreResearchMode.Off>Niveau technologique</HH.Enum.CoreResearchMode.Off>
   <HH.Gate.ModuleOff>Module désactivé : {0}</HH.Gate.ModuleOff>
   <HH.Gate.ModuleOffInspect>sans effet tant que le module n'est pas réactivé.</HH.Gate.ModuleOffInspect>
   <HH.Gate.CannotPlace>Indisponible : {0} est désactivé dans cette partie.</HH.Gate.CannotPlace>
@@ -16,4 +16,62 @@
   <HH.Module.Underworld>Pègre</HH.Module.Underworld>
   <HH.Module.Bank>Banque (Silverline)</HH.Module.Bank>
   <HH.Module.AiFlavour>Textes IA</HH.Module.AiFlavour>
+  <HH.Enum.CoreResearchMode.Guests>Invités</HH.Enum.CoreResearchMode.Guests>
+  <HH.Module.Attractions>Attractions</HH.Module.Attractions>
+  <HH.UI.Page.Unlocks>Déblocages</HH.UI.Page.Unlocks>
+  <HH.Unlock.AfterStep>après {0}</HH.Unlock.AfterStep>
+  <HH.Unlock.Counter.BankDays>jours avec un compte</HH.Unlock.Counter.BankDays>
+  <HH.Unlock.Counter.DayVisitors>visiteurs d'un jour</HH.Unlock.Counter.DayVisitors>
+  <HH.Unlock.Counter.GuestPoints>points d'invité</HH.Unlock.Counter.GuestPoints>
+  <HH.Unlock.Counter.HostingReady>un lit d'invité ou une enseigne de commerce</HH.Unlock.Counter.HostingReady>
+  <HH.Unlock.Counter.Overnight>invités pour la nuit</HH.Unlock.Counter.Overnight>
+  <HH.Unlock.Counter.Stars>★ renommée</HH.Unlock.Counter.Stars>
+  <HH.Unlock.Counter.Turnover>d'argent passé par le compte</HH.Unlock.Counter.Turnover>
+  <HH.Unlock.Fallback.Hospitality>Hospitality fonctionne en parallèle de Hearth &amp; Harbor</HH.Unlock.Fallback.Hospitality>
+  <HH.Unlock.Fallback.InnOff>le module Auberge est désactivé dans cette partie</HH.Unlock.Fallback.InnOff>
+  <HH.Unlock.Fallback.NoGuests>les invités de Hearth &amp; Harbor ne sont pas installés</HH.Unlock.Fallback.NoGuests>
+  <HH.Unlock.Gate.Underworld>le milieu criminel est désactivé ou masqué par le niveau de contenu</HH.Unlock.Gate.Underworld>
+  <HH.Unlock.GateClosed>indisponible dans cette partie</HH.Unlock.GateClosed>
+  <HH.Unlock.Group.Bank>Banque (Silverline)</HH.Unlock.Group.Bank>
+  <HH.Unlock.Group.Inn>Invités</HH.Unlock.Group.Inn>
+  <HH.Unlock.Letter.Footer>Le panneau des déblocages (onglet principal, Déblocages) montre la suite.</HH.Unlock.Letter.Footer>
+  <HH.Unlock.Letter.Title>Débloqué : {0}</HH.Unlock.Letter.Title>
+  <HH.Unlock.Letter.TitleMany>{0} étapes débloquées</HH.Unlock.Letter.TitleMany>
+  <HH.Unlock.Migration.Intro>Hearth &amp; Harbor 1.4 apporte un nouveau rythme pour les invités et une nouvelle façon de débloquer les bâtiments.</HH.Unlock.Migration.Intro>
+  <HH.Unlock.Migration.IntroBank>Silverline 1.4 apporte une nouvelle façon de débloquer la banque.</HH.Unlock.Migration.IntroBank>
+  <HH.Unlock.Migration.Kept>Rien de ce que vous avez construit ou recherché n'a été retiré : la recherche terminée le reste, et chaque étape déjà atteinte par votre colonie est débloquée ({0}).</HH.Unlock.Migration.Kept>
+  <HH.Unlock.Migration.ModeGuests>Mode de déblocage : désormais Invités. Accueillir des invités débloque les bâtiments pas à pas, dans les limites du niveau technologique de votre colonie ; plus rien de Hearth &amp; Harbor ne nécessite de recherche.</HH.Unlock.Migration.ModeGuests>
+  <HH.Unlock.Migration.ModeKept>Mode de déblocage : {0} (votre réglage, conservé).</HH.Unlock.Migration.ModeKept>
+  <HH.Unlock.Migration.ModeNew>Mode de déblocage : désormais {0}. Tout ce qui correspond au niveau technologique de votre colonie est débloqué ; plus rien ne nécessite de recherche.</HH.Unlock.Migration.ModeNew>
+  <HH.Unlock.Migration.PaceKept>Rythme : {0} (votre réglage, conservé).</HH.Unlock.Migration.PaceKept>
+  <HH.Unlock.Migration.PaceNew>Rythme : désormais {0}. Moins d'invités arrivent d'un coup ; Animé est le rythme de la version 1.3.</HH.Unlock.Migration.PaceNew>
+  <HH.Unlock.Migration.Title>{0} 1.4</HH.Unlock.Migration.Title>
+  <HH.Unlock.Migration.Where>Modifiez les deux dans les réglages du mod (Options, Réglages des mods, Hearth &amp; Harbor). L'onglet Déblocages montre la suite.</HH.Unlock.Migration.Where>
+  <HH.Unlock.Migration.WhereBank>Modifiez-le dans les réglages du mod (Options, Réglages des mods, Silverline).</HH.Unlock.Migration.WhereBank>
+  <HH.Unlock.NeedsResearch>Nécessite la recherche : {0}</HH.Unlock.NeedsResearch>
+  <HH.Unlock.NeedsTech>Nécessite n'importe quelle recherche de niveau {0}</HH.Unlock.NeedsTech>
+  <HH.Unlock.NextLine>Prochain déblocage : {0} – {1}{2}</HH.Unlock.NextLine>
+  <HH.Unlock.NoNeeds>prêt</HH.Unlock.NoNeeds>
+  <HH.Unlock.NotYet>Pas encore débloqué</HH.Unlock.NotYet>
+  <HH.Unlock.Or>ou</HH.Unlock.Or>
+  <HH.Unlock.Page.Fallback>Pour l'instant, le mode Invités fonctionne comme Niveau technologique : {0}.</HH.Unlock.Page.Fallback>
+  <HH.Unlock.Page.Mode>Mode de déblocage : {0} (modifiable dans les réglages du mod).</HH.Unlock.Page.Mode>
+  <HH.Unlock.Page.Sub>En mode Invités, accueillir des invités débloque Hearth &amp; Harbor pas à pas, dans les limites du niveau technologique de votre colonie. Rien ici ne nécessite de recherche.</HH.Unlock.Page.Sub>
+  <HH.Unlock.Page.Tech>niveau technologique de la colonie : {0}</HH.Unlock.Page.Tech>
+  <HH.Unlock.Page.Tier>(niveau d'attractions {0})</HH.Unlock.Page.Tier>
+  <HH.Unlock.ShowPanel>Afficher les déblocages</HH.Unlock.ShowPanel>
+  <HH.Unlock.Step.B1>Compte bancaire</HH.Unlock.Step.B1>
+  <HH.Unlock.Step.B2>Dépôts réguliers</HH.Unlock.Step.B2>
+  <HH.Unlock.Step.B3>Solvable</HH.Unlock.Step.B3>
+  <HH.Unlock.Step.B4>Client de confiance</HH.Unlock.Step.B4>
+  <HH.Unlock.Step.B5>Gros compte</HH.Unlock.Step.B5>
+  <HH.Unlock.Step.M0>Bienvenue</HH.Unlock.Step.M0>
+  <HH.Unlock.Step.M1>Premiers habitués</HH.Unlock.Step.M1>
+  <HH.Unlock.Step.M2>Le bouche-à-oreille</HH.Unlock.Step.M2>
+  <HH.Unlock.Step.M3>Le buzz local</HH.Unlock.Step.M3>
+  <HH.Unlock.Step.M4>Maison réputée</HH.Unlock.Step.M4>
+  <HH.Unlock.Step.M5>Destination</HH.Unlock.Step.M5>
+  <HH.Unlock.Step.M6>Célèbre</HH.Unlock.Step.M6>
+  <HH.Unlock.Step.Underworld>Relations douteuses</HH.Unlock.Step.Underworld>
+  <HH.Unlock.WhyStep>Se débloque à {0} : {1}</HH.Unlock.WhyStep>
 </LanguageData>

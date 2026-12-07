@@ -3,8 +3,6 @@
   <HH.Tab.City>Міське життя</HH.Tab.City>
   <HH.City.TabTitle>Міське життя</HH.City.TabTitle>
   <HH.City.TabResearch>Дослідження: рівень 1 (кінотеатр, салон, галерея): {0}; рівень 2 (таксі, охорона): {1}</HH.City.TabResearch>
-  <HH.Enum.CityResearchMode.Full>Повністю</HH.Enum.CityResearchMode.Full>
-  <HH.Enum.CityResearchMode.Off>Вимкнено (усе доступно)</HH.Enum.CityResearchMode.Off>
   <HH.City.ScreenNoPower>Немає живлення: екран лишається темним.</HH.City.ScreenNoPower>
   <HH.City.ScreenShowing>Показ «{0}» (залишилось {1}, дивляться {2})</HH.City.ScreenShowing>
   <HH.City.ScreenIdle>Фільм не демонструється.</HH.City.ScreenIdle>

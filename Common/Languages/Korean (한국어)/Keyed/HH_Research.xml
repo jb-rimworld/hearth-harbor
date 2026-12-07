@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Setting.core.researchMode>연구 모드</HH.Setting.core.researchMode>
-  <HH.Setting.core.researchMode.Desc>전체: Hearth &amp; Harbor와 Silverline 연구 트리가 건물과 기능을 잠급니다. 끔: 모든 것이 처음부터 사용 가능합니다.</HH.Setting.core.researchMode.Desc>
-  <HH.Enum.CoreResearchMode.Full>전체</HH.Enum.CoreResearchMode.Full>
-  <HH.Enum.CoreResearchMode.Off>끔</HH.Enum.CoreResearchMode.Off>
+  <HH.Setting.core.researchMode>해금 방식</HH.Setting.core.researchMode>
+  <HH.Setting.core.researchMode.Desc>Hearth &amp; Harbor와 Silverline의 건물과 기능이 어떻게 해금되는지 정합니다. 손님 실적: 손님을 맞을 때마다 단계적으로 해금됩니다(여관이 없으면 기술 수준으로 전환). 기술 수준: 식민지의 기술 수준에 맞는 것은 곧바로 열립니다. 그보다 높은 내용은 해당 수준의 연구가 필요합니다. 연구: 예전처럼 Hearth &amp; Harbor와 Silverline의 연구 프로젝트가 필요합니다. 프리셋이나 난이도와는 무관합니다.</HH.Setting.core.researchMode.Desc>
+  <HH.Enum.CoreResearchMode.Full>연구</HH.Enum.CoreResearchMode.Full>
+  <HH.Enum.CoreResearchMode.Off>기술 수준</HH.Enum.CoreResearchMode.Off>
   <HH.Gate.ModuleOff>모듈 꺼짐: {0}</HH.Gate.ModuleOff>
   <HH.Gate.ModuleOffInspect>모듈을 다시 켜기 전까지는 아무 일도 하지 않습니다.</HH.Gate.ModuleOffInspect>
   <HH.Gate.CannotPlace>사용할 수 없음: 이 게임에서 {0}이(가) 꺼져 있습니다.</HH.Gate.CannotPlace>
@@ -16,4 +16,62 @@
   <HH.Module.Underworld>지하세계</HH.Module.Underworld>
   <HH.Module.Bank>은행 (Silverline)</HH.Module.Bank>
   <HH.Module.AiFlavour>AI 분위기 문구</HH.Module.AiFlavour>
+  <HH.Enum.CoreResearchMode.Guests>손님 실적</HH.Enum.CoreResearchMode.Guests>
+  <HH.Module.Attractions>명소</HH.Module.Attractions>
+  <HH.UI.Page.Unlocks>해금</HH.UI.Page.Unlocks>
+  <HH.Unlock.AfterStep>{0} 이후</HH.Unlock.AfterStep>
+  <HH.Unlock.Counter.BankDays>계좌 보유 일수</HH.Unlock.Counter.BankDays>
+  <HH.Unlock.Counter.DayVisitors>당일 방문객</HH.Unlock.Counter.DayVisitors>
+  <HH.Unlock.Counter.GuestPoints>손님 점수</HH.Unlock.Counter.GuestPoints>
+  <HH.Unlock.Counter.HostingReady>손님용 침대나 영업장 간판</HH.Unlock.Counter.HostingReady>
+  <HH.Unlock.Counter.Overnight>숙박객</HH.Unlock.Counter.Overnight>
+  <HH.Unlock.Counter.Stars>★ 명성</HH.Unlock.Counter.Stars>
+  <HH.Unlock.Counter.Turnover>계좌를 거친 은화</HH.Unlock.Counter.Turnover>
+  <HH.Unlock.Fallback.Hospitality>Hospitality가 Hearth &amp; Harbor와 함께 돌아가고 있다</HH.Unlock.Fallback.Hospitality>
+  <HH.Unlock.Fallback.InnOff>이 게임에서는 여관 모듈이 꺼져 있다</HH.Unlock.Fallback.InnOff>
+  <HH.Unlock.Fallback.NoGuests>Hearth &amp; Harbor의 손님이 설치되어 있지 않다</HH.Unlock.Fallback.NoGuests>
+  <HH.Unlock.Gate.Underworld>지하세계가 꺼져 있거나 내용 강도 설정 때문에 숨겨져 있다</HH.Unlock.Gate.Underworld>
+  <HH.Unlock.GateClosed>이 게임에서는 쓸 수 없음</HH.Unlock.GateClosed>
+  <HH.Unlock.Group.Bank>은행(Silverline)</HH.Unlock.Group.Bank>
+  <HH.Unlock.Group.Inn>손님</HH.Unlock.Group.Inn>
+  <HH.Unlock.Letter.Footer>해금 패널(메인 탭, 해금)에서 다음에 무엇이 오는지 볼 수 있습니다.</HH.Unlock.Letter.Footer>
+  <HH.Unlock.Letter.Title>해금: {0}</HH.Unlock.Letter.Title>
+  <HH.Unlock.Letter.TitleMany>{0}단계 해금</HH.Unlock.Letter.TitleMany>
+  <HH.Unlock.Migration.Intro>Hearth &amp; Harbor 1.4에서는 손님의 새로운 속도와 건물의 새로운 해금 방식이 추가됩니다.</HH.Unlock.Migration.Intro>
+  <HH.Unlock.Migration.IntroBank>Silverline 1.4에서는 은행의 새로운 해금 방식이 추가됩니다.</HH.Unlock.Migration.IntroBank>
+  <HH.Unlock.Migration.Kept>지은 것도 연구한 것도 아무것도 사라지지 않습니다: 끝낸 연구는 그대로 끝난 상태이고, 식민지가 이미 도달한 단계는 모두 열려 있습니다({0}).</HH.Unlock.Migration.Kept>
+  <HH.Unlock.Migration.ModeGuests>해금 방식: 이제 손님 실적입니다. 손님을 맞을 때마다 식민지의 기술 수준 안에서 건물이 단계적으로 해금됩니다. Hearth &amp; Harbor에는 더 이상 연구가 필요하지 않습니다.</HH.Unlock.Migration.ModeGuests>
+  <HH.Unlock.Migration.ModeKept>해금 방식: {0}(당신의 설정 유지).</HH.Unlock.Migration.ModeKept>
+  <HH.Unlock.Migration.ModeNew>해금 방식: 이제 {0}. 식민지의 기술 수준에 맞는 것은 열려 있습니다. 더 이상 연구가 필요하지 않습니다.</HH.Unlock.Migration.ModeNew>
+  <HH.Unlock.Migration.PaceKept>속도: {0}(당신의 설정 유지).</HH.Unlock.Migration.PaceKept>
+  <HH.Unlock.Migration.PaceNew>속도: 이제 {0}. 한꺼번에 오는 손님이 줄어듭니다. 북적임은 1.3의 속도입니다.</HH.Unlock.Migration.PaceNew>
+  <HH.Unlock.Migration.Title>{0} 1.4</HH.Unlock.Migration.Title>
+  <HH.Unlock.Migration.Where>둘 다 모드 설정(옵션, 모드 설정, Hearth &amp; Harbor)에서 바꿀 수 있습니다. 다음에 무엇이 오는지는 해금 탭에서 볼 수 있습니다.</HH.Unlock.Migration.Where>
+  <HH.Unlock.Migration.WhereBank>모드 설정(옵션, 모드 설정, Silverline)에서 바꿀 수 있습니다.</HH.Unlock.Migration.WhereBank>
+  <HH.Unlock.NeedsResearch>연구 필요: {0}</HH.Unlock.NeedsResearch>
+  <HH.Unlock.NeedsTech>{0} 연구 중 아무거나 필요</HH.Unlock.NeedsTech>
+  <HH.Unlock.NextLine>다음 해금: {0} – {1}{2}</HH.Unlock.NextLine>
+  <HH.Unlock.NoNeeds>준비됨</HH.Unlock.NoNeeds>
+  <HH.Unlock.NotYet>아직 해금되지 않음</HH.Unlock.NotYet>
+  <HH.Unlock.Or>또는</HH.Unlock.Or>
+  <HH.Unlock.Page.Fallback>현재 손님 실적 방식이 기술 수준 방식처럼 동작하고 있습니다: {0}.</HH.Unlock.Page.Fallback>
+  <HH.Unlock.Page.Mode>해금 방식: {0}(모드 설정에서 바꿀 수 있습니다).</HH.Unlock.Page.Mode>
+  <HH.Unlock.Page.Sub>손님 실적 방식에서는 손님을 맞을 때마다 식민지의 기술 수준 안에서 Hearth &amp; Harbor가 단계적으로 해금됩니다. 여기서는 연구가 전혀 필요하지 않습니다.</HH.Unlock.Page.Sub>
+  <HH.Unlock.Page.Tech>식민지 기술 수준: {0}</HH.Unlock.Page.Tech>
+  <HH.Unlock.Page.Tier>(명소 {0}단계)</HH.Unlock.Page.Tier>
+  <HH.Unlock.ShowPanel>해금 보기</HH.Unlock.ShowPanel>
+  <HH.Unlock.Step.B1>은행 계좌</HH.Unlock.Step.B1>
+  <HH.Unlock.Step.B2>꾸준한 입금</HH.Unlock.Step.B2>
+  <HH.Unlock.Step.B3>신용 있음</HH.Unlock.Step.B3>
+  <HH.Unlock.Step.B4>믿음직한 고객</HH.Unlock.Step.B4>
+  <HH.Unlock.Step.B5>큰 계좌</HH.Unlock.Step.B5>
+  <HH.Unlock.Step.M0>환영</HH.Unlock.Step.M0>
+  <HH.Unlock.Step.M1>첫 단골</HH.Unlock.Step.M1>
+  <HH.Unlock.Step.M2>입소문이 퍼짐</HH.Unlock.Step.M2>
+  <HH.Unlock.Step.M3>동네의 화제</HH.Unlock.Step.M3>
+  <HH.Unlock.Step.M4>이름난 집</HH.Unlock.Step.M4>
+  <HH.Unlock.Step.M5>목적지</HH.Unlock.Step.M5>
+  <HH.Unlock.Step.M6>유명</HH.Unlock.Step.M6>
+  <HH.Unlock.Step.Underworld>수상한 인맥</HH.Unlock.Step.Underworld>
+  <HH.Unlock.WhyStep>{0}에서 해금: {1}</HH.Unlock.WhyStep>
 </LanguageData>

@@ -39,4 +39,42 @@
   <HH_Guide_BackRoom.steps.3.label>첫 갱단 방문을 기다리세요.</HH_Guide_BackRoom.steps.3.label>
   <HH_Guide_BackRoom.steps.4.description>갱단은 전리품을 여기에 팔고 재고를 사 갑니다. 대금은 자체 금고에서 나갑니다.</HH_Guide_BackRoom.steps.4.description>
   <HH_Guide_BackRoom.steps.4.label>장물 카운터를 지으세요.</HH_Guide_BackRoom.steps.4.label>
+  <HH_Guide_Arcade.description>손님은 게임기를 한 판 할 때마다 요금을 냅니다. 직접 만든 것이든 다른 모드의 것이든 상관없습니다.</HH_Guide_Arcade.description>
+  <HH_Guide_Arcade.label>오락실</HH_Guide_Arcade.label>
+  <HH_Guide_Arcade.steps.0.description>놀이 건물이 둘 있으면 오락실이 됩니다: 아케이드 기계, 핀볼 테이블, 게임 및 다른 모드의 오락 건물. 직원은 필요 없습니다.</HH_Guide_Arcade.steps.0.description>
+  <HH_Guide_Arcade.steps.0.label>게임기가 있는 방에 영업장 간판을 놓고 오락실을 고르세요.</HH_Guide_Arcade.steps.0.label>
+  <HH_Guide_Arcade.steps.1.description>없으면 오락실은 할인 요금의 셀프서비스로 돌아갑니다. 있으면 손님이 정가를 내고 더 즐깁니다.</HH_Guide_Arcade.steps.1.description>
+  <HH_Guide_Arcade.steps.1.label>선택 사항: 서빙 작업 종류를 가진 식민지 주민을 방에 세우세요.</HH_Guide_Arcade.steps.1.label>
+  <HH_Guide_Arcade.steps.2.description>오락실 안에서는 기본으로 켜져 있고, 그 밖에서는 꺼져 있습니다. 식민지 주민은 언제나 무료로 놉니다.</HH_Guide_Arcade.steps.2.description>
+  <HH_Guide_Arcade.steps.2.label>기계의 '손님 유료' 스위치로 누가 낼지 바꾸세요.</HH_Guide_Arcade.steps.2.label>
+  <HH_Guide_Attractions.description>지도에 어울리는 명소입니다. 손님은 돈을 내고 방문하고, 식민지 주민은 무료로 즐깁니다.</HH_Guide_Attractions.description>
+  <HH_Guide_Attractions.label>명소</HH_Guide_Attractions.label>
+  <HH_Guide_Attractions.steps.0.description>지도의 특성(해안, 눈 내리는 겨울, 숲, 용암, 동굴 …)이 여기에 지을 수 있는 것을 정합니다. 지도에 맞지 않는 명소는 숨겨진 채로 남습니다.</HH_Guide_Attractions.steps.0.description>
+  <HH_Guide_Attractions.steps.0.label>명소 페이지를 열어 '내 지도'를 확인하세요.</HH_Guide_Attractions.steps.0.label>
+  <HH_Guide_Attractions.steps.1.description>건축 메뉴의 명소 탭에 있습니다. 각각 주변에 알맞은 지형이 필요합니다. 예를 들어 해변 가판대는 수영할 수 있는 물가의 모래밭이 있어야 합니다. 잠긴 것에는 무엇으로 열리는지 적혀 있습니다.</HH_Guide_Attractions.steps.1.description>
+  <HH_Guide_Attractions.steps.1.label>'지도에 맞는 것'에서 명소를 지으세요.</HH_Guide_Attractions.steps.1.label>
+  <HH_Guide_Attractions.steps.2.description>영업 시간, 날씨, 계절이 영향을 줍니다. 명소를 지으면 당일 방문객도 찾아옵니다.</HH_Guide_Attractions.steps.2.description>
+  <HH_Guide_Attractions.steps.2.label>손님이 방문 요금을 내게 하세요.</HH_Guide_Attractions.steps.2.label>
+  <HH_Guide_DayTourists.description>한 가지 목적으로 와서 은화를 쓰고 그날 안에 돌아가는 방문객입니다. 몇 명이 올지는 속도와 설정 '당일 방문객 빈도'가 정합니다.</HH_Guide_DayTourists.description>
+  <HH_Guide_DayTourists.label>당일 방문객</HH_Guide_DayTourists.label>
+  <HH_Guide_DayTourists.steps.0.description>카지노, 식당, 선술집, 상점, 스파, 영화관, 오락실, 또는 아무 명소. 준비가 안 된 영업장에는 아무도 오지 않습니다.</HH_Guide_DayTourists.steps.0.description>
+  <HH_Guide_DayTourists.steps.0.label>올 이유를 마련하세요: 준비된 영업장이나 지어 둔 명소.</HH_Guide_DayTourists.steps.0.label>
+  <HH_Guide_DayTourists.steps.1.description>각 일행은 한 가지 목적으로 옵니다. 목적을 마치면 몇 시간 더 머물다가 많아야 한 군데 더 들르고 돌아갑니다. 첫 일행에게는 편지가 오고, 이후에는 하루에 한 번 요약 메시지가 옵니다.</HH_Guide_DayTourists.steps.1.description>
+  <HH_Guide_DayTourists.steps.1.label>첫 당일 방문객을 기다리세요.</HH_Guide_DayTourists.steps.1.label>
+  <HH_Guide_DayTourists.steps.2.description>'당일 방문객' 줄에는 오늘과 어제의 개요가 정리되며, 영업장이 닫혔거나 가득 찼거나 너무 비싸다고 느낀 일행도 포함됩니다.</HH_Guide_DayTourists.steps.2.description>
+  <HH_Guide_DayTourists.steps.2.label>손님 페이지에서 그들이 어땠는지 확인하세요.</HH_Guide_DayTourists.steps.2.label>
+  <HH_Guide_PaceUnlocks.description>여관이 얼마나 붐비는지, 그리고 건물이 어떻게 해금되는지. 둘 다 설정이며 언제든 바꿀 수 있습니다.</HH_Guide_PaceUnlocks.description>
+  <HH_Guide_PaceUnlocks.label>속도와 해금</HH_Guide_PaceUnlocks.label>
+  <HH_Guide_PaceUnlocks.steps.0.description>'여유'는 숙박 일행이 적고 규모도 작으며, 간격이 벌어지고 편지도 조용해집니다. '북적임'은 1.3.1의 숙박 속도입니다. 이 설정은 모드 설정의 '여관' 페이지 맨 위에 있습니다.</HH_Guide_PaceUnlocks.steps.0.description>
+  <HH_Guide_PaceUnlocks.steps.0.label>속도를 고르세요: 여유(기본), 표준, 북적임, 또는 사용자 지정.</HH_Guide_PaceUnlocks.steps.0.label>
+  <HH_Guide_PaceUnlocks.steps.1.description>손님 실적: 손님을 맞을 때마다 건물이 단계적으로 해금됩니다. 기술 수준: 식민지의 기술 수준에 맞는 것은 모두 처음부터 열려 있습니다. 연구: Hearth &amp; Harbor의 연구 프로젝트로, 예전과 같습니다.</HH_Guide_PaceUnlocks.steps.1.description>
+  <HH_Guide_PaceUnlocks.steps.1.label>해금 방식을 고르세요: 손님 실적(기본), 기술 수준, 또는 연구.</HH_Guide_PaceUnlocks.steps.1.label>
+  <HH_Guide_PaceUnlocks.steps.2.description>'손님 실적' 방식에서는 무사히 떠난 숙박객 한 명마다 손님 점수 1점, 당일 방문객 한 명마다 0.5점이 쌓입니다. 3점이면 여관 운영과 더 많은 명소가 해금됩니다. 다음에 무엇이 오는지는 '해금' 페이지에 표시됩니다. 다른 방식에서는 이 단계가 저절로 체크됩니다.</HH_Guide_PaceUnlocks.steps.2.description>
+  <HH_Guide_PaceUnlocks.steps.2.label>첫 해금 단계 '첫 단골'에 도달하세요.</HH_Guide_PaceUnlocks.steps.2.label>
+  <HH_Guide_PaidRestrooms.description>Dubs Bad Hygiene을 쓰면 손님이 화장실, 샤워기, 욕조에 요금을 냅니다.</HH_Guide_PaidRestrooms.description>
+  <HH_Guide_PaidRestrooms.label>유료 화장실</HH_Guide_PaidRestrooms.label>
+  <HH_Guide_PaidRestrooms.steps.0.description>손님은 화장실에 은화 2개, 샤워기에 4개, 욕조에 8개를 냅니다. 객실의 욕실은 무료로 남습니다: 방 값에 포함되어 있기 때문입니다. 설비마다 자체 '손님 유료' 스위치가 있습니다.</HH_Guide_PaidRestrooms.steps.0.description>
+  <HH_Guide_PaidRestrooms.steps.0.label>영업장 방에 화장실을 놓거나, 문이 영업장으로 통하는 작은 욕실에 놓으세요.</HH_Guide_PaidRestrooms.steps.0.label>
+  <HH_Guide_PaidRestrooms.steps.1.description>기본 설정에서는 손님이 다른 곳을 찾습니다. 급한 사람은 그래도 쓰는데, 공짜로, 기분 나쁜 채로 씁니다. 요금과 이 규칙은 모드 설정의 '여관' 페이지에 있습니다.</HH_Guide_PaidRestrooms.steps.1.description>
+  <HH_Guide_PaidRestrooms.steps.1.label>요금을 낼 수 없는 손님을 어떻게 할지 정하세요.</HH_Guide_PaidRestrooms.steps.1.label>
 </LanguageData>

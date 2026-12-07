@@ -344,4 +344,34 @@
   <HH.Setting.inn.groupDevGizmos>Seskupit naše vývojářská tlačítka</HH.Setting.inn.groupDevGizmos>
   <HH.Setting.inn.groupDevGizmos.Desc>V režimu vývojáře se tlačítka DEV budov Hearth &amp; Harbor sloučí do jednoho tlačítka „Dev: Hearth &amp; Harbor“, aby řádek ovládacích prvků zůstal přehledný. Tlačítka vanilla a jiných modů se nikdy nemění.</HH.Setting.inn.groupDevGizmos.Desc>
   <HH.Inn.Event.RoomyBed>Měl prostornou manželskou postel jen pro sebe.</HH.Inn.Event.RoomyBed>
+  <HH.Enum.CorePace.Busy>Rušné</HH.Enum.CorePace.Busy>
+  <HH.Enum.CorePace.Custom>Vlastní</HH.Enum.CorePace.Custom>
+  <HH.Enum.CorePace.Relaxed>Klidné</HH.Enum.CorePace.Relaxed>
+  <HH.Enum.CorePace.Standard>Standardní</HH.Enum.CorePace.Standard>
+  <HH.Inn.Day.Best>Nejštědřejší: {0}</HH.Inn.Day.Best>
+  <HH.Inn.Day.Done>Udělali, kvůli čemu přišli ({0}).</HH.Inn.Day.Done>
+  <HH.Inn.Day.FirstLetter>Dorazili tví první denní návštěvníci: {0} z {1}. Přišli jen kvůli: {2} a za pár hodin odjedou domů. Denní návštěvníci chodí za tvými otevřenými podniky a atrakcemi; čím jich je víc a čím jsou lepší, tím víc jich přijde. O každé skupině se nedozvíš: jedna souhrnná zpráva denně řekne, jak to dopadlo. Zavřením nebo otevřením podniku řídíš, kdo přijde.</HH.Inn.Day.FirstLetter>
+  <HH.Inn.Day.FirstLetterLabel>Denní návštěvníci</HH.Inn.Day.FirstLetterLabel>
+  <HH.Inn.Day.Message>Denní návštěvníci včera: {0}</HH.Inn.Day.Message>
+  <HH.Inn.Day.NoneCame>nikdo nedostal, kvůli čemu přišel</HH.Inn.Day.NoneCame>
+  <HH.Inn.Day.OpenOverview>Podrobnosti: stránka Hosté, Denní návštěvníci.</HH.Inn.Day.OpenOverview>
+  <HH.Inn.Day.Section>Denní návštěvníci</HH.Inn.Day.Section>
+  <HH.Inn.Day.Skipped>vynecháno: {0} zavřeno, {1} plno, {2} příliš drahé</HH.Inn.Day.Skipped>
+  <HH.Inn.Day.Summary>{0} skupin ({1}), {2} hostů, utraceno {3} stříbra, pověst {4}</HH.Inn.Day.Summary>
+  <HH.Inn.Day.Today>dnes</HH.Inn.Day.Today>
+  <HH.Inn.Day.Yesterday>včera</HH.Inn.Day.Yesterday>
+  <HH.Inn.Forecast.DayFor>denní návštěva: {0}</HH.Inn.Forecast.DayFor>
+  <HH.Inn.Leaving.Done>Jedou domů: dostali, kvůli čemu přišli</HH.Inn.Leaving.Done>
+  <HH.Inn.Leaving.Nothing>Jedou domů: tady není co dělat</HH.Inn.Leaving.Nothing>
+  <HH.Inn.Leaving.Spent>Jedou domů: denní peníze jsou utraceny</HH.Inn.Leaving.Spent>
+  <HH.Inn.Price.AttractionBed>atrakce</HH.Inn.Price.AttractionBed>
+  <HH.Inn.RoomClass.Unusual>neobvyklý pobyt</HH.Inn.RoomClass.Unusual>
+  <HH.Pace.Live>Zhruba jedna nová skupina na přenocování každých {0} dní, denní návštěvníci každých {1} dní (nyní, na této mapě).</HH.Pace.Live>
+  <HH.Pace.LiveNever>Zatím nejsou plánováni žádní hosté na přenocování: chybí volná hostovská postel, nebo hostinec ještě neotevřel.</HH.Pace.LiveNever>
+  <HH.Pace.Preview>{0}: přenocování ×{1}, denní návštěvníci ×{2}, nejvýš {3} denních návštěvníků najednou.</HH.Pace.Preview>
+  <HH.Setting.core.pace>Tempo</HH.Setting.core.pace>
+  <HH.Setting.core.pace.Desc>Jak rušný bude tvůj hostinec. Klidné: méně a menších skupin na přenocování, rozložených v čase, tišší dopisy, klidnější denní obchod a podsvětí. Standardní: něco mezi. Rušné: tempo přenocování z verze 1.3.1. Vlastní: počítají se jen posuvníky níže. Návštěvníky a obchodníky vyslané vypravěčem to neovlivní.</HH.Setting.core.pace.Desc>
+  <HH.Setting.inn.dayMaxPresent>Nejvíc denních návštěvníků najednou (tempo Vlastní)</HH.Setting.inn.dayMaxPresent>
+  <HH.Setting.inn.dayMaxPresent.Desc>Jen s tempem Vlastní: nejvíc denních návštěvníků na mapě současně. Klidné používá 6, Standardní 9, Rušné 12.</HH.Setting.inn.dayMaxPresent.Desc>
+  <HH.UI.Card.Pace>Tempo</HH.UI.Card.Pace>
 </LanguageData>

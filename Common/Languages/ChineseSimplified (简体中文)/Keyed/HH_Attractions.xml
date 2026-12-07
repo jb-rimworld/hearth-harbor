@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.AlwaysOpen>全天</HH.Attr.AlwaysOpen>
+  <HH.Attr.Closed.Cold>太冷（{0} &lt; {1}）</HH.Attr.Closed.Cold>
+  <HH.Attr.Closed.Dark>仅限白天</HH.Attr.Closed.Dark>
+  <HH.Attr.Closed.Hot>太热（{0} &gt; {1}）</HH.Attr.Closed.Hot>
+  <HH.Attr.Closed.Hours>不在营业时间内（{0}）</HH.Attr.Closed.Hours>
+  <HH.Attr.Closed.Module>模块已关闭</HH.Attr.Closed.Module>
+  <HH.Attr.Closed.Night>仅限夜间</HH.Attr.Closed.Night>
+  <HH.Attr.Closed.NoRoom>周围没有空地</HH.Attr.Closed.NoRoom>
+  <HH.Attr.Closed.NoSeat>还没有建座位</HH.Attr.Closed.NoSeat>
+  <HH.Attr.Closed.NoSwim>附近没有安全的水</HH.Attr.Closed.NoSwim>
+  <HH.Attr.Closed.Roof>需要开阔的天空</HH.Attr.Closed.Roof>
+  <HH.Attr.Closed.Site>场地失去了{0}（{1}/{2}格）</HH.Attr.Closed.Site>
+  <HH.Attr.Closed.Staff>没有{0}值班</HH.Attr.Closed.Staff>
+  <HH.Attr.Closed.Trait>此刻需要{0}</HH.Attr.Closed.Trait>
+  <HH.Attr.Closed.Weather>天气不好（{0}）</HH.Attr.Closed.Weather>
+  <HH.Attr.ClosedBecause>已关闭：{0}</HH.Attr.ClosedBecause>
+  <HH.Attr.ColonistsMayUse>殖民者可使用</HH.Attr.ColonistsMayUse>
+  <HH.Attr.ColonistsMayUseDesc>殖民者可以用它来娱乐（免费）。</HH.Attr.ColonistsMayUseDesc>
+  <HH.Attr.Ev.AnimalRich>动物丰富的生物群系</HH.Attr.Ev.AnimalRich>
+  <HH.Attr.Ev.Beach>{0}格海滩</HH.Attr.Ev.Beach>
+  <HH.Attr.Ev.Biome>生物群系：{0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.CaveTile>有洞穴的地块</HH.Attr.Ev.CaveTile>
+  <HH.Attr.Ev.Caves>{0}格洞穴</HH.Attr.Ev.Caves>
+  <HH.Attr.Ev.Coastal>沿海地块</HH.Attr.Ev.Coastal>
+  <HH.Attr.Ev.ColdMonths>{0}个月低于0 °C</HH.Attr.Ev.ColdMonths>
+  <HH.Attr.Ev.Hills>丘陵地形</HH.Attr.Ev.Hills>
+  <HH.Attr.Ev.HotMonths>{0}个月高于25 °C</HH.Attr.Ev.HotMonths>
+  <HH.Attr.Ev.Landmark>地标：{0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.MinTemp>最冷月{0} °C</HH.Attr.Ev.MinTemp>
+  <HH.Attr.Ev.Mutator>地图特征：{0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Pens>兽栏中有{0}只动物</HH.Attr.Ev.Pens>
+  <HH.Attr.Ev.PlantRich>植被繁茂</HH.Attr.Ev.PlantRich>
+  <HH.Attr.Ev.Snow>地面积雪</HH.Attr.Ev.Snow>
+  <HH.Attr.Ev.Terrain>{0}格{1}</HH.Attr.Ev.Terrain>
+  <HH.Attr.Ev.ThickRoof>{0}格位于山体顶盖之下</HH.Attr.Ev.ThickRoof>
+  <HH.Attr.Ev.Things>地图上有{0}</HH.Attr.Ev.Things>
+  <HH.Attr.Ev.Trees>{0}棵树</HH.Attr.Ev.Trees>
+  <HH.Attr.Ev.WarmMonths>{0}个月高于15 °C</HH.Attr.Ev.WarmMonths>
+  <HH.Attr.Ev.Wild>{0}只野生动物</HH.Attr.Ev.Wild>
+  <HH.Attr.Free>免费</HH.Attr.Free>
+  <HH.Attr.GuestsMayUse>对访客开放</HH.Attr.GuestsMayUse>
+  <HH.Attr.GuestsMayUseDesc>访客可以参观这个景点并为此付费。</HH.Attr.GuestsMayUseDesc>
+  <HH.Attr.Hint>{0}适合这张地图{1}。访客会喜欢的：见景点页面。</HH.Attr.Hint>
+  <HH.Attr.HoursGizmo>时段：{0}</HH.Attr.HoursGizmo>
+  <HH.Attr.HoursGizmoDesc>循环切换营业时段：全天、6–22、8–20、18–6。</HH.Attr.HoursGizmoDesc>
+  <HH.Attr.Inspect>{0}次参观，{1}银币 · 价格{2}</HH.Attr.Inspect>
+  <HH.Attr.Kind.DeepWater>深水</HH.Attr.Kind.DeepWater>
+  <HH.Attr.Kind.Glow>发光地面</HH.Attr.Kind.Glow>
+  <HH.Attr.Kind.Gravel>砾石</HH.Attr.Kind.Gravel>
+  <HH.Attr.Kind.HotSpring>温泉</HH.Attr.Kind.HotSpring>
+  <HH.Attr.Kind.Ice>冰</HH.Attr.Kind.Ice>
+  <HH.Attr.Kind.Lava>熔岩</HH.Attr.Kind.Lava>
+  <HH.Attr.Kind.Marsh>沼泽</HH.Attr.Kind.Marsh>
+  <HH.Attr.Kind.Mud>泥地</HH.Attr.Kind.Mud>
+  <HH.Attr.Kind.Ocean>海水</HH.Attr.Kind.Ocean>
+  <HH.Attr.Kind.River>河水</HH.Attr.Kind.River>
+  <HH.Attr.Kind.Rock>岩石</HH.Attr.Kind.Rock>
+  <HH.Attr.Kind.Sand>沙地</HH.Attr.Kind.Sand>
+  <HH.Attr.Kind.Soil>土壤</HH.Attr.Kind.Soil>
+  <HH.Attr.Kind.StillFresh>静止的淡水</HH.Attr.Kind.StillFresh>
+  <HH.Attr.Kind.SwimSafe>可安全游泳的水</HH.Attr.Kind.SwimSafe>
+  <HH.Attr.Kind.Toxic>有毒的水</HH.Attr.Kind.Toxic>
+  <HH.Attr.Kind.Volcanic>火山地面</HH.Attr.Kind.Volcanic>
+  <HH.Attr.Kind.Water>水</HH.Attr.Kind.Water>
+  <HH.Attr.NoBuilding>没有建筑</HH.Attr.NoBuilding>
+  <HH.Attr.NoFit>这张地图已不再适合它。</HH.Attr.NoFit>
+  <HH.Attr.Open>开放</HH.Attr.Open>
+  <HH.Attr.Page.Anywhere>适合任何地图</HH.Attr.Page.Anywhere>
+  <HH.Attr.Page.Build>建造</HH.Attr.Page.Build>
+  <HH.Attr.Page.Built>已建</HH.Attr.Page.Built>
+  <HH.Attr.Page.Elsewhere>本地图没有（已开启显示全部）</HH.Attr.Page.Elsewhere>
+  <HH.Attr.Page.Fits>适合你的地图</HH.Attr.Page.Fits>
+  <HH.Attr.Page.More>这里还有更多（{0}）</HH.Attr.Page.More>
+  <HH.Attr.Page.Needs>需要{0}</HH.Attr.Page.Needs>
+  <HH.Attr.Page.NoFits>所有适合的都已建好。</HH.Attr.Page.NoFits>
+  <HH.Attr.Page.NoTraits>这里没什么特别的：通用景点适合任何地图。</HH.Attr.Page.NoTraits>
+  <HH.Attr.Page.NoneBuilt>还没有建任何景点。</HH.Attr.Page.NoneBuilt>
+  <HH.Attr.Page.NotHere>此处不提供</HH.Attr.Page.NotHere>
+  <HH.Attr.Page.Show>显示</HH.Attr.Page.Show>
+  <HH.Attr.Page.Stats>{0}次访客参观，{1}次殖民者参观，{2}银币</HH.Attr.Page.Stats>
+  <HH.Attr.Page.Sub>适合这张地图的景观。访客付费参观，殖民者免费享受。</HH.Attr.Page.Sub>
+  <HH.Attr.Page.Tier>第{0}级</HH.Attr.Page.Tier>
+  <HH.Attr.Page.Title>景点</HH.Attr.Page.Title>
+  <HH.Attr.Page.Why>为什么选这里：{0}</HH.Attr.Page.Why>
+  <HH.Attr.Page.YourMap>你的地图</HH.Attr.Page.YourMap>
+  <HH.Attr.PerHour> 每小时</HH.Attr.PerHour>
+  <HH.Attr.Place.NearCore>必须建在{1}的{0}格范围内</HH.Attr.Place.NearCore>
+  <HH.Attr.Place.Need>{2}格范围内需要{0}格{1}（此处有{3}）</HH.Attr.Place.Need>
+  <HH.Attr.Place.Roof>需要开阔的天空</HH.Attr.Place.Roof>
+  <HH.Attr.PriceGizmo>价格×{0}</HH.Attr.PriceGizmo>
+  <HH.Attr.PriceGizmoDesc>循环切换这个景点的价格系数（当前{0}）。</HH.Attr.PriceGizmoDesc>
+  <HH.Attr.Removal>景点：已移除{0}个舒适效果；建筑保持原位。</HH.Attr.Removal>
+  <HH.Attr.Report.Sit>正在{0}休息。</HH.Attr.Report.Sit>
+  <HH.Attr.Report.Swim>正在{0}游泳。</HH.Attr.Report.Swim>
+  <HH.Attr.Report.Wander>正在{0}玩得开心。</HH.Attr.Report.Wander>
+  <HH.Attr.Report.Watch>正在享受{0}。</HH.Attr.Report.Watch>
+  <HH.Attr.Review.1>喜欢{0}。</HH.Attr.Review.1>
+  <HH.Attr.Review.2>{0}是一天里最棒的部分。</HH.Attr.Review.2>
+  <HH.Attr.Review.3>光是为了{0}，我也会再来。</HH.Attr.Review.3>
+  <HH.Attr.Review.Bed>睡在{0}里：难忘。</HH.Attr.Review.Bed>
+  <HH.Attr.StaffOff>没有{0}值班</HH.Attr.StaffOff>
+  <HH.Attr.StaffOn>{0}值班：{1}</HH.Attr.StaffOn>
+  <HH.Attr.Swim.Danger>附近有{0}</HH.Attr.Swim.Danger>
+  <HH.Attr.Swim.Hurt>流血</HH.Attr.Swim.Hurt>
+  <HH.Attr.Theme.Everywhere>通用</HH.Attr.Theme.Everywhere>
+  <HH.Attr.Theme.Heat>炎热</HH.Attr.Theme.Heat>
+  <HH.Attr.Theme.Shore>水岸</HH.Attr.Theme.Shore>
+  <HH.Attr.Theme.Snow>冰雪</HH.Attr.Theme.Snow>
+  <HH.Attr.Theme.Underground>地下</HH.Attr.Theme.Underground>
+  <HH.Attr.Theme.Wild>野外</HH.Attr.Theme.Wild>
+  <HH.Setting.attr.colonistsUse>殖民者使用景点</HH.Setting.attr.colonistsUse>
+  <HH.Setting.attr.colonistsUse.Desc>当没人为场所付费时，殖民者把建好的景点当作免费娱乐。</HH.Setting.attr.colonistsUse.Desc>
+  <HH.Setting.attr.cooldownHours>每位访客两次参观之间的间隔小时数</HH.Setting.attr.cooldownHours>
+  <HH.Setting.attr.cooldownHours.Desc>每位访客在这段时间内最多参观同一个景点一次。</HH.Setting.attr.cooldownHours.Desc>
+  <HH.Setting.attr.dayTrips>景点吸引当日游</HH.Setting.attr.dayTrips>
+  <HH.Setting.attr.dayTrips.Desc>建好的景点会成为当日游客前来的理由（需要旅店的当日游节奏）。</HH.Setting.attr.dayTrips.Desc>
+  <HH.Setting.attr.desireScale>访客对景点的兴趣</HH.Setting.attr.desireScale>
+  <HH.Setting.attr.desireScale.Desc>调整访客想去参观景点的强烈程度。0 = 永不。</HH.Setting.attr.desireScale.Desc>
+  <HH.Setting.attr.hints>地图提示</HH.Setting.attr.hints>
+  <HH.Setting.attr.hints.Desc>每张地图一条消息，在第一批访客到来后发出，点名一个适合这张地图的景点。</HH.Setting.attr.hints.Desc>
+  <HH.Setting.attr.priceFactor>景点价格</HH.Setting.attr.priceFactor>
+  <HH.Setting.attr.priceFactor.Desc>乘以每个景点的价格（每个景点的建筑仍可设置自己的系数）。</HH.Setting.attr.priceFactor.Desc>
+  <HH.Setting.attr.priceTolerance>访客价格容忍度（景点）</HH.Setting.attr.priceTolerance>
+  <HH.Setting.attr.priceTolerance.Desc>与参考价格相比，访客愿意为景点付多少钱。随难度滑块变化；1 = 标准。</HH.Setting.attr.priceTolerance.Desc>
+  <HH.Setting.attr.researchPerVisit>每次学习参观的研究点数</HH.Setting.attr.researchPerVisit>
+  <HH.Setting.attr.researchPerVisit.Desc>访客参观学习类景点（研究站、挖掘点）时增加的研究点数。每天最多四次参观。</HH.Setting.attr.researchPerVisit.Desc>
+  <HH.Setting.attr.showAll>显示所有景点</HH.Setting.attr.showAll>
+  <HH.Setting.attr.showAll.Desc>在建造菜单和页面上显示不适合地图的景点（用于测试和截图）。</HH.Setting.attr.showAll.Desc>
+  <HH.Setting.attr.weatherMatters>天气和季节有影响</HH.Setting.attr.weatherMatters>
+  <HH.Setting.attr.weatherMatters.Desc>景点会按各自规则在下雨、寒冷或炎热时关闭。关闭此项：只看营业时间。</HH.Setting.attr.weatherMatters.Desc>
+  <HH.Tab.Attractions>景点</HH.Tab.Attractions>
+  <HH.Unlock.Counter.AttractionVisits>景点参观次数</HH.Unlock.Counter.AttractionVisits>
+</LanguageData>

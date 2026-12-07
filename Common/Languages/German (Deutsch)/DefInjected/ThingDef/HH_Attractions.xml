@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Attr_BaitBucket.description>Ein Eimer mit Ködern und manchmal einem Fisch. Ein Zubehör des Angelstegs.</HH_Attr_BaitBucket.description>
+  <HH_Attr_BaitBucket.label>Köder-Eimer</HH_Attr_BaitBucket.label>
+  <HH_Attr_BathHouse.description>Ein gekacheltes Badehaus mit Dampfauslässen, drei mal drei Felder. Baue es neben einer heißen Quelle oder höchstens sechs Felder von einem Dampfgeysir entfernt; in der Nähe eines Geysirs legt es neben sich ein kleines warmes Becken an.</HH_Attr_BathHouse.description>
+  <HH_Attr_BathHouse.label>Badehaus</HH_Attr_BathHouse.label>
+  <HH_Attr_BeachStand.description>Ein gestreifter Stand am Strand, der Liegestühle und Sonnenschirme verleiht. Der Kern eines Strandverleihs: Baue Liegestühle drumherum, nah am Wasser.</HH_Attr_BeachStand.description>
+  <HH_Attr_BeachStand.label>Strandverleih</HH_Attr_BeachStand.label>
+  <HH_Attr_BirdFeeder.description>Ein kleines Giebelhaus auf einem Pfosten mit einer Schale Körner. Die Vögel finden es binnen einer Stunde, die Gäste auch (in der Nähe der Beobachtungshütte aufstellen).</HH_Attr_BirdFeeder.description>
+  <HH_Attr_BirdFeeder.label>Vogelhäuschen</HH_Attr_BirdFeeder.label>
+  <HH_Attr_BoardRack.description>Ein Holzständer mit gewachsten Sandboards. Eins nehmen, die Düne hochklettern, nichts bereuen.</HH_Attr_BoardRack.description>
+  <HH_Attr_BoardRack.label>Brettständer</HH_Attr_BoardRack.label>
+  <HH_Attr_BoardwalkPlank.description>Ein Stück Bohlen auf Schlamm oder Sumpf. Der Rundgang folgt ihnen (in der Nähe des Stegpfostens aufstellen).</HH_Attr_BoardwalkPlank.description>
+  <HH_Attr_BoardwalkPlank.label>Stegbohlen</HH_Attr_BoardwalkPlank.label>
+  <HH_Attr_BoardwalkPost.description>Ein geteerter Pfahl mit Seilschlaufe und leuchtender Flagge, in den Schlamm gerammt. Der Kern eines Moorstegs.</HH_Attr_BoardwalkPost.description>
+  <HH_Attr_BoardwalkPost.label>Stegpfosten</HH_Attr_BoardwalkPost.label>
+  <HH_Attr_BrassTelescope.description>Ein großes Messingfernrohr auf einem Stativ. Ein Zubehör der Sternenbeobachtung.</HH_Attr_BrassTelescope.description>
+  <HH_Attr_BrassTelescope.label>Messingfernrohr</HH_Attr_BrassTelescope.label>
+  <HH_Attr_BridgeTower.description>Eine stämmige Holzplattform mit Seilwinde und Laterne, zwischen die Bäume gebaut. Der Kern eines Baumwipfelpfads; sie braucht mindestens fünf Bäume im Umkreis von acht Feldern.</HH_Attr_BridgeTower.description>
+  <HH_Attr_BridgeTower.label>Seilbrückenturm</HH_Attr_BridgeTower.label>
+  <HH_Attr_BuoyLine.description>Ein Seil mit leuchtenden Schwimmern, das das sichere Badewasser markiert. Wird in flachem Wasser nahe dem Rettungsturm platziert.</HH_Attr_BuoyLine.description>
+  <HH_Attr_BuoyLine.label>Bojenleine</HH_Attr_BuoyLine.label>
+  <HH_Attr_CaveLantern.description>Ein Pfosten mit einer abgeschirmten Laterne an einem Eisenarm, die den Weg durchs Dunkel beleuchtet. Ein Zubehör der Höhlenführung (in der Nähe des Laternenständers aufstellen); jeder Gast kommt daran vorbei.</HH_Attr_CaveLantern.description>
+  <HH_Attr_CaveLantern.label>Höhlenlaternenpfosten</HH_Attr_CaveLantern.label>
+  <HH_Attr_CoinTelescope.description>Ein stabiles Fernrohr auf einem Pfosten: eine Münze, eine Minute lang Dinge in der Ferne betrachten. Ein Zubehör des Aussichtspunkts (in der Nähe der Aussichtsplattform aufstellen).</HH_Attr_CoinTelescope.description>
+  <HH_Attr_CoinTelescope.label>Münzfernrohr</HH_Attr_CoinTelescope.label>
+  <HH_Attr_DeckChair.description>Ein Liegestuhl aus Segeltuch zum Sonnenbaden. Ein Sitz des Strandverleihs (in der Nähe des Stands aufstellen).</HH_Attr_DeckChair.description>
+  <HH_Attr_DeckChair.label>Liegestuhl</HH_Attr_DeckChair.label>
+  <HH_Attr_ExhibitSign.description>Eine Tafel mit einem Pfotenabdruck. Stelle sie in ein umzäuntes Gehege oder einen beliebigen geschlossenen Raum mit zahmen Tieren: Das ist die Ausstellung.</HH_Attr_ExhibitSign.description>
+  <HH_Attr_ExhibitSign.label>Ausstellungsschild</HH_Attr_ExhibitSign.label>
+  <HH_Attr_FieldStation.description>Eine Station mit Segeltuchdach, Tresen, Klemmbrett und vielen beschrifteten Gläsern. Der Kern einer Forschungsstation: Gäste treten an den Tresen und werden kurz zu Wissenschaftlern.</HH_Attr_FieldStation.description>
+  <HH_Attr_FieldStation.label>Feldstation</HH_Attr_FieldStation.label>
+  <HH_Attr_FireRingStones.description>Ein Steinkreis um ein Feuer, das nie herunterzubrennen scheint. Der Kern eines Feuerkreises; baue Baumstammbänke darum.</HH_Attr_FireRingStones.description>
+  <HH_Attr_FireRingStones.label>Feuerkreis</HH_Attr_FireRingStones.label>
+  <HH_Attr_FishingPierCore.description>Ein kurzer Bohlensteg mit Pfosten, Seil und Angelständer. Der Kern eines Angelstegs: Baue ihn am Ufer, nah an offenem Wasser.</HH_Attr_FishingPierCore.description>
+  <HH_Attr_FishingPierCore.label>Angelsteg</HH_Attr_FishingPierCore.label>
+  <HH_Attr_GlowLantern.description>Ein Glas auf einem niedrigen Ständer mit etwas Leuchtendem darin. Der Rundgang hält an jedem (in der Nähe des Leuchtpfad-Pfostens aufstellen).</HH_Attr_GlowLantern.description>
+  <HH_Attr_GlowLantern.label>Leuchtlaterne</HH_Attr_GlowLantern.label>
+  <HH_Attr_GlowPost.description>Ein Holzpfosten mit Arm und einer Glaslaterne, die grüngolden brennt. Der Kern eines Leuchtpfads: Der Weg beginnt und endet an ihrem Licht.</HH_Attr_GlowPost.description>
+  <HH_Attr_GlowPost.label>Leuchtpfad-Pfosten</HH_Attr_GlowPost.label>
+  <HH_Attr_GuestIglooBed.description>Eine Kuppel aus Schneeblöcken um ein Fellbett für zwei. Warm genug für jedes Wetter, ungewöhnlich genug, um eine Attraktion zu sein. Markiere es wie jedes andere Bett als Gästebett.</HH_Attr_GuestIglooBed.description>
+  <HH_Attr_GuestIglooBed.label>Gästeiglu</HH_Attr_GuestIglooBed.label>
+  <HH_Attr_GuideLectern.description>Ein schräges Pult mit einer abgegriffenen Karte, einer Glocke und einem Hut, den der Führer schwenken kann. Der Kern einer Ruinenführung: Die Führungen beginnen und enden hier.</HH_Attr_GuideLectern.description>
+  <HH_Attr_GuideLectern.label>Führerpult</HH_Attr_GuideLectern.label>
+  <HH_Attr_KitePole.description>Eine hohe Stange mit gestreiftem Windsack, der allen zeigt, woher heute der Wind weht. Der Rundgang der Drachenwiese führt daran vorbei (in der Nähe des Drachenstands aufstellen).</HH_Attr_KitePole.description>
+  <HH_Attr_KitePole.label>Windsackstange</HH_Attr_KitePole.label>
+  <HH_Attr_KiteStall.description>Ein kleiner Stand mit Drachen am Ständer und Schnurrollen auf dem Tresen. Der Kern einer Drachenwiese: Gäste leihen hier einen Drachen und gehen damit eine Runde rennen.</HH_Attr_KiteStall.description>
+  <HH_Attr_KiteStall.label>Drachenstand</HH_Attr_KiteStall.label>
+  <HH_Attr_LanternRack.description>Ein Ständer mit abgeschirmten Laternen und Tonhelmen am Höhleneingang. Der Kern einer Höhlenführung. Er muss unter dem Berg stehen, in der Höhle.</HH_Attr_LanternRack.description>
+  <HH_Attr_LanternRack.label>Laternenständer</HH_Attr_LanternRack.label>
+  <HH_Attr_LavaBunker.description>Ein niedriger Basaltbunker mit glühendem Sehschlitz, drei mal zwei Felder. Hinter dem Glas stehen und das Ende der Welt aus sicherer Entfernung genießen.</HH_Attr_LavaBunker.description>
+  <HH_Attr_LavaBunker.label>Lava-Beobachtungsbunker</HH_Attr_LavaBunker.label>
+  <HH_Attr_LifeguardTower.description>Ein hoher Holzstuhl mit rotem Kreuz. Der Kern eines Badebereichs: Gäste schwimmen im flachen Wasser darum herum, und ein Kolonist im Dienst hier (Gastgeben) ist einen höheren Preis wert.</HH_Attr_LifeguardTower.description>
+  <HH_Attr_LifeguardTower.label>Rettungsturm</HH_Attr_LifeguardTower.label>
+  <HH_Attr_LiftPylon.description>Ein Stahlmast mit Seilrad und Sessel. Gäste gehen hin, fahren im Geiste hinauf und fahren auf Skiern wieder hinunter. In Reichweite der Piste von der Skihütte aus platzieren.</HH_Attr_LiftPylon.description>
+  <HH_Attr_LiftPylon.label>Liftmast</HH_Attr_LiftPylon.label>
+  <HH_Attr_LogBench.description>Ein längs gespaltener Baumstamm, gut für vier Ellbogen und viele Geschichten. Ein Sitz des Feuerkreises (in der Nähe des Kreises aufstellen).</HH_Attr_LogBench.description>
+  <HH_Attr_LogBench.label>Baumstammbank</HH_Attr_LogBench.label>
+  <HH_Attr_MudPit.description>Eine Grube mit warmem Schlamm, Holzrand und einem gefalteten Handtuch. Kern eines Schlammbads.</HH_Attr_MudPit.description>
+  <HH_Attr_MudPit.label>Schlammgrube</HH_Attr_MudPit.label>
+  <HH_Attr_ObservationHide.description>Eine niedrige Holzhütte mit Grasdach und einem schmalen Sehschlitz. Der Kern einer Beobachtungshütte: Gäste versammeln sich darum und bleiben ganz still.</HH_Attr_ObservationHide.description>
+  <HH_Attr_ObservationHide.label>Beobachtungshütte</HH_Attr_ObservationHide.label>
+  <HH_Attr_Parasol.description>Ein großer gestreifter Sonnenschirm auf einer Stange. Schatten und Farbe für den Strandverleih (in der Nähe des Stands aufstellen).</HH_Attr_Parasol.description>
+  <HH_Attr_Parasol.label>Sonnenschirm</HH_Attr_Parasol.label>
+  <HH_Attr_PhotoBackdrop.description>Eine bemalte Tafel mit Strandmotiv und zwei Löchern für Gesichter. Der Kern einer Fotowand.</HH_Attr_PhotoBackdrop.description>
+  <HH_Attr_PhotoBackdrop.label>Fotokulisse</HH_Attr_PhotoBackdrop.label>
+  <HH_Attr_PicnicBlanket.description>Eine karierte Decke mit einem Korb darauf. Ein Sitz des Picknickplatzes (in der Nähe des Tischs aufstellen).</HH_Attr_PicnicBlanket.description>
+  <HH_Attr_PicnicBlanket.label>Picknickdecke</HH_Attr_PicnicBlanket.label>
+  <HH_Attr_PicnicTable.description>Ein Bohlentisch mit einer Bank auf jeder Seite und karierter Tischdecke. Der Kern des Picknickplatzes.</HH_Attr_PicnicTable.description>
+  <HH_Attr_PicnicTable.label>Picknicktisch</HH_Attr_PicnicTable.label>
+  <HH_Attr_PlungeHole.description>Ein quadratisches Loch im Eis mit einer Leiter. Nicht nachdenken, einfach springen. In der Nähe der Aufwärmhütte aufstellen, auf Eis oder am Seeufer.</HH_Attr_PlungeHole.description>
+  <HH_Attr_PlungeHole.label>Eisloch</HH_Attr_PlungeHole.label>
+  <HH_Attr_RopeBridge.description>Bohlen zwischen zwei Seilen, ein paar Schritte lang und absichtlich schwankend. Der Rundgang überquert sie (in der Nähe des Turms aufstellen).</HH_Attr_RopeBridge.description>
+  <HH_Attr_RopeBridge.label>Seilbrücke</HH_Attr_RopeBridge.label>
+  <HH_Attr_RopeLadder.description>Eine Strickleiter mit Holzsprossen, die hinauf zum Baumhaus führt. Rein dekorativ, aber unbedingt erwartet (in der Nähe des Betts aufstellen).</HH_Attr_RopeLadder.description>
+  <HH_Attr_RopeLadder.label>Strickleiter</HH_Attr_RopeLadder.label>
+  <HH_Attr_RuinPlaque.description>Eine Steintafel auf einem Pfosten mit einer sorgfältig erfundenen Geschichte des Ortes. Die Führung hält hier an (in der Nähe des Pults aufstellen).</HH_Attr_RuinPlaque.description>
+  <HH_Attr_RuinPlaque.label>Ruinentafel</HH_Attr_RuinPlaque.label>
+  <HH_Attr_Scoreboard.description>Eine Kreide-Anzeigetafel auf einem Pfosten für das Schneeballfeld (in der Nähe der Schneefestung aufstellen). Der Rundgang um das Feld kommt daran vorbei.</HH_Attr_Scoreboard.description>
+  <HH_Attr_Scoreboard.label>Anzeigetafel</HH_Attr_Scoreboard.label>
+  <HH_Attr_ShadeLounger.description>Eine niedrige Liege mit gestreiftem Kissen. Ein Sitz des Oasenschattens (in der Nähe des Pavillons aufstellen).</HH_Attr_ShadeLounger.description>
+  <HH_Attr_ShadeLounger.label>Schattenliege</HH_Attr_ShadeLounger.label>
+  <HH_Attr_ShadePavilion.description>Ein gestreiftes Sonnensegel auf vier Pfosten, drei mal drei Felder. Die Liegen kommen darunter, in Reichweite.</HH_Attr_ShadePavilion.description>
+  <HH_Attr_ShadePavilion.label>Schattenpavillon</HH_Attr_ShadePavilion.label>
+  <HH_Attr_SkiHut.description>Eine Hütte mit rotem Dach, die Skier verleiht und theoretisch heiße Schokolade verkauft. Der Kern einer Skipiste; stelle den Liftmast bergauf.</HH_Attr_SkiHut.description>
+  <HH_Attr_SkiHut.label>Skihütte</HH_Attr_SkiHut.label>
+  <HH_Attr_SnowFort.description>Eine niedrige geschwungene Wand aus festgepacktem Schnee auf einem Holzgestell, gerade hoch genug, um sich dahinter zu ducken. Der Kern eines Schneeballfelds.</HH_Attr_SnowFort.description>
+  <HH_Attr_SnowFort.label>Schneefestungswand</HH_Attr_SnowFort.label>
+  <HH_Attr_SpecimenTable.description>Ein Tisch mit aufgespießten Schmetterlingen, gepressten Blättern und Gläsern mit etwas Lebendigem darin. Ein Zubehör der Forschungsstation (in der Nähe der Feldstation aufstellen).</HH_Attr_SpecimenTable.description>
+  <HH_Attr_SpecimenTable.label>Präparatetisch</HH_Attr_SpecimenTable.label>
+  <HH_Attr_StarPlatform.description>Eine dunkle Holzplattform mit einem Messingstern im Boden und einem Geländer ringsum. Der Kern der Sternenbeobachtung.</HH_Attr_StarPlatform.description>
+  <HH_Attr_StarPlatform.label>Sternenplattform</HH_Attr_StarPlatform.label>
+  <HH_Attr_TrailMarker.description>Ein kleiner Steinmann mit einer Farbmarkierung auf dem obersten Stein. Der Rundgang führt an jeder Markierung vorbei (in der Nähe des Wegpfostens aufstellen).</HH_Attr_TrailMarker.description>
+  <HH_Attr_TrailMarker.label>Wegmarkierung</HH_Attr_TrailMarker.label>
+  <HH_Attr_TrailPost.description>Ein stabiler Wegweiser mit Pfeiltafel, wo ein Naturpfad beginnt. Der Kern eines Naturpfads: Gäste brechen von hier auf und kehren hierher zurück.</HH_Attr_TrailPost.description>
+  <HH_Attr_TrailPost.label>Wegpfosten</HH_Attr_TrailPost.label>
+  <HH_Attr_TreehouseBed.description>Ein Doppelbett auf einer Bohlenplattform zwischen den Ästen, mit einer Steppdecke in Blattfarbe. Gäste zahlen 50 % mehr für eine Nacht hier. Solange jemand darin schläft, bleibt der Regen draußen (nicht durchnässt, nicht im Freien geschlafen) und das Laub nimmt Hitze wie Kälte die Spitze. Braucht drei Bäume im Umkreis von fünf Feldern.</HH_Attr_TreehouseBed.description>
+  <HH_Attr_TreehouseBed.label>Baumhausbett</HH_Attr_TreehouseBed.label>
+  <HH_Attr_ViewingDeck.description>Eine erhöhte Holzplattform mit Geländer, dort gebaut, wo die Aussicht am besten ist. Der Kern eines Aussichtspunkts: Gäste stehen darum herum und genießen die Landschaft. Je schöner die Umgebung, desto glücklicher gehen sie.</HH_Attr_ViewingDeck.description>
+  <HH_Attr_ViewingDeck.label>Aussichtsplattform</HH_Attr_ViewingDeck.label>
+  <HH_Attr_ViewingRail.description>Ein Holzgeländer in der richtigen Höhe zum Anlehnen und Zeigen. Ein Zubehör der Tierschau.</HH_Attr_ViewingRail.description>
+  <HH_Attr_ViewingRail.label>Schaugeländer</HH_Attr_ViewingRail.label>
+  <HH_Attr_WarmUpHut.description>Eine winzige Holzhütte mit Ofen für die Halberfrorenen. Der Kern des Eisbadens: Stelle das Eisloch daneben.</HH_Attr_WarmUpHut.description>
+  <HH_Attr_WarmUpHut.label>Aufwärmhütte</HH_Attr_WarmUpHut.label>
+</LanguageData>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_AttrGroup_Everywhere.description>Смотровые площадки, места для пикников, костровые круги: достопримечательности для любой карты.</HH_AttrGroup_Everywhere.description>
+  <HH_AttrGroup_Everywhere.label>везде</HH_AttrGroup_Everywhere.label>
+  <HH_AttrGroup_Heat.description>Дюны, оазисы, горячие источники и лава: достопримечательности для жаркой земли.</HH_AttrGroup_Heat.description>
+  <HH_AttrGroup_Heat.label>жара</HH_AttrGroup_Heat.label>
+  <HH_AttrGroup_Shore.description>Пляжные киоски, места для купания, пирсы: достопримечательности у воды.</HH_AttrGroup_Shore.description>
+  <HH_AttrGroup_Shore.label>берег</HH_AttrGroup_Shore.label>
+  <HH_AttrGroup_Snow.description>Снежковые поля, иглу, склоны: достопримечательности для холодных карт.</HH_AttrGroup_Snow.description>
+  <HH_AttrGroup_Snow.label>снег</HH_AttrGroup_Snow.label>
+  <HH_AttrGroup_Underground.description>Экскурсии по пещерам и руинам.</HH_AttrGroup_Underground.description>
+  <HH_AttrGroup_Underground.label>под землёй</HH_AttrGroup_Underground.label>
+  <HH_AttrGroup_Wild.description>Тропы, укрытия, полевые станции: достопримечательности на природе.</HH_AttrGroup_Wild.description>
+  <HH_AttrGroup_Wild.label>дикая природа</HH_AttrGroup_Wild.label>
+</LanguageData>

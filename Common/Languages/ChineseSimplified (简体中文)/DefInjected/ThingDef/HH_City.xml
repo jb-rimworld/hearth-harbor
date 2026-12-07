@@ -10,4 +10,8 @@
   <HH_TaxiStand.description>一块涂了漆的方形地面、一根路牌柱和一个呼叫箱。想离开的访客如果不想走到地图边缘，可以在这里叫一辆小型穿梭车并付费乘坐；一些抵达的访客也会被体面地送到这里。上方需要有开阔的天空，好让出租车降落。</HH_TaxiStand.description>
   <HH_TaxiIncoming.label>出租车（驶入中）</HH_TaxiIncoming.label>
   <HH_TaxiLeaving.label>出租车（驶离中）</HH_TaxiLeaving.label>
+  <HH_ArcadeCabinet.description>一台高高的机柜，亮着屏幕，两根摇杆，还有一个见过更好年代的投币口。殖民者玩着取乐；访客按局付费。需要电力。</HH_ArcadeCabinet.description>
+  <HH_ArcadeCabinet.label>街机柜</HH_ArcadeCabinet.label>
+  <HH_PinballTable.description>一张沉重的台子，带挡板、弹簧缓冲器和玻璃盖。比它需要的更吵。殖民者玩着取乐；访客按局付费。需要电力。</HH_PinballTable.description>
+  <HH_PinballTable.label>弹珠台</HH_PinballTable.label>
 </LanguageData>

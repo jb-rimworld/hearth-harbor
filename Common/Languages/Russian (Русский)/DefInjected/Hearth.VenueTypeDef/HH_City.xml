@@ -30,4 +30,14 @@
   <HH_Venue_Salon.modExtensions.0.requirements.2.label>сиденья для ожидающих гостей</HH_Venue_Salon.modExtensions.0.requirements.2.label>
   <HH_Venue_Salon.modExtensions.0.requirements.3.hint>Хороший свет делает комнату уютной с наступлением темноты.</HH_Venue_Salon.modExtensions.0.requirements.3.hint>
   <HH_Venue_Salon.modExtensions.0.requirements.3.label>торшер</HH_Venue_Salon.modExtensions.0.requirements.3.label>
+  <HH_Venue_Arcade.description>Комната мигающих автоматов. Гости бросают монеты в аркадные автоматы, столы для пинбола и всё, что принесут другие моды, и играют, пока не кончится удача или серебро. Персонал не нужен; колонист с типом работы «подача» поблизости держит цены и радует гостей.</HH_Venue_Arcade.description>
+  <HH_Venue_Arcade.label>аркада</HH_Venue_Arcade.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.hint>Аркадные автоматы, столы для пинбола, телевизоры, пианино: всё из списка развлечений, во что гости могут играть. Сколько их нужно, задаёт настройка «Нужно автоматов» в разделе «Городская жизнь».</HH_Venue_Arcade.modExtensions.0.requirements.0.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.label>игровые автоматы</HH_Venue_Arcade.modExtensions.0.requirements.0.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.hint>Электрическим автоматам нужно питание. Без него они стоят тёмные.</HH_Venue_Arcade.modExtensions.0.requirements.1.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.label>питание для автоматов</HH_Venue_Arcade.modExtensions.0.requirements.1.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.hint>Скамья или табурет для гостей, ждущих своей очереди.</HH_Venue_Arcade.modExtensions.0.requirements.2.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.label>место для сидения</HH_Venue_Arcade.modExtensions.0.requirements.2.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.hint>Неон выглядит здорово, но гости ещё любят видеть свои ноги.</HH_Venue_Arcade.modExtensions.0.requirements.3.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.label>лампа</HH_Venue_Arcade.modExtensions.0.requirements.3.label>
 </LanguageData>

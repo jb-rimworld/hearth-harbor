@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Arcade.NotWorking>{0}が動いていません（電源なしまたはスイッチオフ）</HH.Arcade.NotWorking>
+  <HH.Arcade.Paid>客は有料</HH.Arcade.Paid>
+  <HH.Arcade.PaidDesc>客はこれを利用するのに支払います。アーケード内（浴槽ならスパ内）では初期状態でオン、それ以外ではオフです。入植者は決して払いません。</HH.Arcade.PaidDesc>
+  <HH.Dbh.CannotPay>銀{0}かかります。</HH.Dbh.CannotPay>
+  <HH.Dbh.Snippet.Broke.0>トイレ代が払えなかった。無料であるべきものもある。</HH.Dbh.Snippet.Broke.0>
+  <HH.Dbh.Snippet.Broke.1>お金がなくて切羽詰まっていた。係員は目をそらしてくれた。ありがとう。</HH.Dbh.Snippet.Broke.1>
+  <HH.Dbh.Snippet.Paid.0>トイレを使うのに銀{0}を払った。覚えておく。</HH.Dbh.Snippet.Paid.0>
+  <HH.Dbh.Snippet.Paid.1>有料トイレ。銀{0}。これでもう何でも見たことになる。</HH.Dbh.Snippet.Paid.1>
+  <HH.Dbh.Snippet.Paid.2>設備の利用料は銀{0}。まあ、清潔ではあった。</HH.Dbh.Snippet.Paid.2>
+  <HH.Setting.city.arcadeAttendantBonus>係員ボーナス</HH.Setting.city.arcadeAttendantBonus>
+  <HH.Setting.city.arcadeAttendantBonus.Desc>アーケードの部屋に給仕の作業タイプを持つ入植者（係員）がいると、セルフサービス割引がなくなり、客の満足度の上昇にこの割合が加算される。</HH.Setting.city.arcadeAttendantBonus.Desc>
+  <HH.Setting.city.arcadeBasePrice>アーケードの1プレイ料金</HH.Setting.city.arcadeBasePrice>
+  <HH.Setting.city.arcadeBasePrice.Desc>客がゲーム機で1プレイするときに払う金額（機械の品質・電力係数と店舗の価格係数を掛ける前）。自動価格は銀2～30の範囲に収まる。</HH.Setting.city.arcadeBasePrice.Desc>
+  <HH.Setting.city.arcadeCooldownHours>客1人あたりのアーケード訪問間隔（時間）</HH.Setting.city.arcadeCooldownHours>
+  <HH.Setting.city.arcadeCooldownHours.Desc>客は、この時間内にアーケードのセッションを最大1回しか始めない。</HH.Setting.city.arcadeCooldownHours.Desc>
+  <HH.Setting.city.arcadeCulturePrice>アーケード料金: 音楽と静けさ</HH.Setting.city.arcadeCulturePrice>
+  <HH.Setting.city.arcadeCulturePrice.Desc>ピアノ、太陽系儀、そのほか静かで教養のある娯楽の基本料金。</HH.Setting.city.arcadeCulturePrice.Desc>
+  <HH.Setting.city.arcadeMediaPrice>アーケード料金: 画面と交流</HH.Setting.city.arcadeMediaPrice>
+  <HH.Setting.city.arcadeMediaPrice.Desc>テレビ、カラオケ、そのほか交流型や画面型の機械の基本料金。</HH.Setting.city.arcadeMediaPrice.Desc>
+  <HH.Setting.city.arcadeMinMachines>必要な機械数</HH.Setting.city.arcadeMinMachines>
+  <HH.Setting.city.arcadeMinMachines.Desc>遊戯用の建物がこの数以上あると、その部屋はアーケードとして扱われる。</HH.Setting.city.arcadeMinMachines.Desc>
+  <HH.Setting.city.arcadeOnlyPaid>払えない客は有料の機械に近づかない</HH.Setting.city.arcadeOnlyPaid>
+  <HH.Setting.city.arcadeOnlyPaid.Desc>有料の部屋で機械の料金を払えない客は、無料でも使わない。</HH.Setting.city.arcadeOnlyPaid.Desc>
+  <HH.Setting.city.arcadeSelfService>アーケードのセルフサービス割引</HH.Setting.city.arcadeSelfService>
+  <HH.Setting.city.arcadeSelfService.Desc>アーケードの部屋に給仕の作業タイプを持つ入植者がいないときの値引き。</HH.Setting.city.arcadeSelfService.Desc>
+  <HH.Setting.city.arcadeWeight>アーケードへの客の関心</HH.Setting.city.arcadeWeight>
+  <HH.Setting.city.arcadeWeight.Desc>ほかの活動と比べて、客がアーケードを求める強さ。0 = 決して求めない。</HH.Setting.city.arcadeWeight.Desc>
+  <HH.Setting.compat.dbh.feeBath>風呂の料金</HH.Setting.compat.dbh.feeBath>
+  <HH.Setting.compat.dbh.feeBath.Desc>客が風呂1回に払う金額（0 = 無料）。</HH.Setting.compat.dbh.feeBath.Desc>
+  <HH.Setting.compat.dbh.feeScope>料金の適用範囲</HH.Setting.compat.dbh.feeScope>
+  <HH.Setting.compat.dbh.feeScope.Desc>店舗の部屋のみ: 店舗の部屋にある設備、またはドアが店舗に通じる小さなバスルームの設備。客室のバスルームは無料のままです（部屋代に含まれます）。すべて公共: 寝室以外のすべての設備。オフ: 料金なし。建物ごとの「客は有料」スイッチが優先されます。</HH.Setting.compat.dbh.feeScope.Desc>
+  <HH.Setting.compat.dbh.feeShower>シャワーの料金</HH.Setting.compat.dbh.feeShower>
+  <HH.Setting.compat.dbh.feeShower.Desc>客がシャワー1回に払う金額（0 = 無料）。</HH.Setting.compat.dbh.feeShower.Desc>
+  <HH.Setting.compat.dbh.feeToilet>トイレの料金</HH.Setting.compat.dbh.feeToilet>
+  <HH.Setting.compat.dbh.feeToilet.Desc>客がトイレ1回に払う金額（0 = 無料）。Dubs Bad Hygieneが必要です。</HH.Setting.compat.dbh.feeToilet.Desc>
+  <HH.Setting.compat.dbh.guestNodes>客がトイレとシャワーを使う</HH.Setting.compat.dbh.guestNodes>
+  <HH.Setting.compat.dbh.guestNodes.Desc>滞在中の客の行動に、Dubs Bad Hygieneのトイレと洗浄の行動を加える（さもないと、客は配管設備を無視する）。</HH.Setting.compat.dbh.guestNodes.Desc>
+  <HH.Setting.compat.dbh.refuseWhenBroke>払えない客はほかの場所を探す</HH.Setting.compat.dbh.refuseWhenBroke>
+  <HH.Setting.compat.dbh.refuseWhenBroke.Desc>お金のない客は有料設備を使わない。切羽詰まった人はそれでも使い、無料で、不機嫌になる。</HH.Setting.compat.dbh.refuseWhenBroke.Desc>
+  <HH.Setting.wellness.includeForeignTubs>他MODの浴槽・プール・サウナもスパに含める</HH.Setting.wellness.includeForeignTubs>
+  <HH.Setting.wellness.includeForeignTubs.Desc>スパ店舗内にある他MOD（Dubs Bad Hygiene、Entertaining Ideasなど）のジャグジー、プール、サウナを客に提供し、スパ自前の設備と同じように値付けする。</HH.Setting.wellness.includeForeignTubs.Desc>
+</LanguageData>

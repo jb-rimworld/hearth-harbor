@@ -3,8 +3,6 @@
   <HH.Tab.City>Vida urbana</HH.Tab.City>
   <HH.City.TabTitle>Vida urbana</HH.City.TabTitle>
   <HH.City.TabResearch>Pesquisa: nível 1 (cinema, salão, galeria): {0}; nível 2 (táxi, segurança): {1}</HH.City.TabResearch>
-  <HH.Enum.CityResearchMode.Full>Completa</HH.Enum.CityResearchMode.Full>
-  <HH.Enum.CityResearchMode.Off>Desligada (tudo disponível)</HH.Enum.CityResearchMode.Off>
   <HH.City.ScreenNoPower>Sem energia: a tela permanece apagada.</HH.City.ScreenNoPower>
   <HH.City.ScreenShowing>Exibindo "{0}" (faltam {1}, {2} assistindo)</HH.City.ScreenShowing>
   <HH.City.ScreenIdle>Nenhum filme em exibição.</HH.City.ScreenIdle>

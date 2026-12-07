@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Purpose_Arcade.description>Přišli hrát na automaty tvé herny.</HH_Purpose_Arcade.description>
+  <HH_Purpose_Arcade.label>herna</HH_Purpose_Arcade.label>
+  <HH_Purpose_Casino.description>Přišli hrát u stolů a na automatech.</HH_Purpose_Casino.description>
+  <HH_Purpose_Casino.label>kasino v noci</HH_Purpose_Casino.label>
+  <HH_Purpose_City.description>Přišli se projít městem: park, jízdy taxíkem, trochu od všeho.</HH_Purpose_City.description>
+  <HH_Purpose_City.label>den ve městě</HH_Purpose_City.label>
+  <HH_Purpose_Culture.description>Přišli kvůli kinu, galerii, salonu nebo kapli.</HH_Purpose_Culture.description>
+  <HH_Purpose_Culture.label>kultura</HH_Purpose_Culture.label>
+  <HH_Purpose_Dine.description>Přišli se najíst venku: hospoda, restaurace, jemné stolování.</HH_Purpose_Dine.description>
+  <HH_Purpose_Dine.label>dobré jídlo</HH_Purpose_Dine.label>
+  <HH_Purpose_Outdoors.description>Přišli za pohledem na tvou mapu: pláž, vyhlídka, horký pramen a podobně.</HH_Purpose_Outdoors.description>
+  <HH_Purpose_Outdoors.label>příroda</HH_Purpose_Outdoors.label>
+  <HH_Purpose_Shop.description>Přišli se podívat do obchodů a na trh.</HH_Purpose_Shop.description>
+  <HH_Purpose_Shop.label>nakupování</HH_Purpose_Shop.label>
+  <HH_Purpose_Spa.description>Přišli se namáčet, potit a nechat se hýčkat.</HH_Purpose_Spa.description>
+  <HH_Purpose_Spa.label>lázeňský den</HH_Purpose_Spa.label>
+</LanguageData>

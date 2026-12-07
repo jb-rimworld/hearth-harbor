@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Trait_Beach.description>수영해도 안전한 물가의 모래밭.</HH_Trait_Beach.description>
+  <HH_Trait_Beach.label>해변</HH_Trait_Beach.label>
+  <HH_Trait_BogLand.description>늪지 생물군계, 또는 육지의 약 15%(약 7000칸)를 습지와 진흙이 차지하는 지도: 여기서는 산책로보다 말뚝 위 널길이 낫습니다.</HH_Trait_BogLand.description>
+  <HH_Trait_BogLand.evidence>습지와 진흙 {0}칸</HH_Trait_BogLand.evidence>
+  <HH_Trait_BogLand.label>늪지대</HH_Trait_BogLand.label>
+  <HH_Trait_Cave.description>천연 동굴: 산 아래의 트인 땅.</HH_Trait_Cave.description>
+  <HH_Trait_Cave.label>동굴</HH_Trait_Cave.label>
+  <HH_Trait_ClearSky.description>건조한 공기와 적은 구름: 여기서는 별이 가까이 보입니다.</HH_Trait_ClearSky.description>
+  <HH_Trait_ClearSky.label>맑은 하늘</HH_Trait_ClearSky.label>
+  <HH_Trait_Coast.description>바다가 이 지도의 일부입니다.</HH_Trait_Coast.description>
+  <HH_Trait_Coast.label>해안</HH_Trait_Coast.label>
+  <HH_Trait_ColdSwim.description>눈 내리는 겨울과 수영할 수 있는 물: 입수 구멍이 생기길 기다리고 있습니다.</HH_Trait_ColdSwim.description>
+  <HH_Trait_ColdSwim.label>냉수 수영</HH_Trait_ColdSwim.label>
+  <HH_Trait_DenseForest.description>나무가 200그루 이상인 숲: 수관 위를 걸을 만큼 울창합니다.</HH_Trait_DenseForest.description>
+  <HH_Trait_DenseForest.evidence>나무 {0}그루</HH_Trait_DenseForest.evidence>
+  <HH_Trait_DenseForest.label>울창한 숲</HH_Trait_DenseForest.label>
+  <HH_Trait_Desert.description>마른 땅, 사구, 모래.</HH_Trait_Desert.description>
+  <HH_Trait_Desert.label>사막</HH_Trait_Desert.label>
+  <HH_Trait_Forest.description>지도에 나무가 많습니다.</HH_Trait_Forest.description>
+  <HH_Trait_Forest.label>숲</HH_Trait_Forest.label>
+  <HH_Trait_Glow.description>빛나는 식물과 흙이 밤을 밝힙니다.</HH_Trait_Glow.description>
+  <HH_Trait_Glow.label>빛나는 땅</HH_Trait_Glow.label>
+  <HH_Trait_GlowForest.description>빛나는 숲 생물군계: 해 진 뒤에는 숲 전체가 빛납니다.</HH_Trait_GlowForest.description>
+  <HH_Trait_GlowForest.label>빛나는 숲</HH_Trait_GlowForest.label>
+  <HH_Trait_Grassland.description>지평선까지 이어지는 탁 트인 풀밭.</HH_Trait_Grassland.description>
+  <HH_Trait_Grassland.label>초원</HH_Trait_Grassland.label>
+  <HH_Trait_Hills.description>오를 만한 비탈이 있는 구릉 타일.</HH_Trait_Hills.description>
+  <HH_Trait_Hills.label>큰 언덕</HH_Trait_Hills.label>
+  <HH_Trait_Hot.description>1년 중 적어도 4개월은 평균 기온이 25°C를 넘습니다.</HH_Trait_Hot.description>
+  <HH_Trait_Hot.label>더운 기후</HH_Trait_Hot.label>
+  <HH_Trait_HotSpring.description>땅에서 솟는 뜨거운 물: 온천 지형 또는 증기 간헐천.</HH_Trait_HotSpring.description>
+  <HH_Trait_HotSpring.label>온천</HH_Trait_HotSpring.label>
+  <HH_Trait_Ice.description>발밑은 얼음: 빙상, 바다 얼음, 얼어붙은 땅.</HH_Trait_Ice.description>
+  <HH_Trait_Ice.label>얼음</HH_Trait_Ice.label>
+  <HH_Trait_Jungle.description>우듬지까지 덥고, 습하고, 푸릅니다.</HH_Trait_Jungle.description>
+  <HH_Trait_Jungle.label>정글</HH_Trait_Jungle.label>
+  <HH_Trait_Lake.description>고여 있는 민물: 호수나 연못.</HH_Trait_Lake.description>
+  <HH_Trait_Lake.label>호수</HH_Trait_Lake.label>
+  <HH_Trait_Landmark.description>이 타일은 이름 있는 명소입니다.</HH_Trait_Landmark.description>
+  <HH_Trait_Landmark.label>명소</HH_Trait_Landmark.label>
+  <HH_Trait_Lava.description>지도에 녹은 암석이 있습니다. 안전한 거리에서 보면 장관입니다.</HH_Trait_Lava.description>
+  <HH_Trait_Lava.label>용암</HH_Trait_Lava.label>
+  <HH_Trait_Mountain.description>지도의 산: 두꺼운 지붕 아래의 암석 또는 산악 타일.</HH_Trait_Mountain.description>
+  <HH_Trait_Mountain.label>산</HH_Trait_Mountain.label>
+  <HH_Trait_OpenLand.description>숲도 습지도 정글도 없는 탁 트인 땅: 연을 들고 달릴 만한 공간이 있습니다.</HH_Trait_OpenLand.description>
+  <HH_Trait_OpenLand.evidence>비옥한 흙 {0}칸</HH_Trait_OpenLand.evidence>
+  <HH_Trait_OpenLand.label>트인 비옥한 땅</HH_Trait_OpenLand.label>
+  <HH_Trait_Pen.description>우리 안의 식민지 동물: 전시가 되기를 기다립니다.</HH_Trait_Pen.description>
+  <HH_Trait_Pen.label>동물 우리</HH_Trait_Pen.label>
+  <HH_Trait_River.description>강이 지도를 가로지릅니다.</HH_Trait_River.description>
+  <HH_Trait_River.label>강</HH_Trait_River.label>
+  <HH_Trait_Ruins.description>옛 구조물: 가이드 투어를 할 만합니다.</HH_Trait_Ruins.description>
+  <HH_Trait_Ruins.label>고대 유적</HH_Trait_Ruins.label>
+  <HH_Trait_Shrubland.description>넓은 하늘 아래 메마른 관목지.</HH_Trait_Shrubland.description>
+  <HH_Trait_Shrubland.label>관목지</HH_Trait_Shrubland.label>
+  <HH_Trait_SnowNow.description>지금 이 지도에는 눈싸움과 썰매를 즐길 만큼 눈이 충분히 쌓여 있습니다.</HH_Trait_SnowNow.description>
+  <HH_Trait_SnowNow.label>눈 쌓임</HH_Trait_SnowNow.label>
+  <HH_Trait_Space.description>궤도 또는 우주 지도: 야외 명소는 없습니다.</HH_Trait_Space.description>
+  <HH_Trait_Space.label>우주</HH_Trait_Space.label>
+  <HH_Trait_SwimWater.description>사람이 헤엄칠 수 있는 얕고 깨끗한 물(유독하지 않고, 습지가 아니며, 깊지 않음).</HH_Trait_SwimWater.description>
+  <HH_Trait_SwimWater.label>수영 가능한 물</HH_Trait_SwimWater.label>
+  <HH_Trait_Volcanic.description>식은 용암과 화산암.</HH_Trait_Volcanic.description>
+  <HH_Trait_Volcanic.label>화산 지대</HH_Trait_Volcanic.label>
+  <HH_Trait_Wetland.description>습지, 진흙, 갈대.</HH_Trait_Wetland.description>
+  <HH_Trait_Wetland.label>습지대</HH_Trait_Wetland.label>
+  <HH_Trait_Wildlife.description>구경할 야생동물이 많습니다.</HH_Trait_Wildlife.description>
+  <HH_Trait_Wildlife.label>야생동물</HH_Trait_Wildlife.label>
+  <HH_Trait_WinterSnow.description>1년 중 적어도 3개월은 영하: 해마다 눈이 옵니다.</HH_Trait_WinterSnow.description>
+  <HH_Trait_WinterSnow.label>눈 내리는 겨울</HH_Trait_WinterSnow.label>
+</LanguageData>

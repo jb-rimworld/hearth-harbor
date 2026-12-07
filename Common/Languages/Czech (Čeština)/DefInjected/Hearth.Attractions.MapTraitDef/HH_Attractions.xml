@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Trait_Beach.description>Písek hned vedle vody, ve které je bezpečné plavat.</HH_Trait_Beach.description>
+  <HH_Trait_Beach.label>pláž</HH_Trait_Beach.label>
+  <HH_Trait_BogLand.description>Bažinatý biom, nebo močál a bahno na zhruba 15 procentech půdy (asi 7000 polí): prkna na pilotech tu porazí stezku.</HH_Trait_BogLand.description>
+  <HH_Trait_BogLand.evidence>{0} polí močálu a bahna</HH_Trait_BogLand.evidence>
+  <HH_Trait_BogLand.label>bažinatá krajina</HH_Trait_BogLand.label>
+  <HH_Trait_Cave.description>Přírodní jeskyně: otevřená zem pod horou.</HH_Trait_Cave.description>
+  <HH_Trait_Cave.label>jeskyně</HH_Trait_Cave.label>
+  <HH_Trait_ClearSky.description>Suchý vzduch a málo mraků: hvězdy jsou tu blízko.</HH_Trait_ClearSky.description>
+  <HH_Trait_ClearSky.label>jasná obloha</HH_Trait_ClearSky.label>
+  <HH_Trait_Coast.description>Moře je součástí této mapy.</HH_Trait_Coast.description>
+  <HH_Trait_Coast.label>pobřeží</HH_Trait_Coast.label>
+  <HH_Trait_ColdSwim.description>Zasněžené zimy a voda na plavání: ledová díra, která jen čeká, až vznikne.</HH_Trait_ColdSwim.description>
+  <HH_Trait_ColdSwim.label>plavání ve studené vodě</HH_Trait_ColdSwim.label>
+  <HH_Trait_DenseForest.description>Les s nejméně 200 stromy: dost hustý na procházku po korunách.</HH_Trait_DenseForest.description>
+  <HH_Trait_DenseForest.evidence>{0} stromů</HH_Trait_DenseForest.evidence>
+  <HH_Trait_DenseForest.label>hustý les</HH_Trait_DenseForest.label>
+  <HH_Trait_Desert.description>Suchá země, duny a písek.</HH_Trait_Desert.description>
+  <HH_Trait_Desert.label>poušť</HH_Trait_Desert.label>
+  <HH_Trait_Forest.description>Na mapě je mnoho stromů.</HH_Trait_Forest.description>
+  <HH_Trait_Forest.label>les</HH_Trait_Forest.label>
+  <HH_Trait_Glow.description>Zářící rostliny a půda rozsvěcují noc.</HH_Trait_Glow.description>
+  <HH_Trait_Glow.label>zářící země</HH_Trait_Glow.label>
+  <HH_Trait_GlowForest.description>Biom zářícího lesa: celý les se po setmění rozsvítí.</HH_Trait_GlowForest.description>
+  <HH_Trait_GlowForest.label>zářící les</HH_Trait_GlowForest.label>
+  <HH_Trait_Grassland.description>Otevřená tráva až k obzoru.</HH_Trait_Grassland.description>
+  <HH_Trait_Grassland.label>pastvina</HH_Trait_Grassland.label>
+  <HH_Trait_Hills.description>Kopcovitá dlaždice se svahy, které stojí za výšlap.</HH_Trait_Hills.description>
+  <HH_Trait_Hills.label>velké kopce</HH_Trait_Hills.label>
+  <HH_Trait_Hot.description>Nejméně čtyři měsíce v roce s průměrem nad 25 °C.</HH_Trait_Hot.description>
+  <HH_Trait_Hot.label>horké podnebí</HH_Trait_Hot.label>
+  <HH_Trait_HotSpring.description>Horká voda ze země: terén s horkým pramenem nebo parní gejzír.</HH_Trait_HotSpring.description>
+  <HH_Trait_HotSpring.label>horký pramen</HH_Trait_HotSpring.label>
+  <HH_Trait_Ice.description>Led pod nohama: ledovec, mořský led nebo zamrzlá zem.</HH_Trait_Ice.description>
+  <HH_Trait_Ice.label>led</HH_Trait_Ice.label>
+  <HH_Trait_Jungle.description>Horko, vlhko a zeleň až do korun stromů.</HH_Trait_Jungle.description>
+  <HH_Trait_Jungle.label>džungle</HH_Trait_Jungle.label>
+  <HH_Trait_Lake.description>Stojatá sladká voda: jezero nebo rybník.</HH_Trait_Lake.description>
+  <HH_Trait_Lake.label>jezero</HH_Trait_Lake.label>
+  <HH_Trait_Landmark.description>Tato dlaždice je pojmenovaná památka.</HH_Trait_Landmark.description>
+  <HH_Trait_Landmark.label>památka</HH_Trait_Landmark.label>
+  <HH_Trait_Lava.description>Roztavená hornina na mapě. Velkolepé, z bezpečné vzdálenosti.</HH_Trait_Lava.description>
+  <HH_Trait_Lava.label>láva</HH_Trait_Lava.label>
+  <HH_Trait_Mountain.description>Hory na mapě: skála pod tlustou střechou, nebo horská dlaždice.</HH_Trait_Mountain.description>
+  <HH_Trait_Mountain.label>hora</HH_Trait_Mountain.label>
+  <HH_Trait_OpenLand.description>Široká otevřená půda bez lesa, močálu a džungle: místo, kde se dá běhat s drakem.</HH_Trait_OpenLand.description>
+  <HH_Trait_OpenLand.evidence>{0} polí úrodné půdy</HH_Trait_OpenLand.evidence>
+  <HH_Trait_OpenLand.label>otevřená úrodná půda</HH_Trait_OpenLand.label>
+  <HH_Trait_Pen.description>Zvířata kolonie ve výběhu: expozice, která jen čeká, až vznikne.</HH_Trait_Pen.description>
+  <HH_Trait_Pen.label>zvířecí výběh</HH_Trait_Pen.label>
+  <HH_Trait_River.description>Mapou protéká řeka.</HH_Trait_River.description>
+  <HH_Trait_River.label>řeka</HH_Trait_River.label>
+  <HH_Trait_Ruins.description>Staré stavby z dob před námi: stojí za prohlídku s průvodcem.</HH_Trait_Ruins.description>
+  <HH_Trait_Ruins.label>starověké ruiny</HH_Trait_Ruins.label>
+  <HH_Trait_Shrubland.description>Suchá křovinatá krajina pod širým nebem.</HH_Trait_Shrubland.description>
+  <HH_Trait_Shrubland.label>křovinatá krajina</HH_Trait_Shrubland.label>
+  <HH_Trait_SnowNow.description>Na mapě teď leží dost sněhu na koulovanou a sáňkování.</HH_Trait_SnowNow.description>
+  <HH_Trait_SnowNow.label>sníh na zemi</HH_Trait_SnowNow.label>
+  <HH_Trait_Space.description>Orbitální nebo vesmírná mapa: žádné venkovní atrakce.</HH_Trait_Space.description>
+  <HH_Trait_Space.label>vesmír</HH_Trait_Space.label>
+  <HH_Trait_SwimWater.description>Mělká čistá voda, kde se dá plavat (ne jedovatá, ne močál, ne hluboká).</HH_Trait_SwimWater.description>
+  <HH_Trait_SwimWater.label>voda ke koupání</HH_Trait_SwimWater.label>
+  <HH_Trait_Volcanic.description>Vychladlá láva a sopečná hornina.</HH_Trait_Volcanic.description>
+  <HH_Trait_Volcanic.label>sopečná půda</HH_Trait_Volcanic.label>
+  <HH_Trait_Wetland.description>Močál, bahno a rákos.</HH_Trait_Wetland.description>
+  <HH_Trait_Wetland.label>mokřad</HH_Trait_Wetland.label>
+  <HH_Trait_Wildlife.description>Spousta divokých zvířat k pozorování.</HH_Trait_Wildlife.description>
+  <HH_Trait_Wildlife.label>divoká zvěř</HH_Trait_Wildlife.label>
+  <HH_Trait_WinterSnow.description>Nejméně tři měsíce v roce pod nulou: sníh přichází každý rok.</HH_Trait_WinterSnow.description>
+  <HH_Trait_WinterSnow.label>zasněžené zimy</HH_Trait_WinterSnow.label>
+</LanguageData>

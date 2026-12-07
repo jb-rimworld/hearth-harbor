@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Setting.core.researchMode>研究モード</HH.Setting.core.researchMode>
-  <HH.Setting.core.researchMode.Desc>フル: Hearth &amp; Harbor と Silverline の研究ツリーが、建物と機能を制限する。オフ: すべて最初から使える。</HH.Setting.core.researchMode.Desc>
-  <HH.Enum.CoreResearchMode.Full>フル</HH.Enum.CoreResearchMode.Full>
-  <HH.Enum.CoreResearchMode.Off>オフ</HH.Enum.CoreResearchMode.Off>
+  <HH.Setting.core.researchMode>解放モード</HH.Setting.core.researchMode>
+  <HH.Setting.core.researchMode.Desc>Hearth &amp; HarborとSilverlineの建物や機能がどう解放されるか。客の実績: 客を迎えると段階的に解放されます（宿がなければテクノロジーレベルに切り替わります）。テクノロジーレベル: 入植地のテクノロジーレベルに合うものはすぐに使えます。それを超える内容には、そのレベルの研究が必要です。研究: 従来どおり、Hearth &amp; HarborとSilverlineの研究プロジェクトが必要です。プリセットや難易度とは無関係です。</HH.Setting.core.researchMode.Desc>
+  <HH.Enum.CoreResearchMode.Full>研究</HH.Enum.CoreResearchMode.Full>
+  <HH.Enum.CoreResearchMode.Off>テクノロジーレベル</HH.Enum.CoreResearchMode.Off>
   <HH.Gate.ModuleOff>モジュールオフ: {0}</HH.Gate.ModuleOff>
   <HH.Gate.ModuleOffInspect>モジュールを再びオンにするまで、何の効果もありません。</HH.Gate.ModuleOffInspect>
   <HH.Gate.CannotPlace>使用不可: {0} はこのゲームではオフになっています。</HH.Gate.CannotPlace>
@@ -16,4 +16,62 @@
   <HH.Module.Underworld>裏社会</HH.Module.Underworld>
   <HH.Module.Bank>銀行（Silverline）</HH.Module.Bank>
   <HH.Module.AiFlavour>AI風味</HH.Module.AiFlavour>
+  <HH.Enum.CoreResearchMode.Guests>客の実績</HH.Enum.CoreResearchMode.Guests>
+  <HH.Module.Attractions>名所</HH.Module.Attractions>
+  <HH.UI.Page.Unlocks>解放</HH.UI.Page.Unlocks>
+  <HH.Unlock.AfterStep>{0}のあと</HH.Unlock.AfterStep>
+  <HH.Unlock.Counter.BankDays>口座のある日数</HH.Unlock.Counter.BankDays>
+  <HH.Unlock.Counter.DayVisitors>日帰り客</HH.Unlock.Counter.DayVisitors>
+  <HH.Unlock.Counter.GuestPoints>客ポイント</HH.Unlock.Counter.GuestPoints>
+  <HH.Unlock.Counter.HostingReady>客用ベッドか店舗看板</HH.Unlock.Counter.HostingReady>
+  <HH.Unlock.Counter.Overnight>宿泊客</HH.Unlock.Counter.Overnight>
+  <HH.Unlock.Counter.Stars>★名声</HH.Unlock.Counter.Stars>
+  <HH.Unlock.Counter.Turnover>口座を通した銀</HH.Unlock.Counter.Turnover>
+  <HH.Unlock.Fallback.Hospitality>HospitalityがHearth &amp; Harborと並行して動作している</HH.Unlock.Fallback.Hospitality>
+  <HH.Unlock.Fallback.InnOff>このゲームでは宿モジュールがオフになっている</HH.Unlock.Fallback.InnOff>
+  <HH.Unlock.Fallback.NoGuests>Hearth &amp; Harborの客がインストールされていない</HH.Unlock.Fallback.NoGuests>
+  <HH.Unlock.Gate.Underworld>裏社会がオフになっているか、内容の強度設定により非表示になっている</HH.Unlock.Gate.Underworld>
+  <HH.Unlock.GateClosed>このゲームでは利用できない</HH.Unlock.GateClosed>
+  <HH.Unlock.Group.Bank>銀行（Silverline）</HH.Unlock.Group.Bank>
+  <HH.Unlock.Group.Inn>客</HH.Unlock.Group.Inn>
+  <HH.Unlock.Letter.Footer>解放パネル（メインタブ、解放）で、次に何が来るかが分かります。</HH.Unlock.Letter.Footer>
+  <HH.Unlock.Letter.Title>解放: {0}</HH.Unlock.Letter.Title>
+  <HH.Unlock.Letter.TitleMany>{0}段階が解放</HH.Unlock.Letter.TitleMany>
+  <HH.Unlock.Migration.Intro>Hearth &amp; Harbor 1.4では、客の新しいペースと、建物の新しい解放方法が加わります。</HH.Unlock.Migration.Intro>
+  <HH.Unlock.Migration.IntroBank>Silverline 1.4では、銀行の新しい解放方法が加わります。</HH.Unlock.Migration.IntroBank>
+  <HH.Unlock.Migration.Kept>建てたものも研究したものも何も失われません: 完了した研究は完了のままで、入植地がすでに到達した段階はすべて解放済みです（{0}）。</HH.Unlock.Migration.Kept>
+  <HH.Unlock.Migration.ModeGuests>解放モード: 今回から客の実績。客を迎えるたびに、入植地のテクノロジーレベルの範囲内で建物が段階的に解放されます。Hearth &amp; Harborには、もう研究は必要ありません。</HH.Unlock.Migration.ModeGuests>
+  <HH.Unlock.Migration.ModeKept>解放モード: {0}（あなたの設定を維持）。</HH.Unlock.Migration.ModeKept>
+  <HH.Unlock.Migration.ModeNew>解放モード: 今回から{0}。入植地のテクノロジーレベルに合うものは使えます。研究はもう必要ありません。</HH.Unlock.Migration.ModeNew>
+  <HH.Unlock.Migration.PaceKept>ペース: {0}（あなたの設定を維持）。</HH.Unlock.Migration.PaceKept>
+  <HH.Unlock.Migration.PaceNew>ペース: 今回から{0}。一度に来る客が減ります。繁盛は1.3のペースです。</HH.Unlock.Migration.PaceNew>
+  <HH.Unlock.Migration.Title>{0} 1.4</HH.Unlock.Migration.Title>
+  <HH.Unlock.Migration.Where>どちらもMOD設定（オプション、MOD設定、Hearth &amp; Harbor）で変更できます。次に何が来るかは解放タブで確認できます。</HH.Unlock.Migration.Where>
+  <HH.Unlock.Migration.WhereBank>MOD設定（オプション、MOD設定、Silverline）で変更できます。</HH.Unlock.Migration.WhereBank>
+  <HH.Unlock.NeedsResearch>研究が必要: {0}</HH.Unlock.NeedsResearch>
+  <HH.Unlock.NeedsTech>{0}の研究のいずれかが必要</HH.Unlock.NeedsTech>
+  <HH.Unlock.NextLine>次の解放: {0} – {1}{2}</HH.Unlock.NextLine>
+  <HH.Unlock.NoNeeds>準備完了</HH.Unlock.NoNeeds>
+  <HH.Unlock.NotYet>まだ解放されていません</HH.Unlock.NotYet>
+  <HH.Unlock.Or>または</HH.Unlock.Or>
+  <HH.Unlock.Page.Fallback>現在、客の実績モードはテクノロジーレベルと同じように動作しています: {0}。</HH.Unlock.Page.Fallback>
+  <HH.Unlock.Page.Mode>解放モード: {0}（MOD設定で変更できます）。</HH.Unlock.Page.Mode>
+  <HH.Unlock.Page.Sub>客の実績モードでは、客を迎えるたびに、入植地のテクノロジーレベルの範囲内でHearth &amp; Harborが段階的に解放されます。ここでは研究は一切必要ありません。</HH.Unlock.Page.Sub>
+  <HH.Unlock.Page.Tech>入植地のテクノロジーレベル: {0}</HH.Unlock.Page.Tech>
+  <HH.Unlock.Page.Tier>（名所ティア{0}）</HH.Unlock.Page.Tier>
+  <HH.Unlock.ShowPanel>解放を表示</HH.Unlock.ShowPanel>
+  <HH.Unlock.Step.B1>銀行口座</HH.Unlock.Step.B1>
+  <HH.Unlock.Step.B2>安定した預金</HH.Unlock.Step.B2>
+  <HH.Unlock.Step.B3>信用あり</HH.Unlock.Step.B3>
+  <HH.Unlock.Step.B4>信頼の顧客</HH.Unlock.Step.B4>
+  <HH.Unlock.Step.B5>大口口座</HH.Unlock.Step.B5>
+  <HH.Unlock.Step.M0>ようこそ</HH.Unlock.Step.M0>
+  <HH.Unlock.Step.M1>最初の常連</HH.Unlock.Step.M1>
+  <HH.Unlock.Step.M2>評判が広まる</HH.Unlock.Step.M2>
+  <HH.Unlock.Step.M3>地元の話題</HH.Unlock.Step.M3>
+  <HH.Unlock.Step.M4>知られた宿</HH.Unlock.Step.M4>
+  <HH.Unlock.Step.M5>目的地</HH.Unlock.Step.M5>
+  <HH.Unlock.Step.M6>有名</HH.Unlock.Step.M6>
+  <HH.Unlock.Step.Underworld>怪しいつながり</HH.Unlock.Step.Underworld>
+  <HH.Unlock.WhyStep>{0}で解放: {1}</HH.Unlock.WhyStep>
 </LanguageData>

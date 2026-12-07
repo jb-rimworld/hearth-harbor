@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Trait_Beach.description>Пісок просто біля води, де безпечно плавати.</HH_Trait_Beach.description>
+  <HH_Trait_Beach.label>пляж</HH_Trait_Beach.label>
+  <HH_Trait_BogLand.description>Болотяний біом або болото й багнюка приблизно на 15 відсотках землі (близько 7000 клітинок): тут дошки на палях кращі за стежку.</HH_Trait_BogLand.description>
+  <HH_Trait_BogLand.evidence>{0} клітинок болота й багнюки</HH_Trait_BogLand.evidence>
+  <HH_Trait_BogLand.label>болотиста місцевість</HH_Trait_BogLand.label>
+  <HH_Trait_Cave.description>Природні печери: відкрита земля під горою.</HH_Trait_Cave.description>
+  <HH_Trait_Cave.label>печери</HH_Trait_Cave.label>
+  <HH_Trait_ClearSky.description>Сухе повітря й мало хмар: тут зорі зовсім близько.</HH_Trait_ClearSky.description>
+  <HH_Trait_ClearSky.label>ясне небо</HH_Trait_ClearSky.label>
+  <HH_Trait_Coast.description>Море — частина цієї карти.</HH_Trait_Coast.description>
+  <HH_Trait_Coast.label>узбережжя</HH_Trait_Coast.label>
+  <HH_Trait_ColdSwim.description>Сніжні зими й вода для плавання: ополонка, яка сама проситься.</HH_Trait_ColdSwim.description>
+  <HH_Trait_ColdSwim.label>купання в холодній воді</HH_Trait_ColdSwim.label>
+  <HH_Trait_DenseForest.description>Ліс щонайменше з 200 дерев: достатньо густий для прогулянки кронами.</HH_Trait_DenseForest.description>
+  <HH_Trait_DenseForest.evidence>дерев: {0}</HH_Trait_DenseForest.evidence>
+  <HH_Trait_DenseForest.label>густий ліс</HH_Trait_DenseForest.label>
+  <HH_Trait_Desert.description>Суха земля, дюни й пісок.</HH_Trait_Desert.description>
+  <HH_Trait_Desert.label>пустеля</HH_Trait_Desert.label>
+  <HH_Trait_Forest.description>Багато дерев на карті.</HH_Trait_Forest.description>
+  <HH_Trait_Forest.label>ліс</HH_Trait_Forest.label>
+  <HH_Trait_Glow.description>Сяючі рослини й ґрунт освітлюють ніч.</HH_Trait_Glow.description>
+  <HH_Trait_Glow.label>сяюча земля</HH_Trait_Glow.label>
+  <HH_Trait_GlowForest.description>Біом «сяючий ліс»: після настання темряви світиться весь ліс.</HH_Trait_GlowForest.description>
+  <HH_Trait_GlowForest.label>сяючий ліс</HH_Trait_GlowForest.label>
+  <HH_Trait_Grassland.description>Відкрита трава до горизонту.</HH_Trait_Grassland.description>
+  <HH_Trait_Grassland.label>луки</HH_Trait_Grassland.label>
+  <HH_Trait_Hills.description>Горбистий тайл зі схилами, на які варто піднятися.</HH_Trait_Hills.description>
+  <HH_Trait_Hills.label>великі пагорби</HH_Trait_Hills.label>
+  <HH_Trait_Hot.description>Щонайменше чотири місяці на рік середня температура вище 25 °C.</HH_Trait_Hot.description>
+  <HH_Trait_Hot.label>спекотний клімат</HH_Trait_Hot.label>
+  <HH_Trait_HotSpring.description>Гаряча вода з-під землі: місцевість «гаряче джерело» або паровий гейзер.</HH_Trait_HotSpring.description>
+  <HH_Trait_HotSpring.label>гаряче джерело</HH_Trait_HotSpring.label>
+  <HH_Trait_Ice.description>Лід під ногами: крижаний щит, морський лід або промерзла земля.</HH_Trait_Ice.description>
+  <HH_Trait_Ice.label>лід</HH_Trait_Ice.label>
+  <HH_Trait_Jungle.description>Спекотно, вогко й зелено аж до верхівок дерев.</HH_Trait_Jungle.description>
+  <HH_Trait_Jungle.label>джунглі</HH_Trait_Jungle.label>
+  <HH_Trait_Lake.description>Стояча прісна вода: озеро або став.</HH_Trait_Lake.description>
+  <HH_Trait_Lake.label>озеро</HH_Trait_Lake.label>
+  <HH_Trait_Landmark.description>Цей тайл — іменований орієнтир.</HH_Trait_Landmark.description>
+  <HH_Trait_Landmark.label>орієнтир</HH_Trait_Landmark.label>
+  <HH_Trait_Lava.description>Розплавлена порода на карті. Ефектно, з безпечної відстані.</HH_Trait_Lava.description>
+  <HH_Trait_Lava.label>лава</HH_Trait_Lava.label>
+  <HH_Trait_Mountain.description>Гори на карті: порода під товстим дахом або гористий тайл.</HH_Trait_Mountain.description>
+  <HH_Trait_Mountain.label>гори</HH_Trait_Mountain.label>
+  <HH_Trait_OpenLand.description>Широкий відкритий ґрунт без лісу, болота й джунглів: є де побігати зі змієм.</HH_Trait_OpenLand.description>
+  <HH_Trait_OpenLand.evidence>клітинок родючого ґрунту: {0}</HH_Trait_OpenLand.evidence>
+  <HH_Trait_OpenLand.label>відкрита родюча земля</HH_Trait_OpenLand.label>
+  <HH_Trait_Pen.description>Тварини колонії в загоні: виставка, яка сама проситься.</HH_Trait_Pen.description>
+  <HH_Trait_Pen.label>загін для тварин</HH_Trait_Pen.label>
+  <HH_Trait_River.description>Крізь карту тече річка.</HH_Trait_River.description>
+  <HH_Trait_River.label>річка</HH_Trait_River.label>
+  <HH_Trait_Ruins.description>Старі споруди з минулого: варті екскурсії з гідом.</HH_Trait_Ruins.description>
+  <HH_Trait_Ruins.label>давні руїни</HH_Trait_Ruins.label>
+  <HH_Trait_Shrubland.description>Сухі зарості чагарників під широким небом.</HH_Trait_Shrubland.description>
+  <HH_Trait_Shrubland.label>чагарники</HH_Trait_Shrubland.label>
+  <HH_Trait_SnowNow.description>Зараз на карті достатньо снігу для боїв у сніжки та катання на санчатах.</HH_Trait_SnowNow.description>
+  <HH_Trait_SnowNow.label>сніг на землі</HH_Trait_SnowNow.label>
+  <HH_Trait_Space.description>Орбітальна або космічна карта: атракцій просто неба немає.</HH_Trait_Space.description>
+  <HH_Trait_Space.label>космос</HH_Trait_Space.label>
+  <HH_Trait_SwimWater.description>Мілка чиста вода, у якій можна плавати (не токсична, не болото, не глибока).</HH_Trait_SwimWater.description>
+  <HH_Trait_SwimWater.label>вода для купання</HH_Trait_SwimWater.label>
+  <HH_Trait_Volcanic.description>Застигла лава й вулканічна порода.</HH_Trait_Volcanic.description>
+  <HH_Trait_Volcanic.label>вулканічна земля</HH_Trait_Volcanic.label>
+  <HH_Trait_Wetland.description>Болото, багнюка й очерет.</HH_Trait_Wetland.description>
+  <HH_Trait_Wetland.label>заболочена земля</HH_Trait_Wetland.label>
+  <HH_Trait_Wildlife.description>Багато диких тварин, за якими можна спостерігати.</HH_Trait_Wildlife.description>
+  <HH_Trait_Wildlife.label>дика природа</HH_Trait_Wildlife.label>
+  <HH_Trait_WinterSnow.description>Щонайменше три місяці на рік нижче нуля: сніг випадає щороку.</HH_Trait_WinterSnow.description>
+  <HH_Trait_WinterSnow.label>сніжні зими</HH_Trait_WinterSnow.label>
+</LanguageData>

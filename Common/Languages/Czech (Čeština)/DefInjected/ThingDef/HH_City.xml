@@ -10,4 +10,8 @@
   <HH_TaxiStand.description>Vymalovaný čtverec země, ukazatel a volací box. Odjíždějící hosté, kteří nechtějí jít pěšky k okraji mapy, sem zavolají malý člunový taxík a zaplatí jízdu; některé příjezdy sem slavnostně přistanou. Potřebuje volné nebe nad sebou, aby na něj mohl taxík přistát.</HH_TaxiStand.description>
   <HH_TaxiIncoming.label>taxi (přijíždí)</HH_TaxiIncoming.label>
   <HH_TaxiLeaving.label>taxi (odjíždí)</HH_TaxiLeaving.label>
+  <HH_ArcadeCabinet.description>Vysoký automat se zářící obrazovkou, dvěma pákami a otvorem na mince, který zažil lepší desetiletí. Kolonisté na něm hrají pro radost; hosté platí za hru. Potřebuje proud.</HH_ArcadeCabinet.description>
+  <HH_ArcadeCabinet.label>arkádový automat</HH_ArcadeCabinet.label>
+  <HH_PinballTable.description>Těžký stůl s pálkami, odrazovými body a skleněným víkem. Hlasitější, než musí být. Kolonisté na něm hrají pro radost; hosté platí za hru. Potřebuje proud.</HH_PinballTable.description>
+  <HH_PinballTable.label>pinballový stůl</HH_PinballTable.label>
 </LanguageData>

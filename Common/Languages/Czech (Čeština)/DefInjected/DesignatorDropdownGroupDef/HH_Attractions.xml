@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_AttrGroup_Everywhere.description>Vyhlídky, pikniková místa, ohniště: atrakce pro každou mapu.</HH_AttrGroup_Everywhere.description>
+  <HH_AttrGroup_Everywhere.label>všude</HH_AttrGroup_Everywhere.label>
+  <HH_AttrGroup_Heat.description>Duny, oázy, horké prameny a láva: atrakce pro horkou zem.</HH_AttrGroup_Heat.description>
+  <HH_AttrGroup_Heat.label>žár</HH_AttrGroup_Heat.label>
+  <HH_AttrGroup_Shore.description>Plážové stánky, koupací úseky, mola: atrakce u vody.</HH_AttrGroup_Shore.description>
+  <HH_AttrGroup_Shore.label>pobřeží</HH_AttrGroup_Shore.label>
+  <HH_AttrGroup_Snow.description>Sněhová pole, iglú, sjezdovky: atrakce pro studené mapy.</HH_AttrGroup_Snow.description>
+  <HH_AttrGroup_Snow.label>sníh</HH_AttrGroup_Snow.label>
+  <HH_AttrGroup_Underground.description>Prohlídky jeskyní a ruin.</HH_AttrGroup_Underground.description>
+  <HH_AttrGroup_Underground.label>podzemí</HH_AttrGroup_Underground.label>
+  <HH_AttrGroup_Wild.description>Stezky, pozorovatelny, polní stanice: atrakce v přírodě.</HH_AttrGroup_Wild.description>
+  <HH_AttrGroup_Wild.label>divočina</HH_AttrGroup_Wild.label>
+</LanguageData>

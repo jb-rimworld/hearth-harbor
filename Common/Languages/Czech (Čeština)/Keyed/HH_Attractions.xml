@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.AlwaysOpen>vždy</HH.Attr.AlwaysOpen>
+  <HH.Attr.Closed.Cold>příliš zima ({0} &lt; {1})</HH.Attr.Closed.Cold>
+  <HH.Attr.Closed.Dark>jen za denního světla</HH.Attr.Closed.Dark>
+  <HH.Attr.Closed.Hot>příliš horko ({0} &gt; {1})</HH.Attr.Closed.Hot>
+  <HH.Attr.Closed.Hours>mimo otevírací dobu ({0})</HH.Attr.Closed.Hours>
+  <HH.Attr.Closed.Module>modul vypnut</HH.Attr.Closed.Module>
+  <HH.Attr.Closed.Night>jen v noci</HH.Attr.Closed.Night>
+  <HH.Attr.Closed.NoRoom>kolem není volná půda</HH.Attr.Closed.NoRoom>
+  <HH.Attr.Closed.NoSeat>zatím není postavené sezení</HH.Attr.Closed.NoSeat>
+  <HH.Attr.Closed.NoSwim>v dosahu není bezpečná voda</HH.Attr.Closed.NoSwim>
+  <HH.Attr.Closed.Roof>potřebuje otevřené nebe</HH.Attr.Closed.Roof>
+  <HH.Attr.Closed.Site>místo přišlo o: {0} ({1}/{2} polí)</HH.Attr.Closed.Site>
+  <HH.Attr.Closed.Staff>ve službě není: {0}</HH.Attr.Closed.Staff>
+  <HH.Attr.Closed.Trait>teď potřebuje: {0}</HH.Attr.Closed.Trait>
+  <HH.Attr.Closed.Weather>špatné počasí ({0})</HH.Attr.Closed.Weather>
+  <HH.Attr.ClosedBecause>Zavřeno: {0}</HH.Attr.ClosedBecause>
+  <HH.Attr.ColonistsMayUse>Kolonisté smějí používat</HH.Attr.ColonistsMayUse>
+  <HH.Attr.ColonistsMayUseDesc>Kolonisté ji smějí používat k odpočinku (zdarma).</HH.Attr.ColonistsMayUseDesc>
+  <HH.Attr.Ev.AnimalRich>biom bohatý na zvířata</HH.Attr.Ev.AnimalRich>
+  <HH.Attr.Ev.Beach>{0} polí pláže</HH.Attr.Ev.Beach>
+  <HH.Attr.Ev.Biome>biom: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.CaveTile>dlaždice s jeskyněmi</HH.Attr.Ev.CaveTile>
+  <HH.Attr.Ev.Caves>{0} polí jeskyní</HH.Attr.Ev.Caves>
+  <HH.Attr.Ev.Coastal>pobřežní dlaždice</HH.Attr.Ev.Coastal>
+  <HH.Attr.Ev.ColdMonths>{0} měsíců pod 0 °C</HH.Attr.Ev.ColdMonths>
+  <HH.Attr.Ev.Hills>kopcovitý terén</HH.Attr.Ev.Hills>
+  <HH.Attr.Ev.HotMonths>{0} měsíců nad 25 °C</HH.Attr.Ev.HotMonths>
+  <HH.Attr.Ev.Landmark>památka: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.MinTemp>nejchladnější měsíc {0} °C</HH.Attr.Ev.MinTemp>
+  <HH.Attr.Ev.Mutator>prvek mapy: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Pens>{0} zvířat ve výbězích</HH.Attr.Ev.Pens>
+  <HH.Attr.Ev.PlantRich>bujná vegetace</HH.Attr.Ev.PlantRich>
+  <HH.Attr.Ev.Snow>sníh na zemi</HH.Attr.Ev.Snow>
+  <HH.Attr.Ev.Terrain>{0} polí: {1}</HH.Attr.Ev.Terrain>
+  <HH.Attr.Ev.ThickRoof>{0} polí pod horskou střechou</HH.Attr.Ev.ThickRoof>
+  <HH.Attr.Ev.Things>na mapě: {0}</HH.Attr.Ev.Things>
+  <HH.Attr.Ev.Trees>{0} stromů</HH.Attr.Ev.Trees>
+  <HH.Attr.Ev.WarmMonths>{0} měsíců nad 15 °C</HH.Attr.Ev.WarmMonths>
+  <HH.Attr.Ev.Wild>{0} divokých zvířat</HH.Attr.Ev.Wild>
+  <HH.Attr.Free>zdarma</HH.Attr.Free>
+  <HH.Attr.GuestsMayUse>Otevřeno hostům</HH.Attr.GuestsMayUse>
+  <HH.Attr.GuestsMayUseDesc>Hosté mohou tuto atrakci navštívit a zaplatit za ni.</HH.Attr.GuestsMayUseDesc>
+  <HH.Attr.Hint>{0} by se na tuto mapu hodilo{1}. Hosté by to milovali: viz stránka Atrakce.</HH.Attr.Hint>
+  <HH.Attr.HoursGizmo>Hodiny: {0}</HH.Attr.HoursGizmo>
+  <HH.Attr.HoursGizmoDesc>Přepíná otevírací dobu: vždy, 6–22, 8–20, 18–6.</HH.Attr.HoursGizmoDesc>
+  <HH.Attr.Inspect>{0} návštěv, {1} stříbra · cena {2}</HH.Attr.Inspect>
+  <HH.Attr.Kind.DeepWater>hluboká voda</HH.Attr.Kind.DeepWater>
+  <HH.Attr.Kind.Glow>zářící půda</HH.Attr.Kind.Glow>
+  <HH.Attr.Kind.Gravel>štěrk</HH.Attr.Kind.Gravel>
+  <HH.Attr.Kind.HotSpring>horký pramen</HH.Attr.Kind.HotSpring>
+  <HH.Attr.Kind.Ice>led</HH.Attr.Kind.Ice>
+  <HH.Attr.Kind.Lava>láva</HH.Attr.Kind.Lava>
+  <HH.Attr.Kind.Marsh>močál</HH.Attr.Kind.Marsh>
+  <HH.Attr.Kind.Mud>bahno</HH.Attr.Kind.Mud>
+  <HH.Attr.Kind.Ocean>mořská voda</HH.Attr.Kind.Ocean>
+  <HH.Attr.Kind.River>říční voda</HH.Attr.Kind.River>
+  <HH.Attr.Kind.Rock>skála</HH.Attr.Kind.Rock>
+  <HH.Attr.Kind.Sand>písek</HH.Attr.Kind.Sand>
+  <HH.Attr.Kind.Soil>zemina</HH.Attr.Kind.Soil>
+  <HH.Attr.Kind.StillFresh>stojatá sladká voda</HH.Attr.Kind.StillFresh>
+  <HH.Attr.Kind.SwimSafe>bezpečná voda ke koupání</HH.Attr.Kind.SwimSafe>
+  <HH.Attr.Kind.Toxic>jedovatá voda</HH.Attr.Kind.Toxic>
+  <HH.Attr.Kind.Volcanic>sopečná půda</HH.Attr.Kind.Volcanic>
+  <HH.Attr.Kind.Water>voda</HH.Attr.Kind.Water>
+  <HH.Attr.NoBuilding>žádná budova</HH.Attr.NoBuilding>
+  <HH.Attr.NoFit>Tato mapa se na ni už nehodí.</HH.Attr.NoFit>
+  <HH.Attr.Open>Otevřeno</HH.Attr.Open>
+  <HH.Attr.Page.Anywhere>hodí se na každou mapu</HH.Attr.Page.Anywhere>
+  <HH.Attr.Page.Build>Stavět</HH.Attr.Page.Build>
+  <HH.Attr.Page.Built>Postaveno</HH.Attr.Page.Built>
+  <HH.Attr.Page.Elsewhere>Není na této mapě (zobrazit vše je zapnuto)</HH.Attr.Page.Elsewhere>
+  <HH.Attr.Page.Fits>Hodí se na tvou mapu</HH.Attr.Page.Fits>
+  <HH.Attr.Page.More>Další tady ({0})</HH.Attr.Page.More>
+  <HH.Attr.Page.Needs>potřebuje: {0}</HH.Attr.Page.Needs>
+  <HH.Attr.Page.NoFits>Vše, co se hodí, je postaveno.</HH.Attr.Page.NoFits>
+  <HH.Attr.Page.NoTraits>Nic zvláštního: obecné atrakce se hodí na každou mapu.</HH.Attr.Page.NoTraits>
+  <HH.Attr.Page.NoneBuilt>Zatím není postavena žádná atrakce.</HH.Attr.Page.NoneBuilt>
+  <HH.Attr.Page.NotHere>tady se nenabízí</HH.Attr.Page.NotHere>
+  <HH.Attr.Page.Show>Zobrazit</HH.Attr.Page.Show>
+  <HH.Attr.Page.Stats>{0} návštěv hostů, {1} návštěv kolonistů, {2} stříbra</HH.Attr.Page.Stats>
+  <HH.Attr.Page.Sub>Zajímavosti, které se hodí k této mapě. Hosté za návštěvu platí, kolonisté si je užívají zdarma.</HH.Attr.Page.Sub>
+  <HH.Attr.Page.Tier>úroveň {0}</HH.Attr.Page.Tier>
+  <HH.Attr.Page.Title>Atrakce</HH.Attr.Page.Title>
+  <HH.Attr.Page.Why>Proč tady: {0}</HH.Attr.Page.Why>
+  <HH.Attr.Page.YourMap>Tvá mapa</HH.Attr.Page.YourMap>
+  <HH.Attr.PerHour> za hodinu</HH.Attr.PerHour>
+  <HH.Attr.Place.NearCore>Musí stát do {0} polí od: {1}</HH.Attr.Place.NearCore>
+  <HH.Attr.Place.Need>Potřebuje {0} polí typu {1} do {2} polí (tady {3})</HH.Attr.Place.Need>
+  <HH.Attr.Place.Roof>Potřebuje otevřené nebe</HH.Attr.Place.Roof>
+  <HH.Attr.PriceGizmo>Cena ×{0}</HH.Attr.PriceGizmo>
+  <HH.Attr.PriceGizmoDesc>Přepíná cenový násobek této atrakce (nyní {0}).</HH.Attr.PriceGizmoDesc>
+  <HH.Attr.Removal>Atrakce: odstraněno {0} účinků pohodlí; budovy zůstávají, kde jsou.</HH.Attr.Removal>
+  <HH.Attr.Report.Sit>odpočívá – {0}.</HH.Attr.Report.Sit>
+  <HH.Attr.Report.Swim>plave – {0}.</HH.Attr.Report.Swim>
+  <HH.Attr.Report.Wander>baví se – {0}.</HH.Attr.Report.Wander>
+  <HH.Attr.Report.Watch>užívá si – {0}.</HH.Attr.Report.Watch>
+  <HH.Attr.Review.1>Moc se mi líbilo: {0}.</HH.Attr.Review.1>
+  <HH.Attr.Review.2>Nejlepší část dne: {0}.</HH.Attr.Review.2>
+  <HH.Attr.Review.3>Vrátím se jen kvůli: {0}.</HH.Attr.Review.3>
+  <HH.Attr.Review.Bed>Spaní: {0}. Nezapomenutelné.</HH.Attr.Review.Bed>
+  <HH.Attr.StaffOff>Ve službě není: {0}</HH.Attr.StaffOff>
+  <HH.Attr.StaffOn>{0} ve službě: {1}</HH.Attr.StaffOn>
+  <HH.Attr.Swim.Danger>poblíž: {0}</HH.Attr.Swim.Danger>
+  <HH.Attr.Swim.Hurt>krvácí</HH.Attr.Swim.Hurt>
+  <HH.Attr.Theme.Everywhere>všude</HH.Attr.Theme.Everywhere>
+  <HH.Attr.Theme.Heat>žár</HH.Attr.Theme.Heat>
+  <HH.Attr.Theme.Shore>pobřeží</HH.Attr.Theme.Shore>
+  <HH.Attr.Theme.Snow>sníh</HH.Attr.Theme.Snow>
+  <HH.Attr.Theme.Underground>podzemí</HH.Attr.Theme.Underground>
+  <HH.Attr.Theme.Wild>divočina</HH.Attr.Theme.Wild>
+  <HH.Setting.attr.colonistsUse>Kolonisté používají atrakce</HH.Setting.attr.colonistsUse>
+  <HH.Setting.attr.colonistsUse.Desc>Kolonisté používají postavené atrakce jako bezplatnou zábavu, když za místo nikdo neplatí.</HH.Setting.attr.colonistsUse.Desc>
+  <HH.Setting.attr.cooldownHours>Hodin mezi návštěvami na hosta</HH.Setting.attr.cooldownHours>
+  <HH.Setting.attr.cooldownHours.Desc>Host navštíví tutéž atrakci nejvýš jednou za tuto dobu.</HH.Setting.attr.cooldownHours.Desc>
+  <HH.Setting.attr.dayTrips>Atrakce lákají na denní výlety</HH.Setting.attr.dayTrips>
+  <HH.Setting.attr.dayTrips.Desc>Postavené atrakce jsou důvodem, proč denní návštěvníci přijdou (vyžaduje tempo denních výletů v Hostinci).</HH.Setting.attr.dayTrips.Desc>
+  <HH.Setting.attr.desireScale>Zájem hostů o atrakce</HH.Setting.attr.desireScale>
+  <HH.Setting.attr.desireScale.Desc>Škáluje, jak moc chtějí hosté atrakce navštěvovat. 0 = nikdy.</HH.Setting.attr.desireScale.Desc>
+  <HH.Setting.attr.hints>Tip k mapě</HH.Setting.attr.hints>
+  <HH.Setting.attr.hints.Desc>Jedna zpráva na mapu, po příchodu prvních hostů, která jmenuje atrakci hodící se na mapu.</HH.Setting.attr.hints.Desc>
+  <HH.Setting.attr.priceFactor>Ceny atrakcí</HH.Setting.attr.priceFactor>
+  <HH.Setting.attr.priceFactor.Desc>Násobí cenu každé atrakce (budova každé atrakce si může stále nastavit vlastní koeficient).</HH.Setting.attr.priceFactor.Desc>
+  <HH.Setting.attr.priceTolerance>Cenová tolerance hostů (atrakce)</HH.Setting.attr.priceTolerance>
+  <HH.Setting.attr.priceTolerance.Desc>Kolik hosté přijmou zaplatit za atrakce v porovnání s referenční cenou. Řídí se posuvníkem obtížnosti; 1 = standard.</HH.Setting.attr.priceTolerance.Desc>
+  <HH.Setting.attr.researchPerVisit>Výzkum za studijní návštěvu</HH.Setting.attr.researchPerVisit>
+  <HH.Setting.attr.researchPerVisit.Desc>Body výzkumu, které host přidá návštěvou studijní atrakce (výzkumná stanice, vykopávky). Omezeno na čtyři návštěvy denně.</HH.Setting.attr.researchPerVisit.Desc>
+  <HH.Setting.attr.showAll>Zobrazit každou atrakci</HH.Setting.attr.showAll>
+  <HH.Setting.attr.showAll.Desc>Zobrazí atrakce, které se na mapu nehodí, v nabídce architekta i na stránce (pro testování a snímky obrazovky).</HH.Setting.attr.showAll.Desc>
+  <HH.Setting.attr.weatherMatters>Počasí a roční doba mají význam</HH.Setting.attr.weatherMatters>
+  <HH.Setting.attr.weatherMatters.Desc>Atrakce se zavírají za deště, zimy nebo vedra podle svých pravidel. Vypnuto: počítá se jen otevírací doba.</HH.Setting.attr.weatherMatters.Desc>
+  <HH.Tab.Attractions>Atrakce</HH.Tab.Attractions>
+  <HH.Unlock.Counter.AttractionVisits>návštěvy atrakcí</HH.Unlock.Counter.AttractionVisits>
+</LanguageData>

@@ -344,4 +344,34 @@
   <HH.Setting.inn.groupDevGizmos>개발 버튼 묶기</HH.Setting.inn.groupDevGizmos>
   <HH.Setting.inn.groupDevGizmos.Desc>개발 모드에서 Hearth &amp; Harbor 건물의 DEV 버튼들을 'Dev: Hearth &amp; Harbor' 버튼 하나로 접어 기즈모 줄을 읽기 쉽게 한다. 기본 게임과 다른 모드의 버튼은 절대 건드리지 않는다.</HH.Setting.inn.groupDevGizmos.Desc>
   <HH.Inn.Event.RoomyBed>넓은 더블 침대를 혼자 독차지했다.</HH.Inn.Event.RoomyBed>
+  <HH.Enum.CorePace.Busy>북적임</HH.Enum.CorePace.Busy>
+  <HH.Enum.CorePace.Custom>사용자 지정</HH.Enum.CorePace.Custom>
+  <HH.Enum.CorePace.Relaxed>여유</HH.Enum.CorePace.Relaxed>
+  <HH.Enum.CorePace.Standard>표준</HH.Enum.CorePace.Standard>
+  <HH.Inn.Day.Best>최고 큰손: {0}</HH.Inn.Day.Best>
+  <HH.Inn.Day.Done>목적을 이뤘다({0}).</HH.Inn.Day.Done>
+  <HH.Inn.Day.FirstLetter>첫 당일 방문객이 도착했습니다: {1}에서 온 {0}. 오직 {2}만 보러 왔으며 몇 시간 안에 돌아갑니다. 당일 방문객은 영업 중인 영업장과 명소를 보고 찾아오며, 많고 훌륭할수록 더 많이 옵니다. 일행마다 알려 주지는 않고, 하루에 한 번 오는 요약 메시지가 어땠는지 알려 줍니다. 영업장을 닫거나 열어서 누가 올지 조절해 보세요.</HH.Inn.Day.FirstLetter>
+  <HH.Inn.Day.FirstLetterLabel>당일 방문객</HH.Inn.Day.FirstLetterLabel>
+  <HH.Inn.Day.Message>어제의 당일 방문객: {0}</HH.Inn.Day.Message>
+  <HH.Inn.Day.NoneCame>목적을 이룬 방문객 없음</HH.Inn.Day.NoneCame>
+  <HH.Inn.Day.OpenOverview>자세히: 손님 페이지, 당일 방문객.</HH.Inn.Day.OpenOverview>
+  <HH.Inn.Day.Section>당일 방문객</HH.Inn.Day.Section>
+  <HH.Inn.Day.Skipped>포기: 닫힘 {0}, 가득 참 {1}, 너무 비쌈 {2}</HH.Inn.Day.Skipped>
+  <HH.Inn.Day.Summary>{0}개 일행({1}), 손님 {2}명, 은화 {3}개 소비, 명성 {4}</HH.Inn.Day.Summary>
+  <HH.Inn.Day.Today>오늘</HH.Inn.Day.Today>
+  <HH.Inn.Day.Yesterday>어제</HH.Inn.Day.Yesterday>
+  <HH.Inn.Forecast.DayFor>당일 방문: {0}</HH.Inn.Forecast.DayFor>
+  <HH.Inn.Leaving.Done>귀가 중: 목적을 이뤘다</HH.Inn.Leaving.Done>
+  <HH.Inn.Leaving.Nothing>귀가 중: 여기서 할 일이 없었다</HH.Inn.Leaving.Nothing>
+  <HH.Inn.Leaving.Spent>귀가 중: 하루치 돈을 다 썼다</HH.Inn.Leaving.Spent>
+  <HH.Inn.Price.AttractionBed>명소</HH.Inn.Price.AttractionBed>
+  <HH.Inn.RoomClass.Unusual>이색 숙박</HH.Inn.RoomClass.Unusual>
+  <HH.Pace.Live>숙박 일행은 약 {0}일마다 새로 오고, 당일 방문객은 {1}일마다 옵니다(현재, 이 지도 기준).</HH.Pace.Live>
+  <HH.Pace.LiveNever>아직 예정된 숙박객이 없습니다: 비어 있는 손님용 침대가 없거나 여관이 아직 열리지 않았습니다.</HH.Pace.LiveNever>
+  <HH.Pace.Preview>{0}: 숙박 ×{1}, 당일 방문객 ×{2}, 당일 방문객은 동시에 최대 {3}명.</HH.Pace.Preview>
+  <HH.Setting.core.pace>속도</HH.Setting.core.pace>
+  <HH.Setting.core.pace.Desc>여관이 얼마나 붐비는지 정합니다. 여유: 숙박 일행이 적고 규모도 작으며, 간격이 벌어지고, 편지도 조용하고, 당일 손님과 지하세계도 잠잠합니다. 표준: 그 중간. 북적임: 1.3.1의 숙박 속도. 사용자 지정: 아래 슬라이더만 적용됩니다. 이야기꾼이 보내는 방문객과 상인에게는 영향이 없습니다.</HH.Setting.core.pace.Desc>
+  <HH.Setting.inn.dayMaxPresent>당일 방문객 최대 동시 인원(사용자 지정 속도)</HH.Setting.inn.dayMaxPresent>
+  <HH.Setting.inn.dayMaxPresent.Desc>사용자 지정 속도일 때만: 한 지도에 동시에 있는 당일 방문객의 최대 수입니다. 여유는 6, 표준은 9, 북적임은 12입니다.</HH.Setting.inn.dayMaxPresent.Desc>
+  <HH.UI.Card.Pace>속도</HH.UI.Card.Pace>
 </LanguageData>

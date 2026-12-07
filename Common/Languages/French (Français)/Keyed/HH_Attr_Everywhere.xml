@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.Exhibit.NoAnimals>aucun animal apprivoisé à l'intérieur</HH.Attr.Exhibit.NoAnimals>
+  <HH.Attr.Exhibit.NoPen>aucun enclos fermé autour du panneau</HH.Attr.Exhibit.NoPen>
+  <HH.Attr.Exhibit.Place>Nécessite un enclos ou une pièce fermés (clôturés, pas ouverts sur le bord de la carte).</HH.Attr.Exhibit.Place>
+  <HH.Attr.Review.Everywhere.1>{0} : simple, honnête, vaut l'arrêt.</HH.Attr.Review.Everywhere.1>
+  <HH.Attr.Review.Everywhere.2>Je suis resté longtemps devant : {0}, et je n'avais pas envie de partir.</HH.Attr.Review.Everywhere.2>
+  <HH.Attr.Review.Everywhere.3>Personne ne m'avait dit que ce serait aussi bien : {0}.</HH.Attr.Review.Everywhere.3>
+</LanguageData>

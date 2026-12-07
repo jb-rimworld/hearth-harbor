@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Enum.BankResearchMode.Full>Completo</HH.Enum.BankResearchMode.Full>
-  <HH.Enum.BankResearchMode.Off>Desligado</HH.Enum.BankResearchMode.Off>
   <HH.Enum.ClaimMode.Automatic>Automático</HH.Enum.ClaimMode.Automatic>
   <HH.Enum.ClaimMode.ByForm>Por formulário</HH.Enum.ClaimMode.ByForm>
   <HH.Enum.FundDestination.ToDeity>Para a divindade</HH.Enum.FundDestination.ToDeity>
@@ -57,8 +55,6 @@
   <HH.Setting.bank.podMinHours.Desc>Saques sem guichê ou caixa eletrônico chegam por cápsula depois de pelo menos esta demora.</HH.Setting.bank.podMinHours.Desc>
   <HH.Setting.bank.profit>M do banco por ano de jogo (rentabilidade)</HH.Setting.bank.profit>
   <HH.Setting.bank.profit.Desc>Quanto o dinheiro investido cresce, em média, por ano de jogo (60 dias). Este é o M do próprio banco: ele define os juros da conta e as taxas dos empréstimos. O M dos investimentos (página Investimentos) move os mercados; a conta nunca paga mais que a Mattress Plus nesse M. Mantenha os dois próximos. 1,0 = nem ganho nem perda, 1,2 = +20 % ao ano, 0 = o dinheiro desaparece. Escala logarítmica de 0,01 a 100; digite um número para o valor exato. Segue o controle de dificuldade até você defini-lo.</HH.Setting.bank.profit.Desc>
-  <HH.Setting.bank.researchMode>Pesquisa bancária</HH.Setting.bank.researchMode>
-  <HH.Setting.bank.researchMode.Desc>Completa: caixas eletrônicos, cofres noturnos, agências e empréstimos precisam da pesquisa. Desligada: tudo está disponível desde o início. (O modo de pesquisa global nas configurações centrais faz o mesmo para todos os módulos.)</HH.Setting.bank.researchMode.Desc>
   <HH.Setting.bank.seizureShare>Parcela do confisco do Livro Negro</HH.Setting.bank.seizureShare>
   <HH.Setting.bank.seizureShare.Desc>Se o Livro Negro confiscar sua conta (risco de 1 % por quadra), esta parcela do saldo se perde.</HH.Setting.bank.seizureShare.Desc>
   <HH.Setting.bank.sounds>Sons do menu do banco</HH.Setting.bank.sounds>
@@ -173,8 +169,6 @@
   <HH.Setting.city.parkRestTicks.Desc>Quanto tempo alguém fica sentado em um banco do parque.</HH.Setting.city.parkRestTicks.Desc>
   <HH.Setting.city.priceTolerance>Tolerância de preço dos hóspedes</HH.Setting.city.priceTolerance>
   <HH.Setting.city.priceTolerance.Desc>Quanto os hóspedes aceitam pagar pelos serviços da cidade em comparação com o preço de referência. Segue o controle de dificuldade; 1 = padrão.</HH.Setting.city.priceTolerance.Desc>
-  <HH.Setting.city.researchMode>Modo de pesquisa</HH.Setting.city.researchMode>
-  <HH.Setting.city.researchMode.Desc>Completo: os projetos da Vida Urbana precisam ser pesquisados. Desligado: tudo da Vida Urbana fica disponível de imediato.</HH.Setting.city.researchMode.Desc>
   <HH.Setting.city.salonCooldownHours>Horas entre cortes de cabelo por hóspede</HH.Setting.city.salonCooldownHours>
   <HH.Setting.city.salonCooldownHours.Desc>Um hóspede ganha no máximo um visual novo neste intervalo.</HH.Setting.city.salonCooldownHours.Desc>
   <HH.Setting.city.salonDyePrice>Sobretaxa de tintura</HH.Setting.city.salonDyePrice>
@@ -319,8 +313,6 @@
   <HH.Setting.insurance.pensionMaxWorkHours.Desc>Horas por dia em que um aposentado pode estar programado para Trabalhar na agenda. Qualquer coisa, Diversão, Dormir e Meditar contam como tempo livre.</HH.Setting.insurance.pensionMaxWorkHours.Desc>
   <HH.Setting.insurance.pensionRule>Regra de trabalho para aposentados</HH.Setting.insurance.pensionRule>
   <HH.Setting.insurance.pensionRule.Desc>Quem recebe uma aposentadoria diária (Anos Dourados, Bom o Bastante ou Premium, 60+ anos) só pode trabalhar algumas horas por dia na agenda. Aplicar: greves custam a aposentadoria (2ª vez: a aposentadoria deste período; 3ª: o direito). Só avisar: cartas e alerta, sem penalidade. Desligado: sem regra.</HH.Setting.insurance.pensionRule.Desc>
-  <HH.Setting.insurance.requireResearch>Seguro exige pesquisa</HH.Setting.insurance.requireResearch>
-  <HH.Setting.insurance.requireResearch.Desc>As apólices são liberadas com os projetos de pesquisa SL_Insurance (Mínimo Essencial, Bom o Bastante) e SL_Actuarial (Premium, Andarilho). Desligado: tudo fica disponível de uma vez.</HH.Setting.insurance.requireResearch.Desc>
   <HH.Setting.insurance.retentionDialogs>Diálogos de retenção</HH.Setting.insurance.retentionDialogs>
   <HH.Setting.insurance.retentionDialogs.Desc>Quantas vezes Desmond Tally (Especialista Sênior em Retenção) tenta te dissuadir de cancelar. Quarto Padrão: uma oferta honesta.</HH.Setting.insurance.retentionDialogs.Desc>
   <HH.Setting.insurance.salesPressure>Pressão de vendas</HH.Setting.insurance.salesPressure>
@@ -545,8 +537,8 @@
   <HH.Setting.underworld.pit.scoreLimit.Desc>Combates com um hóspede, colono ou escravo são lutados por pontos: um lutador perde quando o dano que teria sofrido chega a esta quantidade de pontos vezes a sua escala de saúde. Ninguém se fere.</HH.Setting.underworld.pit.scoreLimit.Desc>
   <HH.Setting.underworld.smuggler.offerHours>Horas que o barco de um contrabandista espera</HH.Setting.underworld.smuggler.offerHours>
   <HH.Setting.underworld.smuggler.offerHours.Desc>Um barco ao qual você não responder neste tempo vai embora. Nada mais acontece.</HH.Setting.underworld.smuggler.offerHours.Desc>
-  <HH.Enum.BankTradePayMode.Ask>Perguntar antes</HH.Enum.BankTradePayMode.Ask>
-  <HH.Enum.BankTradePayMode.Auto>Automaticamente</HH.Enum.BankTradePayMode.Auto>
+  <HH.Enum.BankTradePayMode.Ask>Perguntar</HH.Enum.BankTradePayMode.Ask>
+  <HH.Enum.BankTradePayMode.Auto>Automático</HH.Enum.BankTradePayMode.Auto>
   <HH.Enum.BankTradePayMode.Off>Desligado</HH.Enum.BankTradePayMode.Off>
   <HH.Setting.bank.tradePay>Pagar o comércio pela conta</HH.Setting.bank.tradePay>
   <HH.Setting.bank.tradePay.Desc>Quando um negócio custa mais prata do que a colônia consegue pôr sobre a mesa (no farol, no armazém ou na caravana), a prata que falta é tirada da sua conta bancária ao clicar em Aceitar. A prata física é sempre usada primeiro. Desligado: como no jogo base, só contam as moedas. Perguntar antes: você confirma toda vez que a conta for necessária. Automaticamente: acontece sozinho e uma mensagem avisa. Sem conta, nada muda.</HH.Setting.bank.tradePay.Desc>
@@ -559,4 +551,50 @@
   <HH.Setting.bank.tradeReserve>Manter na conta ao negociar</HH.Setting.bank.tradeReserve>
   <HH.Setting.bank.tradeReserve.Desc>Um negócio nunca deixa a conta abaixo desse valor (parcelas de empréstimo e prêmios de seguro ainda precisam de dinheiro).</HH.Setting.bank.tradeReserve.Desc>
   <HH.SettingCat.Trade>Comércio</HH.SettingCat.Trade>
+  <HH.Enum.DayArrivalNotice.All>Todos</HH.Enum.DayArrivalNotice.All>
+  <HH.Enum.DayArrivalNotice.Off>Desligado</HH.Enum.DayArrivalNotice.Off>
+  <HH.Enum.DayArrivalNotice.Special>Especiais</HH.Enum.DayArrivalNotice.Special>
+  <HH.Enum.DayReportMode.Digest>Resumo</HH.Enum.DayReportMode.Digest>
+  <HH.Enum.DayReportMode.Letter>Carta</HH.Enum.DayReportMode.Letter>
+  <HH.Enum.DayReportMode.Message>Mensagem</HH.Enum.DayReportMode.Message>
+  <HH.Enum.DayReportMode.Off>Desligado</HH.Enum.DayReportMode.Off>
+  <HH.Setting.inn.dayArrivalNotice>Chegadas de turistas de um dia</HH.Setting.inn.dayArrivalNotice>
+  <HH.Setting.inn.dayArrivalNotice.Desc>Se um grupo do dia se anuncia: nunca, só grupos especiais (VIPs, grandes festas) ou todos. O primeiríssimo turista de um dia sempre recebe uma carta.</HH.Setting.inn.dayArrivalNotice.Desc>
+  <HH.Setting.inn.dayCheckIn>Turistas de um dia usam a recepção</HH.Setting.inn.dayCheckIn>
+  <HH.Setting.inn.dayCheckIn.Desc>Os turistas de um dia vão direto ao seu estabelecimento. Ligue para fazê-los passar antes pela recepção.</HH.Setting.inn.dayCheckIn.Desc>
+  <HH.Setting.inn.dayLeaveWhenDone>Ir embora ao terminar</HH.Setting.inn.dayLeaveWhenDone>
+  <HH.Setting.inn.dayLeaveWhenDone.Desc>Um grupo do dia vai para casa algumas horas depois de fazer o que veio fazer (ou quando o dinheiro acaba), depois de no máximo mais uma parada no caminho.</HH.Setting.inn.dayLeaveWhenDone.Desc>
+  <HH.Setting.inn.dayPurposeBoost>Reforço de foco</HH.Setting.inn.dayPurposeBoost>
+  <HH.Setting.inn.dayPurposeBoost.Desc>O quanto a atração ou o estabelecimento exatos pelos quais um grupo veio superam as outras atividades do mesmo propósito.</HH.Setting.inn.dayPurposeBoost.Desc>
+  <HH.Setting.inn.dayRate>Frequência de turistas de um dia</HH.Setting.inn.dayRate>
+  <HH.Setting.inn.dayRate.Desc>Multiplicador de com que frequência turistas de um dia vêm aos seus cassinos, restaurantes, lojas, spas e atrações. 0 os impede. O seu ritmo vem por cima.</HH.Setting.inn.dayRate.Desc>
+  <HH.Setting.inn.dayRenownPerDayCap>Máximo de renome por dia de grupos do dia</HH.Setting.inn.dayRenownPerDayCap>
+  <HH.Setting.inn.dayRenownPerDayCap.Desc>Os grupos do dia juntos podem aumentar o seu renome em no máximo isto por dia.</HH.Setting.inn.dayRenownPerDayCap.Desc>
+  <HH.Setting.inn.dayRenownShare>Renome de grupos do dia</HH.Setting.inn.dayRenownShare>
+  <HH.Setting.inn.dayRenownShare.Desc>Os grupos do dia alteram o seu renome nesta proporção do que um grupo de pernoite alteraria. Evita que mais turistas aumentem o renome, e com ele mais turistas, sem fim.</HH.Setting.inn.dayRenownShare.Desc>
+  <HH.Setting.inn.dayReportMode>Relatórios de turistas de um dia</HH.Setting.inn.dayReportMode>
+  <HH.Setting.inn.dayReportMode.Desc>Como os grupos do dia são relatados: uma mensagem-resumo por dia (padrão), uma mensagem cada, uma carta cada ou nada. Hóspedes ricos, escândalos e críticos ainda recebem uma carta.</HH.Setting.inn.dayReportMode.Desc>
+  <HH.Setting.inn.dayStayMaxHours>Permanência máxima dos turistas de um dia (horas)</HH.Setting.inn.dayStayMaxHours>
+  <HH.Setting.inn.dayStayMaxHours.Desc>Nenhum grupo do dia fica mais do que isto, diga o que disser o seu propósito.</HH.Setting.inn.dayStayMaxHours.Desc>
+  <HH.Setting.inn.dayStayMinHours>Permanência mínima dos turistas de um dia (horas)</HH.Setting.inn.dayStayMinHours>
+  <HH.Setting.inn.dayStayMinHours.Desc>Nenhum grupo do dia fica menos do que isto, diga o que disser o seu propósito.</HH.Setting.inn.dayStayMinHours.Desc>
+  <HH.Setting.inn.dayWeight.Arcade>Parcela de turistas de um dia: fliperama</HH.Setting.inn.dayWeight.Arcade>
+  <HH.Setting.inn.dayWeight.Arcade.Desc>O quanto o propósito «fliperama» atrai turistas de um dia em comparação com os outros. 0 = ninguém vem por isso.</HH.Setting.inn.dayWeight.Arcade.Desc>
+  <HH.Setting.inn.dayWeight.Casino>Parcela de turistas de um dia: cassino</HH.Setting.inn.dayWeight.Casino>
+  <HH.Setting.inn.dayWeight.Casino.Desc>O quanto o propósito «cassino» atrai turistas de um dia em comparação com os outros. 0 = ninguém vem por isso.</HH.Setting.inn.dayWeight.Casino.Desc>
+  <HH.Setting.inn.dayWeight.City>Parcela de turistas de um dia: cidade</HH.Setting.inn.dayWeight.City>
+  <HH.Setting.inn.dayWeight.City.Desc>O quanto o propósito «cidade» atrai turistas de um dia em comparação com os outros. 0 = ninguém vem por isso.</HH.Setting.inn.dayWeight.City.Desc>
+  <HH.Setting.inn.dayWeight.Culture>Parcela de turistas de um dia: cultura</HH.Setting.inn.dayWeight.Culture>
+  <HH.Setting.inn.dayWeight.Culture.Desc>O quanto o propósito «cultura» atrai turistas de um dia em comparação com os outros. 0 = ninguém vem por isso.</HH.Setting.inn.dayWeight.Culture.Desc>
+  <HH.Setting.inn.dayWeight.Dine>Parcela de turistas de um dia: comer fora</HH.Setting.inn.dayWeight.Dine>
+  <HH.Setting.inn.dayWeight.Dine.Desc>O quanto o propósito «comer fora» atrai turistas de um dia em comparação com os outros. 0 = ninguém vem por isso.</HH.Setting.inn.dayWeight.Dine.Desc>
+  <HH.Setting.inn.dayWeight.Outdoors>Parcela de turistas de um dia: ar livre</HH.Setting.inn.dayWeight.Outdoors>
+  <HH.Setting.inn.dayWeight.Outdoors.Desc>O quanto o propósito «ar livre» atrai turistas de um dia em comparação com os outros. 0 = ninguém vem por isso.</HH.Setting.inn.dayWeight.Outdoors.Desc>
+  <HH.Setting.inn.dayWeight.Shop>Parcela de turistas de um dia: compras</HH.Setting.inn.dayWeight.Shop>
+  <HH.Setting.inn.dayWeight.Shop.Desc>O quanto o propósito «compras» atrai turistas de um dia em comparação com os outros. 0 = ninguém vem por isso.</HH.Setting.inn.dayWeight.Shop.Desc>
+  <HH.Setting.inn.dayWeight.Spa>Parcela de turistas de um dia: spa</HH.Setting.inn.dayWeight.Spa>
+  <HH.Setting.inn.dayWeight.Spa.Desc>O quanto o propósito «spa» atrai turistas de um dia em comparação com os outros. 0 = ninguém vem por isso.</HH.Setting.inn.dayWeight.Spa.Desc>
+  <HH.SettingCat.Arcade>Fliperama</HH.SettingCat.Arcade>
+  <HH.SettingCat.Daytourists>Turistas de um dia</HH.SettingCat.Daytourists>
+  <HH.SettingCat.Pace>Ritmo</HH.SettingCat.Pace>
 </LanguageData>

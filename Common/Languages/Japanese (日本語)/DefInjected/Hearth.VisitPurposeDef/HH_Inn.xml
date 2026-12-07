@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Purpose_Arcade.description>あなたのアーケードの機械で遊びに来ました。</HH_Purpose_Arcade.description>
+  <HH_Purpose_Arcade.label>アーケード</HH_Purpose_Arcade.label>
+  <HH_Purpose_Casino.description>テーブルと機械で遊びに来ました。</HH_Purpose_Casino.description>
+  <HH_Purpose_Casino.label>カジノの夜</HH_Purpose_Casino.label>
+  <HH_Purpose_City.description>街をぶらつきに来ました: 公園、タクシー、いろいろ少しずつ。</HH_Purpose_City.description>
+  <HH_Purpose_City.label>街で過ごす一日</HH_Purpose_City.label>
+  <HH_Purpose_Culture.description>映画館、ギャラリー、サロン、礼拝堂が目当てで来ました。</HH_Purpose_Culture.description>
+  <HH_Purpose_Culture.label>文化</HH_Purpose_Culture.label>
+  <HH_Purpose_Dine.description>外食に来ました: 酒場、レストラン、高級料理。</HH_Purpose_Dine.description>
+  <HH_Purpose_Dine.label>おいしい食事</HH_Purpose_Dine.label>
+  <HH_Purpose_Outdoors.description>あなたのマップの見どころが目当てで来ました: ビーチ、展望台、温泉など。</HH_Purpose_Outdoors.description>
+  <HH_Purpose_Outdoors.label>アウトドア</HH_Purpose_Outdoors.label>
+  <HH_Purpose_Shop.description>店と市場をのぞきに来ました。</HH_Purpose_Shop.description>
+  <HH_Purpose_Shop.label>買い物</HH_Purpose_Shop.label>
+  <HH_Purpose_Spa.description>浸かって、汗をかいて、甘やかされに来ました。</HH_Purpose_Spa.description>
+  <HH_Purpose_Spa.label>スパの一日</HH_Purpose_Spa.label>
+</LanguageData>

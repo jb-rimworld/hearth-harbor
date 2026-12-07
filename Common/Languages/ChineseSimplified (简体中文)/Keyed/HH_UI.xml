@@ -279,8 +279,6 @@
   <HH.Setting.core.picky>挑剔的访客</HH.Setting.core.picky>
   <HH.Setting.core.picky.Desc>访客对每次停留的期望都会略高（期望 +0.1）。</HH.Setting.core.picky.Desc>
   <HH.Setting.core.ironBank>铁银行</HH.Setting.core.ironBank>
-  <HH.Setting.core.noResearchGating>研究不设门槛</HH.Setting.core.noResearchGating>
-  <HH.Setting.core.noResearchGating.Desc>Hearth &amp; Harbor 与 Silverline 研究树上的所有内容从一开始就可用。</HH.Setting.core.noResearchGating.Desc>
   <HH.Setting.core.peacefulUnderworld>和平的地下世界</HH.Setting.core.peacefulUnderworld>
   <HH.Setting.core.showMath>让我看看算式</HH.Setting.core.showMath>
   <HH.Setting.core.showMath.Desc>在各处显示极客设置和公式。</HH.Setting.core.showMath.Desc>
@@ -328,4 +326,5 @@
   <HH.UI.Page.Sub.guests>所有住在或来访你旅店的人。点击一行可跳到该访客；点击处理方式一格可更改。</HH.UI.Page.Sub.guests>
   <HH.UI.Page.Sub.overview>今日一览：访客、营收，以及每家营业场所的状态。</HH.UI.Page.Sub.overview>
   <HH.UI.Page.Sub.underworld>后间各个部分正在做什么、等你回应的提议、耳语和收入。</HH.UI.Page.Sub.underworld>
+  <HH.UI.ModuleDesc.Attractions>适合你地图的景观：海滩、冰屋、观景台、温泉等等，供访客和殖民者享用。</HH.UI.ModuleDesc.Attractions>
 </LanguageData>

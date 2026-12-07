@@ -8,4 +8,5 @@
   <HH_ParkRest.reportString>sitzt auf einer Bank.</HH_ParkRest.reportString>
   <HH_TaxiDeparture.reportString>wartet auf ein Taxi.</HH_TaxiDeparture.reportString>
   <HH_Bodyguard.reportString>bewacht TargetA.</HH_Bodyguard.reportString>
+  <HH_ArcadePlay.reportString>spielt an einem Spielgerät.</HH_ArcadePlay.reportString>
 </LanguageData>
