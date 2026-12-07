@@ -128,4 +128,5 @@
   <HH.Kitchen.Or>ou</HH.Kitchen.Or>
   <HH.Setting.kitchen.cookSounds>Sons de cozinhar e comer</HH.Setting.kitchen.cookSounds>
   <HH.Setting.kitchen.cookSounds.Desc>Cada tipo de preparo (cortar, ferver em fogo baixo, grelhar, assar, fritar, cozinhar no vapor, sovar, defumar, resfriar) tem seu próprio som e pequeno efeito; pratos prontos e bem-feitos soam um sinal, e os bons pratos recebem uma reação feliz. Desligado: o som de fritar do vanilla para tudo.</HH.Setting.kitchen.cookSounds.Desc>
+  <HH.Kitchen.Cookbook.UnknownHintUnlock>Ainda não aprendido. {0}. Ou encontre um livro de receitas.</HH.Kitchen.Cookbook.UnknownHintUnlock>
 </LanguageData>

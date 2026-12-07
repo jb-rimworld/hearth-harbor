@@ -69,7 +69,7 @@
   <HH_Guide_PaceUnlocks.steps.0.label>Vyber tempo: Klidné (výchozí), Standardní, Rušné nebo Vlastní.</HH_Guide_PaceUnlocks.steps.0.label>
   <HH_Guide_PaceUnlocks.steps.1.description>Hosté: hostění hostů odemyká budovy krok za krokem. Technologická úroveň: ihned je otevřeno všechno, co odpovídá technologické úrovni tvé kolonie. Výzkum: výzkumné projekty Hearth &amp; Harbor jako dřív.</HH_Guide_PaceUnlocks.steps.1.description>
   <HH_Guide_PaceUnlocks.steps.1.label>Vyber režim odemykání: Hosté (výchozí), Technologická úroveň nebo Výzkum.</HH_Guide_PaceUnlocks.steps.1.label>
-  <HH_Guide_PaceUnlocks.steps.2.description>V režimu Hosté se za každého hosta na přenocování, který odejde v klidu, počítá jeden bod hostů, za denního návštěvníka půl bodu. 3 body odemknou hostinskou činnost a další atrakce. Stránka Odemykání ukazuje, co přijde dál. V ostatních režimech se tento krok odškrtne sám.</HH_Guide_PaceUnlocks.steps.2.description>
+  <HH_Guide_PaceUnlocks.steps.2.description>V režimu Hosté se za každého hosta na přenocování, který odejde v klidu, počítá jeden bod hostů, za denního návštěvníka půl bodu. 2 body odemknou hostinskou činnost a další atrakce. Stránka Odemykání ukazuje, co přijde dál. V ostatních režimech se tento krok odškrtne sám.</HH_Guide_PaceUnlocks.steps.2.description>
   <HH_Guide_PaceUnlocks.steps.2.label>Dosáhni prvního stupně odemykání, První štamgasti.</HH_Guide_PaceUnlocks.steps.2.label>
   <HH_Guide_PaidRestrooms.description>S Dubs Bad Hygiene hosté platí za záchody, sprchy a koupele.</HH_Guide_PaidRestrooms.description>
   <HH_Guide_PaidRestrooms.label>Placené toalety</HH_Guide_PaidRestrooms.label>

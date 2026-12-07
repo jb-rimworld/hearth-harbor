@@ -20,16 +20,16 @@
   <HH.Attr.ColonistsMayUseDesc>Kolonisté ji smějí používat k odpočinku (zdarma).</HH.Attr.ColonistsMayUseDesc>
   <HH.Attr.Ev.AnimalRich>biom bohatý na zvířata</HH.Attr.Ev.AnimalRich>
   <HH.Attr.Ev.Beach>{0} polí pláže</HH.Attr.Ev.Beach>
-  <HH.Attr.Ev.Biome>biom: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.Biome>biom {0}</HH.Attr.Ev.Biome>
   <HH.Attr.Ev.CaveTile>dlaždice s jeskyněmi</HH.Attr.Ev.CaveTile>
   <HH.Attr.Ev.Caves>{0} polí jeskyní</HH.Attr.Ev.Caves>
   <HH.Attr.Ev.Coastal>pobřežní dlaždice</HH.Attr.Ev.Coastal>
   <HH.Attr.Ev.ColdMonths>{0} měsíců pod 0 °C</HH.Attr.Ev.ColdMonths>
   <HH.Attr.Ev.Hills>kopcovitý terén</HH.Attr.Ev.Hills>
   <HH.Attr.Ev.HotMonths>{0} měsíců nad 25 °C</HH.Attr.Ev.HotMonths>
-  <HH.Attr.Ev.Landmark>památka: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.Landmark>památka {0}</HH.Attr.Ev.Landmark>
   <HH.Attr.Ev.MinTemp>nejchladnější měsíc {0} °C</HH.Attr.Ev.MinTemp>
-  <HH.Attr.Ev.Mutator>prvek mapy: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Mutator>prvek mapy {0}</HH.Attr.Ev.Mutator>
   <HH.Attr.Ev.Pens>{0} zvířat ve výbězích</HH.Attr.Ev.Pens>
   <HH.Attr.Ev.PlantRich>bujná vegetace</HH.Attr.Ev.PlantRich>
   <HH.Attr.Ev.Snow>sníh na zemi</HH.Attr.Ev.Snow>
@@ -132,4 +132,5 @@
   <HH.Setting.attr.weatherMatters.Desc>Atrakce se zavírají za deště, zimy nebo vedra podle svých pravidel. Vypnuto: počítá se jen otevírací doba.</HH.Setting.attr.weatherMatters.Desc>
   <HH.Tab.Attractions>Atrakce</HH.Tab.Attractions>
   <HH.Unlock.Counter.AttractionVisits>návštěvy atrakcí</HH.Unlock.Counter.AttractionVisits>
+  <HH.Attr.Page.PriceSilver>{0} stříbra</HH.Attr.Page.PriceSilver>
 </LanguageData>

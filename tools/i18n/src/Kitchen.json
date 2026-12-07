@@ -24,6 +24,7 @@
   "HH.Kitchen.Cookbook.Known": "{0} of {1} dishes known",
   "HH.Kitchen.Cookbook.Unknown": "???",
   "HH.Kitchen.Cookbook.UnknownHint": "Not learned yet. Research {0}, or find a cookbook.",
+  "HH.Kitchen.Cookbook.UnknownHintUnlock": "Not learned yet. {0}. Or find a cookbook.",
   "HH.Kitchen.Cookbook.Level": "Level {0}",
   "HH.Kitchen.Cookbook.NoRecipe": "No recipe: {0}",
   "HH.Kitchen.Cookbook.Dark": "Hidden: the dark menu is off.",

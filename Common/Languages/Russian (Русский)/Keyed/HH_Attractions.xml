@@ -20,16 +20,16 @@
   <HH.Attr.ColonistsMayUseDesc>Колонисты могут пользоваться этим для отдыха (бесплатно).</HH.Attr.ColonistsMayUseDesc>
   <HH.Attr.Ev.AnimalRich>биом, богатый животными</HH.Attr.Ev.AnimalRich>
   <HH.Attr.Ev.Beach>клеток пляжа: {0}</HH.Attr.Ev.Beach>
-  <HH.Attr.Ev.Biome>биом: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.Biome>биом «{0}»</HH.Attr.Ev.Biome>
   <HH.Attr.Ev.CaveTile>тайл с пещерами</HH.Attr.Ev.CaveTile>
   <HH.Attr.Ev.Caves>клеток пещер: {0}</HH.Attr.Ev.Caves>
   <HH.Attr.Ev.Coastal>прибрежный тайл</HH.Attr.Ev.Coastal>
   <HH.Attr.Ev.ColdMonths>месяцев ниже 0 °C: {0}</HH.Attr.Ev.ColdMonths>
   <HH.Attr.Ev.Hills>холмистая местность</HH.Attr.Ev.Hills>
   <HH.Attr.Ev.HotMonths>месяцев выше 25 °C: {0}</HH.Attr.Ev.HotMonths>
-  <HH.Attr.Ev.Landmark>ориентир: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.Landmark>ориентир «{0}»</HH.Attr.Ev.Landmark>
   <HH.Attr.Ev.MinTemp>самый холодный месяц: {0} °C</HH.Attr.Ev.MinTemp>
-  <HH.Attr.Ev.Mutator>особенность карты: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Mutator>особенность карты «{0}»</HH.Attr.Ev.Mutator>
   <HH.Attr.Ev.Pens>животных в загонах: {0}</HH.Attr.Ev.Pens>
   <HH.Attr.Ev.PlantRich>пышная растительность</HH.Attr.Ev.PlantRich>
   <HH.Attr.Ev.Snow>снег на земле</HH.Attr.Ev.Snow>
@@ -132,4 +132,5 @@
   <HH.Setting.attr.weatherMatters.Desc>Достопримечательности закрываются в дождь, холод или жару согласно своим правилам. Выкл.: учитываются только часы работы.</HH.Setting.attr.weatherMatters.Desc>
   <HH.Tab.Attractions>Достопримечательности</HH.Tab.Attractions>
   <HH.Unlock.Counter.AttractionVisits>посещений достопримечательностей</HH.Unlock.Counter.AttractionVisits>
+  <HH.Attr.Page.PriceSilver>{0} серебра</HH.Attr.Page.PriceSilver>
 </LanguageData>

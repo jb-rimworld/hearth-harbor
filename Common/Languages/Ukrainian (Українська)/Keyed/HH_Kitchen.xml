@@ -128,4 +128,5 @@
   <HH.Kitchen.Or>або</HH.Kitchen.Or>
   <HH.Setting.kitchen.cookSounds>Звуки приготування та їжі</HH.Setting.kitchen.cookSounds>
   <HH.Setting.kitchen.cookSounds.Desc>Кожен вид приготування (нарізання, варіння, гриль, випікання, смаження, на пару, замішування, копчення, охолодження) має свій звук і невеликий ефект; готові страви дзвенять як сигнал, а хороші страви викликають радісну реакцію. Вимкнено: для всього звук смаження з оригінальної гри.</HH.Setting.kitchen.cookSounds.Desc>
+  <HH.Kitchen.Cookbook.UnknownHintUnlock>Ще не вивчено. {0}. Або знайдіть кулінарну книгу.</HH.Kitchen.Cookbook.UnknownHintUnlock>
 </LanguageData>

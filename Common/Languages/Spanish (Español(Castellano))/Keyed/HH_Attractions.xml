@@ -20,16 +20,16 @@
   <HH.Attr.ColonistsMayUseDesc>Los colonos pueden usarlo para su ocio (gratis).</HH.Attr.ColonistsMayUseDesc>
   <HH.Attr.Ev.AnimalRich>un bioma rico en animales</HH.Attr.Ev.AnimalRich>
   <HH.Attr.Ev.Beach>{0} casillas de playa</HH.Attr.Ev.Beach>
-  <HH.Attr.Ev.Biome>bioma: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.Biome>bioma {0}</HH.Attr.Ev.Biome>
   <HH.Attr.Ev.CaveTile>una casilla con cuevas</HH.Attr.Ev.CaveTile>
   <HH.Attr.Ev.Caves>{0} casillas de cueva</HH.Attr.Ev.Caves>
   <HH.Attr.Ev.Coastal>una casilla costera</HH.Attr.Ev.Coastal>
   <HH.Attr.Ev.ColdMonths>{0} meses bajo 0 °C</HH.Attr.Ev.ColdMonths>
   <HH.Attr.Ev.Hills>terreno montañoso</HH.Attr.Ev.Hills>
   <HH.Attr.Ev.HotMonths>{0} meses sobre 25 °C</HH.Attr.Ev.HotMonths>
-  <HH.Attr.Ev.Landmark>lugar emblemático: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.Landmark>lugar emblemático {0}</HH.Attr.Ev.Landmark>
   <HH.Attr.Ev.MinTemp>mes más frío: {0} °C</HH.Attr.Ev.MinTemp>
-  <HH.Attr.Ev.Mutator>rasgo del mapa: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Mutator>rasgo del mapa {0}</HH.Attr.Ev.Mutator>
   <HH.Attr.Ev.Pens>{0} animales en corrales</HH.Attr.Ev.Pens>
   <HH.Attr.Ev.PlantRich>vegetación exuberante</HH.Attr.Ev.PlantRich>
   <HH.Attr.Ev.Snow>nieve en el suelo</HH.Attr.Ev.Snow>
@@ -132,4 +132,5 @@
   <HH.Setting.attr.weatherMatters.Desc>Las atracciones cierran con lluvia, frío o calor según sus reglas. Desactivado: solo cuenta el horario.</HH.Setting.attr.weatherMatters.Desc>
   <HH.Tab.Attractions>Atracciones</HH.Tab.Attractions>
   <HH.Unlock.Counter.AttractionVisits>visitas a atracciones</HH.Unlock.Counter.AttractionVisits>
+  <HH.Attr.Page.PriceSilver>{0} de plata</HH.Attr.Page.PriceSilver>
 </LanguageData>

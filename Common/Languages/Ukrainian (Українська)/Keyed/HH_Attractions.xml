@@ -20,16 +20,16 @@
   <HH.Attr.ColonistsMayUseDesc>Колоністи можуть користуватися цим для відпочинку (безкоштовно).</HH.Attr.ColonistsMayUseDesc>
   <HH.Attr.Ev.AnimalRich>біом, багатий на тварин</HH.Attr.Ev.AnimalRich>
   <HH.Attr.Ev.Beach>клітинок пляжу: {0}</HH.Attr.Ev.Beach>
-  <HH.Attr.Ev.Biome>біом: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.Biome>біом «{0}»</HH.Attr.Ev.Biome>
   <HH.Attr.Ev.CaveTile>тайл із печерами</HH.Attr.Ev.CaveTile>
   <HH.Attr.Ev.Caves>клітинок печер: {0}</HH.Attr.Ev.Caves>
   <HH.Attr.Ev.Coastal>прибережний тайл</HH.Attr.Ev.Coastal>
   <HH.Attr.Ev.ColdMonths>місяців нижче 0 °C: {0}</HH.Attr.Ev.ColdMonths>
   <HH.Attr.Ev.Hills>горбиста місцевість</HH.Attr.Ev.Hills>
   <HH.Attr.Ev.HotMonths>місяців вище 25 °C: {0}</HH.Attr.Ev.HotMonths>
-  <HH.Attr.Ev.Landmark>орієнтир: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.Landmark>орієнтир «{0}»</HH.Attr.Ev.Landmark>
   <HH.Attr.Ev.MinTemp>найхолодніший місяць: {0} °C</HH.Attr.Ev.MinTemp>
-  <HH.Attr.Ev.Mutator>особливість карти: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Mutator>особливість карти «{0}»</HH.Attr.Ev.Mutator>
   <HH.Attr.Ev.Pens>тварин у загонах: {0}</HH.Attr.Ev.Pens>
   <HH.Attr.Ev.PlantRich>буйна рослинність</HH.Attr.Ev.PlantRich>
   <HH.Attr.Ev.Snow>сніг на землі</HH.Attr.Ev.Snow>
@@ -132,4 +132,5 @@
   <HH.Setting.attr.weatherMatters.Desc>Атракції зачиняються в дощ, холод чи спеку згідно зі своїми правилами. Вимкнено: враховуються лише години роботи.</HH.Setting.attr.weatherMatters.Desc>
   <HH.Tab.Attractions>Атракції</HH.Tab.Attractions>
   <HH.Unlock.Counter.AttractionVisits>відвідувань атракцій</HH.Unlock.Counter.AttractionVisits>
+  <HH.Attr.Page.PriceSilver>{0} срібла</HH.Attr.Page.PriceSilver>
 </LanguageData>

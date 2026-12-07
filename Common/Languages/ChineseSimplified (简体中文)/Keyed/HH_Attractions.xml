@@ -20,16 +20,16 @@
   <HH.Attr.ColonistsMayUseDesc>殖民者可以用它来娱乐（免费）。</HH.Attr.ColonistsMayUseDesc>
   <HH.Attr.Ev.AnimalRich>动物丰富的生物群系</HH.Attr.Ev.AnimalRich>
   <HH.Attr.Ev.Beach>{0}格海滩</HH.Attr.Ev.Beach>
-  <HH.Attr.Ev.Biome>生物群系：{0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.Biome>{0}（生物群系）</HH.Attr.Ev.Biome>
   <HH.Attr.Ev.CaveTile>有洞穴的地块</HH.Attr.Ev.CaveTile>
   <HH.Attr.Ev.Caves>{0}格洞穴</HH.Attr.Ev.Caves>
   <HH.Attr.Ev.Coastal>沿海地块</HH.Attr.Ev.Coastal>
   <HH.Attr.Ev.ColdMonths>{0}个月低于0 °C</HH.Attr.Ev.ColdMonths>
   <HH.Attr.Ev.Hills>丘陵地形</HH.Attr.Ev.Hills>
   <HH.Attr.Ev.HotMonths>{0}个月高于25 °C</HH.Attr.Ev.HotMonths>
-  <HH.Attr.Ev.Landmark>地标：{0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.Landmark>{0}（地标）</HH.Attr.Ev.Landmark>
   <HH.Attr.Ev.MinTemp>最冷月{0} °C</HH.Attr.Ev.MinTemp>
-  <HH.Attr.Ev.Mutator>地图特征：{0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Mutator>{0}（地图特征）</HH.Attr.Ev.Mutator>
   <HH.Attr.Ev.Pens>兽栏中有{0}只动物</HH.Attr.Ev.Pens>
   <HH.Attr.Ev.PlantRich>植被繁茂</HH.Attr.Ev.PlantRich>
   <HH.Attr.Ev.Snow>地面积雪</HH.Attr.Ev.Snow>
@@ -132,4 +132,5 @@
   <HH.Setting.attr.weatherMatters.Desc>景点会按各自规则在下雨、寒冷或炎热时关闭。关闭此项：只看营业时间。</HH.Setting.attr.weatherMatters.Desc>
   <HH.Tab.Attractions>景点</HH.Tab.Attractions>
   <HH.Unlock.Counter.AttractionVisits>景点参观次数</HH.Unlock.Counter.AttractionVisits>
+  <HH.Attr.Page.PriceSilver>{0} 银币</HH.Attr.Page.PriceSilver>
 </LanguageData>

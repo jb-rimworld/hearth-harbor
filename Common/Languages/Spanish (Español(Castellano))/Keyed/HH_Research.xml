@@ -74,4 +74,5 @@
   <HH.Unlock.Step.M6>Famosa</HH.Unlock.Step.M6>
   <HH.Unlock.Step.Underworld>Contactos turbios</HH.Unlock.Step.Underworld>
   <HH.Unlock.WhyStep>Se desbloquea en {0}: {1}</HH.Unlock.WhyStep>
+  <HH.Unlock.Migration.ModeGuestsFallback>Modo de desbloqueo: Huéspedes. Ahora mismo funciona como Nivel tecnológico porque {0}; todo lo que encaja con el nivel tecnológico de tu colonia está abierto.</HH.Unlock.Migration.ModeGuestsFallback>
 </LanguageData>

@@ -74,4 +74,5 @@
   <HH.Unlock.Step.M6>Berühmt</HH.Unlock.Step.M6>
   <HH.Unlock.Step.Underworld>Zwielichtige Verbindungen</HH.Unlock.Step.Underworld>
   <HH.Unlock.WhyStep>Wird freigeschaltet bei {0}: {1}</HH.Unlock.WhyStep>
+  <HH.Unlock.Migration.ModeGuestsFallback>Freischaltmodus: Gäste. Gerade funktioniert er wie Technologiestufe, weil {0}; was zur Technologiestufe deiner Kolonie passt, ist offen.</HH.Unlock.Migration.ModeGuestsFallback>
 </LanguageData>

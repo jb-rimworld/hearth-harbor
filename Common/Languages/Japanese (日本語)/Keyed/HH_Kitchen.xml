@@ -128,4 +128,5 @@
   <HH.Kitchen.Or>または</HH.Kitchen.Or>
   <HH.Setting.kitchen.cookSounds>調理と食事の音</HH.Setting.kitchen.cookSounds>
   <HH.Setting.kitchen.cookSounds.Desc>調理の種類ごと（刻む、煮る、焼く、ベイク、炒める、蒸す、こねる、燻す、冷やす）に固有の音と小さな効果があり、完成した料理は合図の音を鳴らし、良い皿は喜びの反応を得ます。オフ: すべてバニラの炒め音。</HH.Setting.kitchen.cookSounds.Desc>
+  <HH.Kitchen.Cookbook.UnknownHintUnlock>まだ習得していません。{0}。または料理本を見つけてください。</HH.Kitchen.Cookbook.UnknownHintUnlock>
 </LanguageData>

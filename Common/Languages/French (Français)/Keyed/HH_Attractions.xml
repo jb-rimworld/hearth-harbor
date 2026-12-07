@@ -20,16 +20,16 @@
   <HH.Attr.ColonistsMayUseDesc>Les colons peuvent s'en servir pour se détendre (gratuit).</HH.Attr.ColonistsMayUseDesc>
   <HH.Attr.Ev.AnimalRich>un biome riche en animaux</HH.Attr.Ev.AnimalRich>
   <HH.Attr.Ev.Beach>{0} cases de plage</HH.Attr.Ev.Beach>
-  <HH.Attr.Ev.Biome>biome : {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.Biome>biome {0}</HH.Attr.Ev.Biome>
   <HH.Attr.Ev.CaveTile>une zone avec des grottes</HH.Attr.Ev.CaveTile>
   <HH.Attr.Ev.Caves>{0} cases de grotte</HH.Attr.Ev.Caves>
   <HH.Attr.Ev.Coastal>une zone côtière</HH.Attr.Ev.Coastal>
   <HH.Attr.Ev.ColdMonths>{0} mois sous 0 °C</HH.Attr.Ev.ColdMonths>
   <HH.Attr.Ev.Hills>un terrain vallonné</HH.Attr.Ev.Hills>
   <HH.Attr.Ev.HotMonths>{0} mois au-dessus de 25 °C</HH.Attr.Ev.HotMonths>
-  <HH.Attr.Ev.Landmark>site remarquable : {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.Landmark>site remarquable {0}</HH.Attr.Ev.Landmark>
   <HH.Attr.Ev.MinTemp>mois le plus froid : {0} °C</HH.Attr.Ev.MinTemp>
-  <HH.Attr.Ev.Mutator>particularité de la carte : {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Mutator>particularité de la carte {0}</HH.Attr.Ev.Mutator>
   <HH.Attr.Ev.Pens>{0} animaux dans des enclos</HH.Attr.Ev.Pens>
   <HH.Attr.Ev.PlantRich>une végétation luxuriante</HH.Attr.Ev.PlantRich>
   <HH.Attr.Ev.Snow>de la neige au sol</HH.Attr.Ev.Snow>
@@ -132,4 +132,5 @@
   <HH.Setting.attr.weatherMatters.Desc>Les attractions ferment sous la pluie, par grand froid ou forte chaleur selon leurs règles. Désactivé : seuls les horaires d'ouverture comptent.</HH.Setting.attr.weatherMatters.Desc>
   <HH.Tab.Attractions>Attractions</HH.Tab.Attractions>
   <HH.Unlock.Counter.AttractionVisits>visites d'attractions</HH.Unlock.Counter.AttractionVisits>
+  <HH.Attr.Page.PriceSilver>{0} d'argent</HH.Attr.Page.PriceSilver>
 </LanguageData>

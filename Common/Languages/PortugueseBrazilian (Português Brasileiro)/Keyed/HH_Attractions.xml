@@ -20,16 +20,16 @@
   <HH.Attr.ColonistsMayUseDesc>Os colonos podem usar para lazer (grátis).</HH.Attr.ColonistsMayUseDesc>
   <HH.Attr.Ev.AnimalRich>um bioma rico em animais</HH.Attr.Ev.AnimalRich>
   <HH.Attr.Ev.Beach>{0} casas de praia</HH.Attr.Ev.Beach>
-  <HH.Attr.Ev.Biome>bioma: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.Biome>bioma {0}</HH.Attr.Ev.Biome>
   <HH.Attr.Ev.CaveTile>um terreno com cavernas</HH.Attr.Ev.CaveTile>
   <HH.Attr.Ev.Caves>{0} casas de caverna</HH.Attr.Ev.Caves>
   <HH.Attr.Ev.Coastal>um terreno costeiro</HH.Attr.Ev.Coastal>
   <HH.Attr.Ev.ColdMonths>{0} meses abaixo de 0 °C</HH.Attr.Ev.ColdMonths>
   <HH.Attr.Ev.Hills>terreno com colinas</HH.Attr.Ev.Hills>
   <HH.Attr.Ev.HotMonths>{0} meses acima de 25 °C</HH.Attr.Ev.HotMonths>
-  <HH.Attr.Ev.Landmark>marco: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.Landmark>marco {0}</HH.Attr.Ev.Landmark>
   <HH.Attr.Ev.MinTemp>mês mais frio: {0} °C</HH.Attr.Ev.MinTemp>
-  <HH.Attr.Ev.Mutator>característica do mapa: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Mutator>característica do mapa {0}</HH.Attr.Ev.Mutator>
   <HH.Attr.Ev.Pens>{0} animais em cercados</HH.Attr.Ev.Pens>
   <HH.Attr.Ev.PlantRich>vegetação exuberante</HH.Attr.Ev.PlantRich>
   <HH.Attr.Ev.Snow>neve no chão</HH.Attr.Ev.Snow>
@@ -132,4 +132,5 @@
   <HH.Setting.attr.weatherMatters.Desc>As atrações fecham com chuva, frio ou calor conforme as suas regras. Desligado: só conta o horário de funcionamento.</HH.Setting.attr.weatherMatters.Desc>
   <HH.Tab.Attractions>Atrações</HH.Tab.Attractions>
   <HH.Unlock.Counter.AttractionVisits>visitas a atrações</HH.Unlock.Counter.AttractionVisits>
+  <HH.Attr.Page.PriceSilver>{0} de prata</HH.Attr.Page.PriceSilver>
 </LanguageData>

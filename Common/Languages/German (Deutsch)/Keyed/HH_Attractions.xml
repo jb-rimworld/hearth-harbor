@@ -20,16 +20,16 @@
   <HH.Attr.ColonistsMayUseDesc>Kolonisten dürfen es zur Erholung nutzen (kostenlos).</HH.Attr.ColonistsMayUseDesc>
   <HH.Attr.Ev.AnimalRich>ein tierreiches Biom</HH.Attr.Ev.AnimalRich>
   <HH.Attr.Ev.Beach>{0} Strandfelder</HH.Attr.Ev.Beach>
-  <HH.Attr.Ev.Biome>Biom: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.Biome>Biom {0}</HH.Attr.Ev.Biome>
   <HH.Attr.Ev.CaveTile>ein Gebiet mit Höhlen</HH.Attr.Ev.CaveTile>
   <HH.Attr.Ev.Caves>{0} Höhlenfelder</HH.Attr.Ev.Caves>
   <HH.Attr.Ev.Coastal>ein Küstengebiet</HH.Attr.Ev.Coastal>
   <HH.Attr.Ev.ColdMonths>{0} Monate unter 0 °C</HH.Attr.Ev.ColdMonths>
   <HH.Attr.Ev.Hills>hügeliges Gelände</HH.Attr.Ev.Hills>
   <HH.Attr.Ev.HotMonths>{0} Monate über 25 °C</HH.Attr.Ev.HotMonths>
-  <HH.Attr.Ev.Landmark>Landmarke: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.Landmark>Landmarke {0}</HH.Attr.Ev.Landmark>
   <HH.Attr.Ev.MinTemp>kältester Monat {0} °C</HH.Attr.Ev.MinTemp>
-  <HH.Attr.Ev.Mutator>Kartenmerkmal: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Mutator>Kartenmerkmal {0}</HH.Attr.Ev.Mutator>
   <HH.Attr.Ev.Pens>{0} Tiere in Gehegen</HH.Attr.Ev.Pens>
   <HH.Attr.Ev.PlantRich>üppiger Pflanzenwuchs</HH.Attr.Ev.PlantRich>
   <HH.Attr.Ev.Snow>Schnee am Boden</HH.Attr.Ev.Snow>
@@ -132,4 +132,5 @@
   <HH.Setting.attr.weatherMatters.Desc>Attraktionen schließen bei Regen, Kälte oder Hitze, wie es ihre Regeln vorsehen. Aus: Nur die Öffnungszeiten zählen.</HH.Setting.attr.weatherMatters.Desc>
   <HH.Tab.Attractions>Attraktionen</HH.Tab.Attractions>
   <HH.Unlock.Counter.AttractionVisits>Attraktionsbesuche</HH.Unlock.Counter.AttractionVisits>
+  <HH.Attr.Page.PriceSilver>{0} Silber</HH.Attr.Page.PriceSilver>
 </LanguageData>

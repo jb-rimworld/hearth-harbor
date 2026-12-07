@@ -69,7 +69,7 @@
   <HH_Guide_PaceUnlocks.steps.0.label>选择节奏：轻松（默认）、标准、繁忙或自定义。</HH_Guide_PaceUnlocks.steps.0.label>
   <HH_Guide_PaceUnlocks.steps.1.description>访客：接待访客会逐步解锁建筑。科技水平：凡是与你殖民地科技水平相符的立刻开放。研究：与以前一样，使用 Hearth &amp; Harbor 的研究项目。</HH_Guide_PaceUnlocks.steps.1.description>
   <HH_Guide_PaceUnlocks.steps.1.label>选择解锁模式：访客（默认）、科技水平或研究。</HH_Guide_PaceUnlocks.steps.1.label>
-  <HH_Guide_PaceUnlocks.steps.2.description>在访客模式下，每位平安离开的过夜访客计一个访客点，每位当日游客计半个点。3点解锁旅店经营和更多景点。解锁页面会显示接下来是什么。在其他模式下，这一步会自动打勾。</HH_Guide_PaceUnlocks.steps.2.description>
+  <HH_Guide_PaceUnlocks.steps.2.description>在访客模式下，每位平安离开的过夜访客计一个访客点，每位当日游客计半个点。2点解锁旅店经营和更多景点。解锁页面会显示接下来是什么。在其他模式下，这一步会自动打勾。</HH_Guide_PaceUnlocks.steps.2.description>
   <HH_Guide_PaceUnlocks.steps.2.label>达到第一个解锁阶段：首批常客。</HH_Guide_PaceUnlocks.steps.2.label>
   <HH_Guide_PaidRestrooms.description>有了 Dubs Bad Hygiene，访客要为厕所、淋浴和浴缸付费。</HH_Guide_PaidRestrooms.description>
   <HH_Guide_PaidRestrooms.label>收费洗手间</HH_Guide_PaidRestrooms.label>

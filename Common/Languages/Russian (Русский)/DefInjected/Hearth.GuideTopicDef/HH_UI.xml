@@ -69,7 +69,7 @@
   <HH_Guide_PaceUnlocks.steps.0.label>Выберите темп: «Спокойный» (по умолчанию), «Стандартный», «Оживлённый» или «Свой».</HH_Guide_PaceUnlocks.steps.0.label>
   <HH_Guide_PaceUnlocks.steps.1.description>«Гости»: приём гостей открывает постройки шаг за шагом. «Технологический уровень»: сразу открыто всё, что подходит технологическому уровню вашей колонии. «Исследования»: исследовательские проекты Hearth &amp; Harbor, как раньше.</HH_Guide_PaceUnlocks.steps.1.description>
   <HH_Guide_PaceUnlocks.steps.1.label>Выберите режим разблокировки: «Гости» (по умолчанию), «Технологический уровень» или «Исследования».</HH_Guide_PaceUnlocks.steps.1.label>
-  <HH_Guide_PaceUnlocks.steps.2.description>В режиме «Гости» каждый ночной гость, ушедший с миром, приносит одно гостевое очко, каждый дневной посетитель — пол-очка. 3 очка открывают «Трактирное дело» и новые достопримечательности. Страница «Разблокировки» показывает, что будет дальше. В остальных режимах этот шаг отмечается сам.</HH_Guide_PaceUnlocks.steps.2.description>
+  <HH_Guide_PaceUnlocks.steps.2.description>В режиме «Гости» каждый ночной гость, ушедший с миром, приносит одно гостевое очко, каждый дневной посетитель — пол-очка. 2 очка открывают «Трактирное дело» и новые достопримечательности. Страница «Разблокировки» показывает, что будет дальше. В остальных режимах этот шаг отмечается сам.</HH_Guide_PaceUnlocks.steps.2.description>
   <HH_Guide_PaceUnlocks.steps.2.label>Достигните первой ступени разблокировки, «Первые завсегдатаи».</HH_Guide_PaceUnlocks.steps.2.label>
   <HH_Guide_PaidRestrooms.description>С Dubs Bad Hygiene гости платят за туалеты, душ и ванны.</HH_Guide_PaidRestrooms.description>
   <HH_Guide_PaidRestrooms.label>Платные уборные</HH_Guide_PaidRestrooms.label>

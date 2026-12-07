@@ -128,4 +128,5 @@
   <HH.Kitchen.Or>или</HH.Kitchen.Or>
   <HH.Setting.kitchen.cookSounds>Звуки готовки и еды</HH.Setting.kitchen.cookSounds>
   <HH.Setting.kitchen.cookSounds.Desc>У каждого вида готовки (нарезка, томление, гриль, выпечка, жарка, готовка на пару, замес, копчение, охлаждение) свой звук и небольшой эффект; готовые блюда звонко сигнализируют, а хорошие тарелки вызывают радость. Выкл.: для всего ванильный звук жарки на сковороде.</HH.Setting.kitchen.cookSounds.Desc>
+  <HH.Kitchen.Cookbook.UnknownHintUnlock>Пока не освоено. {0}. Или найдите кулинарную книгу.</HH.Kitchen.Cookbook.UnknownHintUnlock>
 </LanguageData>

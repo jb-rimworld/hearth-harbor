@@ -20,16 +20,16 @@
   <HH.Attr.ColonistsMayUseDesc>식민지 주민이 여가로 이용할 수 있습니다(무료).</HH.Attr.ColonistsMayUseDesc>
   <HH.Attr.Ev.AnimalRich>동물이 풍부한 생물군계</HH.Attr.Ev.AnimalRich>
   <HH.Attr.Ev.Beach>해변 {0}칸</HH.Attr.Ev.Beach>
-  <HH.Attr.Ev.Biome>생물군계: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.Biome>{0} (생물군계)</HH.Attr.Ev.Biome>
   <HH.Attr.Ev.CaveTile>동굴이 있는 타일</HH.Attr.Ev.CaveTile>
   <HH.Attr.Ev.Caves>동굴 {0}칸</HH.Attr.Ev.Caves>
   <HH.Attr.Ev.Coastal>해안 타일</HH.Attr.Ev.Coastal>
   <HH.Attr.Ev.ColdMonths>0°C 아래인 달이 {0}개월</HH.Attr.Ev.ColdMonths>
   <HH.Attr.Ev.Hills>구릉 지형</HH.Attr.Ev.Hills>
   <HH.Attr.Ev.HotMonths>25°C 넘는 달이 {0}개월</HH.Attr.Ev.HotMonths>
-  <HH.Attr.Ev.Landmark>명소: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.Landmark>{0} (명소)</HH.Attr.Ev.Landmark>
   <HH.Attr.Ev.MinTemp>가장 추운 달 {0}°C</HH.Attr.Ev.MinTemp>
-  <HH.Attr.Ev.Mutator>지도 특징: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Mutator>{0} (지도 특징)</HH.Attr.Ev.Mutator>
   <HH.Attr.Ev.Pens>우리 안의 동물 {0}마리</HH.Attr.Ev.Pens>
   <HH.Attr.Ev.PlantRich>풍성한 식생</HH.Attr.Ev.PlantRich>
   <HH.Attr.Ev.Snow>눈 쌓임</HH.Attr.Ev.Snow>
@@ -132,4 +132,5 @@
   <HH.Setting.attr.weatherMatters.Desc>명소는 규칙에 따라 비, 추위, 더위에 문을 닫습니다. 끄면 영업 시간만 영향을 줍니다.</HH.Setting.attr.weatherMatters.Desc>
   <HH.Tab.Attractions>명소</HH.Tab.Attractions>
   <HH.Unlock.Counter.AttractionVisits>명소 방문</HH.Unlock.Counter.AttractionVisits>
+  <HH.Attr.Page.PriceSilver>은화 {0}</HH.Attr.Page.PriceSilver>
 </LanguageData>

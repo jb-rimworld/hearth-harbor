@@ -20,16 +20,16 @@
   <HH.Attr.ColonistsMayUseDesc>入植者は娯楽として利用できます（無料）。</HH.Attr.ColonistsMayUseDesc>
   <HH.Attr.Ev.AnimalRich>動物が豊富なバイオーム</HH.Attr.Ev.AnimalRich>
   <HH.Attr.Ev.Beach>ビーチが{0}マス</HH.Attr.Ev.Beach>
-  <HH.Attr.Ev.Biome>バイオーム: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.Biome>{0}（バイオーム）</HH.Attr.Ev.Biome>
   <HH.Attr.Ev.CaveTile>洞窟のあるタイル</HH.Attr.Ev.CaveTile>
   <HH.Attr.Ev.Caves>洞窟が{0}マス</HH.Attr.Ev.Caves>
   <HH.Attr.Ev.Coastal>沿岸のタイル</HH.Attr.Ev.Coastal>
   <HH.Attr.Ev.ColdMonths>0℃を下回る月が{0}か月</HH.Attr.Ev.ColdMonths>
   <HH.Attr.Ev.Hills>丘陵地形</HH.Attr.Ev.Hills>
   <HH.Attr.Ev.HotMonths>25℃を超える月が{0}か月</HH.Attr.Ev.HotMonths>
-  <HH.Attr.Ev.Landmark>名所: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.Landmark>{0}（名所）</HH.Attr.Ev.Landmark>
   <HH.Attr.Ev.MinTemp>最も寒い月は{0}℃</HH.Attr.Ev.MinTemp>
-  <HH.Attr.Ev.Mutator>マップの特徴: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Mutator>{0}（マップの特徴）</HH.Attr.Ev.Mutator>
   <HH.Attr.Ev.Pens>囲いの中に動物が{0}頭</HH.Attr.Ev.Pens>
   <HH.Attr.Ev.PlantRich>豊かな植生</HH.Attr.Ev.PlantRich>
   <HH.Attr.Ev.Snow>積雪あり</HH.Attr.Ev.Snow>
@@ -132,4 +132,5 @@
   <HH.Setting.attr.weatherMatters.Desc>名所は、ルールに従って雨、寒さ、暑さで閉まる。オフ: 営業時間だけが影響する。</HH.Setting.attr.weatherMatters.Desc>
   <HH.Tab.Attractions>名所</HH.Tab.Attractions>
   <HH.Unlock.Counter.AttractionVisits>名所の訪問</HH.Unlock.Counter.AttractionVisits>
+  <HH.Attr.Page.PriceSilver>{0} 銀貨</HH.Attr.Page.PriceSilver>
 </LanguageData>

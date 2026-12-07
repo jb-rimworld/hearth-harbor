@@ -375,7 +375,7 @@
   "Hearth.GuideTopicDef/HH_Guide_PaceUnlocks.steps.1.label": "Pick an unlock mode: Guests (the default), Tech level or Research.",
   "Hearth.GuideTopicDef/HH_Guide_PaceUnlocks.steps.1.description": "Guests: hosting guests opens buildings step by step. Tech level: whatever fits your colony's tech level is open at once. Research: the research projects of Hearth & Harbor, as before.",
   "Hearth.GuideTopicDef/HH_Guide_PaceUnlocks.steps.2.label": "Reach the first unlock step, First regulars.",
-  "Hearth.GuideTopicDef/HH_Guide_PaceUnlocks.steps.2.description": "In the Guests mode every overnight guest who leaves in peace counts one guest point, every day visitor half a point. 3 points open Innkeeping and more attractions. The Unlocks page shows what comes next. In the other modes this step ticks itself.",
+  "Hearth.GuideTopicDef/HH_Guide_PaceUnlocks.steps.2.description": "In the Guests mode every overnight guest who leaves in peace counts one guest point, every day visitor half a point. 2 points open Innkeeping and more attractions. The Unlocks page shows what comes next. In the other modes this step ticks itself.",
   "Hearth.GuideTopicDef/HH_Guide_Attractions.label": "Attractions",
   "Hearth.GuideTopicDef/HH_Guide_Attractions.description": "Sights that fit your map. Guests pay to visit them, colonists enjoy them for free.",
   "Hearth.GuideTopicDef/HH_Guide_Attractions.steps.0.label": "Open the Attractions page and look at Your map.",

@@ -128,4 +128,5 @@
   <HH.Kitchen.Or>或</HH.Kitchen.Or>
   <HH.Setting.kitchen.cookSounds>烹饪与进食音效</HH.Setting.kitchen.cookSounds>
   <HH.Setting.kitchen.cookSounds.Desc>每种烹饪方式（切、炖、烤、焗、炸、蒸、揉、熏、冷藏）都有各自的声音和小效果；做好的菜会响起提示音，优质菜品会引来愉快的反应。关闭：所有烹饪都使用原版的煎锅音效。</HH.Setting.kitchen.cookSounds.Desc>
+  <HH.Kitchen.Cookbook.UnknownHintUnlock>尚未学会。{0}。或者找一本食谱。</HH.Kitchen.Cookbook.UnknownHintUnlock>
 </LanguageData>

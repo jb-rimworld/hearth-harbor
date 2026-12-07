@@ -128,4 +128,5 @@
   <HH.Kitchen.Or>o</HH.Kitchen.Or>
   <HH.Setting.kitchen.cookSounds>Sonidos de cocinar y comer</HH.Setting.kitchen.cookSounds>
   <HH.Setting.kitchen.cookSounds.Desc>Cada tipo de cocción (picar, hervir a fuego lento, asar a la parrilla, hornear, freír, cocer al vapor, amasar, ahumar, enfriar) tiene su propio sonido y un pequeño efecto; los platos terminados suenan con un aviso y los buenos platos provocan una reacción alegre. Desactivado: el sonido de sartén de siempre para todo.</HH.Setting.kitchen.cookSounds.Desc>
+  <HH.Kitchen.Cookbook.UnknownHintUnlock>Aún no aprendido. {0}. O encuentra un recetario.</HH.Kitchen.Cookbook.UnknownHintUnlock>
 </LanguageData>

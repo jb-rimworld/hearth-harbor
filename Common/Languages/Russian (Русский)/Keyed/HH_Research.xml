@@ -74,4 +74,5 @@
   <HH.Unlock.Step.M6>Знаменитые</HH.Unlock.Step.M6>
   <HH.Unlock.Step.Underworld>Тёмные связи</HH.Unlock.Step.Underworld>
   <HH.Unlock.WhyStep>Открывается на этапе «{0}»: {1}</HH.Unlock.WhyStep>
+  <HH.Unlock.Migration.ModeGuestsFallback>Режим разблокировки: «Гости». Сейчас он работает как «Технологический уровень», потому что {0}; всё, что соответствует технологическому уровню вашей колонии, открыто.</HH.Unlock.Migration.ModeGuestsFallback>
 </LanguageData>

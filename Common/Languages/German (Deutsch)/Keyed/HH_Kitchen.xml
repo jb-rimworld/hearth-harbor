@@ -128,4 +128,5 @@
   <HH.Kitchen.Or>oder</HH.Kitchen.Or>
   <HH.Setting.kitchen.cookSounds>Koch- und Essgeräusche</HH.Setting.kitchen.cookSounds>
   <HH.Setting.kitchen.cookSounds.Desc>Jede Zubereitungsart (Schneiden, Köcheln, Grillen, Backen, Braten, Dämpfen, Kneten, Räuchern, Kühlen) hat ihr eigenes Geräusch und einen kleinen Effekt, fertige feine Gerichte erklingen mit einem Signal, und gute Teller bringen eine fröhliche Reaktion. Aus: das Vanilla-Bratgeräusch für alles.</HH.Setting.kitchen.cookSounds.Desc>
+  <HH.Kitchen.Cookbook.UnknownHintUnlock>Noch nicht gelernt. {0}. Oder finde ein Kochbuch.</HH.Kitchen.Cookbook.UnknownHintUnlock>
 </LanguageData>

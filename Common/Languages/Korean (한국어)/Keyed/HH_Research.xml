@@ -74,4 +74,5 @@
   <HH.Unlock.Step.M6>유명</HH.Unlock.Step.M6>
   <HH.Unlock.Step.Underworld>수상한 인맥</HH.Unlock.Step.Underworld>
   <HH.Unlock.WhyStep>{0}에서 해금: {1}</HH.Unlock.WhyStep>
+  <HH.Unlock.Migration.ModeGuestsFallback>해금 방식: 손님 실적. 지금은 {0} 때문에 기술 수준 방식처럼 작동합니다. 식민지의 기술 수준에 맞는 것은 모두 열려 있습니다.</HH.Unlock.Migration.ModeGuestsFallback>
 </LanguageData>

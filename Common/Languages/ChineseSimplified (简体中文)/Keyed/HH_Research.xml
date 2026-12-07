@@ -74,4 +74,5 @@
   <HH.Unlock.Step.M6>声名远扬</HH.Unlock.Step.M6>
   <HH.Unlock.Step.Underworld>灰色关系</HH.Unlock.Step.Underworld>
   <HH.Unlock.WhyStep>在{0}解锁：{1}</HH.Unlock.WhyStep>
+  <HH.Unlock.Migration.ModeGuestsFallback>解锁模式：访客。目前它按科技水平模式运作，因为{0}；符合你殖民地科技水平的内容都已开放。</HH.Unlock.Migration.ModeGuestsFallback>
 </LanguageData>

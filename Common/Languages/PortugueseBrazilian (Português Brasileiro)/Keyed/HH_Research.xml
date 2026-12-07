@@ -74,4 +74,5 @@
   <HH.Unlock.Step.M6>Famosa</HH.Unlock.Step.M6>
   <HH.Unlock.Step.Underworld>Contatos suspeitos</HH.Unlock.Step.Underworld>
   <HH.Unlock.WhyStep>Desbloqueia em {0}: {1}</HH.Unlock.WhyStep>
+  <HH.Unlock.Migration.ModeGuestsFallback>Modo de desbloqueio: Hóspedes. No momento funciona como Nível tecnológico porque {0}; tudo o que cabe no nível tecnológico da sua colônia está liberado.</HH.Unlock.Migration.ModeGuestsFallback>
 </LanguageData>

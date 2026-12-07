@@ -69,7 +69,7 @@
   <HH_Guide_PaceUnlocks.steps.0.label>ペースを選びます: のんびり（初期値）、標準、繁盛、またはカスタム。</HH_Guide_PaceUnlocks.steps.0.label>
   <HH_Guide_PaceUnlocks.steps.1.description>客の実績: 客を迎えるたびに建物が段階的に解放されます。テクノロジーレベル: 入植地のテクノロジーレベルに合うものはすべて最初から使えます。研究: Hearth &amp; Harborの研究プロジェクトで、従来どおりです。</HH_Guide_PaceUnlocks.steps.1.description>
   <HH_Guide_PaceUnlocks.steps.1.label>解放モードを選びます: 客の実績（初期値）、テクノロジーレベル、または研究。</HH_Guide_PaceUnlocks.steps.1.label>
-  <HH_Guide_PaceUnlocks.steps.2.description>「客の実績」モードでは、無事に帰った宿泊客1人につき客ポイント1、日帰り客1人につき0.5ポイントが加算されます。3ポイントで宿の経営とさらに多くの名所が解放されます。次に何が来るかは「解放」ページに表示されます。ほかのモードでは、このステップは自動的にチェックされます。</HH_Guide_PaceUnlocks.steps.2.description>
+  <HH_Guide_PaceUnlocks.steps.2.description>「客の実績」モードでは、無事に帰った宿泊客1人につき客ポイント1、日帰り客1人につき0.5ポイントが加算されます。2ポイントで宿の経営とさらに多くの名所が解放されます。次に何が来るかは「解放」ページに表示されます。ほかのモードでは、このステップは自動的にチェックされます。</HH_Guide_PaceUnlocks.steps.2.description>
   <HH_Guide_PaceUnlocks.steps.2.label>最初の解放ステップ「最初の常連」に到達します。</HH_Guide_PaceUnlocks.steps.2.label>
   <HH_Guide_PaidRestrooms.description>Dubs Bad Hygieneを導入していると、客はトイレ、シャワー、風呂にお金を払います。</HH_Guide_PaidRestrooms.description>
   <HH_Guide_PaidRestrooms.label>有料トイレ</HH_Guide_PaidRestrooms.label>

@@ -29,7 +29,7 @@ Code: `Source/Hearth/Attractions`, defs: `Common/Defs/Attractions` (one file per
 | Tier | Guests mode (ladder step) | Research mode | Tech level mode |
 |---|---|---|---|
 | A | Welcome (a guest bed or venue sign exists) | open | open |
-| B | First regulars (3 guest points) | `HH_Attractions_1` "sightseeing" (300, needs Innkeeping) | open |
+| B | First regulars (2 guest points) | `HH_Attractions_1` "sightseeing" (300, needs Innkeeping) | open |
 | C | Local buzz (10 guest points) | `HH_Attractions_2` "guided outings" (600) | open |
 | D | Known house (15 guest points, 2 stars) | `HH_Attractions_3` "resort planning" (1000) | open |
 

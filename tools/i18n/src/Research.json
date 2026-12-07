@@ -29,6 +29,7 @@
   "HH.Unlock.Migration.Intro": "Hearth & Harbor 1.4 brings a new pace for guests and a new way to unlock buildings.",
   "HH.Unlock.Migration.IntroBank": "Silverline 1.4 brings a new way to unlock the bank.",
   "HH.Unlock.Migration.Kept": "Nothing you built or researched was taken away: finished research stays finished, and every step your colony already reached is open ({0}).",
+  "HH.Unlock.Migration.ModeGuestsFallback": "Unlock mode: Guests. Right now it works like Tech level because {0}; whatever fits your colony's tech level is open.",
   "HH.Unlock.Migration.ModeGuests": "Unlock mode: now Guests. Hosting guests opens buildings step by step, within your colony's tech level; nothing of Hearth & Harbor needs research any more.",
   "HH.Unlock.Migration.ModeKept": "Unlock mode: {0} (your setting, kept).",
   "HH.Unlock.Migration.ModeNew": "Unlock mode: now {0}. Whatever fits your colony's tech level is open; nothing needs research any more.",

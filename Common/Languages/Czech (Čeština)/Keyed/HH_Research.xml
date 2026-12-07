@@ -74,4 +74,5 @@
   <HH.Unlock.Step.M6>Slavný</HH.Unlock.Step.M6>
   <HH.Unlock.Step.Underworld>Pochybné styky</HH.Unlock.Step.Underworld>
   <HH.Unlock.WhyStep>Odemkne se v kroku {0}: {1}</HH.Unlock.WhyStep>
+  <HH.Unlock.Migration.ModeGuestsFallback>Režim odemykání: Hosté. Teď funguje jako Technologická úroveň, protože {0}; vše, co odpovídá technologické úrovni tvé kolonie, je otevřené.</HH.Unlock.Migration.ModeGuestsFallback>
 </LanguageData>

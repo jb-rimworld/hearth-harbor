@@ -58,7 +58,7 @@ namespace Hearth.Guests
                 // ---- the table ----
                 var table = new (string id, string parent, float gp, float stars, string opens)[]
                 {
-                    (InnUnlocks.M1, InnUnlocks.M0, 3, 0, "HH_Innkeeping"), (InnUnlocks.M2, InnUnlocks.M1, 6, 0, "HH_Bathhouse,HH_Casino_Tables"),
+                    (InnUnlocks.M1, InnUnlocks.M0, 2, 0, "HH_Innkeeping"), (InnUnlocks.M2, InnUnlocks.M1, 6, 0, "HH_Bathhouse,HH_Casino_Tables"),
                     (InnUnlocks.M3, InnUnlocks.M2, 10, 0, "HH_Gastronomy,HH_HotelManagement"), (InnUnlocks.M4, InnUnlocks.M3, 15, 2, "HH_CityLife_1,HH_Wellness,HH_Casino_Slots"),
                     (InnUnlocks.M5, InnUnlocks.M4, 22, 2, "HH_FineDining"), (InnUnlocks.M6, InnUnlocks.M5, 30, 3, "HH_CityLife_2"),
                     (InnUnlocks.Underworld, InnUnlocks.M1, 15, 0, "HH_TheHunt,HH_BlackClinic"),

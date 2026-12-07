@@ -74,4 +74,5 @@
   <HH.Unlock.Step.M6>有名</HH.Unlock.Step.M6>
   <HH.Unlock.Step.Underworld>怪しいつながり</HH.Unlock.Step.Underworld>
   <HH.Unlock.WhyStep>{0}で解放: {1}</HH.Unlock.WhyStep>
+  <HH.Unlock.Migration.ModeGuestsFallback>解放モード: 客の実績。現在は{0}ため、テクノロジーレベルモードと同じように動作します。入植地のテクノロジーレベルに合うものはすべて解放されています。</HH.Unlock.Migration.ModeGuestsFallback>
 </LanguageData>

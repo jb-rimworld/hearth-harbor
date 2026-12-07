@@ -69,7 +69,7 @@
   <HH_Guide_PaceUnlocks.steps.0.label>Wähle ein Tempo: Entspannt (Standard), Standard, Betriebsam oder Benutzerdefiniert.</HH_Guide_PaceUnlocks.steps.0.label>
   <HH_Guide_PaceUnlocks.steps.1.description>Gäste: Gäste zu bewirten öffnet Gebäude Schritt für Schritt. Technologiestufe: Alles, was zur Technologiestufe deiner Kolonie passt, ist sofort offen. Forschung: die Forschungsprojekte von Hearth &amp; Harbor, wie bisher.</HH_Guide_PaceUnlocks.steps.1.description>
   <HH_Guide_PaceUnlocks.steps.1.label>Wähle einen Freischaltmodus: Gäste (Standard), Technologiestufe oder Forschung.</HH_Guide_PaceUnlocks.steps.1.label>
-  <HH_Guide_PaceUnlocks.steps.2.description>Im Modus Gäste zählt jeder Übernachtungsgast, der in Frieden geht, einen Gästepunkt, jeder Tagesbesucher einen halben. 3 Punkte öffnen Gastwirtschaft und weitere Attraktionen. Die Seite Freischaltungen zeigt, was als Nächstes kommt. In den anderen Modi hakt sich dieser Schritt von selbst ab.</HH_Guide_PaceUnlocks.steps.2.description>
+  <HH_Guide_PaceUnlocks.steps.2.description>Im Modus Gäste zählt jeder Übernachtungsgast, der in Frieden geht, einen Gästepunkt, jeder Tagesbesucher einen halben. 2 Punkte öffnen Gastwirtschaft und weitere Attraktionen. Die Seite Freischaltungen zeigt, was als Nächstes kommt. In den anderen Modi hakt sich dieser Schritt von selbst ab.</HH_Guide_PaceUnlocks.steps.2.description>
   <HH_Guide_PaceUnlocks.steps.2.label>Erreiche die erste Freischaltstufe, Erste Stammgäste.</HH_Guide_PaceUnlocks.steps.2.label>
   <HH_Guide_PaidRestrooms.description>Mit Dubs Bad Hygiene zahlen Gäste für Toiletten, Duschen und Bäder.</HH_Guide_PaidRestrooms.description>
   <HH_Guide_PaidRestrooms.label>Kostenpflichtige Sanitäranlagen</HH_Guide_PaidRestrooms.label>

@@ -128,4 +128,5 @@
   <HH.Kitchen.Or>ou</HH.Kitchen.Or>
   <HH.Setting.kitchen.cookSounds>Sons de cuisson et de repas</HH.Setting.kitchen.cookSounds>
   <HH.Setting.kitchen.cookSounds.Desc>Chaque type de cuisson (hacher, mijoter, griller, cuire au four, frire, cuire à la vapeur, pétrir, fumer, refroidir) a son propre son et son petit effet ; un plat réussi fait retentir un signal, et les bons plats déclenchent une réaction joyeuse. Désactivé : le son de poêle d'origine pour tout.</HH.Setting.kitchen.cookSounds.Desc>
+  <HH.Kitchen.Cookbook.UnknownHintUnlock>Pas encore appris. {0}. Ou trouvez un livre de cuisine.</HH.Kitchen.Cookbook.UnknownHintUnlock>
 </LanguageData>

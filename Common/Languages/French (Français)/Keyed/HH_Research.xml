@@ -74,4 +74,5 @@
   <HH.Unlock.Step.M6>Célèbre</HH.Unlock.Step.M6>
   <HH.Unlock.Step.Underworld>Relations douteuses</HH.Unlock.Step.Underworld>
   <HH.Unlock.WhyStep>Se débloque à {0} : {1}</HH.Unlock.WhyStep>
+  <HH.Unlock.Migration.ModeGuestsFallback>Mode de déblocage : Invités. Pour l'instant, il fonctionne comme Niveau technologique, car {0} ; tout ce qui correspond au niveau technologique de votre colonie est ouvert.</HH.Unlock.Migration.ModeGuestsFallback>
 </LanguageData>

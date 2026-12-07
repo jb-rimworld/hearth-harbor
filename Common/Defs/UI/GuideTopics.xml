@@ -211,7 +211,7 @@
       <li>
         <id>ladder</id>
         <label>Reach the first unlock step, First regulars.</label>
-        <description>In the Guests mode every overnight guest who leaves in peace counts one guest point, every day visitor half a point. 3 points open Innkeeping and more attractions. The Unlocks page shows what comes next. In the other modes this step ticks itself.</description>
+        <description>In the Guests mode every overnight guest who leaves in peace counts one guest point, every day visitor half a point. 2 points open Innkeeping and more attractions. The Unlocks page shows what comes next. In the other modes this step ticks itself.</description>
         <check>unlockFirstRegulars</check>
         <jump>tab:unlocks</jump>
       </li>

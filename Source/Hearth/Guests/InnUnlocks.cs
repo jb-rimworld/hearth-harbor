@@ -35,7 +35,7 @@ namespace Hearth.Guests
             UnlockLadder.RegisterCounter(DayVisitors, "HH.Unlock.Counter.DayVisitors", "day visitors");
 
             Step(M0, "HH.Unlock.Step.M0", "Welcome", 0, null, null).Way(new UnlockNeed(HostingReady, 1)).AttractionTier = "A";
-            var m1 = Step(M1, "HH.Unlock.Step.M1", "First regulars", 10, M0, "HH_Innkeeping", "HH_Attractions_1"); m1.Way(GP(3)); m1.AttractionTier = "B";
+            var m1 = Step(M1, "HH.Unlock.Step.M1", "First regulars", 10, M0, "HH_Innkeeping", "HH_Attractions_1"); m1.Way(GP(2)); m1.AttractionTier = "B";
             Step(M2, "HH.Unlock.Step.M2", "Word gets around", 20, M1, "HH_Bathhouse", "HH_Casino_Tables").Way(GP(6));
             var m3 = Step(M3, "HH.Unlock.Step.M3", "Local buzz", 30, M2, "HH_Gastronomy", "HH_HotelManagement", "HH_Attractions_2"); m3.Way(GP(10)); m3.AttractionTier = "C";
             var m4 = Step(M4, "HH.Unlock.Step.M4", "Known house", 40, M3, "HH_CityLife_1", "HH_Wellness", "HH_Casino_Slots", "HH_Attractions_3"); m4.Way(GP(15), new UnlockNeed(Stars, 2)); m4.AttractionTier = "D";
