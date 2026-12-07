@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Attractions, theme Everywhere: review lines (departure report) and the exhibit's closing reasons. English is the source. -->
+  <HH.Attr.Review.Everywhere.1>The {0}: simple, honest, worth a stop.</HH.Attr.Review.Everywhere.1>
+  <HH.Attr.Review.Everywhere.2>Stood at the {0} for a good while and did not want to leave.</HH.Attr.Review.Everywhere.2>
+  <HH.Attr.Review.Everywhere.3>Nobody told me the {0} would be this good.</HH.Attr.Review.Everywhere.3>
+  <HH.Attr.Exhibit.Place>Needs a closed pen or room (fenced in, not open to the map edge).</HH.Attr.Exhibit.Place>
+  <HH.Attr.Exhibit.NoPen>no closed pen around the sign</HH.Attr.Exhibit.NoPen>
+  <HH.Attr.Exhibit.NoAnimals>no tame animals inside</HH.Attr.Exhibit.NoAnimals>
+</LanguageData>
