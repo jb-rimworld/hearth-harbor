@@ -556,5 +556,71 @@ namespace Hearth.Guests
             InnUxKit.Teardown(site, t.Map);
         }
     }
+
+    /// <summary>The verified defects of the final 1.4.0 review: switching into Guests mode mid-game (unlocks-01), the cheap IsOpen (unlocks-02), the cookbook hint (unlocks-04).</summary>
+    public sealed class UnlockFinalSuite : HearthTestSuite
+    {
+        public override string Name => "unlock.final";
+        public override ModuleId Module => ModuleId.Inn;
+
+        public override IEnumerable<int> Run(TestContext t)
+        {
+            var st = P.Begin();
+            Thing blueprint = null;
+            try
+            {
+                if (HospitalityFamily.AnyReplacedActive) { t.Note("Hospitality active: Guests works like Tech level, checks skipped"); yield break; }
+                UnlockKit.UnfinishAll("HH_Innkeeping", "HH_Bathhouse", "HH_Casino_Tables", "HH_Gastronomy", "HH_HotelManagement", "HH_CityLife_1", "HH_Wellness", "HH_Casino_Slots");
+                // ---- unlocks-01: Tech level -> Guests with a Bathhouse standing: its step and parents count as earned, silently ----
+                UnlockLedger.ResetForTests();
+                P.SetMode(CoreResearchMode.Off);
+                var bath = UnlockKit.BuildingOf(P.P("HH_Bathhouse"));
+                if (bath == null) { t.Note("no Bathhouse building found"); yield break; }
+                blueprint = GenConstruct.PlaceBlueprintForBuild(bath, t.FreeCellNearCenter(30), t.Map, Rot4.North, Faction.OfPlayer, bath.MadeFromStuff ? GenStuff.DefaultStuffFor(bath) : null);
+                yield return 2;
+                t.Check(!UnlockLedger.IsEarned(InnUnlocks.M2), "Tech level: nothing earned (the ladder only acts in Guests mode)");
+                int l0 = P.Letters();
+                P.SetMode(CoreResearchMode.Guests);   // Poll sees the effective mode change
+                t.Check(Unlocks.EffectiveMode == CoreResearchMode.Guests, "Guests in effect");
+                t.Check(UnlockLedger.IsEarned(InnUnlocks.M2) && UnlockLedger.IsEarned(InnUnlocks.M1) && UnlockLedger.IsEarned(InnUnlocks.M0), "switch into Guests: what already stands is earned (Bathhouse, with its parents)");
+                t.Check(Unlocks.IsOpen(P.P("HH_Bathhouse")) && Unlocks.IsOpen(bath), "and stays usable after the switch");
+                t.Check(P.Letters() == l0, "no letter for what the colony already had");
+                t.Check(!UnlockLedger.IsEarned(InnUnlocks.M3), "steps nobody reached stay closed");
+
+                // ---- unlocks-02: IsOpen follows the state, does not allocate on repeated asks ----
+                var gast = P.P("HH_Gastronomy");
+                bool open0 = Unlocks.IsOpen(gast);
+                t.Check(!open0 && Unlocks.Why(gast) != null, "Gastronomy closed (M3 not earned)");
+                long a0 = GC.GetAllocatedBytesForCurrentThread();
+                bool any = false;
+                for (int i = 0; i < 2000; i++) any |= Unlocks.IsOpen(gast);
+                long used = GC.GetAllocatedBytesForCurrentThread() - a0;
+                t.Check(!any && used < 20000, $"2000 repeated IsOpen asks of a closed project allocate next to nothing ({used} bytes)");
+                var snapM3 = UnlockLedger.Snapshot();
+                UnlockLadder.EarnChain(InnUnlocks.M3);
+                t.Check(Unlocks.IsOpen(gast) && Unlocks.Why(gast) == null, "the cached answer follows a newly earned step");
+                UnlockLedger.Restore(snapM3);
+                P.SetMode(CoreResearchMode.Full);
+                t.Check(!Unlocks.IsOpen(gast) && (Unlocks.Why(gast) ?? "").Length > 0, "Research mode: closed again, the reason names the research");
+                P.SetMode(CoreResearchMode.Guests);
+
+                // ---- unlocks-04: the cookbook hint reads as a sentence ----
+                UnlockLedger.ResetForTests();
+                Unlocks.RaiseChanged();
+                var rows = Hearth.Kitchen.CookbookPage.Rows().Where(r => !r.Known && r.Hint != null && r.Hint.StartsWith("Not learned yet.")).ToList();
+                if (rows.Count == 0) t.Note("no unknown dish with a hint in this game");
+                else
+                {
+                    var h = rows.First().Hint;
+                    t.Check(!h.Contains(" when ") && !h.Contains(" opens when") && !h.Contains(".."), "cookbook hint: " + h);
+                }
+            }
+            finally
+            {
+                if (blueprint != null && !blueprint.Destroyed) blueprint.Destroy();
+                st.End();
+            }
+        }
+    }
 }
 #endif

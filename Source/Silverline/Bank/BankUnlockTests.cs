@@ -91,6 +91,24 @@ namespace Silverline
                 UnlockLedger.ResetForTests();
                 BankUnlocks.Seed();
                 t.Check(UnlockLedger.Get(BankUnlocks.Turnover) > 0f, "seeding reads the turnover the journal remembers: " + UnlockLedger.Get(BankUnlocks.Turnover));
+
+                // review final (unlocks-05): turnover is customer activity only - not the opening balance, loan principal, interest or fees
+                UnlockLedger.ResetForTests();
+                var led = Ledger.Current;
+                BankUnlocks.PostQuiet(led, "world", BankGameComp.Colony, Money.FromSilver(5000), L.T("Memo.ScenBalance", "Opening balance"));
+                BankUnlocks.PostQuiet(led, BankGameComp.LoansAccount, BankGameComp.Colony, Money.FromSilver(2000), L.T("Memo.Loan", "Loan {0}", 1), true);
+                BankUnlocks.PostQuiet(led, "world", BankGameComp.Colony, Money.FromSilver(50), L.T("Memo.Interest", "Interest"));
+                BankUnlocks.PostQuiet(led, BankGameComp.Colony, "world", Money.FromSilver(10), L.T("Memo.AccountFee", "Account fee"));
+                led.Post(BankGameComp.LoansAccount, BankGameComp.Colony, Money.FromSilver(300), "loan principal posted directly", true);
+                t.Check(UnlockKitS.Near(UnlockLedger.Get(BankUnlocks.Turnover), 0f), "opening balance, loan principal, interest and fees are no turnover: " + UnlockLedger.Get(BankUnlocks.Turnover));
+                led.Post("world", BankGameComp.Colony, Money.FromSilver(40), L.T("Memo.Deposit", "Deposit (silver)"));
+                t.Check(UnlockKitS.Near(UnlockLedger.Get(BankUnlocks.Turnover), 40f), "a deposit is: " + UnlockLedger.Get(BankUnlocks.Turnover));
+                // the same when seeding an old save from the journal (memos only)
+                double expect = 0, all = 0; foreach (var e in led.Journal) if (e != null && e.From != e.To && (e.From == BankGameComp.Colony || e.To == BankGameComp.Colony) && e.Amount.Micro > 0) { all += e.Amount.Silver; if (BankUnlocks.IsCustomerActivity(e)) expect += e.Amount.Silver; }
+                UnlockLedger.ResetForTests();
+                BankUnlocks.Seed();
+                float seeded = UnlockLedger.Get(BankUnlocks.Turnover);
+                t.Check(UnlockKitS.Near(seeded, (float)expect) && seeded <= (float)all - 7000f, "seeding leaves out the opening balance, loans, interest and fees: " + seeded + " (customer activity " + expect + ")");
             }
             finally
             {

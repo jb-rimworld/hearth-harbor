@@ -202,17 +202,51 @@ namespace Hearth
         }
 
         // ---- research projects ----
-        public static bool IsOpen(ResearchProjectDef p, Map map = null) => Why(p, map) == null;
+        /// <summary>True while a caller wants the player text of a closed answer. Rules read it to skip building strings on the IsOpen path.</summary>
+        internal static bool WantWhy = true;
+        static readonly Dictionary<ResearchProjectDef, (int ver, int mode, int stamp, int tech, bool open)> openCache = new Dictionary<ResearchProjectDef, (int, int, int, int, bool)>();
+
+        /// <summary>
+        /// Open or not, without building any text and (for map-free questions) without work on a repeated call: the answer is cached per project
+        /// until <see cref="Version"/>, the effective mode, the ledger's earned steps or the colony's tech level move. This sits on the hot
+        /// path of the dish recipes' AvailableNow; <see cref="Why(ResearchProjectDef, Map)"/> is for the UI.
+        /// </summary>
+        public static bool IsOpen(ResearchProjectDef p, Map map = null)
+        {
+            if (p == null || p.IsFinished) return true;
+            var mode = EffectiveMode;
+            int stamp = UnlockLedger.Stamp, tech = (int)ColonyTech.Level;
+            if (map == null && openCache.TryGetValue(p, out var c) && c.ver == Version && c.mode == (int)mode && c.stamp == stamp && c.tech == tech) return c.open;
+            bool old = WantWhy; WantWhy = false;
+            bool open;
+            try { open = Check(p, map, mode, out _); } finally { WantWhy = old; }
+            if (map == null) openCache[p] = (Version, (int)mode, stamp, tech, open);
+            return open;
+        }
 
         /// <summary>Null when open, else the player text why not.</summary>
         public static string Why(ResearchProjectDef p, Map map = null)
         {
             if (p == null || p.IsFinished) return null;
-            var mode = EffectiveMode;
-            if (Ask(mode, p, map, out bool open, out string why)) return open ? null : (why ?? NeedsResearch(p));
-            if (mode == CoreResearchMode.Full) return NeedsResearch(p);
+            bool old = WantWhy; WantWhy = true;
+            try { return Check(p, map, EffectiveMode, out string why) ? null : (why ?? NeedsResearch(p)); }
+            finally { WantWhy = old; }
+        }
+
+        static bool Check(ResearchProjectDef p, Map map, CoreResearchMode mode, out string why)
+        {
+            why = null;
+            if (Ask(mode, p, map, out bool open, out string rw))
+            {
+                if (open) return true;
+                why = WantWhy ? (rw ?? NeedsResearch(p)) : null;
+                return false;
+            }
+            if (mode == CoreResearchMode.Full) { why = WantWhy ? NeedsResearch(p) : null; return false; }
             var need = ColonyTech.Of(p);
-            return ColonyTech.Allows(need) ? null : NeedsTech(need);
+            if (ColonyTech.Allows(need)) return true;
+            why = WantWhy ? NeedsTech(need) : null;
+            return false;
         }
 
         // ---- buildings, floors ----
@@ -314,8 +348,16 @@ namespace Hearth
             if (force) { lastMode = m; ColonyTech.MarkDirty(); RaiseChanged(); return; }
             if (m == lastMode) return;
             bool first = (int)lastMode < 0;
+            var prev = lastMode;
             lastMode = m;
-            if (!first) { HLog.Info("Core", "Unlock mode is now " + m + (Mode != m ? " (chosen: " + Mode + ")" : "")); RaiseChanged(); }
+            if (!first)
+            {
+                HLog.Info("Core", "Unlock mode is now " + m + (Mode != m ? " (chosen: " + Mode + ")" : ""));
+                // switching into Guests mid-game: what the colony already built or researched under another mode counts as earned (nothing is ever taken away)
+                if (m == CoreResearchMode.Guests && prev != CoreResearchMode.Guests)
+                    Guard.Run(ModuleId.Core, "Unlocks.SeedOnSwitch", () => { var marked = UnlockLadder.Seed(); UnlockLadder.Evaluate(silent: true); if (marked.Count > 0) HLog.Info("Core", "Switch to Guests mode: " + marked.Count + " steps credited from what already stands or is researched"); });
+                RaiseChanged();
+            }
         }
 
         /// <summary>The current research project is one of ours that the mode hides: stop it (its progress stays). Returns true when it stopped one.</summary>

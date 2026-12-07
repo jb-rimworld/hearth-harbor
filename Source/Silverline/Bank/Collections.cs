@@ -184,7 +184,7 @@ namespace Silverline
             var pay = Money.Min(l.Balance, Money.FromSilver(covered));
             if (pay.Micro > 0 && c.Loans.Contains(l))
             {
-                Ledger.Current.Post("world", BankGameComp.Colony, pay, L.T("Memo.Seizure", "Seizure proceeds (loan {0})", l.Id), false);
+                BankUnlocks.PostQuiet(Ledger.Current, "world", BankGameComp.Colony, pay, L.T("Memo.Seizure", "Seizure proceeds (loan {0})", l.Id), false);
                 c.ApplyPayment(l, pay, BankGameComp.Colony, L.T("Memo.SeizurePay", "Loan {0}: paid by seizure", l.Id), false);
             }
             Find.LetterStack.ReceiveLetter(L.T("Seizure.DoneTitle", "Seized"), L.T("Seizure.Done", "The team loaded up {0} silver worth of your belongings ({1}) and left, whistling. The debt is {2}.",

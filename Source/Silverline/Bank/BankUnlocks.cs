@@ -43,12 +43,41 @@ namespace Silverline
             return UnlockLadder.Register(s);
         }
 
-        /// <summary>Every post that moves money into or out of the colony's account is turnover (guest card payments included).</summary>
+        static int quiet;
+
+        /// <summary>
+        /// Books a post that is not customer activity (opening balance, loan principal, interest, fees, seizures, corrections): it never counts as
+        /// turnover. Turnover is deposits, withdrawals, payments and transfers through the account.
+        /// </summary>
+        public static bool PostQuiet(Ledger led, string from, string to, Money amount, string memo, bool allowNegative = false)
+        {
+            quiet++;
+            try { return led.Post(from, to, amount, memo, allowNegative); }
+            finally { quiet--; }
+        }
+
+        /// <summary>Counts a post as turnover when it moves money through the colony's account and is customer activity (testable).</summary>
         static void OnPosted(string from, string to, Money amount, string memo)
         {
+            if (quiet > 0) return;
             if (amount.Micro <= 0 || from == to) return;
             if (from != BankGameComp.Colony && to != BankGameComp.Colony) return;
+            if (from == BankGameComp.LoansAccount || to == BankGameComp.LoansAccount) return;
             UnlockLedger.Add(Turnover, (float)amount.Silver);
+        }
+
+        static string Prefix(string key, string en) { var t = L.T(key, en, ""); int i = t.IndexOf('('); return (i > 0 ? t.Substring(0, i) : t).Trim(); }
+
+        /// <summary>Journal entries (old saves) carry only a memo: leave out the loan side, the opening balance, interest, fees and corrections.</summary>
+        public static bool IsCustomerActivity(Ledger.Entry e)
+        {
+            if (e.From == BankGameComp.LoansAccount || e.To == BankGameComp.LoansAccount) return false;
+            string m = e.Memo ?? "";
+            if (m.StartsWith("Fee:", StringComparison.Ordinal) || m.StartsWith("Caretaker:", StringComparison.Ordinal) || m.StartsWith("Withdrawal returned", StringComparison.Ordinal)) return false;
+            if (m == L.T("Memo.ScenBalance", "Opening balance") || m == L.T("Memo.Interest", "Interest") || m == L.T("Memo.NegInterest", "Negative interest")
+                || m == L.T("Memo.AccountFee", "Account fee") || m == L.T("Memo.Seized", "Seized") || m == L.T("Memo.Bailout", "Bailout loan") || m == L.T("Memo.WithdrawFee", "Fee: withdrawal")) return false;
+            if (m.StartsWith(Prefix("Memo.Seizure", "Seizure proceeds (loan {0})"), StringComparison.Ordinal)) return false;
+            return true;
         }
 
         /// <summary>Whole days since the account was opened (0 without an account).</summary>
@@ -76,7 +105,7 @@ namespace Silverline
             {
                 double sum = 0;
                 foreach (var e in led.Journal)
-                    if (e != null && e.From != e.To && (e.From == BankGameComp.Colony || e.To == BankGameComp.Colony) && e.Amount.Micro > 0) sum += e.Amount.Silver;
+                    if (e != null && e.From != e.To && (e.From == BankGameComp.Colony || e.To == BankGameComp.Colony) && e.Amount.Micro > 0 && IsCustomerActivity(e)) sum += e.Amount.Silver;
                 if (sum > 0) UnlockLedger.Add(Turnover, (float)sum);
             }
             var b = BankGameComp.Current;

@@ -144,12 +144,20 @@ namespace Hearth.Compat.Hospitality
         }
 
         /// <summary>Re-reads the running mod list (tests only; the list never changes during a session).</summary>
-        public static void ResetCache() { detected = null; takeoverAssemblies = null; takeoverAssemblyNames = null; }
+        public static void ResetCache() { detected = null; anyReplaced = null; takeoverAssemblies = null; takeoverAssemblyNames = null; }
 
         public static IEnumerable<DetectedMod> DetectedWithRole(FamilyRole r) => Detected.Where(d => d.Entry.Role == r);
 
         /// <summary>True if Hospitality or one of its add-ons runs alongside us (the takeover case of 12.6).</summary>
-        public static bool AnyReplacedActive => Detected.Any(d => d.Entry.Role == FamilyRole.Replaced);
+        public static bool AnyReplacedActive
+        {
+            get
+            {
+                if (anyReplaced == null) { bool any = false; foreach (var d in Detected) if (d.Entry.Role == FamilyRole.Replaced) { any = true; break; } anyReplaced = any; }
+                return anyReplaced.Value;
+            }
+        }
+        static bool? anyReplaced;
 
         /// <summary>Mods the dialog offers to disable (replaced + companions).</summary>
         public static List<DetectedMod> OfferedForDisabling => Detected.Where(d => d.Entry.Role != FamilyRole.MentionOnly).ToList();

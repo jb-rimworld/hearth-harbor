@@ -73,11 +73,11 @@ namespace Silverline
                 if (!comp.CanOpenAccount(def, out string why)) { HLog.Warn("Bank", "Scenario account at " + def.defName + " not possible (" + why + "), using " + SL_BankDef.Default?.defName); def = SL_BankDef.Default; }
                 if (def == null || !comp.OpenAccount(def, directDeposit)) { HLog.Warn("Bank", "Scenario account could not be opened"); return; }
             }
-            if (balance > 0) Ledger.Current.Post("world", BankGameComp.Colony, Money.FromSilver(balance), L.T("Memo.ScenBalance", "Opening balance"));
+            if (balance > 0) BankUnlocks.PostQuiet(Ledger.Current, "world", BankGameComp.Colony, Money.FromSilver(balance), L.T("Memo.ScenBalance", "Opening balance"));
             if (loan > 0)
             {
                 var l = comp.NewLoan(Money.FromSilver(loan), Mathf.Max(5, loanDays), comp.Bank?.loanSpread ?? 0.12);
-                Ledger.Current.Post(BankGameComp.LoansAccount, BankGameComp.Colony, Money.FromSilver(loan), L.T("Memo.Loan", "Loan {0}", l.Id), true);
+                BankUnlocks.PostQuiet(Ledger.Current, BankGameComp.LoansAccount, BankGameComp.Colony, Money.FromSilver(loan), L.T("Memo.Loan", "Loan {0}", l.Id), true);
                 comp.InvalidateCache();
             }
             HLog.Info("Bank", $"Scenario: account at {comp.Bank?.defName}, opening balance {balance}, loan {loan}");
