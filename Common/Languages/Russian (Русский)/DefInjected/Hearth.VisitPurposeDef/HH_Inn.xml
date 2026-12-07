@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Purpose_Arcade.description>Пришли поиграть на автоматах вашей аркады.</HH_Purpose_Arcade.description>
+  <HH_Purpose_Arcade.label>аркада</HH_Purpose_Arcade.label>
+  <HH_Purpose_Casino.description>Пришли поиграть за столами и на автоматах.</HH_Purpose_Casino.description>
+  <HH_Purpose_Casino.label>вечер в казино</HH_Purpose_Casino.label>
+  <HH_Purpose_City.description>Пришли прогуляться по городу: парк, поездки на такси, всего понемногу.</HH_Purpose_City.description>
+  <HH_Purpose_City.label>день в городе</HH_Purpose_City.label>
+  <HH_Purpose_Culture.description>Пришли в кино, галерею, салон или часовню.</HH_Purpose_Culture.description>
+  <HH_Purpose_Culture.label>культура</HH_Purpose_Culture.label>
+  <HH_Purpose_Dine.description>Пришли поесть вне дома: таверна, ресторан, изысканная кухня.</HH_Purpose_Dine.description>
+  <HH_Purpose_Dine.label>хорошая трапеза</HH_Purpose_Dine.label>
+  <HH_Purpose_Outdoors.description>Пришли посмотреть на достопримечательности вашей карты: пляж, смотровая площадка, горячий источник и тому подобное.</HH_Purpose_Outdoors.description>
+  <HH_Purpose_Outdoors.label>на природе</HH_Purpose_Outdoors.label>
+  <HH_Purpose_Shop.description>Пришли побродить по магазинам и рынку.</HH_Purpose_Shop.description>
+  <HH_Purpose_Shop.label>покупки</HH_Purpose_Shop.label>
+  <HH_Purpose_Spa.description>Пришли отмокнуть, пропотеть и побаловать себя.</HH_Purpose_Spa.description>
+  <HH_Purpose_Spa.label>день в спа</HH_Purpose_Spa.label>
+</LanguageData>

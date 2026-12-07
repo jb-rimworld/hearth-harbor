@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Purpose_Arcade.description>Vino a jugar a las máquinas de tu salón recreativo.</HH_Purpose_Arcade.description>
+  <HH_Purpose_Arcade.label>el salón recreativo</HH_Purpose_Arcade.label>
+  <HH_Purpose_Casino.description>Vino a jugar en las mesas y las máquinas.</HH_Purpose_Casino.description>
+  <HH_Purpose_Casino.label>noche de casino</HH_Purpose_Casino.label>
+  <HH_Purpose_City.description>Vino a pasear por la ciudad: parque, paseos en taxi, un poco de todo.</HH_Purpose_City.description>
+  <HH_Purpose_City.label>un día en la ciudad</HH_Purpose_City.label>
+  <HH_Purpose_Culture.description>Vino por el cine, la galería, el salón o la capilla.</HH_Purpose_Culture.description>
+  <HH_Purpose_Culture.label>cultura</HH_Purpose_Culture.label>
+  <HH_Purpose_Dine.description>Vino a comer fuera: taberna, restaurante, alta cocina.</HH_Purpose_Dine.description>
+  <HH_Purpose_Dine.label>una buena comida</HH_Purpose_Dine.label>
+  <HH_Purpose_Outdoors.description>Vino a ver algo de tu mapa: playa, mirador, aguas termales y similares.</HH_Purpose_Outdoors.description>
+  <HH_Purpose_Outdoors.label>el aire libre</HH_Purpose_Outdoors.label>
+  <HH_Purpose_Shop.description>Vino a curiosear por las tiendas y el mercado.</HH_Purpose_Shop.description>
+  <HH_Purpose_Shop.label>de compras</HH_Purpose_Shop.label>
+  <HH_Purpose_Spa.description>Vino a remojarse, sudar y dejarse mimar.</HH_Purpose_Spa.description>
+  <HH_Purpose_Spa.label>un día de spa</HH_Purpose_Spa.label>
+</LanguageData>

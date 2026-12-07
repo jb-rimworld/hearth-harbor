@@ -10,4 +10,8 @@
   <HH_TaxiStand.description>Un carré de sol peint, un poteau indicateur et un interphone. Les visiteurs qui partent et ne veulent pas marcher jusqu'au bord de la carte appellent ici une petite navette et paient le trajet ; certains visiteurs arrivants sont déposés à la station avec style. Il faut un ciel dégagé au-dessus pour que le taxi puisse atterrir.</HH_TaxiStand.description>
   <HH_TaxiIncoming.label>taxi (arrivée)</HH_TaxiIncoming.label>
   <HH_TaxiLeaving.label>taxi (départ)</HH_TaxiLeaving.label>
+  <HH_ArcadeCabinet.description>Une grande borne avec un écran lumineux, deux manettes et une fente à pièces qui a connu des décennies meilleures. Les colons y jouent pour le plaisir ; les invités paient à chaque partie. Nécessite de l'électricité.</HH_ArcadeCabinet.description>
+  <HH_ArcadeCabinet.label>borne d'arcade</HH_ArcadeCabinet.label>
+  <HH_PinballTable.description>Une lourde table avec des flippers, des bumpers et un couvercle en verre. Plus bruyante que nécessaire. Les colons y jouent pour le plaisir ; les invités paient à chaque partie. Nécessite de l'électricité.</HH_PinballTable.description>
+  <HH_PinballTable.label>flipper</HH_PinballTable.label>
 </LanguageData>

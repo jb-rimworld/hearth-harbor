@@ -344,4 +344,34 @@
   <HH.Setting.inn.groupDevGizmos>Regrouper nos boutons de développement</HH.Setting.inn.groupDevGizmos>
   <HH.Setting.inn.groupDevGizmos.Desc>En mode développement, les boutons DEV des bâtiments de Hearth &amp; Harbor sont regroupés dans un seul bouton « Dev : Hearth &amp; Harbor » pour que la rangée reste lisible. Les boutons de base et ceux des autres mods ne sont jamais touchés.</HH.Setting.inn.groupDevGizmos.Desc>
   <HH.Inn.Event.RoomyBed>Disposait d'un grand lit double rien que pour soi.</HH.Inn.Event.RoomyBed>
+  <HH.Enum.CorePace.Busy>Animé</HH.Enum.CorePace.Busy>
+  <HH.Enum.CorePace.Custom>Personnalisé</HH.Enum.CorePace.Custom>
+  <HH.Enum.CorePace.Relaxed>Détendu</HH.Enum.CorePace.Relaxed>
+  <HH.Enum.CorePace.Standard>Standard</HH.Enum.CorePace.Standard>
+  <HH.Inn.Day.Best>Plus gros dépensier : {0}</HH.Inn.Day.Best>
+  <HH.Inn.Day.Done>Ont fait ce pour quoi ils étaient venus ({0}).</HH.Inn.Day.Done>
+  <HH.Inn.Day.FirstLetter>Vos premiers touristes d'un jour sont arrivés : {0} de {1}. Ils sont venus uniquement pour {2} et repartiront d'ici quelques heures. Les touristes d'un jour viennent pour vos commerces et attractions ouverts ; plus ils sont nombreux et réussis, plus il en vient. Vous ne serez pas prévenu de chaque groupe : un message récapitulatif quotidien vous dit comment cela s'est passé. Fermez ou ouvrez un commerce pour orienter qui vient.</HH.Inn.Day.FirstLetter>
+  <HH.Inn.Day.FirstLetterLabel>Touristes d'un jour</HH.Inn.Day.FirstLetterLabel>
+  <HH.Inn.Day.Message>Touristes d'un jour hier : {0}</HH.Inn.Day.Message>
+  <HH.Inn.Day.NoneCame>aucun n'a obtenu ce pour quoi il était venu</HH.Inn.Day.NoneCame>
+  <HH.Inn.Day.OpenOverview>Détails : page Invités, Touristes d'un jour.</HH.Inn.Day.OpenOverview>
+  <HH.Inn.Day.Section>Touristes d'un jour</HH.Inn.Day.Section>
+  <HH.Inn.Day.Skipped>ignorés : {0} fermés, {1} pleins, {2} trop chers</HH.Inn.Day.Skipped>
+  <HH.Inn.Day.Summary>{0} groupes ({1}), {2} invités, {3} d'argent dépensés, renommée {4}</HH.Inn.Day.Summary>
+  <HH.Inn.Day.Today>aujourd'hui</HH.Inn.Day.Today>
+  <HH.Inn.Day.Yesterday>hier</HH.Inn.Day.Yesterday>
+  <HH.Inn.Forecast.DayFor>visite d'un jour : {0}</HH.Inn.Forecast.DayFor>
+  <HH.Inn.Leaving.Done>Rentre chez lui : a obtenu ce pour quoi il était venu</HH.Inn.Leaving.Done>
+  <HH.Inn.Leaving.Nothing>Rentre chez lui : rien à faire ici</HH.Inn.Leaving.Nothing>
+  <HH.Inn.Leaving.Spent>Rentre chez lui : l'argent de la journée est dépensé</HH.Inn.Leaving.Spent>
+  <HH.Inn.Price.AttractionBed>attraction</HH.Inn.Price.AttractionBed>
+  <HH.Inn.RoomClass.Unusual>séjour insolite</HH.Inn.RoomClass.Unusual>
+  <HH.Pace.Live>Environ un nouveau groupe pour la nuit tous les {0} jours, des visiteurs d'un jour tous les {1} jours (actuellement, sur cette carte).</HH.Pace.Live>
+  <HH.Pace.LiveNever>Aucun invité pour la nuit prévu pour l'instant : aucun lit d'invité libre, ou l'auberge n'a pas ouvert.</HH.Pace.LiveNever>
+  <HH.Pace.Preview>{0} : nuitées ×{1}, visiteurs d'un jour ×{2}, au plus {3} visiteurs d'un jour en même temps.</HH.Pace.Preview>
+  <HH.Setting.core.pace>Rythme</HH.Setting.core.pace>
+  <HH.Setting.core.pace.Desc>Le niveau d'affluence de votre auberge. Détendu : moins de groupes pour la nuit, plus petits, espacés, des lettres plus calmes, une clientèle d'un jour et un milieu criminel plus tranquilles. Standard : entre les deux. Animé : le rythme nocturne de la version 1.3.1. Personnalisé : seuls les curseurs ci-dessous comptent. Les visiteurs et les marchands envoyés par le conteur ne sont pas concernés.</HH.Setting.core.pace.Desc>
+  <HH.Setting.inn.dayMaxPresent>Maximum de visiteurs d'un jour simultanés (rythme Personnalisé)</HH.Setting.inn.dayMaxPresent>
+  <HH.Setting.inn.dayMaxPresent.Desc>Uniquement avec le rythme Personnalisé : le plus grand nombre de visiteurs d'un jour simultanément sur une carte. Détendu utilise 6, Standard 9, Animé 12.</HH.Setting.inn.dayMaxPresent.Desc>
+  <HH.UI.Card.Pace>Rythme</HH.UI.Card.Pace>
 </LanguageData>

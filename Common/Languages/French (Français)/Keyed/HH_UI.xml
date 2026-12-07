@@ -279,8 +279,6 @@
   <HH.Setting.core.picky>Hôtes difficiles</HH.Setting.core.picky>
   <HH.Setting.core.picky.Desc>Les hôtes attendent un peu plus de chaque séjour (attente +0,1).</HH.Setting.core.picky.Desc>
   <HH.Setting.core.ironBank>Banque de fer</HH.Setting.core.ironBank>
-  <HH.Setting.core.noResearchGating>Recherche sans verrou</HH.Setting.core.noResearchGating>
-  <HH.Setting.core.noResearchGating.Desc>Tout l'arbre Hearth &amp; Harbor et Silverline est disponible dès le départ.</HH.Setting.core.noResearchGating.Desc>
   <HH.Setting.core.peacefulUnderworld>Pègre pacifique</HH.Setting.core.peacefulUnderworld>
   <HH.Setting.core.showMath>Montre-moi les calculs</HH.Setting.core.showMath>
   <HH.Setting.core.showMath.Desc>Affiche partout les réglages avancés et les formules.</HH.Setting.core.showMath.Desc>
@@ -328,4 +326,5 @@
   <HH.UI.Page.Sub.guests>Tous ceux qui logent ou rendent visite à votre auberge. Cliquez sur une ligne pour aller à l'invité ; cliquez sur la case de prise en charge pour la changer.</HH.UI.Page.Sub.guests>
   <HH.UI.Page.Sub.overview>Aujourd'hui en un coup d'œil : invités, recettes et l'état de chaque commerce.</HH.UI.Page.Sub.overview>
   <HH.UI.Page.Sub.underworld>Ce que fait chaque partie de l'arrière-salle, les offres qui vous attendent, les murmures et les recettes.</HH.UI.Page.Sub.underworld>
+  <HH.UI.ModuleDesc.Attractions>Des curiosités adaptées à votre carte : plage, igloo, belvédère, source chaude et plus encore, pour les invités et les colons.</HH.UI.ModuleDesc.Attractions>
 </LanguageData>

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Enum.BankResearchMode.Full>フル</HH.Enum.BankResearchMode.Full>
-  <HH.Enum.BankResearchMode.Off>オフ</HH.Enum.BankResearchMode.Off>
   <HH.Enum.ClaimMode.Automatic>自動</HH.Enum.ClaimMode.Automatic>
   <HH.Enum.ClaimMode.ByForm>申請書による</HH.Enum.ClaimMode.ByForm>
   <HH.Enum.FundDestination.ToDeity>神へ</HH.Enum.FundDestination.ToDeity>
@@ -57,8 +55,6 @@
   <HH.Setting.bank.podMinHours.Desc>窓口や ATM がない場所での引き出しは、最低この時間が経ってからドロップポッドで届きます。</HH.Setting.bank.podMinHours.Desc>
   <HH.Setting.bank.profit>銀行の M（1 ゲーム年あたりの収益性）</HH.Setting.bank.profit>
   <HH.Setting.bank.profit.Desc>投資した金が 1 ゲーム年（60 日）あたり平均でどれだけ増えるか。これは銀行自身の M で、口座利息とローン金利を決めます。市場を動かすのは投資の M（投資ページ）で、口座はその M での Mattress Plus を超えることはありません。両方を近い値に保ってください。1.0 = 増減なし、1.2 = 年 +20 %、0 = お金が消えます。対数目盛で 0.01〜100。正確な値は数字を入力できます。自分で設定するまでは、難易度スライダーに従います。</HH.Setting.bank.profit.Desc>
-  <HH.Setting.bank.researchMode>銀行の研究</HH.Setting.bank.researchMode>
-  <HH.Setting.bank.researchMode.Desc>完全: ATM、夜間金庫、支店、ローンには研究が必要です。オフ: 最初からすべて利用できます。（コア設定の全体の「研究モード」も、すべてのモジュールに同じ効果があります。）</HH.Setting.bank.researchMode.Desc>
   <HH.Setting.bank.seizureShare>Black Ledger の差し押さえ割合</HH.Setting.bank.seizureShare>
   <HH.Setting.bank.seizureShare.Desc>Black Ledger があなたの口座を差し押さえた場合（四半期ごとに 1 % のリスク）、残高のこの割合が失われます。</HH.Setting.bank.seizureShare.Desc>
   <HH.Setting.bank.sounds>銀行メニューの効果音</HH.Setting.bank.sounds>
@@ -173,8 +169,6 @@
   <HH.Setting.city.parkRestTicks.Desc>公園のベンチに誰かが座っている時間。</HH.Setting.city.parkRestTicks.Desc>
   <HH.Setting.city.priceTolerance>客の価格への許容度</HH.Setting.city.priceTolerance>
   <HH.Setting.city.priceTolerance.Desc>基準価格と比べて、客が街のサービスにどれだけ喜んで払うか。難易度スライダーに従います。1 = 標準。</HH.Setting.city.priceTolerance.Desc>
-  <HH.Setting.city.researchMode>研究モード</HH.Setting.city.researchMode>
-  <HH.Setting.city.researchMode.Desc>完全: 街の暮らしのプロジェクトは研究が必要です。オフ: 「街の暮らし」のすべてがすぐに利用できます。</HH.Setting.city.researchMode.Desc>
   <HH.Setting.city.salonCooldownHours>客1人がヘアカットを受ける間隔（時間）</HH.Setting.city.salonCooldownHours>
   <HH.Setting.city.salonCooldownHours.Desc>この時間内に1人の客が新しいスタイルにできるのは最大1回です。</HH.Setting.city.salonCooldownHours.Desc>
   <HH.Setting.city.salonDyePrice>染色の追加料金</HH.Setting.city.salonDyePrice>
@@ -319,8 +313,6 @@
   <HH.Setting.insurance.pensionMaxWorkHours.Desc>年金受給者が日課で「労働」に設定できる1日の時間。「何でも」「娯楽」「睡眠」「瞑想」は自由時間として数えます。</HH.Setting.insurance.pensionMaxWorkHours.Desc>
   <HH.Setting.insurance.pensionRule>年金の労働ルール</HH.Setting.insurance.pensionRule>
   <HH.Setting.insurance.pensionRule.Desc>毎日の年金（Golden Years、Good Enough、Premium。60歳以上）を受け取る者は、日課で1日数時間しか働けません。適用: ストライキは年金を失わせます（2回目: 今期の年金、3回目: 受給権）。警告のみ: 手紙と通知だけで罰則なし。オフ: ルールなし。</HH.Setting.insurance.pensionRule.Desc>
-  <HH.Setting.insurance.requireResearch>保険に研究が必要</HH.Setting.insurance.requireResearch>
-  <HH.Setting.insurance.requireResearch.Desc>保険は研究プロジェクト SL_Insurance（Bare Minimum、Good Enough）と SL_Actuarial（Premium、Wanderlust）で解禁されます。オフ: 最初から全部使えます。</HH.Setting.insurance.requireResearch.Desc>
   <HH.Setting.insurance.retentionDialogs>引き止めダイアログ</HH.Setting.insurance.retentionDialogs>
   <HH.Setting.insurance.retentionDialogs.Desc>デズモンド・タリー（上級引き止め専門員）が解約を思いとどまらせようとする回数。標準の部屋: 正直な提案を1回。</HH.Setting.insurance.retentionDialogs.Desc>
   <HH.Setting.insurance.salesPressure>販売圧力</HH.Setting.insurance.salesPressure>
@@ -545,7 +537,7 @@
   <HH.Setting.underworld.pit.scoreLimit.Desc>客、入植者、奴隷との試合は点数で決着する。受けたはずのダメージがこの点数に健康度の倍率をかけた値に達した方が負ける。誰も怪我をしない。</HH.Setting.underworld.pit.scoreLimit.Desc>
   <HH.Setting.underworld.smuggler.offerHours>密輸者の船が待つ時間</HH.Setting.underworld.smuggler.offerHours>
   <HH.Setting.underworld.smuggler.offerHours.Desc>この時間内に答えなかった船は去る。他には何も起きない。</HH.Setting.underworld.smuggler.offerHours.Desc>
-  <HH.Enum.BankTradePayMode.Ask>先に確認する</HH.Enum.BankTradePayMode.Ask>
+  <HH.Enum.BankTradePayMode.Ask>確認する</HH.Enum.BankTradePayMode.Ask>
   <HH.Enum.BankTradePayMode.Auto>自動</HH.Enum.BankTradePayMode.Auto>
   <HH.Enum.BankTradePayMode.Off>オフ</HH.Enum.BankTradePayMode.Off>
   <HH.Setting.bank.tradePay>取引を口座から支払う</HH.Setting.bank.tradePay>
@@ -559,4 +551,50 @@
   <HH.Setting.bank.tradeReserve>取引中に口座へ残す額</HH.Setting.bank.tradeReserve>
   <HH.Setting.bank.tradeReserve.Desc>取引で口座がこの額を下回ることはありません（ローンの返済や保険料にもお金が必要です）。</HH.Setting.bank.tradeReserve.Desc>
   <HH.SettingCat.Trade>取引</HH.SettingCat.Trade>
+  <HH.Enum.DayArrivalNotice.All>すべて</HH.Enum.DayArrivalNotice.All>
+  <HH.Enum.DayArrivalNotice.Off>オフ</HH.Enum.DayArrivalNotice.Off>
+  <HH.Enum.DayArrivalNotice.Special>特別のみ</HH.Enum.DayArrivalNotice.Special>
+  <HH.Enum.DayReportMode.Digest>まとめ</HH.Enum.DayReportMode.Digest>
+  <HH.Enum.DayReportMode.Letter>手紙</HH.Enum.DayReportMode.Letter>
+  <HH.Enum.DayReportMode.Message>メッセージ</HH.Enum.DayReportMode.Message>
+  <HH.Enum.DayReportMode.Off>オフ</HH.Enum.DayReportMode.Off>
+  <HH.Setting.inn.dayArrivalNotice>日帰り客の到着通知</HH.Setting.inn.dayArrivalNotice>
+  <HH.Setting.inn.dayArrivalNotice.Desc>日帰りグループが到着を知らせるかどうか: なし、特別なグループ（VIPや大人数）のみ、またはすべてのグループ。最初の日帰り客には必ず手紙が1通届きます。</HH.Setting.inn.dayArrivalNotice.Desc>
+  <HH.Setting.inn.dayCheckIn>日帰り客はフロントを利用</HH.Setting.inn.dayCheckIn>
+  <HH.Setting.inn.dayCheckIn.Desc>日帰り客は目的の店舗へ直行する。オンにすると、先にフロントでチェックインさせる。</HH.Setting.inn.dayCheckIn.Desc>
+  <HH.Setting.inn.dayLeaveWhenDone>済んだら帰る</HH.Setting.inn.dayLeaveWhenDone>
+  <HH.Setting.inn.dayLeaveWhenDone.Desc>日帰りグループは、目的を果たした（またはお金を使い切った）数時間後に、途中でもう1か所だけ立ち寄って帰る。</HH.Setting.inn.dayLeaveWhenDone.Desc>
+  <HH.Setting.inn.dayPurposeBoost>目的の優先度</HH.Setting.inn.dayPurposeBoost>
+  <HH.Setting.inn.dayPurposeBoost.Desc>グループが目当てに来た名所や店舗が、同じ目的のほかの活動に対してどれだけ優先されるか。</HH.Setting.inn.dayPurposeBoost.Desc>
+  <HH.Setting.inn.dayRate>日帰り客の頻度</HH.Setting.inn.dayRate>
+  <HH.Setting.inn.dayRate.Desc>日帰り客がカジノ、レストラン、店、スパ、名所を目当てに訪れる頻度にかける倍率。0で来なくなる。ペースはそれに上乗せされる。</HH.Setting.inn.dayRate.Desc>
+  <HH.Setting.inn.dayRenownPerDayCap>日帰り客による1日の名声上限</HH.Setting.inn.dayRenownPerDayCap>
+  <HH.Setting.inn.dayRenownPerDayCap.Desc>日帰りグループ全体で、1日に上げられる名声はこの値まで。</HH.Setting.inn.dayRenownPerDayCap.Desc>
+  <HH.Setting.inn.dayRenownShare>日帰り客による名声</HH.Setting.inn.dayRenownShare>
+  <HH.Setting.inn.dayRenownShare.Desc>日帰りグループは、宿泊グループの場合のこの割合で名声を変動させる。観光客が増えて名声が上がり、さらに観光客が増える、という際限のない循環を防ぐ。</HH.Setting.inn.dayRenownShare.Desc>
+  <HH.Setting.inn.dayReportMode>日帰り客の報告</HH.Setting.inn.dayReportMode>
+  <HH.Setting.inn.dayReportMode.Desc>日帰りグループの報告方法: 1日1回のまとめメッセージ（初期値）、個別のメッセージ、個別の手紙、または報告なし。富豪の客、スキャンダル、批評家には引き続き手紙が届く。</HH.Setting.inn.dayReportMode.Desc>
+  <HH.Setting.inn.dayStayMaxHours>日帰り客の最長滞在（時間）</HH.Setting.inn.dayStayMaxHours>
+  <HH.Setting.inn.dayStayMaxHours.Desc>目的が何であれ、日帰りグループはこれより長くは滞在しない。</HH.Setting.inn.dayStayMaxHours.Desc>
+  <HH.Setting.inn.dayStayMinHours>日帰り客の最短滞在（時間）</HH.Setting.inn.dayStayMinHours>
+  <HH.Setting.inn.dayStayMinHours.Desc>目的が何であれ、日帰りグループはこれより短い滞在にならない。</HH.Setting.inn.dayStayMinHours.Desc>
+  <HH.Setting.inn.dayWeight.Arcade>日帰り客の割合: アーケード</HH.Setting.inn.dayWeight.Arcade>
+  <HH.Setting.inn.dayWeight.Arcade.Desc>アーケードという目的が、ほかと比べてどれだけ日帰り客を引きつけるか。0 = 目当てに来る人はいない。</HH.Setting.inn.dayWeight.Arcade.Desc>
+  <HH.Setting.inn.dayWeight.Casino>日帰り客の割合: カジノ</HH.Setting.inn.dayWeight.Casino>
+  <HH.Setting.inn.dayWeight.Casino.Desc>カジノという目的が、ほかと比べてどれだけ日帰り客を引きつけるか。0 = 目当てに来る人はいない。</HH.Setting.inn.dayWeight.Casino.Desc>
+  <HH.Setting.inn.dayWeight.City>日帰り客の割合: 街</HH.Setting.inn.dayWeight.City>
+  <HH.Setting.inn.dayWeight.City.Desc>街という目的が、ほかと比べてどれだけ日帰り客を引きつけるか。0 = 目当てに来る人はいない。</HH.Setting.inn.dayWeight.City.Desc>
+  <HH.Setting.inn.dayWeight.Culture>日帰り客の割合: 文化</HH.Setting.inn.dayWeight.Culture>
+  <HH.Setting.inn.dayWeight.Culture.Desc>文化という目的が、ほかと比べてどれだけ日帰り客を引きつけるか。0 = 目当てに来る人はいない。</HH.Setting.inn.dayWeight.Culture.Desc>
+  <HH.Setting.inn.dayWeight.Dine>日帰り客の割合: 食事</HH.Setting.inn.dayWeight.Dine>
+  <HH.Setting.inn.dayWeight.Dine.Desc>食事という目的が、ほかと比べてどれだけ日帰り客を引きつけるか。0 = 目当てに来る人はいない。</HH.Setting.inn.dayWeight.Dine.Desc>
+  <HH.Setting.inn.dayWeight.Outdoors>日帰り客の割合: アウトドア</HH.Setting.inn.dayWeight.Outdoors>
+  <HH.Setting.inn.dayWeight.Outdoors.Desc>アウトドアという目的が、ほかと比べてどれだけ日帰り客を引きつけるか。0 = 目当てに来る人はいない。</HH.Setting.inn.dayWeight.Outdoors.Desc>
+  <HH.Setting.inn.dayWeight.Shop>日帰り客の割合: 買い物</HH.Setting.inn.dayWeight.Shop>
+  <HH.Setting.inn.dayWeight.Shop.Desc>買い物という目的が、ほかと比べてどれだけ日帰り客を引きつけるか。0 = 目当てに来る人はいない。</HH.Setting.inn.dayWeight.Shop.Desc>
+  <HH.Setting.inn.dayWeight.Spa>日帰り客の割合: スパ</HH.Setting.inn.dayWeight.Spa>
+  <HH.Setting.inn.dayWeight.Spa.Desc>スパという目的が、ほかと比べてどれだけ日帰り客を引きつけるか。0 = 目当てに来る人はいない。</HH.Setting.inn.dayWeight.Spa.Desc>
+  <HH.SettingCat.Arcade>アーケード</HH.SettingCat.Arcade>
+  <HH.SettingCat.Daytourists>日帰り客</HH.SettingCat.Daytourists>
+  <HH.SettingCat.Pace>ペース</HH.SettingCat.Pace>
 </LanguageData>

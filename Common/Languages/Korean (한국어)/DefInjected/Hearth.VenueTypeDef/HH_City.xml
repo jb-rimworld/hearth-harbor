@@ -30,4 +30,14 @@
   <HH_Venue_Salon.modExtensions.0.requirements.2.label>대기 손님용 좌석</HH_Venue_Salon.modExtensions.0.requirements.2.label>
   <HH_Venue_Salon.modExtensions.0.requirements.3.hint>좋은 조명은 해가 진 뒤에도 방을 아늑하게 만들어 줍니다.</HH_Venue_Salon.modExtensions.0.requirements.3.hint>
   <HH_Venue_Salon.modExtensions.0.requirements.3.label>스탠딩 램프</HH_Venue_Salon.modExtensions.0.requirements.3.label>
+  <HH_Venue_Arcade.description>깜박이는 기계들로 가득한 방. 손님은 아케이드 기계, 핀볼 테이블, 그리고 다른 모드가 들여오는 온갖 것에 동전을 넣고, 운이 다하거나 은화가 다할 때까지 놉니다. 직원은 필요 없으며, 서빙 작업 종류를 가진 식민지 주민이 있으면 요금이 높게 유지되고 손님은 기분이 좋습니다.</HH_Venue_Arcade.description>
+  <HH_Venue_Arcade.label>오락실</HH_Venue_Arcade.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.hint>아케이드 기계, 핀볼 테이블, 텔레비전, 피아노: 오락 목록에 있는 것 중 손님이 놀 수 있는 것이면 무엇이든. 필요한 수는 도시 생활 설정 '필요한 기계 수'로 정합니다.</HH_Venue_Arcade.modExtensions.0.requirements.0.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.label>게임기</HH_Venue_Arcade.modExtensions.0.requirements.0.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.hint>전기로 돌아가는 기계에는 전력이 필요합니다. 없으면 꺼진 채로 있습니다.</HH_Venue_Arcade.modExtensions.0.requirements.1.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.label>기계용 전력</HH_Venue_Arcade.modExtensions.0.requirements.1.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.hint>차례를 기다리는 손님을 위한 벤치나 의자.</HH_Venue_Arcade.modExtensions.0.requirements.2.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.label>앉을 자리</HH_Venue_Arcade.modExtensions.0.requirements.2.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.hint>네온은 보기 좋지만, 손님은 자기 발밑도 보고 싶어 합니다.</HH_Venue_Arcade.modExtensions.0.requirements.3.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.label>조명</HH_Venue_Arcade.modExtensions.0.requirements.3.label>
 </LanguageData>

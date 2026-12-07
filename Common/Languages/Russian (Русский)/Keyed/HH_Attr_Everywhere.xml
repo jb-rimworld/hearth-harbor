@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.Exhibit.NoAnimals>внутри нет приручённых животных</HH.Attr.Exhibit.NoAnimals>
+  <HH.Attr.Exhibit.NoPen>вокруг таблички нет закрытого загона</HH.Attr.Exhibit.NoPen>
+  <HH.Attr.Exhibit.Place>Нужен закрытый загон или комната (огороженные, не открытые к краю карты).</HH.Attr.Exhibit.Place>
+  <HH.Attr.Review.Everywhere.1>«{0}»: просто, честно, стоит остановки.</HH.Attr.Review.Everywhere.1>
+  <HH.Attr.Review.Everywhere.2>Долго стоял у «{0}» и не хотел уходить.</HH.Attr.Review.Everywhere.2>
+  <HH.Attr.Review.Everywhere.3>Никто не предупреждал, что в «{0}» так хорошо.</HH.Attr.Review.Everywhere.3>
+</LanguageData>

@@ -1,0 +1,9 @@
+{
+ "keyed": {
+  "HH.Attr.Review.Underground.1": "The guide at the {0} said 'mind your head' twice. I minded it once, too late.",
+  "HH.Attr.Review.Underground.2": "Lantern light on old stone at the {0}. I felt very small and very brave.",
+  "HH.Attr.Review.Underground.3": "Worth the dust in my boots: the {0} showed me what is under this place.",
+  "HH.Attr.Place.UnderRock": "Needs the natural roof of a cave"
+ },
+ "defs": {}
+}

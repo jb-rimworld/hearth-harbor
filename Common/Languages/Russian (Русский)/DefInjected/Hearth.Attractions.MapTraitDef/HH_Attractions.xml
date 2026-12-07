@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Trait_Beach.description>Песок прямо рядом с водой, в которой безопасно плавать.</HH_Trait_Beach.description>
+  <HH_Trait_Beach.label>пляж</HH_Trait_Beach.label>
+  <HH_Trait_BogLand.description>Болотный биом или болото и грязь примерно на 15 процентах земли (около 7000 клеток): здесь доски на сваях лучше тропы.</HH_Trait_BogLand.description>
+  <HH_Trait_BogLand.evidence>{0} клеток болота и грязи</HH_Trait_BogLand.evidence>
+  <HH_Trait_BogLand.label>болотистая местность</HH_Trait_BogLand.label>
+  <HH_Trait_Cave.description>Естественные пещеры: открытая земля под горой.</HH_Trait_Cave.description>
+  <HH_Trait_Cave.label>пещеры</HH_Trait_Cave.label>
+  <HH_Trait_ClearSky.description>Сухой воздух и мало облаков: здесь звёзды совсем рядом.</HH_Trait_ClearSky.description>
+  <HH_Trait_ClearSky.label>ясное небо</HH_Trait_ClearSky.label>
+  <HH_Trait_Coast.description>Море — часть этой карты.</HH_Trait_Coast.description>
+  <HH_Trait_Coast.label>побережье</HH_Trait_Coast.label>
+  <HH_Trait_ColdSwim.description>Снежные зимы и вода для плавания: прорубь, которая так и просится.</HH_Trait_ColdSwim.description>
+  <HH_Trait_ColdSwim.label>купание в холодной воде</HH_Trait_ColdSwim.label>
+  <HH_Trait_DenseForest.description>Лес не менее чем из 200 деревьев: достаточно густой для прогулки по кронам.</HH_Trait_DenseForest.description>
+  <HH_Trait_DenseForest.evidence>деревьев: {0}</HH_Trait_DenseForest.evidence>
+  <HH_Trait_DenseForest.label>густой лес</HH_Trait_DenseForest.label>
+  <HH_Trait_Desert.description>Сухая земля, дюны и песок.</HH_Trait_Desert.description>
+  <HH_Trait_Desert.label>пустыня</HH_Trait_Desert.label>
+  <HH_Trait_Forest.description>Много деревьев на карте.</HH_Trait_Forest.description>
+  <HH_Trait_Forest.label>лес</HH_Trait_Forest.label>
+  <HH_Trait_Glow.description>Светящиеся растения и почва освещают ночь.</HH_Trait_Glow.description>
+  <HH_Trait_Glow.label>светящаяся земля</HH_Trait_Glow.label>
+  <HH_Trait_GlowForest.description>Биом «светящийся лес»: после наступления темноты светится весь лес.</HH_Trait_GlowForest.description>
+  <HH_Trait_GlowForest.label>светящийся лес</HH_Trait_GlowForest.label>
+  <HH_Trait_Grassland.description>Открытая трава до горизонта.</HH_Trait_Grassland.description>
+  <HH_Trait_Grassland.label>луга</HH_Trait_Grassland.label>
+  <HH_Trait_Hills.description>Холмистый тайл со склонами, на которые стоит взобраться.</HH_Trait_Hills.description>
+  <HH_Trait_Hills.label>большие холмы</HH_Trait_Hills.label>
+  <HH_Trait_Hot.description>Не менее четырёх месяцев в году средняя температура выше 25 °C.</HH_Trait_Hot.description>
+  <HH_Trait_Hot.label>жаркий климат</HH_Trait_Hot.label>
+  <HH_Trait_HotSpring.description>Горячая вода из-под земли: местность «горячий источник» или паровой гейзер.</HH_Trait_HotSpring.description>
+  <HH_Trait_HotSpring.label>горячий источник</HH_Trait_HotSpring.label>
+  <HH_Trait_Ice.description>Лёд под ногами: ледяной щит, морской лёд или промёрзшая земля.</HH_Trait_Ice.description>
+  <HH_Trait_Ice.label>лёд</HH_Trait_Ice.label>
+  <HH_Trait_Jungle.description>Жарко, влажно и зелено до самых верхушек деревьев.</HH_Trait_Jungle.description>
+  <HH_Trait_Jungle.label>джунгли</HH_Trait_Jungle.label>
+  <HH_Trait_Lake.description>Стоячая пресная вода: озеро или пруд.</HH_Trait_Lake.description>
+  <HH_Trait_Lake.label>озеро</HH_Trait_Lake.label>
+  <HH_Trait_Landmark.description>Этот тайл — именованный ориентир.</HH_Trait_Landmark.description>
+  <HH_Trait_Landmark.label>ориентир</HH_Trait_Landmark.label>
+  <HH_Trait_Lava.description>Расплавленная порода на карте. Эффектно, с безопасного расстояния.</HH_Trait_Lava.description>
+  <HH_Trait_Lava.label>лава</HH_Trait_Lava.label>
+  <HH_Trait_Mountain.description>Горы на карте: порода под толстой крышей или гористый тайл.</HH_Trait_Mountain.description>
+  <HH_Trait_Mountain.label>горы</HH_Trait_Mountain.label>
+  <HH_Trait_OpenLand.description>Широкая открытая почва без леса, болота и джунглей: есть где побегать со змеем.</HH_Trait_OpenLand.description>
+  <HH_Trait_OpenLand.evidence>клеток плодородной почвы: {0}</HH_Trait_OpenLand.evidence>
+  <HH_Trait_OpenLand.label>открытая плодородная земля</HH_Trait_OpenLand.label>
+  <HH_Trait_Pen.description>Животные колонии в загоне: выставка, которая так и просится.</HH_Trait_Pen.description>
+  <HH_Trait_Pen.label>загон для животных</HH_Trait_Pen.label>
+  <HH_Trait_River.description>Через карту течёт река.</HH_Trait_River.description>
+  <HH_Trait_River.label>река</HH_Trait_River.label>
+  <HH_Trait_Ruins.description>Старые постройки из прошлого: стоят экскурсии с гидом.</HH_Trait_Ruins.description>
+  <HH_Trait_Ruins.label>древние руины</HH_Trait_Ruins.label>
+  <HH_Trait_Shrubland.description>Сухие заросли кустарника под широким небом.</HH_Trait_Shrubland.description>
+  <HH_Trait_Shrubland.label>кустарники</HH_Trait_Shrubland.label>
+  <HH_Trait_SnowNow.description>Сейчас на карте достаточно снега для боёв в снежки и катания на санках.</HH_Trait_SnowNow.description>
+  <HH_Trait_SnowNow.label>снег на земле</HH_Trait_SnowNow.label>
+  <HH_Trait_Space.description>Орбитальная или космическая карта: достопримечательностей под открытым небом нет.</HH_Trait_Space.description>
+  <HH_Trait_Space.label>космос</HH_Trait_Space.label>
+  <HH_Trait_SwimWater.description>Мелкая чистая вода, в которой можно плавать (не токсичная, не болото, не глубокая).</HH_Trait_SwimWater.description>
+  <HH_Trait_SwimWater.label>вода для купания</HH_Trait_SwimWater.label>
+  <HH_Trait_Volcanic.description>Остывшая лава и вулканическая порода.</HH_Trait_Volcanic.description>
+  <HH_Trait_Volcanic.label>вулканическая земля</HH_Trait_Volcanic.label>
+  <HH_Trait_Wetland.description>Болото, грязь и камыш.</HH_Trait_Wetland.description>
+  <HH_Trait_Wetland.label>заболоченная земля</HH_Trait_Wetland.label>
+  <HH_Trait_Wildlife.description>Много диких животных, за которыми можно наблюдать.</HH_Trait_Wildlife.description>
+  <HH_Trait_Wildlife.label>дикая природа</HH_Trait_Wildlife.label>
+  <HH_Trait_WinterSnow.description>Не менее трёх месяцев в году ниже нуля: снег выпадает каждый год.</HH_Trait_WinterSnow.description>
+  <HH_Trait_WinterSnow.label>снежные зимы</HH_Trait_WinterSnow.label>
+</LanguageData>

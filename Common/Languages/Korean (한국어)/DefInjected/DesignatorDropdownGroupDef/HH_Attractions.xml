@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_AttrGroup_Everywhere.description>전망대, 피크닉장, 모닥불 터: 어느 지도에나 지을 수 있는 명소입니다.</HH_AttrGroup_Everywhere.description>
+  <HH_AttrGroup_Everywhere.label>어디서나</HH_AttrGroup_Everywhere.label>
+  <HH_AttrGroup_Heat.description>사구, 오아시스, 온천, 용암: 뜨거운 땅을 위한 명소입니다.</HH_AttrGroup_Heat.description>
+  <HH_AttrGroup_Heat.label>열기</HH_AttrGroup_Heat.label>
+  <HH_AttrGroup_Shore.description>해변 가판대, 수영장, 부두: 물가의 명소입니다.</HH_AttrGroup_Shore.description>
+  <HH_AttrGroup_Shore.label>물가</HH_AttrGroup_Shore.label>
+  <HH_AttrGroup_Snow.description>눈싸움장, 이글루, 슬로프: 추운 지도를 위한 명소입니다.</HH_AttrGroup_Snow.description>
+  <HH_AttrGroup_Snow.label>눈</HH_AttrGroup_Snow.label>
+  <HH_AttrGroup_Underground.description>동굴과 유적 투어입니다.</HH_AttrGroup_Underground.description>
+  <HH_AttrGroup_Underground.label>지하</HH_AttrGroup_Underground.label>
+  <HH_AttrGroup_Wild.description>산책로, 관찰 오두막, 야외 관측소: 자연 속의 명소입니다.</HH_AttrGroup_Wild.description>
+  <HH_AttrGroup_Wild.label>야생</HH_AttrGroup_Wild.label>
+</LanguageData>

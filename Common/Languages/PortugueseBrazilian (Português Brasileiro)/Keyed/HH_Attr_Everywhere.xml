@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.Exhibit.NoAnimals>sem animais domesticados dentro</HH.Attr.Exhibit.NoAnimals>
+  <HH.Attr.Exhibit.NoPen>sem cercado fechado em volta da placa</HH.Attr.Exhibit.NoPen>
+  <HH.Attr.Exhibit.Place>Precisa de um cercado ou cômodo fechado (cercado, sem saída para a borda do mapa).</HH.Attr.Exhibit.Place>
+  <HH.Attr.Review.Everywhere.1>{0}: sem frescura, sem enrolação, vale a parada.</HH.Attr.Review.Everywhere.1>
+  <HH.Attr.Review.Everywhere.2>Fiquei um bom tempo em {0} e não queria ir embora.</HH.Attr.Review.Everywhere.2>
+  <HH.Attr.Review.Everywhere.3>Ninguém me disse que {0} seria tão bom.</HH.Attr.Review.Everywhere.3>
+</LanguageData>

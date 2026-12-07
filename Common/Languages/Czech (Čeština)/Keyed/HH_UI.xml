@@ -279,8 +279,6 @@
   <HH.Setting.core.picky>Vybíraví hosté</HH.Setting.core.picky>
   <HH.Setting.core.picky.Desc>Hosté očekávají od každého pobytu trochu víc (očekávání +0,1).</HH.Setting.core.picky.Desc>
   <HH.Setting.core.ironBank>Železná banka</HH.Setting.core.ironBank>
-  <HH.Setting.core.noResearchGating>Bez omezení výzkumu</HH.Setting.core.noResearchGating>
-  <HH.Setting.core.noResearchGating.Desc>Vše ze stromů Hearth &amp; Harbor a Silverline je dostupné od začátku.</HH.Setting.core.noResearchGating.Desc>
   <HH.Setting.core.peacefulUnderworld>Mírumilovné podsvětí</HH.Setting.core.peacefulUnderworld>
   <HH.Setting.core.showMath>Ukaž mi matematiku</HH.Setting.core.showMath>
   <HH.Setting.core.showMath.Desc>Všude ukazuje nerdovská nastavení a vzorce.</HH.Setting.core.showMath.Desc>
@@ -328,4 +326,5 @@
   <HH.UI.Page.Sub.guests>Všichni, kdo bydlí nebo navštěvují tvůj hostinec. Klikni na řádek a přejdeš na hosta; klikni na buňku obsluhy a změníš ji.</HH.UI.Page.Sub.guests>
   <HH.UI.Page.Sub.overview>Dnes na první pohled: hosté, tržby a stav každého podniku.</HH.UI.Page.Sub.overview>
   <HH.UI.Page.Sub.underworld>Co dělá každá část zadní místnosti, nabídky, které čekají na vás, šepty a tržby.</HH.UI.Page.Sub.underworld>
+  <HH.UI.ModuleDesc.Attractions>Zajímavosti, které se hodí k tvé mapě: pláž, iglú, vyhlídka, horký pramen a další, pro hosty i kolonisty.</HH.UI.ModuleDesc.Attractions>
 </LanguageData>

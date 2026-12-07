@@ -30,4 +30,14 @@
   <HH_Venue_Salon.modExtensions.0.requirements.2.label>assentos para hóspedes em espera</HH_Venue_Salon.modExtensions.0.requirements.2.label>
   <HH_Venue_Salon.modExtensions.0.requirements.3.hint>Uma boa iluminação deixa o cômodo acolhedor depois do anoitecer.</HH_Venue_Salon.modExtensions.0.requirements.3.hint>
   <HH_Venue_Salon.modExtensions.0.requirements.3.label>uma luminária de pé</HH_Venue_Salon.modExtensions.0.requirements.3.label>
+  <HH_Venue_Arcade.description>Uma sala de máquinas piscando. Os hóspedes enfiam moedas em arcades, mesas de pinball e no que mais outros mods trouxerem para a festa, e jogam até acabar a sorte ou a prata. Não precisa de funcionários; um colono com o tipo de trabalho Servir por perto mantém os preços altos e os hóspedes contentes.</HH_Venue_Arcade.description>
+  <HH_Venue_Arcade.label>fliperama</HH_Venue_Arcade.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.hint>Arcades, mesas de pinball, televisões, pianos: qualquer coisa da lista de lazer que os hóspedes possam jogar. A configuração de Vida Urbana «Máquinas necessárias» define quantas.</HH_Venue_Arcade.modExtensions.0.requirements.0.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.label>máquinas de jogo</HH_Venue_Arcade.modExtensions.0.requirements.0.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.hint>Máquinas elétricas precisam de energia. Sem ela, ficam apagadas.</HH_Venue_Arcade.modExtensions.0.requirements.1.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.label>energia para as máquinas</HH_Venue_Arcade.modExtensions.0.requirements.1.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.hint>Um banco ou banquinho para os hóspedes que esperam a vez.</HH_Venue_Arcade.modExtensions.0.requirements.2.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.label>um lugar para sentar</HH_Venue_Arcade.modExtensions.0.requirements.2.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.hint>Neon fica bonito, mas os hóspedes também gostam de enxergar os próprios pés.</HH_Venue_Arcade.modExtensions.0.requirements.3.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.label>uma lâmpada</HH_Venue_Arcade.modExtensions.0.requirements.3.label>
 </LanguageData>

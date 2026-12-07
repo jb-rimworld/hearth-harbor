@@ -30,4 +30,14 @@
   <HH_Venue_Salon.modExtensions.0.requirements.2.label>Sitzplätze für wartende Gäste</HH_Venue_Salon.modExtensions.0.requirements.2.label>
   <HH_Venue_Salon.modExtensions.0.requirements.3.hint>Gutes Licht macht einen Raum nach Einbruch der Dunkelheit einladend.</HH_Venue_Salon.modExtensions.0.requirements.3.hint>
   <HH_Venue_Salon.modExtensions.0.requirements.3.label>eine Stehlampe</HH_Venue_Salon.modExtensions.0.requirements.3.label>
+  <HH_Venue_Arcade.description>Ein Raum voller blinkender Automaten. Gäste werfen Münzen in Spielautomaten, Flipper und alles, was andere Mods zur Party beisteuern, und spielen, bis ihnen das Glück oder das Silber ausgeht. Personal ist nicht nötig; ein Kolonist mit der Arbeitsart Bedienen in der Nähe hält die Preise oben und die Gäste bei Laune.</HH_Venue_Arcade.description>
+  <HH_Venue_Arcade.label>Spielhalle</HH_Venue_Arcade.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.hint>Spielautomaten, Flipper, Fernseher, Klaviere: alles aus der Freizeitliste, was Gäste spielen können. Die Stadtleben-Einstellung „Benötigte Geräte“ legt fest, wie viele.</HH_Venue_Arcade.modExtensions.0.requirements.0.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.label>Spielgeräte</HH_Venue_Arcade.modExtensions.0.requirements.0.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.hint>Elektrische Geräte brauchen Strom. Ohne bleiben sie dunkel.</HH_Venue_Arcade.modExtensions.0.requirements.1.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.label>Strom für die Geräte</HH_Venue_Arcade.modExtensions.0.requirements.1.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.hint>Eine Bank oder ein Hocker für die Gäste, die auf ihren Einsatz warten.</HH_Venue_Arcade.modExtensions.0.requirements.2.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.label>eine Sitzgelegenheit</HH_Venue_Arcade.modExtensions.0.requirements.2.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.hint>Neon sieht gut aus, aber Gäste sehen auch gern ihre Füße.</HH_Venue_Arcade.modExtensions.0.requirements.3.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.label>eine Lampe</HH_Venue_Arcade.modExtensions.0.requirements.3.label>
 </LanguageData>

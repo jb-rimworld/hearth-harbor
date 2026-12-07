@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Enum.BankResearchMode.Full>Повний</HH.Enum.BankResearchMode.Full>
-  <HH.Enum.BankResearchMode.Off>Вимкнено</HH.Enum.BankResearchMode.Off>
   <HH.Enum.ClaimMode.Automatic>Автоматично</HH.Enum.ClaimMode.Automatic>
   <HH.Enum.ClaimMode.ByForm>За формою</HH.Enum.ClaimMode.ByForm>
   <HH.Enum.FundDestination.ToDeity>Божеству</HH.Enum.FundDestination.ToDeity>
@@ -57,8 +55,6 @@
   <HH.Setting.bank.podMinHours.Desc>Зняття без віконця чи банкомата приходить капсулою не раніше ніж через стільки годин.</HH.Setting.bank.podMinHours.Desc>
   <HH.Setting.bank.profit>M банку за ігровий рік (прибутковість)</HH.Setting.bank.profit>
   <HH.Setting.bank.profit.Desc>Наскільки в середньому зростають інвестовані гроші за ігровий рік (60 днів). Це власний M банку: він визначає відсотки рахунку та ставки за позиками. M інвестицій (сторінка «Інвестиції») керує ринками; рахунок ніколи не платить більше, ніж Mattress Plus при цьому M. Тримайте обидва M близько один до одного. 1,0 = ні плюсу, ні мінусу; 1,2 = +20 % на рік; 0 = гроші зникають. Логарифмічна шкала від 0,01 до 100; для точного значення введіть число. Слідує за повзунком складності, доки ви не задасте його самі.</HH.Setting.bank.profit.Desc>
-  <HH.Setting.bank.researchMode>Банківські дослідження</HH.Setting.bank.researchMode>
-  <HH.Setting.bank.researchMode.Desc>Повний: банкомати, нічні сейфи, відділення та позики потребують своїх досліджень. Вимкнено: усе доступне з початку. (Глобальний режим досліджень у базових налаштуваннях робить те саме для всіх модулів.)</HH.Setting.bank.researchMode.Desc>
   <HH.Setting.bank.seizureShare>Частка, що конфіскується «Чорною книгою»</HH.Setting.bank.seizureShare>
   <HH.Setting.bank.seizureShare.Desc>Якщо «Чорна книга» конфіскує ваш рахунок (ризик 1 % за квартал), ця частка балансу буде втрачена.</HH.Setting.bank.seizureShare.Desc>
   <HH.Setting.bank.sounds>Звуки банківського меню</HH.Setting.bank.sounds>
@@ -173,8 +169,6 @@
   <HH.Setting.city.parkRestTicks.Desc>Скільки хтось сидить на лавці в парку.</HH.Setting.city.parkRestTicks.Desc>
   <HH.Setting.city.priceTolerance>Цінова терпимість гостей</HH.Setting.city.priceTolerance>
   <HH.Setting.city.priceTolerance.Desc>Скільки гості готові платити за міські послуги порівняно з еталонною ціною. Слідує за повзунком складності; 1 = стандарт.</HH.Setting.city.priceTolerance.Desc>
-  <HH.Setting.city.researchMode>Режим досліджень</HH.Setting.city.researchMode>
-  <HH.Setting.city.researchMode.Desc>Повний: проєкти «Міського життя» треба дослідити. Вимкнено: усе з «Міського життя» доступне одразу.</HH.Setting.city.researchMode.Desc>
   <HH.Setting.city.salonCooldownHours>Годин між стрижками для кожного гостя</HH.Setting.city.salonCooldownHours>
   <HH.Setting.city.salonCooldownHours.Desc>Гість отримує нову зачіску щонайбільше раз за цей час.</HH.Setting.city.salonCooldownHours.Desc>
   <HH.Setting.city.salonDyePrice>Доплата за фарбування</HH.Setting.city.salonDyePrice>
@@ -319,8 +313,6 @@
   <HH.Setting.insurance.pensionMaxWorkHours.Desc>Скільки годин на день пенсіонер може мати в розкладі на «Роботу». «Будь-що», «Радість», «Сон» і «Медитація» вважаються вільним часом.</HH.Setting.insurance.pensionMaxWorkHours.Desc>
   <HH.Setting.insurance.pensionRule>Правило роботи для пенсіонерів</HH.Setting.insurance.pensionRule>
   <HH.Setting.insurance.pensionRule.Desc>Той, хто отримує щоденну пенсію (Золоті роки, «Достатньо добре» або «Преміум», від 60 років), може працювати в розкладі лише кілька годин на день. Примусово: страйки коштують пенсії (2-й раз — пенсія цього періоду, 3-й — право на неї). Лише попередження: листи та сповіщення, без штрафу. Вимкнено: правила немає.</HH.Setting.insurance.pensionRule.Desc>
-  <HH.Setting.insurance.requireResearch>Страхування потребує досліджень</HH.Setting.insurance.requireResearch>
-  <HH.Setting.insurance.requireResearch.Desc>Поліси відкриваються разом із дослідженнями SL_Insurance («Мінімум», «Достатньо добре») та SL_Actuarial («Преміум», «Мандрівка»). Вимкнено: усе доступно одразу.</HH.Setting.insurance.requireResearch.Desc>
   <HH.Setting.insurance.retentionDialogs>Діалоги утримання</HH.Setting.insurance.retentionDialogs>
   <HH.Setting.insurance.retentionDialogs.Desc>Скільки разів Desmond Tally (старший спеціаліст з утримання клієнтів) відмовлятиме вас від скасування. Стандартна кімната: одна чесна пропозиція.</HH.Setting.insurance.retentionDialogs.Desc>
   <HH.Setting.insurance.salesPressure>Тиск продажу</HH.Setting.insurance.salesPressure>
@@ -545,7 +537,7 @@
   <HH.Setting.underworld.pit.scoreLimit.Desc>Бої з гостем, колоністом або рабом ідуть на очки: боєць програє, коли шкода, яку він отримав би, сягає цього числа очок, помноженого на його шкалу здоров'я. Ніхто не поранений.</HH.Setting.underworld.pit.scoreLimit.Desc>
   <HH.Setting.underworld.smuggler.offerHours>Годин очікування човна контрабандистів</HH.Setting.underworld.smuggler.offerHours>
   <HH.Setting.underworld.smuggler.offerHours.Desc>Човен, на який ви не відповіли за цей час, відпливає; більше нічого не відбувається.</HH.Setting.underworld.smuggler.offerHours.Desc>
-  <HH.Enum.BankTradePayMode.Ask>Спершу питати</HH.Enum.BankTradePayMode.Ask>
+  <HH.Enum.BankTradePayMode.Ask>Питати</HH.Enum.BankTradePayMode.Ask>
   <HH.Enum.BankTradePayMode.Auto>Автоматично</HH.Enum.BankTradePayMode.Auto>
   <HH.Enum.BankTradePayMode.Off>Вимк.</HH.Enum.BankTradePayMode.Off>
   <HH.Setting.bank.tradePay>Оплачувати угоди з рахунку</HH.Setting.bank.tradePay>
@@ -559,4 +551,50 @@
   <HH.Setting.bank.tradeReserve>Залишати на рахунку під час торгівлі</HH.Setting.bank.tradeReserve>
   <HH.Setting.bank.tradeReserve.Desc>Угода ніколи не опустить рахунок нижче цієї суми (платежі за кредитами та страхові внески все одно потребують грошей).</HH.Setting.bank.tradeReserve.Desc>
   <HH.SettingCat.Trade>Торгівля</HH.SettingCat.Trade>
+  <HH.Enum.DayArrivalNotice.All>Усі</HH.Enum.DayArrivalNotice.All>
+  <HH.Enum.DayArrivalNotice.Off>Вимкнено</HH.Enum.DayArrivalNotice.Off>
+  <HH.Enum.DayArrivalNotice.Special>Особливі</HH.Enum.DayArrivalNotice.Special>
+  <HH.Enum.DayReportMode.Digest>Зведення</HH.Enum.DayReportMode.Digest>
+  <HH.Enum.DayReportMode.Letter>Лист</HH.Enum.DayReportMode.Letter>
+  <HH.Enum.DayReportMode.Message>Повідомлення</HH.Enum.DayReportMode.Message>
+  <HH.Enum.DayReportMode.Off>Вимкнено</HH.Enum.DayReportMode.Off>
+  <HH.Setting.inn.dayArrivalNotice>Прибуття денних туристів</HH.Setting.inn.dayArrivalNotice>
+  <HH.Setting.inn.dayArrivalNotice.Desc>Чи оголошує про себе денна група: ніколи, лише особливі групи (VIP, великі компанії) або кожна група. Найперший денний турист завжди отримує один лист.</HH.Setting.inn.dayArrivalNotice.Desc>
+  <HH.Setting.inn.dayCheckIn>Денні туристи йдуть до рецепції</HH.Setting.inn.dayCheckIn>
+  <HH.Setting.inn.dayCheckIn.Desc>Денні туристи йдуть просто у свій заклад. Увімкніть, щоб вони спершу реєструвалися на рецепції.</HH.Setting.inn.dayCheckIn.Desc>
+  <HH.Setting.inn.dayLeaveWhenDone>Йти, коли справи завершено</HH.Setting.inn.dayLeaveWhenDone>
+  <HH.Setting.inn.dayLeaveWhenDone.Desc>Денна група йде додому за кілька годин після того, як зробила те, заради чого прийшла (або коли гроші витрачено), зробивши не більше однієї зупинки дорогою.</HH.Setting.inn.dayLeaveWhenDone.Desc>
+  <HH.Setting.inn.dayPurposeBoost>Посилення мети</HH.Setting.inn.dayPurposeBoost>
+  <HH.Setting.inn.dayPurposeBoost.Desc>Наскільки сильно саме та атракція чи заклад, заради яких прийшла група, переважує інші заняття з тією самою метою.</HH.Setting.inn.dayPurposeBoost.Desc>
+  <HH.Setting.inn.dayRate>Частота денних туристів</HH.Setting.inn.dayRate>
+  <HH.Setting.inn.dayRate.Desc>Множник того, як часто денні туристи приходять до ваших казино, ресторанів, крамниць, спа й атракцій. 0 зупиняє їх. Ваш темп накладається зверху.</HH.Setting.inn.dayRate.Desc>
+  <HH.Setting.inn.dayRenownPerDayCap>Максимум слави на день від денних груп</HH.Setting.inn.dayRenownPerDayCap>
+  <HH.Setting.inn.dayRenownPerDayCap.Desc>Денні групи разом можуть підвищити вашу славу не більше ніж на стільки на день.</HH.Setting.inn.dayRenownPerDayCap.Desc>
+  <HH.Setting.inn.dayRenownShare>Слава від денних груп</HH.Setting.inn.dayRenownShare>
+  <HH.Setting.inn.dayRenownShare.Desc>Денні групи змінюють вашу славу на цю частку від того, що дала б нічна група. Не дає більшій кількості туристів безкінечно підвищувати славу, а з нею й кількість туристів.</HH.Setting.inn.dayRenownShare.Desc>
+  <HH.Setting.inn.dayReportMode>Звіти про денних туристів</HH.Setting.inn.dayReportMode>
+  <HH.Setting.inn.dayReportMode.Desc>Як повідомляється про денні групи: одне зведене повідомлення на день (за замовчуванням), по повідомленню на кожну, по листу на кожну або ніяк. Багаті гості, скандали й критики все одно отримують листа.</HH.Setting.inn.dayReportMode.Desc>
+  <HH.Setting.inn.dayStayMaxHours>Денні туристи залишаються не довше (годин)</HH.Setting.inn.dayStayMaxHours>
+  <HH.Setting.inn.dayStayMaxHours.Desc>Жодна денна група не залишається довше за це, що б не казала її мета.</HH.Setting.inn.dayStayMaxHours.Desc>
+  <HH.Setting.inn.dayStayMinHours>Денні туристи залишаються не менше (годин)</HH.Setting.inn.dayStayMinHours>
+  <HH.Setting.inn.dayStayMinHours.Desc>Жодна денна група не залишається менше за це, що б не казала її мета.</HH.Setting.inn.dayStayMinHours.Desc>
+  <HH.Setting.inn.dayWeight.Arcade>Частка денних туристів: аркада</HH.Setting.inn.dayWeight.Arcade>
+  <HH.Setting.inn.dayWeight.Arcade.Desc>Наскільки сильно мета «аркада» приваблює денних туристів порівняно з іншими. 0 = заради неї ніхто не приходить.</HH.Setting.inn.dayWeight.Arcade.Desc>
+  <HH.Setting.inn.dayWeight.Casino>Частка денних туристів: казино</HH.Setting.inn.dayWeight.Casino>
+  <HH.Setting.inn.dayWeight.Casino.Desc>Наскільки сильно мета «казино» приваблює денних туристів порівняно з іншими. 0 = заради неї ніхто не приходить.</HH.Setting.inn.dayWeight.Casino.Desc>
+  <HH.Setting.inn.dayWeight.City>Частка денних туристів: місто</HH.Setting.inn.dayWeight.City>
+  <HH.Setting.inn.dayWeight.City.Desc>Наскільки сильно мета «місто» приваблює денних туристів порівняно з іншими. 0 = заради неї ніхто не приходить.</HH.Setting.inn.dayWeight.City.Desc>
+  <HH.Setting.inn.dayWeight.Culture>Частка денних туристів: культура</HH.Setting.inn.dayWeight.Culture>
+  <HH.Setting.inn.dayWeight.Culture.Desc>Наскільки сильно мета «культура» приваблює денних туристів порівняно з іншими. 0 = заради неї ніхто не приходить.</HH.Setting.inn.dayWeight.Culture.Desc>
+  <HH.Setting.inn.dayWeight.Dine>Частка денних туристів: їжа</HH.Setting.inn.dayWeight.Dine>
+  <HH.Setting.inn.dayWeight.Dine.Desc>Наскільки сильно мета «їжа» приваблює денних туристів порівняно з іншими. 0 = заради неї ніхто не приходить.</HH.Setting.inn.dayWeight.Dine.Desc>
+  <HH.Setting.inn.dayWeight.Outdoors>Частка денних туристів: природа</HH.Setting.inn.dayWeight.Outdoors>
+  <HH.Setting.inn.dayWeight.Outdoors.Desc>Наскільки сильно мета «природа» приваблює денних туристів порівняно з іншими. 0 = заради неї ніхто не приходить.</HH.Setting.inn.dayWeight.Outdoors.Desc>
+  <HH.Setting.inn.dayWeight.Shop>Частка денних туристів: покупки</HH.Setting.inn.dayWeight.Shop>
+  <HH.Setting.inn.dayWeight.Shop.Desc>Наскільки сильно мета «покупки» приваблює денних туристів порівняно з іншими. 0 = заради неї ніхто не приходить.</HH.Setting.inn.dayWeight.Shop.Desc>
+  <HH.Setting.inn.dayWeight.Spa>Частка денних туристів: спа</HH.Setting.inn.dayWeight.Spa>
+  <HH.Setting.inn.dayWeight.Spa.Desc>Наскільки сильно мета «спа» приваблює денних туристів порівняно з іншими. 0 = заради неї ніхто не приходить.</HH.Setting.inn.dayWeight.Spa.Desc>
+  <HH.SettingCat.Arcade>Аркада</HH.SettingCat.Arcade>
+  <HH.SettingCat.Daytourists>Денні туристи</HH.SettingCat.Daytourists>
+  <HH.SettingCat.Pace>Темп</HH.SettingCat.Pace>
 </LanguageData>

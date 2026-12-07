@@ -8,4 +8,5 @@
   <HH_ParkRest.reportString>сидит на скамейке.</HH_ParkRest.reportString>
   <HH_TaxiDeparture.reportString>ждёт такси.</HH_TaxiDeparture.reportString>
   <HH_Bodyguard.reportString>охраняет TargetA.</HH_Bodyguard.reportString>
+  <HH_ArcadePlay.reportString>играет в игровой автомат.</HH_ArcadePlay.reportString>
 </LanguageData>

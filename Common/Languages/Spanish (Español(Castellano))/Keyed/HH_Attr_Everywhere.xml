@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.Exhibit.NoAnimals>sin animales domesticados dentro</HH.Attr.Exhibit.NoAnimals>
+  <HH.Attr.Exhibit.NoPen>sin corral cerrado alrededor del cartel</HH.Attr.Exhibit.NoPen>
+  <HH.Attr.Exhibit.Place>Necesita un corral o una sala cerrados (vallados, sin salida al borde del mapa).</HH.Attr.Exhibit.Place>
+  <HH.Attr.Review.Everywhere.1>{0}: sin florituras y sin trampas, merece una parada.</HH.Attr.Review.Everywhere.1>
+  <HH.Attr.Review.Everywhere.2>Estuve un buen rato en {0} y no quería irme.</HH.Attr.Review.Everywhere.2>
+  <HH.Attr.Review.Everywhere.3>Nadie me dijo que {0} sería tan bueno.</HH.Attr.Review.Everywhere.3>
+</LanguageData>

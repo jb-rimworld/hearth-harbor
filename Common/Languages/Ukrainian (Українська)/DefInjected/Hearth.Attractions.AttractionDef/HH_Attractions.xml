@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Attr_AnimalExhibit.description>Табличка всередині огородженого загону (або будь-якої закритої кімнати) робить приборканих тварин колонії атракцією. Гості дивляться з будь-якої точки в межах чотирьох клітинок, звідки є огляд; огорожі йому не заважають. Чотири срібла плюс два за кожен вид усередині, до шести видів. Порожні загони експонатами не вважаються.</HH_Attr_AnimalExhibit.description>
+  <HH_Attr_AnimalExhibit.label>виставка тварин</HH_Attr_AnimalExhibit.label>
+  <HH_Attr_AnimalExhibit.pitch>Ваші приборкані тварини за огорожею: чотири срібла плюс два за вид.</HH_Attr_AnimalExhibit.pitch>
+  <HH_Attr_BeachStand.description>Смугаста ятка на піску, де напрокат дають шезлонги та парасольки. Гості засмагають біля води за кілька срібла; колоністи прослизають безкоштовно. Потрібен пляж: пісок біля води, де безпечно плавати.</HH_Attr_BeachStand.description>
+  <HH_Attr_BeachStand.label>пляжна ятка</HH_Attr_BeachStand.label>
+  <HH_Attr_BeachStand.pitch>Шезлонги на вашому пляжі: гості платять, щоб полежати на сонці.</HH_Attr_BeachStand.pitch>
+  <HH_Attr_BogBoardwalk.description>Дошки на палях через багнюку й болото, щоб гості могли побачити трясовину й не стати її частиною. Вони бредуть від стовпа до стовпа й рахують жаб. Пропонується в болотяних біомах і на картах, де переважають болото та багнюка, і замінює там природну стежку; стовпи й дошки стоять на багнюці й болоті.</HH_Attr_BogBoardwalk.description>
+  <HH_Attr_BogBoardwalk.label>болотяні містки</HH_Attr_BogBoardwalk.label>
+  <HH_Attr_BogBoardwalk.pitch>Дошки над болотом: трясовину побачите, чоботи збережете.</HH_Attr_BogBoardwalk.pitch>
+  <HH_Attr_CanopyWalk.description>Дерев'яна вежа та линвовий міст через крони дерев, дуже далеко від усього, що кусається. Гості переходять його, хитаючись, обома руками тримаючись за линву, з обличчям, повним чистої радості. Пропонується в джунглях і в лісах щонайменше з 200 дерев; біля вежі потрібні дерева.</HH_Attr_CanopyWalk.description>
+  <HH_Attr_CanopyWalk.label>прогулянка кронами</HH_Attr_CanopyWalk.label>
+  <HH_Attr_CanopyWalk.pitch>Линвовий міст крізь крони дерев.</HH_Attr_CanopyWalk.pitch>
+  <HH_Attr_CaveTour.description>Стійка з ліхтарями біля входу в печеру, каски на кілках і гід, який має багато думок про сталактити. Гості ланцюжком ідуть печерами за ліхтарем; кілька ліхтарних стовпів тут і там підтримують їхній бадьорий настрій. Колоніст-гід (прийом гостей) підвищує ціну на 40 %. Пропонується на картах із печерами; стійка стоїть під горою.</HH_Attr_CaveTour.description>
+  <HH_Attr_CaveTour.label>екскурсія печерами</HH_Attr_CaveTour.label>
+  <HH_Attr_CaveTour.pitch>Прогулянка з гідом печерами при світлі ліхтарів.</HH_Attr_CaveTour.pitch>
+  <HH_Attr_CaveTour.staff.label>гід</HH_Attr_CaveTour.staff.label>
+  <HH_Attr_DuneBoarding.description>Стійка з навощеними дошками біля підніжжя великої дюни. Гості видираються нагору, з'їжджають на животі, витрушують пісок і просять ще один заїзд. Потрібно багато піску; зачинено, коли він надто гарячий, щоб торкатися.</HH_Attr_DuneBoarding.description>
+  <HH_Attr_DuneBoarding.label>сендбординг</HH_Attr_DuneBoarding.label>
+  <HH_Attr_DuneBoarding.pitch>Сендборди й дюна: нагору, вниз, повторити.</HH_Attr_DuneBoarding.pitch>
+  <HH_Attr_FireRing.description>Коло з каміння з багаттям посередині та колодами для сидіння. Відкрите лише ввечері й уночі: гості збираються довкола, дивляться у вогонь і розповідають небилиці. Багаття горить, доки стоїть коло: принести дрова так нікого й не попросили.</HH_Attr_FireRing.description>
+  <HH_Attr_FireRing.label>вогнищне коло</HH_Attr_FireRing.label>
+  <HH_Attr_FireRing.pitch>Вечірнє багаття й колоди-лавки: історії, небилиці, чотири срібла.</HH_Attr_FireRing.pitch>
+  <HH_Attr_FishingPier.description>Дощатий пірс із вудками, притуленими до поруччя, і відром наживки. Гості стоять, тримають вудку й чекають. Шість срібла за очікування й за рідкісну рибину. Будуйте на березі; поруч потрібна відкрита вода.</HH_Attr_FishingPier.description>
+  <HH_Attr_FishingPier.label>рибальський пірс</HH_Attr_FishingPier.label>
+  <HH_Attr_FishingPier.pitch>Вудки, наживка й тихий причал: шість срібла за очікування.</HH_Attr_FishingPier.pitch>
+  <HH_Attr_GlowWalk.description>Ліхтарні стовпи вздовж стежки серед сяючих рослин; відкрита після настання темряви, коли світиться весь ліс. Гості пливуть від ліхтаря до ліхтаря, трохи розкривши рота. Пропонується в сяючому лісі, де замінює природну стежку.</HH_Attr_GlowWalk.description>
+  <HH_Attr_GlowWalk.label>сяюча стежка</HH_Attr_GlowWalk.label>
+  <HH_Attr_GlowWalk.pitch>Ліхтарні стовпи в сяючому лісі, після настання темряви.</HH_Attr_GlowWalk.pitch>
+  <HH_Attr_GuestIgloo.description>Справжнє іглу зі снігових блоків із хутряною постіллю всередині: гостьове ліжко з історією. Тому, хто спить, тепло до -40 градусів, ніхто не прокидається застудженим, а за незвичайну ніч гості платять надбавку. Використовується як будь-яке гостьове ліжко (призначення обирається тим самим перемикачем); колоністи теж можуть у ньому спати.</HH_Attr_GuestIgloo.description>
+  <HH_Attr_GuestIgloo.label>гостьове іглу</HH_Attr_GuestIgloo.label>
+  <HH_Attr_GuestIgloo.pitch>Гостьове ліжко зі снігу: тепло, дивно й з надбавкою.</HH_Attr_GuestIgloo.pitch>
+  <HH_Attr_HotSpringBath.description>Викладена плиткою купальня біля природного гарячого джерела. Поруч із паровим гейзером купальня облаштовує власний теплий басейн. Гості відмокають за будь-якої погоди, виходять рожевими й платять без нарікань; мінімальної температури немає.</HH_Attr_HotSpringBath.description>
+  <HH_Attr_HotSpringBath.label>термальна купальня</HH_Attr_HotSpringBath.label>
+  <HH_Attr_HotSpringBath.pitch>Відмокайте в гарячій воді за будь-якої погоди.</HH_Attr_HotSpringBath.pitch>
+  <HH_Attr_KiteMeadow.description>Ятка, де напрокат дають повітряних зміїв, і ділянка відкритого поля, де ніщо не заважає. Гості біжать із мотузкою в руці, а над ними мотається змій, і змій завжди перемагає. Пропонується на луках і на відкритій родючій землі без лісу; відкрито за денного світла.</HH_Attr_KiteMeadow.description>
+  <HH_Attr_KiteMeadow.label>луг для повітряних зміїв</HH_Attr_KiteMeadow.label>
+  <HH_Attr_KiteMeadow.pitch>Змії напрокат на відкритому місці: гості бігають, змії перемагають.</HH_Attr_KiteMeadow.pitch>
+  <HH_Attr_LavaDeck.description>Базальтовий бункер зі світним оглядовим вікном-щілиною, збудований на шанобливій відстані від розплавленої породи. Гості дивляться у вогняне сяйво, відчувають, як теплішають брови, і добре платять за вигляд. Потрібна лава або багато вулканічної землі поблизу.</HH_Attr_LavaDeck.description>
+  <HH_Attr_LavaDeck.label>оглядовий майданчик біля лави</HH_Attr_LavaDeck.label>
+  <HH_Attr_LavaDeck.pitch>Дивіться на лаву з дуже безпечного бункера.</HH_Attr_LavaDeck.pitch>
+  <HH_Attr_MudBath.description>Яма з теплою багнюкою в дерев'яній оправі. Гості залазять, стихають, вилазять і з'являються сяючими та з трохи підозрілим запахом. Пропонується на болотистих і вулканічних землях та там, де земля гаряча.</HH_Attr_MudBath.description>
+  <HH_Attr_MudBath.label>грязьова ванна</HH_Attr_MudBath.label>
+  <HH_Attr_MudBath.pitch>Яма з теплою багнюкою: спа, яке ви копаєте самі.</HH_Attr_MudBath.pitch>
+  <HH_Attr_NatureTrail.description>Позначене коло крізь зелень: на початку стовп-покажчик, дорогою пофарбовані мітки. Гості прогулюються від знака до знака, дихають на повні груди й краще ставляться до всього на світі. Підходить для лісів, джунглів і лук; у боліт і сяючого лісу натомість свої стежки.</HH_Attr_NatureTrail.description>
+  <HH_Attr_NatureTrail.label>природна стежка</HH_Attr_NatureTrail.label>
+  <HH_Attr_NatureTrail.pitch>Позначене коло крізь зелень.</HH_Attr_NatureTrail.pitch>
+  <HH_Attr_OasisShade.description>Великий смугастий навіс на чотирьох стовпах із шезлонгами під ним: єдине місце на милі довкола, де сонце не перемагає. Гості лежать у тіні та платять за цей привілей. Пропонується в пустелях, посушливих чагарниках і всюди, де літо спекотне.</HH_Attr_OasisShade.description>
+  <HH_Attr_OasisShade.label>тінь оази</HH_Attr_OasisShade.label>
+  <HH_Attr_OasisShade.pitch>Тінисте місце, щоб перечекати сонце.</HH_Attr_OasisShade.pitch>
+  <HH_Attr_Overlook.description>Піднятий дерев'яний поміст із поруччям і найкращим видом на карті. Гості зупиняються, дивляться, глибоко вдихають і кидають монету в телескоп. Підходить для будь-якої карти.</HH_Attr_Overlook.description>
+  <HH_Attr_Overlook.label>оглядовий майданчик</HH_Attr_Overlook.label>
+  <HH_Attr_Overlook.pitch>Поміст із видом: гості зупиняються, дивляться й щасливо зітхають.</HH_Attr_Overlook.pitch>
+  <HH_Attr_PhotoSpot.description>Розписана дошка з отворами для облич: станьте за нею, усміхніться, клац. Користуватися безкоштовно, а знімки доходять додому й трохи підвищують славу колонії. Спалах уже в ціні.</HH_Attr_PhotoSpot.description>
+  <HH_Attr_PhotoSpot.label>місце для фото</HH_Attr_PhotoSpot.label>
+  <HH_Attr_PhotoSpot.pitch>Дошка з дірками для облич: безкоштовно, а знімки рознесуть ваше ім'я.</HH_Attr_PhotoSpot.pitch>
+  <HH_Attr_PicnicGrounds.description>Дощатий стіл із картатою скатертиною та ковдра на траві. Гості нічого не приносять і платять п'ять срібла за привілей поїсти просто неба. Підходить для будь-якої карти з клаптиком відкритої землі.</HH_Attr_PicnicGrounds.description>
+  <HH_Attr_PicnicGrounds.label>майданчик для пікніка</HH_Attr_PicnicGrounds.label>
+  <HH_Attr_PicnicGrounds.pitch>Стіл і ковдра: гості їдять просто неба й називають це відпусткою.</HH_Attr_PicnicGrounds.pitch>
+  <HH_Attr_PolarPlunge.description>Хатина для зігрівання та ополонка поруч. Гості вбігають, кричать, вибігають і сидять біля пічки під ковдрою з дуже червоним обличчям. Колоністи теж пірнають, безкоштовно й зі своїх причин. Працює на льоду (відкрита вода не потрібна) та на засніжених картах з озером; відкрито, доки по-справжньому холодно.</HH_Attr_PolarPlunge.description>
+  <HH_Attr_PolarPlunge.label>моржування</HH_Attr_PolarPlunge.label>
+  <HH_Attr_PolarPlunge.pitch>Стрибніть в ополонку, потім зігрійтеся в хатині.</HH_Attr_PolarPlunge.pitch>
+  <HH_Attr_ResearchStation.description>Польова станція зі столом для зразків, банками та планшетом для всього, що повзає чи цвіте. Гості платять, щоб допомагати; кожен завершений візит трохи просуває ваше поточне дослідження (за замовчуванням 15 очок, кілька візитів на день, 0 вимикає це в налаштуваннях). Колоністи вивчають безкоштовно. Підходить для лісів, джунглів, боліт, сяючих земель і карт із багатою дикою природою.</HH_Attr_ResearchStation.description>
+  <HH_Attr_ResearchStation.label>дослідницька станція</HH_Attr_ResearchStation.label>
+  <HH_Attr_ResearchStation.pitch>Польова станція: гості вивчають, ваші дослідження отримують поштовх.</HH_Attr_ResearchStation.pitch>
+  <HH_Attr_RuinTour.description>Кафедра гіда на краю давніх стін і інформаційна табличка з упевненою кількістю подробиць. Гості йдуть за гідом руїнами, киваючи кожній стіні, і питають, чи лишився там хтось живий. Колоніст-гід (прийом гостей) підвищує ціну на 40 %. Пропонується на картах із давніми руїнами; кафедра може стояти під зруйнованим дахом.</HH_Attr_RuinTour.description>
+  <HH_Attr_RuinTour.label>екскурсія руїнами</HH_Attr_RuinTour.label>
+  <HH_Attr_RuinTour.pitch>Прогулянка з гідом давніми руїнами.</HH_Attr_RuinTour.pitch>
+  <HH_Attr_RuinTour.staff.label>гід</HH_Attr_RuinTour.staff.label>
+  <HH_Attr_SkiSlope.description>Лижна хатина біля підніжжя схилу та опора витягу нагорі. Гості піднімаються, з шумом мчать униз у хмарі снігового пилу й платять за годину. Потрібні сніжні зими та гори або великі пагорби; відкрито лише доки лежить сніг і не надто люті морози.</HH_Attr_SkiSlope.description>
+  <HH_Attr_SkiSlope.label>лижний схил</HH_Attr_SkiSlope.label>
+  <HH_Attr_SkiSlope.pitch>Лижі за гроші: схил, хатина й витяг.</HH_Attr_SkiSlope.pitch>
+  <HH_Attr_SnowballField.description>Невисока стіна з утрамбованого снігу й табло: усе, що потрібно для бою у сніжки. Гості бігають, пригинаються та кидають, доки на землі лежить сніг; колоністи долучаються безкоштовно. Пропонується на картах зі сніжними зимами, відкрито, доки є сніг.</HH_Attr_SnowballField.description>
+  <HH_Attr_SnowballField.label>сніжкове поле</HH_Attr_SnowballField.label>
+  <HH_Attr_SnowballField.pitch>Бої у сніжки, доки на землі лежить сніг.</HH_Attr_SnowballField.pitch>
+  <HH_Attr_Stargazing.description>Темна платформа з латунним телескопом під небом, якому ніщо не заважає. Відкрита вночі, пропонується там, де повітря сухе чи холодне й зорі близько. Гості стоять, кажуть «ох» і питають, котра з них Марс.</HH_Attr_Stargazing.description>
+  <HH_Attr_Stargazing.label>спостереження за зорями</HH_Attr_Stargazing.label>
+  <HH_Attr_Stargazing.pitch>Нічне небо з платформи й телескопа: шість срібла за погляд.</HH_Attr_Stargazing.pitch>
+  <HH_Attr_SwimArea.description>Рятувальна вишка й лінія бакенів позначають безпечну ділянку мілководдя. Гості плавають між бакенами, коли достатньо тепло (18 °C і вище); якщо на вишці чергує колоніст, вони платять більше. Усі одразу виходять із води, коли поруч з'являється хижак або рейдер.</HH_Attr_SwimArea.description>
+  <HH_Attr_SwimArea.label>місце для купання</HH_Attr_SwimArea.label>
+  <HH_Attr_SwimArea.pitch>Безпечне купання біля вашого берега, лише в теплі дні.</HH_Attr_SwimArea.pitch>
+  <HH_Attr_SwimArea.staff.label>рятувальник</HH_Attr_SwimArea.staff.label>
+  <HH_Attr_TreehouseSuite.description>Двоспальне ліжко на листяній платформі високо серед дерев, до якої веде линвова драбина. Гості, що лишаються на ніч, платять надбавку 50 % і згадують її з теплом; платформа боронить від дощу, і ніхто не вважає це сном просто неба. Пропонується в лісах і джунглях; біля ліжка потрібні дерева.</HH_Attr_TreehouseSuite.description>
+  <HH_Attr_TreehouseSuite.label>люкс на дереві</HH_Attr_TreehouseSuite.label>
+  <HH_Attr_TreehouseSuite.pitch>Ліжко в кронах: ночі з надбавкою, ніхто не спить на голій землі.</HH_Attr_TreehouseSuite.pitch>
+  <HH_Attr_WildlifeHide.description>Низька дерев'яна хатина з дерновим дахом і щілиною для спостереження плюс годівничка, щоб сусіди заглядали. Гості сидять нерухомо, шепочуться й пломеніють від захвату через горобця. Підходить для карт, повних тварин, дерев, трави чи сухих чагарників; відкрито за денного світла, дощ чи ні.</HH_Attr_WildlifeHide.description>
+  <HH_Attr_WildlifeHide.label>сховок для спостережень</HH_Attr_WildlifeHide.label>
+  <HH_Attr_WildlifeHide.pitch>Сховок із годівничкою: гості пошепки захоплюються горобцями.</HH_Attr_WildlifeHide.pitch>
+</LanguageData>

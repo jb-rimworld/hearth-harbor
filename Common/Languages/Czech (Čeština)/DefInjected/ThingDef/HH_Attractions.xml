@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Attr_BaitBucket.description>Kbelík s návnadou a občas s rybou. Doplněk rybářského mola.</HH_Attr_BaitBucket.description>
+  <HH_Attr_BaitBucket.label>kbelík s návnadou</HH_Attr_BaitBucket.label>
+  <HH_Attr_BathHouse.description>Obkládaná lázeňská budova s parními průduchy, tři krát tři. Postav ji vedle horkého pramene nebo do šesti polí od parního gejzíru; u gejzíru si vedle sebe vytvoří malý teplý bazének.</HH_Attr_BathHouse.description>
+  <HH_Attr_BathHouse.label>lázeňská budova</HH_Attr_BathHouse.label>
+  <HH_Attr_BeachStand.description>Pruhovaný stánek na písku, který půjčuje lehátka a slunečníky. Jádro plážového stánku: lehátka postav kolem něj, blízko vody.</HH_Attr_BeachStand.description>
+  <HH_Attr_BeachStand.label>plážový stánek</HH_Attr_BeachStand.label>
+  <HH_Attr_BirdFeeder.description>Domeček se sedlovou střechou na tyči s miskou semínek. Ptáci ho najdou do hodiny, hosté také (umísti ho poblíž pozorovatelny).</HH_Attr_BirdFeeder.description>
+  <HH_Attr_BirdFeeder.label>krmítko pro ptáky</HH_Attr_BirdFeeder.label>
+  <HH_Attr_BoardRack.description>Dřevěný stojan s navoskovanými sandboardy. Vezmi si jeden, vylez na dunu, nelituj ničeho.</HH_Attr_BoardRack.description>
+  <HH_Attr_BoardRack.label>stojan na boardy</HH_Attr_BoardRack.label>
+  <HH_Attr_BoardwalkPlank.description>Úsek prken položených na bahně nebo v močálu. Stezka po nich vede (umísti je poblíž sloupku lávky).</HH_Attr_BoardwalkPlank.description>
+  <HH_Attr_BoardwalkPlank.label>prkna lávky</HH_Attr_BoardwalkPlank.label>
+  <HH_Attr_BoardwalkPost.description>Dehtovaný pilot s provazovou smyčkou a pestrou vlajkou, zaražený do bahna. Jádro bažinné lávky.</HH_Attr_BoardwalkPost.description>
+  <HH_Attr_BoardwalkPost.label>sloupek lávky</HH_Attr_BoardwalkPost.label>
+  <HH_Attr_BrassTelescope.description>Velký mosazný dalekohled na stativu. Doplněk pozorování hvězd.</HH_Attr_BrassTelescope.description>
+  <HH_Attr_BrassTelescope.label>mosazný dalekohled</HH_Attr_BrassTelescope.label>
+  <HH_Attr_BridgeTower.description>Pevná dřevěná plošina s provazovým navijákem a lucernou, postavená mezi stromy. Jádro stezky v korunách; potřebuje nejméně pět stromů do osmi polí.</HH_Attr_BridgeTower.description>
+  <HH_Attr_BridgeTower.label>věž provazového mostu</HH_Attr_BridgeTower.label>
+  <HH_Attr_BuoyLine.description>Lano s jasnými plováky, které vyznačuje bezpečnou vodu ke koupání. Umísťuje se na mělkou vodu poblíž plavčické věže.</HH_Attr_BuoyLine.description>
+  <HH_Attr_BuoyLine.label>řada bójí</HH_Attr_BuoyLine.label>
+  <HH_Attr_CaveLantern.description>Sloupek s krytou lucernou na železném rameni, která osvětluje cestu tmou. Doplněk prohlídky jeskyní (umísti ho poblíž stojanu s lucernami); projde kolem něj každý host.</HH_Attr_CaveLantern.description>
+  <HH_Attr_CaveLantern.label>sloupek s jeskynní lucernou</HH_Attr_CaveLantern.label>
+  <HH_Attr_CoinTelescope.description>Pevný dalekohled na sloupku: jedna mince, jedna minuta pohledu na věci daleko. Doplněk vyhlídky (umísti ho poblíž vyhlídkové plošiny).</HH_Attr_CoinTelescope.description>
+  <HH_Attr_CoinTelescope.label>dalekohled na mince</HH_Attr_CoinTelescope.label>
+  <HH_Attr_DeckChair.description>Plátěné lehátko na válení na slunci. Místo k sezení u plážového stánku (umísti ho poblíž stánku).</HH_Attr_DeckChair.description>
+  <HH_Attr_DeckChair.label>lehátko</HH_Attr_DeckChair.label>
+  <HH_Attr_ExhibitSign.description>Tabule s otiskem tlapky. Dej ji do oploceného výběhu nebo do jakékoli uzavřené místnosti s ochočenými zvířaty: to je expozice.</HH_Attr_ExhibitSign.description>
+  <HH_Attr_ExhibitSign.label>cedule expozice</HH_Attr_ExhibitSign.label>
+  <HH_Attr_FieldStation.description>Stanice s plátěnou střechou, pultem, podložkou a spoustou popsaných sklenic. Jádro výzkumné stanice: hosté přistoupí k pultu a krátce se stanou vědci.</HH_Attr_FieldStation.description>
+  <HH_Attr_FieldStation.label>polní stanice</HH_Attr_FieldStation.label>
+  <HH_Attr_FireRingStones.description>Kruh kamenů kolem ohně, který jako by nikdy nevyhořel. Jádro ohniště; postav kolem něj lavice z klád.</HH_Attr_FireRingStones.description>
+  <HH_Attr_FireRingStones.label>ohniště</HH_Attr_FireRingStones.label>
+  <HH_Attr_FishingPierCore.description>Krátké prkenné molo se sloupky, lanem a stojanem na pruty. Jádro rybářského mola: postav ho na břehu, blízko otevřené vody.</HH_Attr_FishingPierCore.description>
+  <HH_Attr_FishingPierCore.label>rybářské molo</HH_Attr_FishingPierCore.label>
+  <HH_Attr_GlowLantern.description>Skleněná nádoba na nízkém stojanu s něčím světélkujícím uvnitř. Stezka se zastaví u každé (umísti je poblíž sloupku svítící stezky).</HH_Attr_GlowLantern.description>
+  <HH_Attr_GlowLantern.label>svítící lucerna</HH_Attr_GlowLantern.label>
+  <HH_Attr_GlowPost.description>Dřevěný sloupek s ramenem a skleněnou lucernou, která hoří zelenozlatě. Jádro svítící stezky: cesta u jejího světla začíná i končí.</HH_Attr_GlowPost.description>
+  <HH_Attr_GlowPost.label>sloupek svítící stezky</HH_Attr_GlowPost.label>
+  <HH_Attr_GuestIglooBed.description>Kopule ze sněhových bloků kolem kožešinového lůžka pro dva. Dost teplé na každé počasí, dost neobvyklé na to, aby bylo atrakcí. Označ ji jako hostovskou postel stejně jako každou jinou postel.</HH_Attr_GuestIglooBed.description>
+  <HH_Attr_GuestIglooBed.label>hostovské iglú</HH_Attr_GuestIglooBed.label>
+  <HH_Attr_GuideLectern.description>Šikmý pult se ošoupanou mapou, zvonkem a kloboukem, jímž průvodce mává. Jádro prohlídky ruin: prohlídky tu začínají a končí.</HH_Attr_GuideLectern.description>
+  <HH_Attr_GuideLectern.label>pult průvodce</HH_Attr_GuideLectern.label>
+  <HH_Attr_KitePole.description>Vysoký sloup s pruhovaným rukávem, který všem ukazuje, odkud dnes fouká. Stezka louky pro draky kolem něj vede (umísti ho poblíž stánku s draky).</HH_Attr_KitePole.description>
+  <HH_Attr_KitePole.label>sloup s větrným rukávem</HH_Attr_KitePole.label>
+  <HH_Attr_KiteStall.description>Malý stánek s draky na stojanu a cívkami provázku na pultě. Jádro louky pro draky: hosté si tu půjčí draka a vyběhnou s ním.</HH_Attr_KiteStall.description>
+  <HH_Attr_KiteStall.label>stánek s draky</HH_Attr_KiteStall.label>
+  <HH_Attr_LanternRack.description>Stojan s krytými lucernami a hliněnými přilbami u ústí jeskyně. Jádro prohlídky jeskyní. Musí stát pod horskou střechou, uvnitř jeskyně.</HH_Attr_LanternRack.description>
+  <HH_Attr_LanternRack.label>stojan s lucernami</HH_Attr_LanternRack.label>
+  <HH_Attr_LavaBunker.description>Nízký čedičový bunkr se žhnoucí pozorovací štěrbinou, tři krát dva. Postav se za sklo a užij si konec světa z bezpečné vzdálenosti.</HH_Attr_LavaBunker.description>
+  <HH_Attr_LavaBunker.label>lávový pozorovací bunkr</HH_Attr_LavaBunker.label>
+  <HH_Attr_LifeguardTower.description>Vysoká dřevěná stolice s červeným křížem. Jádro koupacího úseku: hosté plavou v mělké vodě kolem ní a kolonista ve službě tady (práce Hostění) znamená vyšší cenu.</HH_Attr_LifeguardTower.description>
+  <HH_Attr_LifeguardTower.label>plavčická věž</HH_Attr_LifeguardTower.label>
+  <HH_Attr_LiftPylon.description>Ocelový sloup s lanovým kolem a sedačkou. Hosté k němu dojdou, symbolicky vyjedou a sjedou zpátky na lyžích. Umísti ho v dosahu svahu od lyžařské boudy.</HH_Attr_LiftPylon.description>
+  <HH_Attr_LiftPylon.label>sloup vleku</HH_Attr_LiftPylon.label>
+  <HH_Attr_LogBench.description>Rozštípnutá kláda na boku, dobrá pro čtyři lokty a spoustu příběhů. Místo k sezení u ohniště (umísti ji poblíž ohniště).</HH_Attr_LogBench.description>
+  <HH_Attr_LogBench.label>lavice z klády</HH_Attr_LogBench.label>
+  <HH_Attr_MudPit.description>Jáma s teplým bahnem s dřevěným okrajem a složeným ručníkem. Jádro bahenní lázně.</HH_Attr_MudPit.description>
+  <HH_Attr_MudPit.label>bahenní jáma</HH_Attr_MudPit.label>
+  <HH_Attr_ObservationHide.description>Nízká dřevěná bouda s drnovou střechou a úzkou štěrbinou na dívání. Jádro pozorovatelny zvěře: hosté se kolem ní shromažďují a drží se velmi tiše.</HH_Attr_ObservationHide.description>
+  <HH_Attr_ObservationHide.label>pozorovatelna</HH_Attr_ObservationHide.label>
+  <HH_Attr_Parasol.description>Velký pruhovaný slunečník na tyči. Stín a barva pro plážový stánek (umísti ho poblíž stánku).</HH_Attr_Parasol.description>
+  <HH_Attr_Parasol.label>slunečník</HH_Attr_Parasol.label>
+  <HH_Attr_PhotoBackdrop.description>Pomalovaná deska s plážovou scenérií a dvěma otvory pro obličeje. Jádro fotokoutku.</HH_Attr_PhotoBackdrop.description>
+  <HH_Attr_PhotoBackdrop.label>fotopozadí</HH_Attr_PhotoBackdrop.label>
+  <HH_Attr_PicnicBlanket.description>Kostkovaná deka s košíkem. Místo k sezení na pikniku (umísti ji poblíž stolu).</HH_Attr_PicnicBlanket.description>
+  <HH_Attr_PicnicBlanket.label>pikniková deka</HH_Attr_PicnicBlanket.label>
+  <HH_Attr_PicnicTable.description>Prkenný stůl s lavicí z každé strany a kostkovaným ubrusem. Jádro pikniku.</HH_Attr_PicnicTable.description>
+  <HH_Attr_PicnicTable.label>piknikový stůl</HH_Attr_PicnicTable.label>
+  <HH_Attr_PlungeHole.description>Čtvercová díra v ledu se žebříkem. Nepřemýšlej o tom, prostě skoč. Umísti ji poblíž vyhřívací boudy, na led nebo na břeh jezera.</HH_Attr_PlungeHole.description>
+  <HH_Attr_PlungeHole.label>díra v ledu</HH_Attr_PlungeHole.label>
+  <HH_Attr_RopeBridge.description>Prkna mezi dvěma lany, pár kroků dlouhá a z návrhu houpavá. Stezka po něm vede (umísti ho poblíž věže).</HH_Attr_RopeBridge.description>
+  <HH_Attr_RopeBridge.label>provazový most</HH_Attr_RopeBridge.label>
+  <HH_Attr_RopeLadder.description>Provazový žebřík se dřevěnými příčkami, který vede do domku na stromě. Čistě dekorativní a velmi očekávaný (umísti ho poblíž postele).</HH_Attr_RopeLadder.description>
+  <HH_Attr_RopeLadder.label>provazový žebřík</HH_Attr_RopeLadder.label>
+  <HH_Attr_RuinPlaque.description>Kamenná tabule na sloupku s pečlivě vymyšlenou historií místa. Prohlídka se tu zastavuje (umísti ji poblíž pultu).</HH_Attr_RuinPlaque.description>
+  <HH_Attr_RuinPlaque.label>tabule u ruin</HH_Attr_RuinPlaque.label>
+  <HH_Attr_Scoreboard.description>Křídová tabule se skóre na sloupku pro sněhové bojiště (umísti ji poblíž sněhové pevnůstky). Cesta kolem pole kolem ní vede.</HH_Attr_Scoreboard.description>
+  <HH_Attr_Scoreboard.label>tabule se skóre</HH_Attr_Scoreboard.label>
+  <HH_Attr_ShadeLounger.description>Nízké lehátko s pruhovaným polštářem. Místo k sezení u oázového stínu (umísti ho poblíž přístřešku).</HH_Attr_ShadeLounger.description>
+  <HH_Attr_ShadeLounger.label>stínové lehátko</HH_Attr_ShadeLounger.label>
+  <HH_Attr_ShadePavilion.description>Pruhovaný přístřešek na čtyřech sloupcích, tři krát tři. Lehátka patří pod něj, v jeho dosahu.</HH_Attr_ShadePavilion.description>
+  <HH_Attr_ShadePavilion.label>stínový přístřešek</HH_Attr_ShadePavilion.label>
+  <HH_Attr_SkiHut.description>Bouda s červenou střechou, která půjčuje lyže a teoreticky prodává horkou čokoládu. Jádro sjezdovky; sloup vleku dej do kopce.</HH_Attr_SkiHut.description>
+  <HH_Attr_SkiHut.label>lyžařská bouda</HH_Attr_SkiHut.label>
+  <HH_Attr_SnowFort.description>Nízká zakřivená zeď z udusaného sněhu na dřevěném rámu, akorát tak vysoká, aby se za ní dalo schovat. Jádro sněhového bojiště.</HH_Attr_SnowFort.description>
+  <HH_Attr_SnowFort.label>zeď sněhové pevnůstky</HH_Attr_SnowFort.label>
+  <HH_Attr_SpecimenTable.description>Stůl s napíchanými motýly, slisovanými listy a sklenicemi s něčím živým uvnitř. Doplněk výzkumné stanice (umísti ho poblíž polní stanice).</HH_Attr_SpecimenTable.description>
+  <HH_Attr_SpecimenTable.label>preparační stůl</HH_Attr_SpecimenTable.label>
+  <HH_Attr_StarPlatform.description>Tmavá dřevěná plošina s mosaznou hvězdou v podlaze a zábradlím kolem. Jádro pozorování hvězd.</HH_Attr_StarPlatform.description>
+  <HH_Attr_StarPlatform.label>hvězdářská plošina</HH_Attr_StarPlatform.label>
+  <HH_Attr_TrailMarker.description>Malá mohyla s natřenou značkou na vrchním kameni. Stezka kolem každé značky prochází (umísti je poblíž stezkového sloupku).</HH_Attr_TrailMarker.description>
+  <HH_Attr_TrailMarker.label>značka stezky</HH_Attr_TrailMarker.label>
+  <HH_Attr_TrailPost.description>Pevný rozcestník se šipkou tam, kde začíná naučná stezka. Jádro naučné stezky: hosté odtud vyrážejí a sem se vracejí.</HH_Attr_TrailPost.description>
+  <HH_Attr_TrailPost.label>stezkový sloupek</HH_Attr_TrailPost.label>
+  <HH_Attr_TreehouseBed.description>Dvojlůžko na prkenné plošině mezi větvemi s dekou barvy listí. Hosté za noc tady platí o 50 % víc. Dokud v ní někdo spí, déšť zůstane venku (žádné promoknutí, žádné spaní pod širákem) a listí zmírňuje vedro i chlad. Potřebuje tři stromy do pěti polí.</HH_Attr_TreehouseBed.description>
+  <HH_Attr_TreehouseBed.label>postel v domku na stromě</HH_Attr_TreehouseBed.label>
+  <HH_Attr_ViewingDeck.description>Vyvýšená dřevěná plošina se zábradlím postavená tam, kde je výhled nejlepší. Jádro vyhlídky: hosté kolem ní postávají a užívají si scenérii. Čím hezčí okolí, tím spokojenější odcházejí.</HH_Attr_ViewingDeck.description>
+  <HH_Attr_ViewingDeck.label>vyhlídková plošina</HH_Attr_ViewingDeck.label>
+  <HH_Attr_ViewingRail.description>Dřevěné zábradlí ve správné výšce na opírání se a ukazování. Doplněk zvířecí expozice.</HH_Attr_ViewingRail.description>
+  <HH_Attr_ViewingRail.label>vyhlídkové zábradlí</HH_Attr_ViewingRail.label>
+  <HH_Attr_WarmUpHut.description>Drobná dřevěná bouda s kamny pro napůl zmrzlé. Jádro ledového otužování: díru v ledu dej vedle ní.</HH_Attr_WarmUpHut.description>
+  <HH_Attr_WarmUpHut.label>vyhřívací bouda</HH_Attr_WarmUpHut.label>
+</LanguageData>

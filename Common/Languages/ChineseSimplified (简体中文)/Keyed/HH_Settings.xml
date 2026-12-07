@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Enum.BankResearchMode.Full>完整</HH.Enum.BankResearchMode.Full>
-  <HH.Enum.BankResearchMode.Off>关闭</HH.Enum.BankResearchMode.Off>
   <HH.Enum.ClaimMode.Automatic>自动</HH.Enum.ClaimMode.Automatic>
   <HH.Enum.ClaimMode.ByForm>按表格</HH.Enum.ClaimMode.ByForm>
   <HH.Enum.FundDestination.ToDeity>交给神祇</HH.Enum.FundDestination.ToDeity>
@@ -57,8 +55,6 @@
   <HH.Setting.bank.podMinHours.Desc>在没有柜台或自动取款机的地方取款，至少要等这么久才会由空投舱送达。</HH.Setting.bank.podMinHours.Desc>
   <HH.Setting.bank.profit>银行 M 值，每游戏年（盈利水平）</HH.Setting.bank.profit>
   <HH.Setting.bank.profit.Desc>投入的资金平均每个游戏年（60 天）增长多少。这是银行自己的 M 值：它决定账户利息和贷款利率。投资的 M 值（投资页面）驱动市场；账户在该 M 值下永远不会超过 Mattress Plus。两者最好保持接近。1.0 = 不赚不亏，1.2 = 每年 +20%，0 = 钱会消失。对数刻度 0.01 至 100；输入数字可设定精确值。在你自己设定之前，会跟随难度滑块。</HH.Setting.bank.profit.Desc>
-  <HH.Setting.bank.researchMode>银行研究</HH.Setting.bank.researchMode>
-  <HH.Setting.bank.researchMode.Desc>完整：自动取款机、夜间保险箱、分行和贷款需要先完成研究。关闭：一切从一开始即可使用。（核心设置中的全局研究模式对所有模块的作用相同。）</HH.Setting.bank.researchMode.Desc>
   <HH.Setting.bank.seizureShare>黑账查封比例</HH.Setting.bank.seizureShare>
   <HH.Setting.bank.seizureShare.Desc>如果黑账查封你的账户（每个季度 1% 的风险），余额中将有这一比例被没收。</HH.Setting.bank.seizureShare.Desc>
   <HH.Setting.bank.sounds>银行菜单音效</HH.Setting.bank.sounds>
@@ -173,8 +169,6 @@
   <HH.Setting.city.parkRestTicks.Desc>有人坐在公园长椅上的时长。</HH.Setting.city.parkRestTicks.Desc>
   <HH.Setting.city.priceTolerance>访客价格容忍度</HH.Setting.city.priceTolerance>
   <HH.Setting.city.priceTolerance.Desc>与参考价格相比，访客愿意为城市服务支付多少。跟随难度滑块；1 = 标准。</HH.Setting.city.priceTolerance.Desc>
-  <HH.Setting.city.researchMode>研究模式</HH.Setting.city.researchMode>
-  <HH.Setting.city.researchMode.Desc>完整：城市生活的项目必须先完成研究。关闭：城市生活中的所有内容立即可用。</HH.Setting.city.researchMode.Desc>
   <HH.Setting.city.salonCooldownHours>每位访客两次理发的间隔（小时）</HH.Setting.city.salonCooldownHours>
   <HH.Setting.city.salonCooldownHours.Desc>访客在此时间内最多获得一次新发型。</HH.Setting.city.salonCooldownHours.Desc>
   <HH.Setting.city.salonDyePrice>染发附加费</HH.Setting.city.salonDyePrice>
@@ -319,8 +313,6 @@
   <HH.Setting.insurance.pensionMaxWorkHours.Desc>领取养老金者在日程表中设为「工作」的每日上限（小时）。「任意」「娱乐」「睡眠」和「冥想」都算作空闲时间。</HH.Setting.insurance.pensionMaxWorkHours.Desc>
   <HH.Setting.insurance.pensionRule>养老金工作规则</HH.Setting.insurance.pensionRule>
   <HH.Setting.insurance.pensionRule.Desc>每日领取养老金者（黄金岁月、够用或尊享，60 岁以上）在日程表中只能工作几个小时。强制执行：罢工会扣减养老金（第二次：本期养老金；第三次：整笔权益）。仅警告：信件与提醒，无处罚。关闭：无此规则。</HH.Setting.insurance.pensionRule.Desc>
-  <HH.Setting.insurance.requireResearch>保险需要研究</HH.Setting.insurance.requireResearch>
-  <HH.Setting.insurance.requireResearch.Desc>保单需通过研究项目解锁：SL_Insurance（基本保障、够用）与 SL_Actuarial（尊享、漫游）。关闭：全部立即可用。</HH.Setting.insurance.requireResearch.Desc>
   <HH.Setting.insurance.retentionDialogs>挽留对话</HH.Setting.insurance.retentionDialogs>
   <HH.Setting.insurance.retentionDialogs.Desc>德斯蒙德·塔利（高级客户挽留专员）劝您放弃退保的次数。标准房：一次诚恳的提议。</HH.Setting.insurance.retentionDialogs.Desc>
   <HH.Setting.insurance.salesPressure>销售压力</HH.Setting.insurance.salesPressure>
@@ -545,7 +537,7 @@
   <HH.Setting.underworld.pit.scoreLimit.Desc>与访客、殖民者或奴隶的比赛按点数决胜：当一方本会受到的伤害达到这个点数乘以其健康系数时，该方落败。没有人受伤。</HH.Setting.underworld.pit.scoreLimit.Desc>
   <HH.Setting.underworld.smuggler.offerHours>走私船等待的小时数</HH.Setting.underworld.smuggler.offerHours>
   <HH.Setting.underworld.smuggler.offerHours.Desc>在此时限内没有回应，船就会离开；不会发生别的事。</HH.Setting.underworld.smuggler.offerHours.Desc>
-  <HH.Enum.BankTradePayMode.Ask>先询问</HH.Enum.BankTradePayMode.Ask>
+  <HH.Enum.BankTradePayMode.Ask>询问</HH.Enum.BankTradePayMode.Ask>
   <HH.Enum.BankTradePayMode.Auto>自动</HH.Enum.BankTradePayMode.Auto>
   <HH.Enum.BankTradePayMode.Off>关闭</HH.Enum.BankTradePayMode.Off>
   <HH.Setting.bank.tradePay>用账户支付交易</HH.Setting.bank.tradePay>
@@ -559,4 +551,50 @@
   <HH.Setting.bank.tradeReserve>交易时在账户中保留</HH.Setting.bank.tradeReserve>
   <HH.Setting.bank.tradeReserve.Desc>交易绝不会使账户低于此金额（贷款分期和保险费仍然需要钱）。</HH.Setting.bank.tradeReserve.Desc>
   <HH.SettingCat.Trade>交易</HH.SettingCat.Trade>
+  <HH.Enum.DayArrivalNotice.All>全部</HH.Enum.DayArrivalNotice.All>
+  <HH.Enum.DayArrivalNotice.Off>关闭</HH.Enum.DayArrivalNotice.Off>
+  <HH.Enum.DayArrivalNotice.Special>特殊</HH.Enum.DayArrivalNotice.Special>
+  <HH.Enum.DayReportMode.Digest>汇总</HH.Enum.DayReportMode.Digest>
+  <HH.Enum.DayReportMode.Letter>信件</HH.Enum.DayReportMode.Letter>
+  <HH.Enum.DayReportMode.Message>消息</HH.Enum.DayReportMode.Message>
+  <HH.Enum.DayReportMode.Off>关闭</HH.Enum.DayReportMode.Off>
+  <HH.Setting.inn.dayArrivalNotice>当日游客到达通知</HH.Setting.inn.dayArrivalNotice>
+  <HH.Setting.inn.dayArrivalNotice.Desc>当日团体是否通报自己的到来：从不、仅特殊团体（贵宾、大型聚会），或每个团体。第一位当日游客始终会收到一封信。</HH.Setting.inn.dayArrivalNotice.Desc>
+  <HH.Setting.inn.dayCheckIn>当日游客使用前台</HH.Setting.inn.dayCheckIn>
+  <HH.Setting.inn.dayCheckIn.Desc>当日游客直接前往他们的场所。开启后，他们要先到前台登记。</HH.Setting.inn.dayCheckIn.Desc>
+  <HH.Setting.inn.dayLeaveWhenDone>办完事就离开</HH.Setting.inn.dayLeaveWhenDone>
+  <HH.Setting.inn.dayLeaveWhenDone.Desc>当日团体在办完想办的事（或钱花完）几个小时后回家，途中最多再去一个地方。</HH.Setting.inn.dayLeaveWhenDone.Desc>
+  <HH.Setting.inn.dayPurposeBoost>专注加成</HH.Setting.inn.dayPurposeBoost>
+  <HH.Setting.inn.dayPurposeBoost.Desc>团体专程为之而来的那个景点或场所，比同一目的的其他活动更受青睐的程度。</HH.Setting.inn.dayPurposeBoost.Desc>
+  <HH.Setting.inn.dayRate>当日游客频率</HH.Setting.inn.dayRate>
+  <HH.Setting.inn.dayRate.Desc>当日游客前来光顾你的赌场、餐厅、商店、水疗馆和景点的频率倍数。0 会让他们停止光顾。你的节奏设置会再叠加其上。</HH.Setting.inn.dayRate.Desc>
+  <HH.Setting.inn.dayRenownPerDayCap>当日团体每天最多带来的声望</HH.Setting.inn.dayRenownPerDayCap>
+  <HH.Setting.inn.dayRenownPerDayCap.Desc>当日团体合计每天最多能让你的声望上升这么多。</HH.Setting.inn.dayRenownPerDayCap.Desc>
+  <HH.Setting.inn.dayRenownShare>当日团体带来的声望</HH.Setting.inn.dayRenownShare>
+  <HH.Setting.inn.dayRenownShare.Desc>当日团体改变你声望的幅度，是过夜团体的这个比例。避免更多游客无休止地抬高声望、进而招来更多游客。</HH.Setting.inn.dayRenownShare.Desc>
+  <HH.Setting.inn.dayReportMode>当日游客报告</HH.Setting.inn.dayReportMode>
+  <HH.Setting.inn.dayReportMode.Desc>当日团体如何通报：每天一条汇总消息（默认）、每批一条消息、每批一封信，或完全不报。富有的访客、丑闻和评论家仍会收到信。</HH.Setting.inn.dayReportMode.Desc>
+  <HH.Setting.inn.dayStayMaxHours>当日游客最长停留（小时）</HH.Setting.inn.dayStayMaxHours>
+  <HH.Setting.inn.dayStayMaxHours.Desc>无论目的怎么说，当日团体停留都不会超过这个时间。</HH.Setting.inn.dayStayMaxHours.Desc>
+  <HH.Setting.inn.dayStayMinHours>当日游客最短停留（小时）</HH.Setting.inn.dayStayMinHours>
+  <HH.Setting.inn.dayStayMinHours.Desc>无论目的怎么说，当日团体停留都不会短于这个时间。</HH.Setting.inn.dayStayMinHours.Desc>
+  <HH.Setting.inn.dayWeight.Arcade>当日游客占比：游戏厅</HH.Setting.inn.dayWeight.Arcade>
+  <HH.Setting.inn.dayWeight.Arcade.Desc>与其他目的相比，游戏厅这个目的对当日游客的吸引力有多强。0 = 没人为此而来。</HH.Setting.inn.dayWeight.Arcade.Desc>
+  <HH.Setting.inn.dayWeight.Casino>当日游客占比：赌场</HH.Setting.inn.dayWeight.Casino>
+  <HH.Setting.inn.dayWeight.Casino.Desc>与其他目的相比，赌场这个目的对当日游客的吸引力有多强。0 = 没人为此而来。</HH.Setting.inn.dayWeight.Casino.Desc>
+  <HH.Setting.inn.dayWeight.City>当日游客占比：城市</HH.Setting.inn.dayWeight.City>
+  <HH.Setting.inn.dayWeight.City.Desc>与其他目的相比，城市这个目的对当日游客的吸引力有多强。0 = 没人为此而来。</HH.Setting.inn.dayWeight.City.Desc>
+  <HH.Setting.inn.dayWeight.Culture>当日游客占比：文化</HH.Setting.inn.dayWeight.Culture>
+  <HH.Setting.inn.dayWeight.Culture.Desc>与其他目的相比，文化这个目的对当日游客的吸引力有多强。0 = 没人为此而来。</HH.Setting.inn.dayWeight.Culture.Desc>
+  <HH.Setting.inn.dayWeight.Dine>当日游客占比：用餐</HH.Setting.inn.dayWeight.Dine>
+  <HH.Setting.inn.dayWeight.Dine.Desc>与其他目的相比，用餐这个目的对当日游客的吸引力有多强。0 = 没人为此而来。</HH.Setting.inn.dayWeight.Dine.Desc>
+  <HH.Setting.inn.dayWeight.Outdoors>当日游客占比：户外</HH.Setting.inn.dayWeight.Outdoors>
+  <HH.Setting.inn.dayWeight.Outdoors.Desc>与其他目的相比，户外这个目的对当日游客的吸引力有多强。0 = 没人为此而来。</HH.Setting.inn.dayWeight.Outdoors.Desc>
+  <HH.Setting.inn.dayWeight.Shop>当日游客占比：购物</HH.Setting.inn.dayWeight.Shop>
+  <HH.Setting.inn.dayWeight.Shop.Desc>与其他目的相比，购物这个目的对当日游客的吸引力有多强。0 = 没人为此而来。</HH.Setting.inn.dayWeight.Shop.Desc>
+  <HH.Setting.inn.dayWeight.Spa>当日游客占比：水疗</HH.Setting.inn.dayWeight.Spa>
+  <HH.Setting.inn.dayWeight.Spa.Desc>与其他目的相比，水疗这个目的对当日游客的吸引力有多强。0 = 没人为此而来。</HH.Setting.inn.dayWeight.Spa.Desc>
+  <HH.SettingCat.Arcade>游戏厅</HH.SettingCat.Arcade>
+  <HH.SettingCat.Daytourists>当日游客</HH.SettingCat.Daytourists>
+  <HH.SettingCat.Pace>节奏</HH.SettingCat.Pace>
 </LanguageData>

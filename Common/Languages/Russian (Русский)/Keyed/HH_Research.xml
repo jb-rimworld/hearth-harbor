@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Setting.core.researchMode>Режим исследований</HH.Setting.core.researchMode>
-  <HH.Setting.core.researchMode.Desc>Полный: исследования Hearth &amp; Harbor и Silverline открывают постройки и функции. Выкл.: всё доступно с самого начала.</HH.Setting.core.researchMode.Desc>
-  <HH.Enum.CoreResearchMode.Full>Полный</HH.Enum.CoreResearchMode.Full>
-  <HH.Enum.CoreResearchMode.Off>Выкл.</HH.Enum.CoreResearchMode.Off>
+  <HH.Setting.core.researchMode>Режим разблокировки</HH.Setting.core.researchMode>
+  <HH.Setting.core.researchMode.Desc>Как открываются постройки и возможности Hearth &amp; Harbor и Silverline. «Гости»: приём гостей открывает их шаг за шагом (без гостиницы работает как «Технологический уровень»). «Технологический уровень»: всё, что подходит технологическому уровню вашей колонии, открыто сразу; то, что выше, по-прежнему требует исследований этого уровня. «Исследования»: нужны исследовательские проекты Hearth &amp; Harbor и Silverline, как раньше. Не зависит от пресетов и сложности.</HH.Setting.core.researchMode.Desc>
+  <HH.Enum.CoreResearchMode.Full>Исследования</HH.Enum.CoreResearchMode.Full>
+  <HH.Enum.CoreResearchMode.Off>Технологический уровень</HH.Enum.CoreResearchMode.Off>
   <HH.Gate.ModuleOff>Модуль выключен: {0}</HH.Gate.ModuleOff>
   <HH.Gate.ModuleOffInspect>ничего не делает, пока модуль снова не включат.</HH.Gate.ModuleOffInspect>
   <HH.Gate.CannotPlace>Недоступно: {0} выключен в этой игре.</HH.Gate.CannotPlace>
@@ -16,4 +16,62 @@
   <HH.Module.Underworld>Криминальный мир</HH.Module.Underworld>
   <HH.Module.Bank>Банк (Silverline)</HH.Module.Bank>
   <HH.Module.AiFlavour>ИИ-добавки</HH.Module.AiFlavour>
+  <HH.Enum.CoreResearchMode.Guests>Гости</HH.Enum.CoreResearchMode.Guests>
+  <HH.Module.Attractions>Достопримечательности</HH.Module.Attractions>
+  <HH.UI.Page.Unlocks>Разблокировки</HH.UI.Page.Unlocks>
+  <HH.Unlock.AfterStep>после «{0}»</HH.Unlock.AfterStep>
+  <HH.Unlock.Counter.BankDays>дней со счётом</HH.Unlock.Counter.BankDays>
+  <HH.Unlock.Counter.DayVisitors>дневных посетителей</HH.Unlock.Counter.DayVisitors>
+  <HH.Unlock.Counter.GuestPoints>гостевых очков</HH.Unlock.Counter.GuestPoints>
+  <HH.Unlock.Counter.HostingReady>гостевая кровать или табличка заведения</HH.Unlock.Counter.HostingReady>
+  <HH.Unlock.Counter.Overnight>ночных гостей</HH.Unlock.Counter.Overnight>
+  <HH.Unlock.Counter.Stars>★ известности</HH.Unlock.Counter.Stars>
+  <HH.Unlock.Counter.Turnover>серебра через счёт</HH.Unlock.Counter.Turnover>
+  <HH.Unlock.Fallback.Hospitality>Hospitality работает вместе с Hearth &amp; Harbor</HH.Unlock.Fallback.Hospitality>
+  <HH.Unlock.Fallback.InnOff>модуль «Гостиница и отель» в этой игре выключен</HH.Unlock.Fallback.InnOff>
+  <HH.Unlock.Fallback.NoGuests>гости Hearth &amp; Harbor не установлены</HH.Unlock.Fallback.NoGuests>
+  <HH.Unlock.Gate.Underworld>криминальный мир выключен или скрыт уровнем содержимого</HH.Unlock.Gate.Underworld>
+  <HH.Unlock.GateClosed>недоступно в этой игре</HH.Unlock.GateClosed>
+  <HH.Unlock.Group.Bank>Банк (Silverline)</HH.Unlock.Group.Bank>
+  <HH.Unlock.Group.Inn>Гости</HH.Unlock.Group.Inn>
+  <HH.Unlock.Letter.Footer>Панель разблокировок (главная вкладка, «Разблокировки») показывает, что будет дальше.</HH.Unlock.Letter.Footer>
+  <HH.Unlock.Letter.Title>Разблокировано: {0}</HH.Unlock.Letter.Title>
+  <HH.Unlock.Letter.TitleMany>Разблокировано этапов: {0}</HH.Unlock.Letter.TitleMany>
+  <HH.Unlock.Migration.Intro>Hearth &amp; Harbor 1.4 приносит новый темп гостей и новый способ разблокировки построек.</HH.Unlock.Migration.Intro>
+  <HH.Unlock.Migration.IntroBank>Silverline 1.4 приносит новый способ разблокировки банка.</HH.Unlock.Migration.IntroBank>
+  <HH.Unlock.Migration.Kept>Ничего из построенного или исследованного у вас не отнято: завершённые исследования остаются завершёнными, а каждая ступень, которой ваша колония уже достигла, открыта ({0}).</HH.Unlock.Migration.Kept>
+  <HH.Unlock.Migration.ModeGuests>Режим разблокировки: теперь «Гости». Приём гостей открывает постройки шаг за шагом, в пределах технологического уровня вашей колонии; ничто из Hearth &amp; Harbor больше не требует исследований.</HH.Unlock.Migration.ModeGuests>
+  <HH.Unlock.Migration.ModeKept>Режим разблокировки: {0} (ваша настройка сохранена).</HH.Unlock.Migration.ModeKept>
+  <HH.Unlock.Migration.ModeNew>Режим разблокировки: теперь {0}. Открыто всё, что подходит технологическому уровню вашей колонии; исследования больше ни для чего не нужны.</HH.Unlock.Migration.ModeNew>
+  <HH.Unlock.Migration.PaceKept>Темп: {0} (ваша настройка сохранена).</HH.Unlock.Migration.PaceKept>
+  <HH.Unlock.Migration.PaceNew>Темп: теперь {0}. Одновременно приходит меньше гостей; «Оживлённый» — это темп версии 1.3.</HH.Unlock.Migration.PaceNew>
+  <HH.Unlock.Migration.Title>{0} 1.4</HH.Unlock.Migration.Title>
+  <HH.Unlock.Migration.Where>Изменить оба параметра можно в настройках мода (Настройки, Настройки модов, Hearth &amp; Harbor). Вкладка «Разблокировки» показывает, что будет дальше.</HH.Unlock.Migration.Where>
+  <HH.Unlock.Migration.WhereBank>Изменить можно в настройках мода (Настройки, Настройки модов, Silverline).</HH.Unlock.Migration.WhereBank>
+  <HH.Unlock.NeedsResearch>Нужно исследование: {0}</HH.Unlock.NeedsResearch>
+  <HH.Unlock.NeedsTech>Нужно любое исследование уровня: {0}</HH.Unlock.NeedsTech>
+  <HH.Unlock.NextLine>Следующая разблокировка: {0} – {1}{2}</HH.Unlock.NextLine>
+  <HH.Unlock.NoNeeds>готово</HH.Unlock.NoNeeds>
+  <HH.Unlock.NotYet>Пока не разблокировано</HH.Unlock.NotYet>
+  <HH.Unlock.Or>или</HH.Unlock.Or>
+  <HH.Unlock.Page.Fallback>Сейчас режим «Гости» работает как «Технологический уровень»: {0}.</HH.Unlock.Page.Fallback>
+  <HH.Unlock.Page.Mode>Режим разблокировки: {0} (меняется в настройках мода).</HH.Unlock.Page.Mode>
+  <HH.Unlock.Page.Sub>В режиме «Гости» приём гостей открывает Hearth &amp; Harbor шаг за шагом, в пределах технологического уровня вашей колонии. Ничто здесь не требует исследований.</HH.Unlock.Page.Sub>
+  <HH.Unlock.Page.Tech>технологический уровень колонии: {0}</HH.Unlock.Page.Tech>
+  <HH.Unlock.Page.Tier>(уровень достопримечательностей {0})</HH.Unlock.Page.Tier>
+  <HH.Unlock.ShowPanel>Показать разблокировки</HH.Unlock.ShowPanel>
+  <HH.Unlock.Step.B1>Банковский счёт</HH.Unlock.Step.B1>
+  <HH.Unlock.Step.B2>Регулярные вклады</HH.Unlock.Step.B2>
+  <HH.Unlock.Step.B3>Кредитоспособный</HH.Unlock.Step.B3>
+  <HH.Unlock.Step.B4>Доверенный клиент</HH.Unlock.Step.B4>
+  <HH.Unlock.Step.B5>Крупный счёт</HH.Unlock.Step.B5>
+  <HH.Unlock.Step.M0>Добро пожаловать</HH.Unlock.Step.M0>
+  <HH.Unlock.Step.M1>Первые завсегдатаи</HH.Unlock.Step.M1>
+  <HH.Unlock.Step.M2>Слухи расходятся</HH.Unlock.Step.M2>
+  <HH.Unlock.Step.M3>Местная молва</HH.Unlock.Step.M3>
+  <HH.Unlock.Step.M4>Известный дом</HH.Unlock.Step.M4>
+  <HH.Unlock.Step.M5>Цель поездки</HH.Unlock.Step.M5>
+  <HH.Unlock.Step.M6>Знаменитые</HH.Unlock.Step.M6>
+  <HH.Unlock.Step.Underworld>Тёмные связи</HH.Unlock.Step.Underworld>
+  <HH.Unlock.WhyStep>Открывается на этапе «{0}»: {1}</HH.Unlock.WhyStep>
 </LanguageData>

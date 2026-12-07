@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Attr_AnimalExhibit.description>Cedule uvnitř oploceného výběhu (nebo jakékoli uzavřené místnosti) udělá z ochočených zvířat v kolonii atrakci. Hosté se dívají odkudkoli do čtyř polí, odkud je vidět; ploty výhled neblokují. Čtyři stříbra plus dvě za každý druh uvnitř, nejvýš za šest druhů. Prázdné výběhy nejsou expozice.</HH_Attr_AnimalExhibit.description>
+  <HH_Attr_AnimalExhibit.label>zvířecí expozice</HH_Attr_AnimalExhibit.label>
+  <HH_Attr_AnimalExhibit.pitch>Tvá ochočená zvířata za plotem: čtyři stříbra plus dvě za druh.</HH_Attr_AnimalExhibit.pitch>
+  <HH_Attr_BeachStand.description>Pruhovaný stánek na písku, který půjčuje lehátka a slunečníky. Hosté leží na slunci u vody za pár stříbrných; kolonisté se tam proplíží zadarmo. Potřebuje pláž: písek vedle vody, ve které je bezpečné plavat.</HH_Attr_BeachStand.description>
+  <HH_Attr_BeachStand.label>plážový stánek</HH_Attr_BeachStand.label>
+  <HH_Attr_BeachStand.pitch>Lehátka na tvé pláži: hosté platí za ležení na slunci.</HH_Attr_BeachStand.pitch>
+  <HH_Attr_BogBoardwalk.description>Prkna na pilotech přes bahno a močál, aby hosté viděli bažinu, aniž by se stali její součástí. Chodí od sloupku ke sloupku a počítají žáby. Nabízí se v bažinatých biomech a na mapách ovládaných močálem a bahnem, kde nahrazuje naučnou stezku; sloupky a prkna stojí na bahně a v močálu.</HH_Attr_BogBoardwalk.description>
+  <HH_Attr_BogBoardwalk.label>bažinná lávka</HH_Attr_BogBoardwalk.label>
+  <HH_Attr_BogBoardwalk.pitch>Prkna přes močál: uvidíš bažinu a nepřijdeš o boty.</HH_Attr_BogBoardwalk.pitch>
+  <HH_Attr_CanopyWalk.description>Dřevěná věž a provazový most přes koruny stromů, hodně vysoko nad čímkoli, co kouše. Hosté se přes něj kolébají s oběma rukama na provaze a s výrazem čisté radosti. Nabízí se v džunglích a v lesích s nejméně 200 stromy; věž potřebuje stromy poblíž.</HH_Attr_CanopyWalk.description>
+  <HH_Attr_CanopyWalk.label>stezka v korunách</HH_Attr_CanopyWalk.label>
+  <HH_Attr_CanopyWalk.pitch>Provazový most skrz koruny stromů.</HH_Attr_CanopyWalk.pitch>
+  <HH_Attr_CaveTour.description>Stojan s lucernami u ústí jeskyně, přilby na hácích a průvodce s hromadou názorů na krápníky. Hosté procházejí jeskyněmi za lucernou; sloupky s lucernami tu a tam udržují dobrou náladu. Kolonista ve službě průvodce (Hostění) zvýší cenu o 40 %. Nabízí se na mapách s jeskyněmi; stojan stojí pod horou.</HH_Attr_CaveTour.description>
+  <HH_Attr_CaveTour.label>prohlídka jeskyní</HH_Attr_CaveTour.label>
+  <HH_Attr_CaveTour.pitch>Vycházka jeskyněmi s průvodcem při světle lucerny.</HH_Attr_CaveTour.pitch>
+  <HH_Attr_CaveTour.staff.label>průvodce</HH_Attr_CaveTour.staff.label>
+  <HH_Attr_DuneBoarding.description>Stojan s navoskovanými prkny u paty velké duny. Hosté vylezou nahoru, sjedou po břiše dolů, vytřepou písek a chtějí ještě jednou. Potřebuje písek ve velkém množství; zavřeno, když je moc horko na dotek.</HH_Attr_DuneBoarding.description>
+  <HH_Attr_DuneBoarding.label>boarding na dunách</HH_Attr_DuneBoarding.label>
+  <HH_Attr_DuneBoarding.pitch>Sandboardy a duna: vylez, sjeď, opakuj.</HH_Attr_DuneBoarding.pitch>
+  <HH_Attr_FireRing.description>Kruh z kamenů s ohněm uprostřed a poleny k sezení. Otevřeno jen večer a v noci: hosté se shromáždí kolem, hledí do plamenů a vymýšlejí si. Oheň hoří, kdykoli ohniště stojí, protože nikdo nikdy nebyl požádán, aby přinesl dříví.</HH_Attr_FireRing.description>
+  <HH_Attr_FireRing.label>ohniště</HH_Attr_FireRing.label>
+  <HH_Attr_FireRing.pitch>Večerní oheň s lavicemi z klád: příběhy, výmysly, čtyři stříbra.</HH_Attr_FireRing.pitch>
+  <HH_Attr_FishingPier.description>Prkenné molo s pruty opřenými o zábradlí a kbelíkem s návnadou. Hosté postávají, drží prut a čekají. Šest stříbra za čekání a za občasnou rybu. Postav ho na břehu; potřebuje otevřenou vodu v dosahu.</HH_Attr_FishingPier.description>
+  <HH_Attr_FishingPier.label>rybářské molo</HH_Attr_FishingPier.label>
+  <HH_Attr_FishingPier.pitch>Pruty, návnada a tiché molo: šest stříbra za čekání.</HH_Attr_FishingPier.pitch>
+  <HH_Attr_GlowWalk.description>Sloupky s lucernami podél cesty zářícími rostlinami, otevřeno po setmění, kdy se rozsvítí celý les. Hosté se vznášejí od lucerny k lucerně s lehce pootevřenou pusou. Nabízí se na zářícím lese, kde nahrazuje naučnou stezku.</HH_Attr_GlowWalk.description>
+  <HH_Attr_GlowWalk.label>svítící stezka</HH_Attr_GlowWalk.label>
+  <HH_Attr_GlowWalk.pitch>Sloupky s lucernami zářícím lesem po setmění.</HH_Attr_GlowWalk.pitch>
+  <HH_Attr_GuestIgloo.description>Pravé iglú ze sněhových bloků s kožešinovým lůžkem uvnitř: hostovská postel s příběhem. Spáče zahřeje až do -40 stupňů, nikdo v něm neonemocní rýmou a hosté si za nezvyklý pobyt rádi připlatí. Používá se jako každá hostovská postel (funguje přepínač Hostinec); spát v něm smějí i kolonisté.</HH_Attr_GuestIgloo.description>
+  <HH_Attr_GuestIgloo.label>hostovské iglú</HH_Attr_GuestIgloo.label>
+  <HH_Attr_GuestIgloo.pitch>Hostovská postel ze sněhu: teplá, divná a za příplatek.</HH_Attr_GuestIgloo.pitch>
+  <HH_Attr_HotSpringBath.description>Obkládaná lázeňská budova vedle přírodního horkého pramene. U parního gejzíru si lázně vytvoří vlastní teplý bazén. Hosté se v něm za každého počasí namáčejí, vylezou růžoví a zaplatí bez remcání; žádná minimální teplota neexistuje.</HH_Attr_HotSpringBath.description>
+  <HH_Attr_HotSpringBath.label>lázně u horkého pramene</HH_Attr_HotSpringBath.label>
+  <HH_Attr_HotSpringBath.pitch>Ponoř se do horké vody za každého počasí.</HH_Attr_HotSpringBath.pitch>
+  <HH_Attr_KiteMeadow.description>Stánek, který půjčuje draky, a kus otevřeného pole, kde nic nepřekáží. Hosté běhají s provázkem v ruce a drakem poskakujícím nad hlavou, a drak vždycky vyhraje. Nabízí se na pastvinách a na otevřené úrodné půdě bez lesa; otevřeno za denního světla.</HH_Attr_KiteMeadow.description>
+  <HH_Attr_KiteMeadow.label>louka pro draky</HH_Attr_KiteMeadow.label>
+  <HH_Attr_KiteMeadow.pitch>Půjčené draky nad otevřenou plání: hosté běhají, draci vítězí.</HH_Attr_KiteMeadow.pitch>
+  <HH_Attr_LavaDeck.description>Čedičový bunkr se žhnoucí střílnou postavený v uctivé vzdálenosti od roztavené horniny. Hosté zírají do žáru, cítí, jak se jim hřejí obočí, a za výhled platí dobře. Potřebuje lávu nebo hodně sopečné půdy poblíž.</HH_Attr_LavaDeck.description>
+  <HH_Attr_LavaDeck.label>lávová vyhlídka</HH_Attr_LavaDeck.label>
+  <HH_Attr_LavaDeck.pitch>Sleduj lávu z velmi bezpečného bunkru.</HH_Attr_LavaDeck.pitch>
+  <HH_Attr_MudBath.description>Jáma s teplým bahnem obložená dřevem. Hosté se do ní vnoří, ztichnou, vylezou a září, s lehce podezřelým zápachem. Nabízí se na mokřadech, na sopečné půdě a tam, kde je země horká.</HH_Attr_MudBath.description>
+  <HH_Attr_MudBath.label>bahenní lázeň</HH_Attr_MudBath.label>
+  <HH_Attr_MudBath.pitch>Jáma s teplým bahnem: lázně, které si vykopeš sám.</HH_Attr_MudBath.pitch>
+  <HH_Attr_NatureTrail.description>Značená okružní cesta zelení: u začátku stezkový sloupek, po cestě natřené značky. Hosté se procházejí od cedule k cedulce, nadechují se a mají ze všeho lepší pocit. Hodí se do lesů, džunglí a pastvin; bažiny a zářící les mají místo toho vlastní stezky.</HH_Attr_NatureTrail.description>
+  <HH_Attr_NatureTrail.label>naučná stezka</HH_Attr_NatureTrail.label>
+  <HH_Attr_NatureTrail.pitch>Značená okružní cesta zelení.</HH_Attr_NatureTrail.pitch>
+  <HH_Attr_OasisShade.description>Velký pruhovaný přístřešek na čtyřech sloupcích s lehátky pod ním: jediné místo na míle daleko, kde slunce nevyhrává. Hosté leží ve stínu a za tu čest platí. Nabízí se v pouštích, v suchých křovinách a všude, kde jsou léta horká.</HH_Attr_OasisShade.description>
+  <HH_Attr_OasisShade.label>stín v oáze</HH_Attr_OasisShade.label>
+  <HH_Attr_OasisShade.pitch>Stinné místo na přečkání slunce.</HH_Attr_OasisShade.pitch>
+  <HH_Attr_Overlook.description>Vyvýšená dřevěná plošina se zábradlím a nejlepším výhledem na mapě. Hosté se zastaví, podívají se, zhluboka se nadechnou a hodí minci do dalekohledu. Hodí se na každou mapu.</HH_Attr_Overlook.description>
+  <HH_Attr_Overlook.label>vyhlídka</HH_Attr_Overlook.label>
+  <HH_Attr_Overlook.pitch>Plošina s výhledem: hosté se zastaví, podívají se a spokojeně vzdychnou.</HH_Attr_Overlook.pitch>
+  <HH_Attr_PhotoSpot.description>Pomalovaná deska s otvory pro obličeje: postav se za ni, usměj se, cvak. Použití je zdarma a fotky si najdou cestu domů a trochu zvednou pověst kolonie. Blesk je v ceně.</HH_Attr_PhotoSpot.description>
+  <HH_Attr_PhotoSpot.label>fotokoutek</HH_Attr_PhotoSpot.label>
+  <HH_Attr_PhotoSpot.pitch>Deska s dírami na obličeje: zdarma a fotky šíří tvé jméno.</HH_Attr_PhotoSpot.pitch>
+  <HH_Attr_PicnicGrounds.description>Prkenný stůl s kostkovaným ubrusem a deka na trávě. Hosté nepřinesou nic a platí pět stříbra za výsadu jíst venku. Hodí se na každou mapu s kouskem volné půdy.</HH_Attr_PicnicGrounds.description>
+  <HH_Attr_PicnicGrounds.label>pikniková louka</HH_Attr_PicnicGrounds.label>
+  <HH_Attr_PicnicGrounds.pitch>Stůl a deka: hosté jedí venku a říkají tomu dovolená.</HH_Attr_PicnicGrounds.pitch>
+  <HH_Attr_PolarPlunge.description>Vyhřívací bouda s dírou vysekanou do ledu hned vedle. Hosté vběhnou, zaječí, vyběhnou a sedí u kamen v dece s velmi rudým obličejem. Kolonisté to dělají taky, zdarma a z důvodů. Funguje na ledu (otevřená voda není potřeba) a na zasněžených mapách s jezerem; otevřeno, dokud je pořádná zima.</HH_Attr_PolarPlunge.description>
+  <HH_Attr_PolarPlunge.label>ledové otužování</HH_Attr_PolarPlunge.label>
+  <HH_Attr_PolarPlunge.pitch>Skoč do ledové díry a pak se zahřej v boudě.</HH_Attr_PolarPlunge.pitch>
+  <HH_Attr_ResearchStation.description>Polní stanice s preparačním stolem, zavařovacími sklenicemi a podložkou na všechno, co leze nebo kvete. Hosté platí za to, že pomáhají; každá dokončená návštěva trochu přidá k tvému aktuálnímu výzkumu (ve výchozím nastavení 15 bodů, pár návštěv denně, 0 to v nastavení vypne). Kolonisté bádají zdarma. Hodí se do lesů, džunglí, mokřadů, zářící půdy a na mapy bohaté na zvěř.</HH_Attr_ResearchStation.description>
+  <HH_Attr_ResearchStation.label>výzkumná stanice</HH_Attr_ResearchStation.label>
+  <HH_Attr_ResearchStation.pitch>Polní stanice: hosté bádají, tvůj výzkum dostane postrčení.</HH_Attr_ResearchStation.pitch>
+  <HH_Attr_RuinTour.description>Průvodcovský pult na kraji starých zdí a informační tabulka s sebevědomým množstvím detailů. Hosté následují průvodce ruinami, kývají nad každou zdí a ptají se, jestli tam uvnitř ještě něco žije. Kolonista ve službě průvodce (Hostění) zvýší cenu o 40 %. Nabízí se na mapách se starověkými ruinami; pult smí stát pod zřícenou střechou.</HH_Attr_RuinTour.description>
+  <HH_Attr_RuinTour.label>prohlídka ruin</HH_Attr_RuinTour.label>
+  <HH_Attr_RuinTour.pitch>Procházka starověkými ruinami s průvodcem.</HH_Attr_RuinTour.pitch>
+  <HH_Attr_RuinTour.staff.label>průvodce</HH_Attr_RuinTour.staff.label>
+  <HH_Attr_SkiSlope.description>Lyžařská bouda na úpatí svahu a sloup vleku nahoře. Hosté vyjedou nahoru, svištějí dolů v oblaku prášku a platí za hodinu. Potřebuje zasněžené zimy a hory nebo velké kopce; otevřeno jen dokud leží sníh a není ukrutná zima.</HH_Attr_SkiSlope.description>
+  <HH_Attr_SkiSlope.label>sjezdovka</HH_Attr_SkiSlope.label>
+  <HH_Attr_SkiSlope.pitch>Lyžování za peníze: svah, bouda a vlek.</HH_Attr_SkiSlope.pitch>
+  <HH_Attr_SnowballField.description>Nízká zeď z udusaného sněhu a tabule se skóre: všechno, co koulovaná potřebuje. Hosté běhají, kličkují a házejí, dokud na zemi leží sníh; kolonisté se přidají zdarma. Nabízí se na mapách se zasněženými zimami, otevřeno, dokud je sníh.</HH_Attr_SnowballField.description>
+  <HH_Attr_SnowballField.label>sněhové bojiště</HH_Attr_SnowballField.label>
+  <HH_Attr_SnowballField.pitch>Koulovaná, dokud na zemi leží sníh.</HH_Attr_SnowballField.pitch>
+  <HH_Attr_Stargazing.description>Tmavá plošina s mosazným dalekohledem pod nebem, ve kterém nic nepřekáží. Otevřeno v noci, nabízí se tam, kde je vzduch suchý nebo studený a hvězdy jsou blízko. Hosté postávají, říkají „ó“ a ptají se, která z nich je Mars.</HH_Attr_Stargazing.description>
+  <HH_Attr_Stargazing.label>pozorování hvězd</HH_Attr_Stargazing.label>
+  <HH_Attr_Stargazing.pitch>Noční obloha z plošiny s dalekohledem: šest stříbra za pohled.</HH_Attr_Stargazing.pitch>
+  <HH_Attr_SwimArea.description>Plavčická věž a řada bójí vymezují bezpečný úsek mělké vody. Hosté plavou mezi bójemi, když je dost teplo (18 °C a víc); s kolonistou ve službě ve věži platí víc. Všichni okamžitě opustí vodu, když se přiblíží predátor nebo nájezdník.</HH_Attr_SwimArea.description>
+  <HH_Attr_SwimArea.label>koupací úsek</HH_Attr_SwimArea.label>
+  <HH_Attr_SwimArea.pitch>Bezpečné plavání u tvého břehu, jen v teplejších dnech.</HH_Attr_SwimArea.pitch>
+  <HH_Attr_SwimArea.staff.label>plavčík</HH_Attr_SwimArea.staff.label>
+  <HH_Attr_TreehouseSuite.description>Dvojlůžko na listnaté plošině v korunách stromů, přístupné provazovým žebříkem. Hosté na noc platí příplatek 50 % a rádi na pobyt vzpomínají; plošina chrání před deštěm a nikdo to nepočítá jako spaní venku. Nabízí se v lesích a džunglích a postel potřebuje stromy poblíž.</HH_Attr_TreehouseSuite.description>
+  <HH_Attr_TreehouseSuite.label>apartmá v koruně stromu</HH_Attr_TreehouseSuite.label>
+  <HH_Attr_TreehouseSuite.pitch>Postel v korunách stromů: noci za příplatek, nikdo nespí na tvrdém.</HH_Attr_TreehouseSuite.pitch>
+  <HH_Attr_WildlifeHide.description>Nízká dřevěná bouda s drnovou střechou a štěrbinou na dívání a krmítko pro ptáky, aby se sousedé stavili. Hosté sedí potichu, šeptají a přehnaně se rozčilují nad vrabcem. Hodí se na mapy plné zvířat, stromů, trávy nebo suchého křoví; otevřeno za denního světla, ať prší, nebo ne.</HH_Attr_WildlifeHide.description>
+  <HH_Attr_WildlifeHide.label>pozorovatelna zvěře</HH_Attr_WildlifeHide.label>
+  <HH_Attr_WildlifeHide.pitch>Pozorovatelna s krmítkem: hosté šeptají na vrabce.</HH_Attr_WildlifeHide.pitch>
+</LanguageData>

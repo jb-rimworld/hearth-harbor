@@ -39,4 +39,42 @@
   <HH_Guide_BackRoom.steps.3.label>Počkejte na první návštěvu gangu.</HH_Guide_BackRoom.steps.3.label>
   <HH_Guide_BackRoom.steps.4.description>Gangy mu prodávají kořist a nakupují z jeho zásob. Platí z vlastní pokladničky.</HH_Guide_BackRoom.steps.4.description>
   <HH_Guide_BackRoom.steps.4.label>Postavte pult příjemce kradeného zboží.</HH_Guide_BackRoom.steps.4.label>
+  <HH_Guide_Arcade.description>Hosté platí za každou hru na herních automatech, tvých i z jiných modů.</HH_Guide_Arcade.description>
+  <HH_Guide_Arcade.label>Herna</HH_Guide_Arcade.label>
+  <HH_Guide_Arcade.steps.0.description>Herna vznikne ze dvou herních budov: arkádových automatů, pinballových stolů nebo rekreačních budov ze hry a z jiných modů. Žádný personál nepotřebuje.</HH_Guide_Arcade.steps.0.description>
+  <HH_Guide_Arcade.steps.0.label>Postav do místnosti s herními automaty tabuli provozu a vyber Herna.</HH_Guide_Arcade.steps.0.label>
+  <HH_Guide_Arcade.steps.1.description>Bez ní běží herna jako samoobsluha se slevou. S ní hosté platí plnou cenu a víc si to užijí.</HH_Guide_Arcade.steps.1.description>
+  <HH_Guide_Arcade.steps.1.label>Volitelně: nech v místnosti stát kolonistu s pracovním typem Obsluha.</HH_Guide_Arcade.steps.1.label>
+  <HH_Guide_Arcade.steps.2.description>V herně je zapnuto ve výchozím stavu, jinde vypnuto. Kolonisté hrají vždy zdarma.</HH_Guide_Arcade.steps.2.description>
+  <HH_Guide_Arcade.steps.2.label>Přepínačem „Placeno pro hosty“ na automatu změníš, kdo platí.</HH_Guide_Arcade.steps.2.label>
+  <HH_Guide_Attractions.description>Zajímavosti, které se hodí k tvé mapě. Hosté za návštěvu platí, kolonisté si je užívají zdarma.</HH_Guide_Attractions.description>
+  <HH_Guide_Attractions.label>Atrakce</HH_Guide_Attractions.label>
+  <HH_Guide_Attractions.steps.0.description>Vlastnosti tvé mapy (pobřeží, zasněžené zimy, les, láva, jeskyně …) rozhodují, co se tu dá postavit. Atrakce, které se na mapu nehodí, zůstávají skryté.</HH_Guide_Attractions.steps.0.description>
+  <HH_Guide_Attractions.steps.0.label>Otevři stránku Atrakce a podívej se na Tvá mapa.</HH_Guide_Attractions.steps.0.label>
+  <HH_Guide_Attractions.steps.1.description>Najdeš je na kartě Atrakce v nabídce architekta. Každá potřebuje kolem sebe správnou půdu, například písek vedle vody ke koupání pro plážový stánek. Zamčená napoví, co ji otevře.</HH_Guide_Attractions.steps.1.description>
+  <HH_Guide_Attractions.steps.1.label>Postav atrakci ze sekce Hodí se na tvou mapu.</HH_Guide_Attractions.steps.1.label>
+  <HH_Guide_Attractions.steps.2.description>Záleží na otevírací době, počasí a roční době. Postavená atrakce přivádí i denní návštěvníky.</HH_Guide_Attractions.steps.2.description>
+  <HH_Guide_Attractions.steps.2.label>Nech hosta zaplatit za návštěvu.</HH_Guide_Attractions.steps.2.label>
+  <HH_Guide_DayTourists.description>Návštěvníci, kteří přijdou kvůli jedné věci, utratí své stříbro a týž den odjedou. Kolik jich přijde, rozhoduje tempo a nastavení „Četnost denních návštěvníků“.</HH_Guide_DayTourists.description>
+  <HH_Guide_DayTourists.label>Denní návštěvníci</HH_Guide_DayTourists.label>
+  <HH_Guide_DayTourists.steps.0.description>Kasino, restaurace, hospoda, obchod, lázně, kino nebo herna, případně jakákoli atrakce. Podnik, který není připravený, nepřiláká nikoho.</HH_Guide_DayTourists.steps.0.description>
+  <HH_Guide_DayTourists.steps.0.label>Dej jim důvod přijít: připravený podnik nebo postavenou atrakci.</HH_Guide_DayTourists.steps.0.label>
+  <HH_Guide_DayTourists.steps.1.description>Každá skupina přijde za jedním účelem. Jakmile je hotovo, zůstane ještě pár hodin, udělá nejvýš jednu další zastávku a jede domů. První skupina dostane dopis, další jednou denně souhrnnou zprávu.</HH_Guide_DayTourists.steps.1.description>
+  <HH_Guide_DayTourists.steps.1.label>Počkej na první denní návštěvníky.</HH_Guide_DayTourists.steps.1.label>
+  <HH_Guide_DayTourists.steps.2.description>Řádky Denní návštěvníci shrnují dnešek a včerejšek, včetně skupin, které našly své místo zavřené, plné nebo příliš drahé.</HH_Guide_DayTourists.steps.2.description>
+  <HH_Guide_DayTourists.steps.2.label>Podívej se na stránce Hosté, jak se jim vedlo.</HH_Guide_DayTourists.steps.2.label>
+  <HH_Guide_PaceUnlocks.description>Jak rušný bude tvůj hostinec a jak se otevírají jeho budovy. Obojí jsou nastavení a můžeš je kdykoli změnit.</HH_Guide_PaceUnlocks.description>
+  <HH_Guide_PaceUnlocks.label>Tempo a odemykání</HH_Guide_PaceUnlocks.label>
+  <HH_Guide_PaceUnlocks.steps.0.description>Klidné přináší méně a menších skupin na přenocování, rozložených v čase a s tišími dopisy. Rušné je tempo přenocování z verze 1.3.1. Nastavení je nahoře na stránce Hostinec v nastavení modu.</HH_Guide_PaceUnlocks.steps.0.description>
+  <HH_Guide_PaceUnlocks.steps.0.label>Vyber tempo: Klidné (výchozí), Standardní, Rušné nebo Vlastní.</HH_Guide_PaceUnlocks.steps.0.label>
+  <HH_Guide_PaceUnlocks.steps.1.description>Hosté: hostění hostů odemyká budovy krok za krokem. Technologická úroveň: ihned je otevřeno všechno, co odpovídá technologické úrovni tvé kolonie. Výzkum: výzkumné projekty Hearth &amp; Harbor jako dřív.</HH_Guide_PaceUnlocks.steps.1.description>
+  <HH_Guide_PaceUnlocks.steps.1.label>Vyber režim odemykání: Hosté (výchozí), Technologická úroveň nebo Výzkum.</HH_Guide_PaceUnlocks.steps.1.label>
+  <HH_Guide_PaceUnlocks.steps.2.description>V režimu Hosté se za každého hosta na přenocování, který odejde v klidu, počítá jeden bod hostů, za denního návštěvníka půl bodu. 3 body odemknou hostinskou činnost a další atrakce. Stránka Odemykání ukazuje, co přijde dál. V ostatních režimech se tento krok odškrtne sám.</HH_Guide_PaceUnlocks.steps.2.description>
+  <HH_Guide_PaceUnlocks.steps.2.label>Dosáhni prvního stupně odemykání, První štamgasti.</HH_Guide_PaceUnlocks.steps.2.label>
+  <HH_Guide_PaidRestrooms.description>S Dubs Bad Hygiene hosté platí za záchody, sprchy a koupele.</HH_Guide_PaidRestrooms.description>
+  <HH_Guide_PaidRestrooms.label>Placené toalety</HH_Guide_PaidRestrooms.label>
+  <HH_Guide_PaidRestrooms.steps.0.description>Hosté platí 2 stříbra za záchod, 4 za sprchu a 8 za koupel. Koupelny hostovských pokojů zůstávají zdarma: jsou v ceně pokoje. Každé zařízení má vlastní přepínač „Placeno pro hosty“.</HH_Guide_PaidRestrooms.steps.0.description>
+  <HH_Guide_PaidRestrooms.steps.0.label>Dej záchod do podnikové místnosti, nebo do malé koupelny, jejíž dveře se do ní otevírají.</HH_Guide_PaidRestrooms.steps.0.label>
+  <HH_Guide_PaidRestrooms.steps.1.description>Ve výchozím stavu hledají jinde. Kdo to akutně potřebuje, použije ho stejně, zdarma a nešťastný. Poplatky a toto pravidlo najdeš na stránce Hostinec v nastavení modu.</HH_Guide_PaidRestrooms.steps.1.description>
+  <HH_Guide_PaidRestrooms.steps.1.label>Rozhodni, co se stane s hosty, kteří nemohou zaplatit.</HH_Guide_PaidRestrooms.steps.1.label>
 </LanguageData>

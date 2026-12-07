@@ -344,4 +344,34 @@
   <HH.Setting.inn.groupDevGizmos>合并我们的开发按钮</HH.Setting.inn.groupDevGizmos>
   <HH.Setting.inn.groupDevGizmos.Desc>在开发模式下，Hearth &amp; Harbor 建筑的 DEV 按钮会被折叠进一个「Dev: Hearth &amp; Harbor」按钮，使按钮行保持清爽。原版和其他模组的按钮永远不会被改动。</HH.Setting.inn.groupDevGizmos.Desc>
   <HH.Inn.Event.RoomyBed>独享了一张宽敞的双人床。</HH.Inn.Event.RoomyBed>
+  <HH.Enum.CorePace.Busy>繁忙</HH.Enum.CorePace.Busy>
+  <HH.Enum.CorePace.Custom>自定义</HH.Enum.CorePace.Custom>
+  <HH.Enum.CorePace.Relaxed>轻松</HH.Enum.CorePace.Relaxed>
+  <HH.Enum.CorePace.Standard>标准</HH.Enum.CorePace.Standard>
+  <HH.Inn.Day.Best>花钱最多：{0}</HH.Inn.Day.Best>
+  <HH.Inn.Day.Done>办完了来办的事（{0}）。</HH.Inn.Day.Done>
+  <HH.Inn.Day.FirstLetter>你的第一批当日游客到了：来自{1}的{0}。他们只为{2}而来，几个小时内就会回家。当日游客是冲着你开放的场所和景点来的；它们越多越好，来的人就越多。不会每一批都通知你：每天一条汇总消息告诉你情况如何。开放或关闭一个场所来引导谁会来。</HH.Inn.Day.FirstLetter>
+  <HH.Inn.Day.FirstLetterLabel>当日游客</HH.Inn.Day.FirstLetterLabel>
+  <HH.Inn.Day.Message>昨天的当日游客：{0}</HH.Inn.Day.Message>
+  <HH.Inn.Day.NoneCame>没人办成想办的事</HH.Inn.Day.NoneCame>
+  <HH.Inn.Day.OpenOverview>详情：访客页面，当日游客。</HH.Inn.Day.OpenOverview>
+  <HH.Inn.Day.Section>当日游客</HH.Inn.Day.Section>
+  <HH.Inn.Day.Skipped>已放弃：{0}关门，{1}爆满，{2}太贵</HH.Inn.Day.Skipped>
+  <HH.Inn.Day.Summary>{0}批（{1}），{2}位访客，花费{3}银币，声望{4}</HH.Inn.Day.Summary>
+  <HH.Inn.Day.Today>今天</HH.Inn.Day.Today>
+  <HH.Inn.Day.Yesterday>昨天</HH.Inn.Day.Yesterday>
+  <HH.Inn.Forecast.DayFor>当日游览：{0}</HH.Inn.Forecast.DayFor>
+  <HH.Inn.Leaving.Done>回家：办完了想办的事</HH.Inn.Leaving.Done>
+  <HH.Inn.Leaving.Nothing>回家：这里没什么可做</HH.Inn.Leaving.Nothing>
+  <HH.Inn.Leaving.Spent>回家：当天的钱花完了</HH.Inn.Leaving.Spent>
+  <HH.Inn.Price.AttractionBed>景点</HH.Inn.Price.AttractionBed>
+  <HH.Inn.RoomClass.Unusual>特别住宿</HH.Inn.RoomClass.Unusual>
+  <HH.Pace.Live>平均每{0}天来一批新的过夜团体，每{1}天来当日游客（当前，在这张地图上）。</HH.Pace.Live>
+  <HH.Pace.LiveNever>尚未规划任何过夜访客：没有空的访客床，或旅店还没开业。</HH.Pace.LiveNever>
+  <HH.Pace.Preview>{0}：过夜×{1}，当日游客×{2}，同时最多{3}位当日游客。</HH.Pace.Preview>
+  <HH.Setting.core.pace>节奏</HH.Setting.core.pace>
+  <HH.Setting.core.pace.Desc>你的旅店有多忙。轻松：更少、更小的过夜团体，间隔更宽，来信更安静，当日生意和地下世界也更平静。标准：介于两者之间。繁忙：1.3.1版的过夜节奏。自定义：只有下面的滑块起作用。叙事者派来的访客和商人不受影响。</HH.Setting.core.pace.Desc>
+  <HH.Setting.inn.dayMaxPresent>同时最多当日游客数（自定义节奏）</HH.Setting.inn.dayMaxPresent>
+  <HH.Setting.inn.dayMaxPresent.Desc>仅限自定义节奏：一张地图上同时最多的当日游客数。轻松用6，标准用9，繁忙用12。</HH.Setting.inn.dayMaxPresent.Desc>
+  <HH.UI.Card.Pace>节奏</HH.UI.Card.Pace>
 </LanguageData>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Trait_Beach.description>Areia junto a uma água segura para nadar.</HH_Trait_Beach.description>
+  <HH_Trait_Beach.label>praia</HH_Trait_Beach.label>
+  <HH_Trait_BogLand.description>Um bioma de pântano, ou brejo e lama em cerca de 15 por cento do terreno (umas 7000 casas): aqui, tábuas sobre estacas superam uma trilha.</HH_Trait_BogLand.description>
+  <HH_Trait_BogLand.evidence>{0} casas de brejo e lama</HH_Trait_BogLand.evidence>
+  <HH_Trait_BogLand.label>terra de brejo</HH_Trait_BogLand.label>
+  <HH_Trait_Cave.description>Cavernas naturais: terreno aberto sob a montanha.</HH_Trait_Cave.description>
+  <HH_Trait_Cave.label>cavernas</HH_Trait_Cave.label>
+  <HH_Trait_ClearSky.description>Ar seco e poucas nuvens: aqui as estrelas ficam perto.</HH_Trait_ClearSky.description>
+  <HH_Trait_ClearSky.label>céu limpo</HH_Trait_ClearSky.label>
+  <HH_Trait_Coast.description>O mar faz parte deste mapa.</HH_Trait_Coast.description>
+  <HH_Trait_Coast.label>costa</HH_Trait_Coast.label>
+  <HH_Trait_ColdSwim.description>Invernos com neve e água para nadar: um buraco de mergulho só esperando acontecer.</HH_Trait_ColdSwim.description>
+  <HH_Trait_ColdSwim.label>natação em água fria</HH_Trait_ColdSwim.label>
+  <HH_Trait_DenseForest.description>Uma floresta com pelo menos 200 árvores: densa o bastante para um passeio pelas copas.</HH_Trait_DenseForest.description>
+  <HH_Trait_DenseForest.evidence>{0} árvores</HH_Trait_DenseForest.evidence>
+  <HH_Trait_DenseForest.label>floresta densa</HH_Trait_DenseForest.label>
+  <HH_Trait_Desert.description>Terra seca, dunas e areia.</HH_Trait_Desert.description>
+  <HH_Trait_Desert.label>deserto</HH_Trait_Desert.label>
+  <HH_Trait_Forest.description>Muitas árvores no mapa.</HH_Trait_Forest.description>
+  <HH_Trait_Forest.label>floresta</HH_Trait_Forest.label>
+  <HH_Trait_Glow.description>Plantas e solo luminosos iluminam a noite.</HH_Trait_Glow.description>
+  <HH_Trait_Glow.label>terra luminosa</HH_Trait_Glow.label>
+  <HH_Trait_GlowForest.description>O bioma da floresta luminosa: a floresta inteira se ilumina depois de escurecer.</HH_Trait_GlowForest.description>
+  <HH_Trait_GlowForest.label>floresta luminosa</HH_Trait_GlowForest.label>
+  <HH_Trait_Grassland.description>Grama aberta até o horizonte.</HH_Trait_Grassland.description>
+  <HH_Trait_Grassland.label>pradaria</HH_Trait_Grassland.label>
+  <HH_Trait_Hills.description>Um terreno com colinas e encostas que valem a subida.</HH_Trait_Hills.description>
+  <HH_Trait_Hills.label>colinas grandes</HH_Trait_Hills.label>
+  <HH_Trait_Hot.description>Pelo menos quatro meses do ano com média acima de 25 °C.</HH_Trait_Hot.description>
+  <HH_Trait_Hot.label>clima quente</HH_Trait_Hot.label>
+  <HH_Trait_HotSpring.description>Água quente saindo do chão: terreno de fontes termais ou um gêiser de vapor.</HH_Trait_HotSpring.description>
+  <HH_Trait_HotSpring.label>fonte termal</HH_Trait_HotSpring.label>
+  <HH_Trait_Ice.description>Gelo sob os pés: uma calota de gelo, gelo marinho ou solo congelado.</HH_Trait_Ice.description>
+  <HH_Trait_Ice.label>gelo</HH_Trait_Ice.label>
+  <HH_Trait_Jungle.description>Quente, úmida e verde até o topo das árvores.</HH_Trait_Jungle.description>
+  <HH_Trait_Jungle.label>selva</HH_Trait_Jungle.label>
+  <HH_Trait_Lake.description>Água doce parada: um lago ou uma lagoa.</HH_Trait_Lake.description>
+  <HH_Trait_Lake.label>lago</HH_Trait_Lake.label>
+  <HH_Trait_Landmark.description>Este terreno é um marco com nome próprio.</HH_Trait_Landmark.description>
+  <HH_Trait_Landmark.label>marco</HH_Trait_Landmark.label>
+  <HH_Trait_Lava.description>Rocha derretida no mapa. Espetacular, a uma distância segura.</HH_Trait_Lava.description>
+  <HH_Trait_Lava.label>lava</HH_Trait_Lava.label>
+  <HH_Trait_Mountain.description>Montanhas no mapa: rocha sob um teto grosso, ou um terreno montanhoso.</HH_Trait_Mountain.description>
+  <HH_Trait_Mountain.label>montanha</HH_Trait_Mountain.label>
+  <HH_Trait_OpenLand.description>Solo bem aberto, sem floresta, brejo ou selva: espaço de sobra para correr com uma pipa.</HH_Trait_OpenLand.description>
+  <HH_Trait_OpenLand.evidence>{0} casas de solo fértil</HH_Trait_OpenLand.evidence>
+  <HH_Trait_OpenLand.label>terra fértil aberta</HH_Trait_OpenLand.label>
+  <HH_Trait_Pen.description>Animais da colônia em um cercado: uma exposição esperando para acontecer.</HH_Trait_Pen.description>
+  <HH_Trait_Pen.label>cercado de animais</HH_Trait_Pen.label>
+  <HH_Trait_River.description>Um rio atravessa o mapa.</HH_Trait_River.description>
+  <HH_Trait_River.label>rio</HH_Trait_River.label>
+  <HH_Trait_Ruins.description>Estruturas antigas de outros tempos: merecem um passeio guiado.</HH_Trait_Ruins.description>
+  <HH_Trait_Ruins.label>ruínas antigas</HH_Trait_Ruins.label>
+  <HH_Trait_Shrubland.description>Mato seco sob um céu imenso.</HH_Trait_Shrubland.description>
+  <HH_Trait_Shrubland.label>arbustal</HH_Trait_Shrubland.label>
+  <HH_Trait_SnowNow.description>Neste momento há neve suficiente no mapa para guerras de bola de neve e trenó.</HH_Trait_SnowNow.description>
+  <HH_Trait_SnowNow.label>neve no chão</HH_Trait_SnowNow.label>
+  <HH_Trait_Space.description>Um mapa orbital ou espacial: sem atrações ao ar livre.</HH_Trait_Space.description>
+  <HH_Trait_Space.label>espaço</HH_Trait_Space.label>
+  <HH_Trait_SwimWater.description>Água rasa e limpa onde dá para nadar (nem tóxica, nem brejo, nem funda).</HH_Trait_SwimWater.description>
+  <HH_Trait_SwimWater.label>água para nadar</HH_Trait_SwimWater.label>
+  <HH_Trait_Volcanic.description>Lava esfriada e rocha vulcânica.</HH_Trait_Volcanic.description>
+  <HH_Trait_Volcanic.label>solo vulcânico</HH_Trait_Volcanic.label>
+  <HH_Trait_Wetland.description>Brejo, lama e juncos.</HH_Trait_Wetland.description>
+  <HH_Trait_Wetland.label>terra alagada</HH_Trait_Wetland.label>
+  <HH_Trait_Wildlife.description>Muitos animais selvagens para observar.</HH_Trait_Wildlife.description>
+  <HH_Trait_Wildlife.label>fauna</HH_Trait_Wildlife.label>
+  <HH_Trait_WinterSnow.description>Pelo menos três meses do ano abaixo de zero: a neve vem todo ano.</HH_Trait_WinterSnow.description>
+  <HH_Trait_WinterSnow.label>invernos com neve</HH_Trait_WinterSnow.label>
+</LanguageData>

@@ -10,4 +10,8 @@
   <HH_TaxiStand.description>Розмічений квадрат землі, покажчик і виклична панель. Гості, що відбувають і не хочуть іти до краю карти пішки, викликають тут маленький шатл і платять за поїздку; деяких гостей, що прибувають, висаджують на стоянці з помпою. Потрібне вільне небо над нею, щоб таксі могло сісти.</HH_TaxiStand.description>
   <HH_TaxiIncoming.label>таксі (прибуває)</HH_TaxiIncoming.label>
   <HH_TaxiLeaving.label>таксі (відбуває)</HH_TaxiLeaving.label>
+  <HH_ArcadeCabinet.description>Високий корпус зі світним екраном, двома джойстиками та монетоприймачем, що бачив кращі десятиліття. Колоністи грають для розваги; гості платять за кожну гру. Потрібне живлення.</HH_ArcadeCabinet.description>
+  <HH_ArcadeCabinet.label>аркадний автомат</HH_ArcadeCabinet.label>
+  <HH_PinballTable.description>Важкий стіл із фліперами, бамперами та скляною кришкою. Гучніший, ніж потрібно. Колоністи грають для розваги; гості платять за кожну гру. Потрібне живлення.</HH_PinballTable.description>
+  <HH_PinballTable.label>стіл для пінболу</HH_PinballTable.label>
 </LanguageData>

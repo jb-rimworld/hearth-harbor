@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.Exhibit.NoAnimals>keine zahmen Tiere darin</HH.Attr.Exhibit.NoAnimals>
+  <HH.Attr.Exhibit.NoPen>kein geschlossenes Gehege um das Schild</HH.Attr.Exhibit.NoPen>
+  <HH.Attr.Exhibit.Place>Braucht ein geschlossenes Gehege oder einen Raum (eingezäunt, nicht zum Kartenrand offen).</HH.Attr.Exhibit.Place>
+  <HH.Attr.Review.Everywhere.1>{0}: schlicht, ehrlich, einen Halt wert.</HH.Attr.Review.Everywhere.1>
+  <HH.Attr.Review.Everywhere.2>Lange bei dieser Attraktion gestanden ({0}) und nicht mehr weggewollt.</HH.Attr.Review.Everywhere.2>
+  <HH.Attr.Review.Everywhere.3>Niemand hat mir gesagt, dass es hier so gut wird: {0}.</HH.Attr.Review.Everywhere.3>
+</LanguageData>

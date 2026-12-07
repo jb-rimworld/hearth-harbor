@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Attr_BaitBucket.description>餌の入ったバケツで、ときどき魚も入っています。釣り桟橋の付属品です。</HH_Attr_BaitBucket.description>
+  <HH_Attr_BaitBucket.label>餌バケツ</HH_Attr_BaitBucket.label>
+  <HH_Attr_BathHouse.description>蒸気口のあるタイル張りの浴場で、3×3マスです。温泉のそばか、蒸気間欠泉から6マス以内に建ててください。間欠泉の近くなら、自分の隣に小さな温かい浴槽を作ります。</HH_Attr_BathHouse.description>
+  <HH_Attr_BathHouse.label>浴場</HH_Attr_BathHouse.label>
+  <HH_Attr_BeachStand.description>砂の上でデッキチェアとパラソルを貸し出す縞模様の売店です。ビーチ売店の中核: 水辺に近いところに、周りへデッキチェアを置いてください。</HH_Attr_BeachStand.description>
+  <HH_Attr_BeachStand.label>ビーチ売店</HH_Attr_BeachStand.label>
+  <HH_Attr_BirdFeeder.description>支柱の上に載った小さな切妻屋根の家と、種を入れた皿。鳥は1時間もたたずに見つけ、客も同じです（観察小屋の近くに置いてください）。</HH_Attr_BirdFeeder.description>
+  <HH_Attr_BirdFeeder.label>バードフィーダー</HH_Attr_BirdFeeder.label>
+  <HH_Attr_BoardRack.description>ワックスを塗ったサンドボードを並べた木のラック。1枚取って、砂丘を登り、何も後悔しません。</HH_Attr_BoardRack.description>
+  <HH_Attr_BoardRack.label>ボードラック</HH_Attr_BoardRack.label>
+  <HH_Attr_BoardwalkPlank.description>泥や湿地に敷いた板の区画です。散歩道はこの上を通ります（板道の標柱の近くに置いてください）。</HH_Attr_BoardwalkPlank.description>
+  <HH_Attr_BoardwalkPlank.label>板道の板</HH_Attr_BoardwalkPlank.label>
+  <HH_Attr_BoardwalkPost.description>泥に打ち込まれた、ロープの輪と鮮やかな旗のついたタール塗りの杭。湿原の板道の中核です。</HH_Attr_BoardwalkPost.description>
+  <HH_Attr_BoardwalkPost.label>板道の標柱</HH_Attr_BoardwalkPost.label>
+  <HH_Attr_BrassTelescope.description>三脚に載った大きな真鍮の望遠鏡。星空観察の付属品です。</HH_Attr_BrassTelescope.description>
+  <HH_Attr_BrassTelescope.label>真鍮の望遠鏡</HH_Attr_BrassTelescope.label>
+  <HH_Attr_BridgeTower.description>木々の間に建てた、ロープ用ウインチとランタンのついた頑丈な木の台です。林冠の散歩道の中核で、8マス以内に木が少なくとも5本必要です。</HH_Attr_BridgeTower.description>
+  <HH_Attr_BridgeTower.label>ロープ橋のやぐら</HH_Attr_BridgeTower.label>
+  <HH_Attr_BuoyLine.description>安全に泳げる水域を示す、明るい浮きのついたロープ。監視塔の近くの浅瀬に置きます。</HH_Attr_BuoyLine.description>
+  <HH_Attr_BuoyLine.label>ブイの列</HH_Attr_BuoyLine.label>
+  <HH_Attr_CaveLantern.description>暗がりの道を照らす、鉄の腕に頭巾付きのランタンを下げた柱。洞窟ツアーの付属品で（ランタン掛けの近くに置いてください）、客は全員ここを通ります。</HH_Attr_CaveLantern.description>
+  <HH_Attr_CaveLantern.label>洞窟のランタン柱</HH_Attr_CaveLantern.label>
+  <HH_Attr_CoinTelescope.description>柱の上の頑丈な望遠鏡: コイン1枚で、遠くのものを1分間眺められます。展望台の付属品です（展望デッキの近くに置いてください）。</HH_Attr_CoinTelescope.description>
+  <HH_Attr_CoinTelescope.label>コイン式望遠鏡</HH_Attr_CoinTelescope.label>
+  <HH_Attr_DeckChair.description>日光浴用の帆布のデッキチェア。ビーチ売店の席です（売店の近くに置いてください）。</HH_Attr_DeckChair.description>
+  <HH_Attr_DeckChair.label>デッキチェア</HH_Attr_DeckChair.label>
+  <HH_Attr_ExhibitSign.description>肉球の絵が描かれた看板。柵で囲った囲いや、飼い慣らした動物のいる閉じた部屋の中に置きます。それが展示になります。</HH_Attr_ExhibitSign.description>
+  <HH_Attr_ExhibitSign.label>展示看板</HH_Attr_ExhibitSign.label>
+  <HH_Attr_FieldStation.description>帆布の屋根にカウンター、クリップボード、ラベルを貼った瓶がたくさんある観測所です。研究ステーションの中核: 客はカウンターに歩み寄り、ほんの短い間、科学者になります。</HH_Attr_FieldStation.description>
+  <HH_Attr_FieldStation.label>野外観測所</HH_Attr_FieldStation.label>
+  <HH_Attr_FireRingStones.description>燃え尽きそうにない火を囲む石の輪。焚き火の輪の中核です。周りに丸太のベンチを置いてください。</HH_Attr_FireRingStones.description>
+  <HH_Attr_FireRingStones.label>焚き火の輪</HH_Attr_FireRingStones.label>
+  <HH_Attr_FishingPierCore.description>柱、ロープ、釣り竿ラックのある短い板張りの桟橋です。釣り桟橋の中核: 岸辺の、開けた水面に近い場所に建ててください。</HH_Attr_FishingPierCore.description>
+  <HH_Attr_FishingPierCore.label>釣り桟橋</HH_Attr_FishingPierCore.label>
+  <HH_Attr_GlowLantern.description>低い台に載った、中で何かが光るガラス瓶。散歩道はどれにも立ち寄ります（ランタン道の標柱の近くに置いてください）。</HH_Attr_GlowLantern.description>
+  <HH_Attr_GlowLantern.label>光るランタン</HH_Attr_GlowLantern.label>
+  <HH_Attr_GlowPost.description>腕木と、緑がかった金色に燃えるガラスのランタンがついた木の柱。光の散歩道の中核: 道はこの明かりから始まり、ここで終わります。</HH_Attr_GlowPost.description>
+  <HH_Attr_GlowPost.label>ランタン道の標柱</HH_Attr_GlowPost.label>
+  <HH_Attr_GuestIglooBed.description>2人用の毛皮のベッドを囲む、雪ブロックのドーム。どんな天気でも暖かく、名所になるほど珍しい。ほかのベッドと同じように客用ベッドに指定します。</HH_Attr_GuestIglooBed.description>
+  <HH_Attr_GuestIglooBed.label>客用イグルー</HH_Attr_GuestIglooBed.label>
+  <HH_Attr_GuideLectern.description>使い込まれた地図、ベル、ガイドが振るための帽子を載せた斜めの演台です。遺跡ツアーの中核: ツアーはここから出発し、ここで終わります。</HH_Attr_GuideLectern.description>
+  <HH_Attr_GuideLectern.label>ガイドの演台</HH_Attr_GuideLectern.label>
+  <HH_Attr_KitePole.description>今日の風向きを皆に教えてくれる、縞模様の吹き流しのついた高い柱。凧揚げ広場の散歩道はここを回ります（凧の売店の近くに置いてください）。</HH_Attr_KitePole.description>
+  <HH_Attr_KitePole.label>吹き流しの柱</HH_Attr_KitePole.label>
+  <HH_Attr_KiteStall.description>ラックに凧が吊され、カウンターに糸巻きが並ぶ小さな売店です。凧揚げ広場の中核: 客はここで凧を借り、走りに出かけます。</HH_Attr_KiteStall.description>
+  <HH_Attr_KiteStall.label>凧の売店</HH_Attr_KiteStall.label>
+  <HH_Attr_LanternRack.description>洞窟の入口にある、頭巾付きランタンと粘土のヘルメットのラック。洞窟ツアーの中核です。山の屋根の下、洞窟の中に置く必要があります。</HH_Attr_LanternRack.description>
+  <HH_Attr_LanternRack.label>ランタン掛け</HH_Attr_LanternRack.label>
+  <HH_Attr_LavaBunker.description>光る観察用スリットのついた低い玄武岩の掩蔽壕で、3×2マスです。ガラスの向こうに立ち、安全な距離から世界の終わりを楽しんでください。</HH_Attr_LavaBunker.description>
+  <HH_Attr_LavaBunker.label>溶岩観察掩蔽壕</HH_Attr_LavaBunker.label>
+  <HH_Attr_LifeguardTower.description>赤い十字のついた背の高い木の椅子。遊泳場の中核: 客はその周りの浅瀬で泳ぎ、ここに入植者が詰めている（接客作業）と、より高い料金に見合います。</HH_Attr_LifeguardTower.description>
+  <HH_Attr_LifeguardTower.label>監視塔</HH_Attr_LifeguardTower.label>
+  <HH_Attr_LiftPylon.description>ケーブル車輪と椅子のついた鋼鉄の支柱。客は歩いて近づき、気分でリフトに乗り、スキーで滑り降ります。スキー小屋からゲレンデの届く範囲に置きます。</HH_Attr_LiftPylon.description>
+  <HH_Attr_LiftPylon.label>リフト支柱</HH_Attr_LiftPylon.label>
+  <HH_Attr_LogBench.description>横倒しにした割り丸太で、肘4つと山ほどの物語が収まります。焚き火の輪の席です（輪の近くに置いてください）。</HH_Attr_LogBench.description>
+  <HH_Attr_LogBench.label>丸太ベンチ</HH_Attr_LogBench.label>
+  <HH_Attr_MudPit.description>木の縁と畳んだタオルのある、温かい泥の穴。泥風呂の中核です。</HH_Attr_MudPit.description>
+  <HH_Attr_MudPit.label>泥の穴</HH_Attr_MudPit.label>
+  <HH_Attr_ObservationHide.description>芝の屋根と覗き用の細いスリットがある低い木の小屋です。野生動物観察小屋の中核: 客はその周りに集まり、とても静かにしています。</HH_Attr_ObservationHide.description>
+  <HH_Attr_ObservationHide.label>観察小屋</HH_Attr_ObservationHide.label>
+  <HH_Attr_Parasol.description>ポールに立てた大きな縞模様のパラソル。ビーチ売店に日陰と彩りを添えます（売店の近くに置いてください）。</HH_Attr_Parasol.description>
+  <HH_Attr_Parasol.label>パラソル</HH_Attr_Parasol.label>
+  <HH_Attr_PhotoBackdrop.description>浜辺の絵と顔用の穴が2つ空いた絵板。フォトスポットの中核です。</HH_Attr_PhotoBackdrop.description>
+  <HH_Attr_PhotoBackdrop.label>撮影用背景パネル</HH_Attr_PhotoBackdrop.label>
+  <HH_Attr_PicnicBlanket.description>バスケットを置いたチェック柄のブランケット。ピクニック広場の席です（テーブルの近くに置いてください）。</HH_Attr_PicnicBlanket.description>
+  <HH_Attr_PicnicBlanket.label>ピクニックブランケット</HH_Attr_PicnicBlanket.label>
+  <HH_Attr_PicnicTable.description>両側にベンチがあり、チェック柄のクロスをかけた板のテーブル。ピクニック広場の中核です。</HH_Attr_PicnicTable.description>
+  <HH_Attr_PicnicTable.label>ピクニックテーブル</HH_Attr_PicnicTable.label>
+  <HH_Attr_PlungeHole.description>梯子のついた、氷に開けた四角い穴。考えずに、飛び込むだけです。暖をとる小屋の近く、氷の上か湖の岸に置きます。</HH_Attr_PlungeHole.description>
+  <HH_Attr_PlungeHole.label>入水用の穴</HH_Attr_PlungeHole.label>
+  <HH_Attr_RopeBridge.description>2本のロープの間に板を渡した、数歩分の長さの橋で、揺れるのは設計どおりです。散歩道はここを渡ります（やぐらの近くに置いてください）。</HH_Attr_RopeBridge.description>
+  <HH_Attr_RopeBridge.label>ロープ橋</HH_Attr_RopeBridge.label>
+  <HH_Attr_RopeLadder.description>木の段のついた、ツリーハウスへ上るロープばしご。あくまで飾りですが、あって当然のものです（ベッドの近くに置いてください）。</HH_Attr_RopeLadder.description>
+  <HH_Attr_RopeLadder.label>ロープばしご</HH_Attr_RopeLadder.label>
+  <HH_Attr_RuinPlaque.description>その土地の入念に創作された歴史を刻んだ、柱の上の石板。ツアーはここで立ち止まります（演台の近くに置いてください）。</HH_Attr_RuinPlaque.description>
+  <HH_Attr_RuinPlaque.label>遺跡の銘板</HH_Attr_RuinPlaque.label>
+  <HH_Attr_Scoreboard.description>雪合戦場用の、柱に取り付けたチョークの得点板です（雪の砦の近くに置いてください）。野原を回る散歩道はここを通ります。</HH_Attr_Scoreboard.description>
+  <HH_Attr_Scoreboard.label>得点板</HH_Attr_Scoreboard.label>
+  <HH_Attr_ShadeLounger.description>縞模様のクッションがついた低い寝椅子。オアシスの木陰の席です（天幕の近くに置いてください）。</HH_Attr_ShadeLounger.description>
+  <HH_Attr_ShadeLounger.label>日陰の寝椅子</HH_Attr_ShadeLounger.label>
+  <HH_Attr_ShadePavilion.description>4本の柱に張った縞模様の天幕で、3×3マスです。寝椅子はその下、届く範囲に置きます。</HH_Attr_ShadePavilion.description>
+  <HH_Attr_ShadePavilion.label>日除けの天幕</HH_Attr_ShadePavilion.label>
+  <HH_Attr_SkiHut.description>スキーを貸し出し、理屈の上ではホットチョコレートも売る赤い屋根の小屋です。スキー場の中核で、リフト支柱は上のほうに置きます。</HH_Attr_SkiHut.description>
+  <HH_Attr_SkiHut.label>スキー小屋</HH_Attr_SkiHut.label>
+  <HH_Attr_SnowFort.description>木枠に載せた、身をかがめられる高さの、固めた雪の低い曲線の壁。雪合戦場の中核です。</HH_Attr_SnowFort.description>
+  <HH_Attr_SnowFort.label>雪の砦の壁</HH_Attr_SnowFort.label>
+  <HH_Attr_SpecimenTable.description>ピン留めされた蝶、押し葉、何か生きているものが入った瓶が並ぶテーブル。研究ステーションの付属品です（野外観測所の近くに置いてください）。</HH_Attr_SpecimenTable.description>
+  <HH_Attr_SpecimenTable.label>標本台</HH_Attr_SpecimenTable.label>
+  <HH_Attr_StarPlatform.description>床に真鍮の星がはめ込まれ、周囲に手すりがある暗い木の台。星空観察の中核です。</HH_Attr_StarPlatform.description>
+  <HH_Attr_StarPlatform.label>星見台</HH_Attr_StarPlatform.label>
+  <HH_Attr_TrailMarker.description>一番上の石にペンキの目印をつけた小さなケルン。散歩道はすべての目印を通ります（道標の近くに置いてください）。</HH_Attr_TrailMarker.description>
+  <HH_Attr_TrailMarker.label>道の目印</HH_Attr_TrailMarker.label>
+  <HH_Attr_TrailPost.description>自然遊歩道の始点にある、矢印板つきの頑丈な道標です。自然遊歩道の中核: 客はここから出発し、ここへ戻ります。</HH_Attr_TrailPost.description>
+  <HH_Attr_TrailPost.label>遊歩道の道標</HH_Attr_TrailPost.label>
+  <HH_Attr_TreehouseBed.description>枝の間の板の台に置かれた、葉の色のキルトつき二人用ベッド。客はここでの一夜に50%増しで支払います。誰かが寝ている間、雨は外にとどまり（ずぶ濡れにならず、野宿にもなりません）、葉が暑さも寒さも和らげてくれます。5マス以内に木が3本必要です。</HH_Attr_TreehouseBed.description>
+  <HH_Attr_TreehouseBed.label>ツリーハウスのベッド</HH_Attr_TreehouseBed.label>
+  <HH_Attr_ViewingDeck.description>眺めの一番よい場所に建てた、手すり付きの高い木のデッキ。展望台の中核: 客はその周りに立って景色を楽しみます。周囲が美しいほど、満足して帰ります。</HH_Attr_ViewingDeck.description>
+  <HH_Attr_ViewingDeck.label>展望デッキ</HH_Attr_ViewingDeck.label>
+  <HH_Attr_ViewingRail.description>寄りかかって指をさすのにちょうどいい高さの木の手すり。動物展示の付属品です。</HH_Attr_ViewingRail.description>
+  <HH_Attr_ViewingRail.label>観覧用の柵</HH_Attr_ViewingRail.label>
+  <HH_Attr_WarmUpHut.description>凍えた人のためのストーブがある小さな木の小屋。寒中水泳の中核: 入水用の穴をその隣に置きます。</HH_Attr_WarmUpHut.description>
+  <HH_Attr_WarmUpHut.label>暖房小屋</HH_Attr_WarmUpHut.label>
+</LanguageData>

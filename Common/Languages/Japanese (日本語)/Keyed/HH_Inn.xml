@@ -344,4 +344,34 @@
   <HH.Setting.inn.groupDevGizmos>開発用ボタンをまとめる</HH.Setting.inn.groupDevGizmos>
   <HH.Setting.inn.groupDevGizmos.Desc>開発モードでは、Hearth &amp; Harbor の建物の DEV ボタンが「Dev: Hearth &amp; Harbor」という1つのボタンにまとめられ、ギズモの列が見やすく保たれます。バニラや他の Mod のボタンには一切触れません。</HH.Setting.inn.groupDevGizmos.Desc>
   <HH.Inn.Event.RoomyBed>ゆったりしたダブルベッドを一人で独占できた。</HH.Inn.Event.RoomyBed>
+  <HH.Enum.CorePace.Busy>繁盛</HH.Enum.CorePace.Busy>
+  <HH.Enum.CorePace.Custom>カスタム</HH.Enum.CorePace.Custom>
+  <HH.Enum.CorePace.Relaxed>のんびり</HH.Enum.CorePace.Relaxed>
+  <HH.Enum.CorePace.Standard>標準</HH.Enum.CorePace.Standard>
+  <HH.Inn.Day.Best>一番の太っ腹: {0}</HH.Inn.Day.Best>
+  <HH.Inn.Day.Done>目的を果たした（{0}）。</HH.Inn.Day.Done>
+  <HH.Inn.Day.FirstLetter>最初の日帰り客が到着しました: {1}から来た{0}。目当ては{2}だけで、数時間のうちに帰ります。日帰り客は営業中の店舗や名所を目当てに来ます。数が多く、質が高いほど、たくさん来ます。グループごとの通知は来ません。1日1回のまとめメッセージで様子が分かります。店舗を閉めたり開けたりして、誰が来るかを調整しましょう。</HH.Inn.Day.FirstLetter>
+  <HH.Inn.Day.FirstLetterLabel>日帰り客</HH.Inn.Day.FirstLetterLabel>
+  <HH.Inn.Day.Message>昨日の日帰り客: {0}</HH.Inn.Day.Message>
+  <HH.Inn.Day.NoneCame>目的を果たせた客はなし</HH.Inn.Day.NoneCame>
+  <HH.Inn.Day.OpenOverview>詳細: 客のページ、日帰り客。</HH.Inn.Day.OpenOverview>
+  <HH.Inn.Day.Section>日帰り客</HH.Inn.Day.Section>
+  <HH.Inn.Day.Skipped>見送り: 閉店{0}、満員{1}、高すぎ{2}</HH.Inn.Day.Skipped>
+  <HH.Inn.Day.Summary>{0}グループ（{1}）、客{2}人、銀{3}を消費、名声{4}</HH.Inn.Day.Summary>
+  <HH.Inn.Day.Today>今日</HH.Inn.Day.Today>
+  <HH.Inn.Day.Yesterday>昨日</HH.Inn.Day.Yesterday>
+  <HH.Inn.Forecast.DayFor>日帰り訪問: {0}</HH.Inn.Forecast.DayFor>
+  <HH.Inn.Leaving.Done>帰宅中: 目的を果たした</HH.Inn.Leaving.Done>
+  <HH.Inn.Leaving.Nothing>帰宅中: ここでやることがなかった</HH.Inn.Leaving.Nothing>
+  <HH.Inn.Leaving.Spent>帰宅中: 一日分のお金を使い果たした</HH.Inn.Leaving.Spent>
+  <HH.Inn.Price.AttractionBed>名所</HH.Inn.Price.AttractionBed>
+  <HH.Inn.RoomClass.Unusual>風変わりな滞在</HH.Inn.RoomClass.Unusual>
+  <HH.Pace.Live>宿泊の新規グループは約{0}日ごと、日帰り客は{1}日ごと（現在、このマップで）。</HH.Pace.Live>
+  <HH.Pace.LiveNever>宿泊客はまだ予定されていません: 空いている客用ベッドがないか、宿がまだ開いていません。</HH.Pace.LiveNever>
+  <HH.Pace.Preview>{0}: 宿泊×{1}、日帰り客×{2}、日帰り客は同時に最大{3}人。</HH.Pace.Preview>
+  <HH.Setting.core.pace>ペース</HH.Setting.core.pace>
+  <HH.Setting.core.pace.Desc>宿がどれだけ繁盛するか。のんびり: 宿泊グループは少なく小規模で、間隔があき、手紙も静かで、日帰り客や裏社会も穏やか。標準: その中間。繁盛: 1.3.1の宿泊ペース。カスタム: 下のスライダーだけが有効。ストーリーテラーが送る訪問者や交易商には影響しません。</HH.Setting.core.pace.Desc>
+  <HH.Setting.inn.dayMaxPresent>日帰り客の同時最大数（カスタムペース）</HH.Setting.inn.dayMaxPresent>
+  <HH.Setting.inn.dayMaxPresent.Desc>カスタムペースのときのみ: マップ上に同時にいる日帰り客の最大数。のんびりは6、標準は9、繁盛は12。</HH.Setting.inn.dayMaxPresent.Desc>
+  <HH.UI.Card.Pace>ペース</HH.UI.Card.Pace>
 </LanguageData>

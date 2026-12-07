@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Attr_AnimalExhibit.description>Ein Schild in einem umzäunten Gehege (oder einem beliebigen geschlossenen Raum) macht die zahmen Tiere der Kolonie zur Attraktion. Gäste schauen von überall im Umkreis von vier Feldern zu, von wo sie freie Sicht haben; Zäune stören dabei nicht. Vier Silber, plus zwei für jede Art im Gehege, bis zu sechs Arten. Leere Gehege sind keine Ausstellung.</HH_Attr_AnimalExhibit.description>
+  <HH_Attr_AnimalExhibit.label>Tierschau</HH_Attr_AnimalExhibit.label>
+  <HH_Attr_AnimalExhibit.pitch>Deine zahmen Tiere hinter dem Zaun: vier Silber plus zwei pro Art.</HH_Attr_AnimalExhibit.pitch>
+  <HH_Attr_BeachStand.description>Ein gestreifter Stand am Strand, der Liegestühle und Sonnenschirme verleiht. Gäste liegen für ein paar Silber am Wasser in der Sonne; Kolonisten schleichen sich kostenlos dazu. Braucht einen Strand: Sand neben Wasser, in dem man sicher schwimmen kann.</HH_Attr_BeachStand.description>
+  <HH_Attr_BeachStand.label>Strandverleih</HH_Attr_BeachStand.label>
+  <HH_Attr_BeachStand.pitch>Liegestühle an deinem Strand: Gäste zahlen fürs Sonnenbaden.</HH_Attr_BeachStand.pitch>
+  <HH_Attr_BogBoardwalk.description>Bohlen auf Pfählen quer über Schlamm und Sumpf, damit Gäste den Sumpf sehen können, ohne ein Teil davon zu werden. Sie schlendern von Pfosten zu Pfosten und zählen Frösche. Wird in Sumpfbiomen und auf Karten angeboten, die von Sumpf und Schlamm geprägt sind, und ersetzt dort den Naturpfad; Pfosten und Bohlen stehen auf Schlamm und Sumpf.</HH_Attr_BogBoardwalk.description>
+  <HH_Attr_BogBoardwalk.label>Moorsteg</HH_Attr_BogBoardwalk.label>
+  <HH_Attr_BogBoardwalk.pitch>Bohlen über dem Sumpf: Sumpf sehen, Stiefel behalten.</HH_Attr_BogBoardwalk.pitch>
+  <HH_Attr_CanopyWalk.description>Ein Holzturm und eine Seilbrücke durch die Baumwipfel, weit über allem, was beißt. Gäste wackeln mit beiden Händen am Seil und einem Ausdruck reiner Freude hinüber. Wird in Dschungeln und in Wäldern mit mindestens 200 Bäumen angeboten; der Turm braucht Bäume in der Nähe.</HH_Attr_CanopyWalk.description>
+  <HH_Attr_CanopyWalk.label>Baumwipfelpfad</HH_Attr_CanopyWalk.label>
+  <HH_Attr_CanopyWalk.pitch>Eine Seilbrücke durch die Baumwipfel.</HH_Attr_CanopyWalk.pitch>
+  <HH_Attr_CaveTour.description>Ein Laternenständer am Höhleneingang, Helme an Haken und ein Führer mit sehr vielen Meinungen zu Stalaktiten. Gäste ziehen mit einer Laterne durch die Höhlen; hier und da ein Laternenpfosten hält sie bei Laune. Ein Kolonist im Führungsdienst (Gastgeben) erhöht den Preis um 40 %. Wird auf Karten mit Höhlen angeboten; der Ständer steht unter dem Berg.</HH_Attr_CaveTour.description>
+  <HH_Attr_CaveTour.label>Höhlenführung</HH_Attr_CaveTour.label>
+  <HH_Attr_CaveTour.pitch>Eine geführte Wanderung durch die Höhlen im Laternenlicht.</HH_Attr_CaveTour.pitch>
+  <HH_Attr_CaveTour.staff.label>Führer</HH_Attr_CaveTour.staff.label>
+  <HH_Attr_DuneBoarding.description>Ein Ständer mit gewachsten Brettern am Fuß einer großen Düne. Gäste klettern hinauf, rutschen auf dem Bauch hinunter, schütteln den Sand aus und wollen gleich noch mal. Braucht reichlich Sand; geschlossen, wenn er zu heiß zum Anfassen ist.</HH_Attr_DuneBoarding.description>
+  <HH_Attr_DuneBoarding.label>Dünenboarden</HH_Attr_DuneBoarding.label>
+  <HH_Attr_DuneBoarding.pitch>Sandboards und eine Düne: hoch, runter, wieder hoch.</HH_Attr_DuneBoarding.pitch>
+  <HH_Attr_FireRing.description>Ein Steinkreis mit einem Feuer in der Mitte und Baumstämmen zum Sitzen. Nur abends und nachts geöffnet: Gäste versammeln sich, starren in die Flammen und erzählen Lügen. Das Feuer brennt, solange der Kreis steht, denn noch nie wurde jemand gebeten, Holz mitzubringen.</HH_Attr_FireRing.description>
+  <HH_Attr_FireRing.label>Feuerkreis</HH_Attr_FireRing.label>
+  <HH_Attr_FireRing.pitch>Ein Abendfeuer mit Baumstammbänken: Geschichten, Lügen, vier Silber.</HH_Attr_FireRing.pitch>
+  <HH_Attr_FishingPier.description>Ein Bohlensteg mit Angeln am Geländer und einem Eimer Köder. Gäste stehen herum, halten eine Angel und warten. Sechs Silber fürs Warten und für den gelegentlichen Fisch. Am Ufer bauen; offenes Wasser muss in Reichweite sein.</HH_Attr_FishingPier.description>
+  <HH_Attr_FishingPier.label>Angelsteg</HH_Attr_FishingPier.label>
+  <HH_Attr_FishingPier.pitch>Angeln, Köder und ein ruhiger Steg: sechs Silber fürs Warten.</HH_Attr_FishingPier.pitch>
+  <HH_Attr_GlowWalk.description>Laternenpfosten entlang eines Pfads durch die leuchtenden Pflanzen, nach Einbruch der Dunkelheit geöffnet, wenn der ganze Wald erstrahlt. Gäste schweben von Laterne zu Laterne, den Mund ein wenig offen. Wird im Leuchtwald angeboten und ersetzt dort den Naturpfad.</HH_Attr_GlowWalk.description>
+  <HH_Attr_GlowWalk.label>Leuchtpfad</HH_Attr_GlowWalk.label>
+  <HH_Attr_GlowWalk.pitch>Laternenpfosten durch den leuchtenden Wald, nach Einbruch der Dunkelheit.</HH_Attr_GlowWalk.pitch>
+  <HH_Attr_GuestIgloo.description>Ein echtes Iglu aus Schneeblöcken mit einem Fellbett darin: ein Gästebett mit Geschichte. Es hält den Schläfer bis -40 Grad warm, niemand wacht darin mit einer Erkältung auf, und Gäste zahlen einen Aufpreis für die ungewöhnliche Übernachtung. Nutze es wie jedes Gästebett (der Gasthaus-Schalter funktioniert); Kolonisten dürfen auch darin schlafen.</HH_Attr_GuestIgloo.description>
+  <HH_Attr_GuestIgloo.label>Gästeiglu</HH_Attr_GuestIgloo.label>
+  <HH_Attr_GuestIgloo.pitch>Ein Gästebett aus Schnee: warm, seltsam und einen Aufpreis wert.</HH_Attr_GuestIgloo.pitch>
+  <HH_Attr_HotSpringBath.description>Ein gekacheltes Badehaus neben einer natürlichen heißen Quelle. Neben einem Dampfgeysir legt das Badehaus ein eigenes warmes Becken an. Gäste baden bei jedem Wetter, kommen rosig heraus und zahlen ohne Murren; es gibt keine Mindesttemperatur.</HH_Attr_HotSpringBath.description>
+  <HH_Attr_HotSpringBath.label>Thermalbad</HH_Attr_HotSpringBath.label>
+  <HH_Attr_HotSpringBath.pitch>Im heißen Wasser baden, egal bei welchem Wetter.</HH_Attr_HotSpringBath.pitch>
+  <HH_Attr_KiteMeadow.description>Ein Stand, der Drachen verleiht, und ein Stück offenes Feld, auf dem nichts im Weg steht. Gäste rennen mit einer Schnur in der Hand und einem Drachen, der über ihnen tanzt, und der Drache gewinnt immer. Wird auf Grasland und auf offenem fruchtbarem Land ohne Wald angeboten; bei Tageslicht geöffnet.</HH_Attr_KiteMeadow.description>
+  <HH_Attr_KiteMeadow.label>Drachenwiese</HH_Attr_KiteMeadow.label>
+  <HH_Attr_KiteMeadow.pitch>Geliehene Drachen über freiem Feld: Gäste rennen, Drachen gewinnen.</HH_Attr_KiteMeadow.pitch>
+  <HH_Attr_LavaDeck.description>Ein Basaltbunker mit glühendem Sehschlitz, in respektvollem Abstand zu geschmolzenem Gestein gebaut. Gäste starren ins Glühen, spüren ihre Augenbrauen warm werden und zahlen gut für die Aussicht. Braucht Lava oder viel Vulkanboden in der Nähe.</HH_Attr_LavaDeck.description>
+  <HH_Attr_LavaDeck.label>Lavaplattform</HH_Attr_LavaDeck.label>
+  <HH_Attr_LavaDeck.pitch>Lava beobachten, aus einem sehr sicheren Bunker.</HH_Attr_LavaDeck.pitch>
+  <HH_Attr_MudBath.description>Eine warme Schlammgrube mit Holzrand. Gäste steigen hinein, werden still, steigen wieder heraus und kommen glühend und mit einem leicht verdächtigen Geruch zum Vorschein. Wird auf Feuchtgebieten, Vulkanboden und überall dort angeboten, wo die Erde heiß ist.</HH_Attr_MudBath.description>
+  <HH_Attr_MudBath.label>Schlammbad</HH_Attr_MudBath.label>
+  <HH_Attr_MudBath.pitch>Eine warme Schlammgrube: ein Spa zum Selbstgraben.</HH_Attr_MudBath.pitch>
+  <HH_Attr_NatureTrail.description>Ein beschilderter Rundweg durchs Grüne: ein Wegpfosten am Anfang, gemalte Markierungen am Weg. Gäste schlendern von Schild zu Schild, atmen durch und fühlen sich danach besser. Passt zu Wäldern, Dschungeln und Grasland; Sümpfe und der Leuchtwald bekommen stattdessen eigene Pfade.</HH_Attr_NatureTrail.description>
+  <HH_Attr_NatureTrail.label>Naturpfad</HH_Attr_NatureTrail.label>
+  <HH_Attr_NatureTrail.pitch>Ein beschilderter Rundweg durchs Grüne.</HH_Attr_NatureTrail.pitch>
+  <HH_Attr_OasisShade.description>Ein großes gestreiftes Sonnensegel auf vier Pfosten mit Liegen darunter: der einzige Ort im Umkreis von Meilen, an dem die Sonne nicht gewinnt. Gäste liegen im Schatten und zahlen für das Privileg. Wird in Wüsten, trockenem Buschland und überall dort angeboten, wo die Sommer heiß sind.</HH_Attr_OasisShade.description>
+  <HH_Attr_OasisShade.label>Oasenschatten</HH_Attr_OasisShade.label>
+  <HH_Attr_OasisShade.pitch>Ein schattiges Plätzchen, um die Sonne auszusitzen.</HH_Attr_OasisShade.pitch>
+  <HH_Attr_Overlook.description>Eine erhöhte Holzplattform mit Geländer und der besten Aussicht der Karte. Gäste halten an, schauen, atmen tief durch und werfen eine Münze ins Fernrohr. Passt auf jede Karte.</HH_Attr_Overlook.description>
+  <HH_Attr_Overlook.label>Aussichtspunkt</HH_Attr_Overlook.label>
+  <HH_Attr_Overlook.pitch>Eine Plattform mit Aussicht: Gäste halten an, schauen und seufzen zufrieden.</HH_Attr_Overlook.pitch>
+  <HH_Attr_PhotoSpot.description>Eine bemalte Tafel mit Löchern für Gesichter: dahinterstellen, lächeln, klick. Kostenlos nutzbar, und die Fotos finden ihren Weg nach Hause und steigern den Ruf der Kolonie ein wenig. Das Blitzlicht ist inklusive.</HH_Attr_PhotoSpot.description>
+  <HH_Attr_PhotoSpot.label>Fotowand</HH_Attr_PhotoSpot.label>
+  <HH_Attr_PhotoSpot.pitch>Eine Tafel zum Gesicht-Durchstecken: gratis, und die Fotos tragen deinen Namen weiter.</HH_Attr_PhotoSpot.pitch>
+  <HH_Attr_PicnicGrounds.description>Ein Bohlentisch mit karierter Decke und eine Decke im Gras. Gäste bringen nichts mit und zahlen fünf Silber für das Privileg, draußen zu essen. Passt auf jede Karte mit einem Stück offenem Boden.</HH_Attr_PicnicGrounds.description>
+  <HH_Attr_PicnicGrounds.label>Picknickplatz</HH_Attr_PicnicGrounds.label>
+  <HH_Attr_PicnicGrounds.pitch>Ein Tisch und eine Decke: Gäste essen draußen und nennen es Urlaub.</HH_Attr_PicnicGrounds.pitch>
+  <HH_Attr_PolarPlunge.description>Eine Aufwärmhütte mit einem Loch im Eis direkt daneben. Gäste rennen hinein, schreien, rennen wieder heraus und sitzen mit einer Decke und sehr rotem Gesicht am Ofen. Kolonisten machen es auch, kostenlos und aus Gründen. Funktioniert auf Eis (offenes Wasser nicht nötig) und auf verschneiten Karten mit See; geöffnet, solange es ordentlich kalt ist.</HH_Attr_PolarPlunge.description>
+  <HH_Attr_PolarPlunge.label>Eisbaden</HH_Attr_PolarPlunge.label>
+  <HH_Attr_PolarPlunge.pitch>Ins Eisloch springen, dann in der Hütte aufwärmen.</HH_Attr_PolarPlunge.pitch>
+  <HH_Attr_ResearchStation.description>Eine Feldstation mit Präparatetisch, Gläsern und einem Klemmbrett für alles, was kriecht oder blüht. Gäste zahlen, um mitzuhelfen; jeder abgeschlossene Besuch trägt ein wenig zu deiner aktuellen Forschung bei (standardmäßig 15 Punkte, ein paar Besuche am Tag, 0 schaltet es in den Einstellungen ab). Kolonisten forschen kostenlos. Passt zu Wäldern, Dschungeln, Feuchtgebieten, leuchtendem Land und wildreichen Karten.</HH_Attr_ResearchStation.description>
+  <HH_Attr_ResearchStation.label>Forschungsstation</HH_Attr_ResearchStation.label>
+  <HH_Attr_ResearchStation.pitch>Eine Feldstation: Gäste forschen mit, deine Forschung kommt voran.</HH_Attr_ResearchStation.pitch>
+  <HH_Attr_RuinTour.description>Ein Führerpult am Rand der alten Mauern und eine Infotafel mit selbstbewusst viel Detail. Gäste folgen einem Führer durch die Ruinen, nicken bei jeder Mauer und fragen, ob da drin noch etwas lebt. Ein Kolonist im Führungsdienst (Gastgeben) erhöht den Preis um 40 %. Wird auf Karten mit uralten Ruinen angeboten; das Pult darf unter einem zerfallenen Dach stehen.</HH_Attr_RuinTour.description>
+  <HH_Attr_RuinTour.label>Ruinenführung</HH_Attr_RuinTour.label>
+  <HH_Attr_RuinTour.pitch>Eine geführte Wanderung durch die uralten Ruinen.</HH_Attr_RuinTour.pitch>
+  <HH_Attr_RuinTour.staff.label>Führer</HH_Attr_RuinTour.staff.label>
+  <HH_Attr_SkiSlope.description>Eine Skihütte am Fuß einer Piste und ein Liftmast oben. Gäste fahren hinauf, sausen in einer Pulverschneewolke hinunter und zahlen pro Stunde. Braucht verschneite Winter und Berge oder große Hügel; nur geöffnet, solange Schnee liegt und es nicht bitterkalt ist.</HH_Attr_SkiSlope.description>
+  <HH_Attr_SkiSlope.label>Skipiste</HH_Attr_SkiSlope.label>
+  <HH_Attr_SkiSlope.pitch>Skifahren für Geld: eine Piste, eine Hütte und ein Lift.</HH_Attr_SkiSlope.pitch>
+  <HH_Attr_SnowballField.description>Eine niedrige Wand aus festgetretenem Schnee und eine Anzeigetafel: alles, was eine Schneeballschlacht braucht. Gäste rennen, ducken sich und werfen, solange Schnee liegt; Kolonisten machen kostenlos mit. Wird auf Karten mit verschneiten Wintern angeboten, geöffnet, solange Schnee liegt.</HH_Attr_SnowballField.description>
+  <HH_Attr_SnowballField.label>Schneeballfeld</HH_Attr_SnowballField.label>
+  <HH_Attr_SnowballField.pitch>Schneeballschlachten, solange Schnee liegt.</HH_Attr_SnowballField.pitch>
+  <HH_Attr_Stargazing.description>Eine dunkle Plattform mit einem Messingfernrohr unter einem Himmel, dem nichts im Weg steht. Nachts geöffnet, angeboten dort, wo die Luft trocken oder kalt ist und die Sterne nah sind. Gäste stehen herum, sagen „oh“ und fragen, welcher davon der Mars ist.</HH_Attr_Stargazing.description>
+  <HH_Attr_Stargazing.label>Sternenbeobachtung</HH_Attr_Stargazing.label>
+  <HH_Attr_Stargazing.pitch>Nachthimmel von einer Plattform mit Fernrohr: sechs Silber pro Blick.</HH_Attr_Stargazing.pitch>
+  <HH_Attr_SwimArea.description>Ein Rettungsturm und eine Bojenleine markieren ein sicheres Stück Flachwasser. Gäste schwimmen zwischen den Bojen, wenn es warm genug ist (ab 18 °C); mit einem Kolonisten im Dienst auf dem Turm zahlen sie mehr. Alle verlassen sofort das Wasser, wenn ein Raubtier oder Plünderer in die Nähe kommt.</HH_Attr_SwimArea.description>
+  <HH_Attr_SwimArea.label>Badebereich</HH_Attr_SwimArea.label>
+  <HH_Attr_SwimArea.pitch>Sicheres Baden an deinem Ufer, nur an wärmeren Tagen.</HH_Attr_SwimArea.pitch>
+  <HH_Attr_SwimArea.staff.label>Rettungsschwimmer</HH_Attr_SwimArea.staff.label>
+  <HH_Attr_TreehouseSuite.description>Ein Doppelbett auf einer belaubten Plattform hoch in den Bäumen, erreichbar über eine Strickleiter. Übernachtungsgäste zahlen 50 % Aufpreis für den Aufenthalt und erinnern sich gern daran; die Plattform hält den Regen ab, und niemand rechnet es als Schlafen im Freien. Wird in Wäldern und Dschungeln angeboten, und das Bett braucht Bäume in der Nähe.</HH_Attr_TreehouseSuite.description>
+  <HH_Attr_TreehouseSuite.label>Baumhaus-Suite</HH_Attr_TreehouseSuite.label>
+  <HH_Attr_TreehouseSuite.pitch>Ein Bett in den Baumwipfeln: Premiumnächte, niemand schläft im Freien.</HH_Attr_TreehouseSuite.pitch>
+  <HH_Attr_WildlifeHide.description>Eine niedrige Holzhütte mit Grasdach und einem Sehschlitz sowie ein Vogelhäuschen, das die Nachbarn zum Vorbeischauen bewegt. Gäste sitzen still, flüstern und regen sich über einen Spatz auf. Passt zu Karten voller Tiere, Bäume, Gras oder trockenem Gestrüpp; bei Tageslicht geöffnet, mit oder ohne Regen.</HH_Attr_WildlifeHide.description>
+  <HH_Attr_WildlifeHide.label>Beobachtungshütte</HH_Attr_WildlifeHide.label>
+  <HH_Attr_WildlifeHide.pitch>Eine Hütte mit Vogelhäuschen: Gäste flüstern Spatzen an.</HH_Attr_WildlifeHide.pitch>
+</LanguageData>

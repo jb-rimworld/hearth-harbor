@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.Exhibit.NoAnimals>uvnitř nejsou ochočená zvířata</HH.Attr.Exhibit.NoAnimals>
+  <HH.Attr.Exhibit.NoPen>kolem cedule není uzavřený výběh</HH.Attr.Exhibit.NoPen>
+  <HH.Attr.Exhibit.Place>Potřebuje uzavřený výběh nebo místnost (oplocené, ne otevřené k okraji mapy).</HH.Attr.Exhibit.Place>
+  <HH.Attr.Review.Everywhere.1>{0}: jednoduché, poctivé, stojí za zastávku.</HH.Attr.Review.Everywhere.1>
+  <HH.Attr.Review.Everywhere.2>U: {0}. Člověk tam stojí dlouho a nechce pryč.</HH.Attr.Review.Everywhere.2>
+  <HH.Attr.Review.Everywhere.3>Nikdo mi neřekl, že {0} bude tak dobré.</HH.Attr.Review.Everywhere.3>
+</LanguageData>

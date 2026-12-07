@@ -39,4 +39,42 @@
   <HH_Guide_BackRoom.steps.3.label>最初のギャングの来訪を待つ。</HH_Guide_BackRoom.steps.3.label>
   <HH_Guide_BackRoom.steps.4.description>ギャングは戦利品をここに売り、ここの在庫から買います。支払いは故買屋自身の現金箱から出ます。</HH_Guide_BackRoom.steps.4.description>
   <HH_Guide_BackRoom.steps.4.label>故買屋のカウンターを建てる。</HH_Guide_BackRoom.steps.4.label>
+  <HH_Guide_Arcade.description>客はゲーム機で1プレイごとに支払います。自分のものでも、他のMODのものでも構いません。</HH_Guide_Arcade.description>
+  <HH_Guide_Arcade.label>アーケード</HH_Guide_Arcade.label>
+  <HH_Guide_Arcade.steps.0.description>遊戯用の建物が2つあればアーケードになります: アーケード筐体、ピンボールテーブル、ゲームや他のMODの娯楽用の建物。スタッフは不要です。</HH_Guide_Arcade.steps.0.description>
+  <HH_Guide_Arcade.steps.0.label>ゲーム機のある部屋に店舗看板を置き、アーケードを選びます。</HH_Guide_Arcade.steps.0.label>
+  <HH_Guide_Arcade.steps.1.description>いなければアーケードは割引価格のセルフサービスで動きます。いれば客は定価を払い、より楽しみます。</HH_Guide_Arcade.steps.1.description>
+  <HH_Guide_Arcade.steps.1.label>任意: 給仕の作業タイプを持つ入植者を部屋に立たせます。</HH_Guide_Arcade.steps.1.label>
+  <HH_Guide_Arcade.steps.2.description>アーケード内では初期状態でオン、それ以外ではオフです。入植者はいつでも無料で遊べます。</HH_Guide_Arcade.steps.2.description>
+  <HH_Guide_Arcade.steps.2.label>機械の「客は有料」スイッチで、誰が払うかを切り替えます。</HH_Guide_Arcade.steps.2.label>
+  <HH_Guide_Attractions.description>マップに合った名所です。客はお金を払って訪れ、入植者は無料で楽しめます。</HH_Guide_Attractions.description>
+  <HH_Guide_Attractions.label>名所</HH_Guide_Attractions.label>
+  <HH_Guide_Attractions.steps.0.description>マップの特性（海岸、雪の降る冬、森、溶岩、洞窟…）によって、ここに建てられるものが決まります。マップに合わない名所は隠れたままです。</HH_Guide_Attractions.steps.0.description>
+  <HH_Guide_Attractions.steps.0.label>名所のページを開き、「あなたのマップ」を見ます。</HH_Guide_Attractions.steps.0.label>
+  <HH_Guide_Attractions.steps.1.description>建築メニューの名所タブにあります。それぞれ周囲に適した地形が必要です。たとえばビーチ売店なら、泳げる水に接した砂地です。ロックされているものには、何で解放されるかが書かれています。</HH_Guide_Attractions.steps.1.description>
+  <HH_Guide_Attractions.steps.1.label>「マップに合うもの」から名所を建てます。</HH_Guide_Attractions.steps.1.label>
+  <HH_Guide_Attractions.steps.2.description>営業時間、天気、季節が影響します。名所を建てると日帰り客も訪れます。</HH_Guide_Attractions.steps.2.description>
+  <HH_Guide_Attractions.steps.2.label>客に訪問料を払わせます。</HH_Guide_Attractions.steps.2.label>
+  <HH_Guide_DayTourists.description>ひとつの目的でやって来て、銀を使い、その日のうちに帰る客です。人数は、ペースと設定「日帰り客の頻度」で決まります。</HH_Guide_DayTourists.description>
+  <HH_Guide_DayTourists.label>日帰り客</HH_Guide_DayTourists.label>
+  <HH_Guide_DayTourists.steps.0.description>カジノ、レストラン、酒場、店、スパ、映画館、アーケード、あるいは何らかの名所。準備のできていない店舗には誰も来ません。</HH_Guide_DayTourists.steps.0.description>
+  <HH_Guide_DayTourists.steps.0.label>来る理由を用意します: 準備の整った店舗か、建てた名所です。</HH_Guide_DayTourists.steps.0.label>
+  <HH_Guide_DayTourists.steps.1.description>各グループはひとつの目的で訪れます。済ませたあとはさらに数時間滞在し、立ち寄りはせいぜいあと1か所で、帰ります。最初のグループには手紙が届き、以降は1日1回のまとめメッセージになります。</HH_Guide_DayTourists.steps.1.description>
+  <HH_Guide_DayTourists.steps.1.label>最初の日帰り客を待ちます。</HH_Guide_DayTourists.steps.1.label>
+  <HH_Guide_DayTourists.steps.2.description>「日帰り客」の行には、今日と昨日の概要が並び、店が閉まっていた、満員だった、高すぎたと感じたグループも含まれます。</HH_Guide_DayTourists.steps.2.description>
+  <HH_Guide_DayTourists.steps.2.label>客のページで、彼らの様子を確かめます。</HH_Guide_DayTourists.steps.2.label>
+  <HH_Guide_PaceUnlocks.description>宿がどれだけ繁盛するか、そして建物がどう解放されるか。どちらも設定で、いつでも変更できます。</HH_Guide_PaceUnlocks.description>
+  <HH_Guide_PaceUnlocks.label>ペースと解放</HH_Guide_PaceUnlocks.label>
+  <HH_Guide_PaceUnlocks.steps.0.description>「のんびり」は宿泊グループが少なく小規模で、間隔があき、手紙も静かになります。「繁盛」は1.3.1の宿泊ペースです。この設定はMOD設定の「宿」ページの一番上にあります。</HH_Guide_PaceUnlocks.steps.0.description>
+  <HH_Guide_PaceUnlocks.steps.0.label>ペースを選びます: のんびり（初期値）、標準、繁盛、またはカスタム。</HH_Guide_PaceUnlocks.steps.0.label>
+  <HH_Guide_PaceUnlocks.steps.1.description>客の実績: 客を迎えるたびに建物が段階的に解放されます。テクノロジーレベル: 入植地のテクノロジーレベルに合うものはすべて最初から使えます。研究: Hearth &amp; Harborの研究プロジェクトで、従来どおりです。</HH_Guide_PaceUnlocks.steps.1.description>
+  <HH_Guide_PaceUnlocks.steps.1.label>解放モードを選びます: 客の実績（初期値）、テクノロジーレベル、または研究。</HH_Guide_PaceUnlocks.steps.1.label>
+  <HH_Guide_PaceUnlocks.steps.2.description>「客の実績」モードでは、無事に帰った宿泊客1人につき客ポイント1、日帰り客1人につき0.5ポイントが加算されます。3ポイントで宿の経営とさらに多くの名所が解放されます。次に何が来るかは「解放」ページに表示されます。ほかのモードでは、このステップは自動的にチェックされます。</HH_Guide_PaceUnlocks.steps.2.description>
+  <HH_Guide_PaceUnlocks.steps.2.label>最初の解放ステップ「最初の常連」に到達します。</HH_Guide_PaceUnlocks.steps.2.label>
+  <HH_Guide_PaidRestrooms.description>Dubs Bad Hygieneを導入していると、客はトイレ、シャワー、風呂にお金を払います。</HH_Guide_PaidRestrooms.description>
+  <HH_Guide_PaidRestrooms.label>有料トイレ</HH_Guide_PaidRestrooms.label>
+  <HH_Guide_PaidRestrooms.steps.0.description>客はトイレに銀2、シャワーに銀4、風呂に銀8を払います。客室のバスルームは無料のままです: 部屋代に含まれています。設備ごとに独自の「客は有料」スイッチがあります。</HH_Guide_PaidRestrooms.steps.0.description>
+  <HH_Guide_PaidRestrooms.steps.0.label>店舗の部屋にトイレを置くか、ドアが店舗に通じる小さなバスルームに置きます。</HH_Guide_PaidRestrooms.steps.0.label>
+  <HH_Guide_PaidRestrooms.steps.1.description>初期設定では、客はほかの場所を探します。切羽詰まった人はそれでも使い、無料で、不機嫌です。料金とこのルールはMOD設定の「宿」ページにあります。</HH_Guide_PaidRestrooms.steps.1.description>
+  <HH_Guide_PaidRestrooms.steps.1.label>払えない客をどう扱うか決めます。</HH_Guide_PaidRestrooms.steps.1.label>
 </LanguageData>

@@ -344,4 +344,34 @@
   <HH.Setting.inn.groupDevGizmos>Agrupar nuestros botones de desarrollo</HH.Setting.inn.groupDevGizmos>
   <HH.Setting.inn.groupDevGizmos.Desc>En modo desarrollo, los botones DEV de los edificios de Hearth &amp; Harbor se pliegan en un único botón «Dev: Hearth &amp; Harbor» para que la fila de iconos siga siendo legible. Los botones del juego base y de otros mods nunca se tocan.</HH.Setting.inn.groupDevGizmos.Desc>
   <HH.Inn.Event.RoomyBed>Tuvo una cama doble espaciosa solo para sí.</HH.Inn.Event.RoomyBed>
+  <HH.Enum.CorePace.Busy>Ajetreado</HH.Enum.CorePace.Busy>
+  <HH.Enum.CorePace.Custom>Personalizado</HH.Enum.CorePace.Custom>
+  <HH.Enum.CorePace.Relaxed>Relajado</HH.Enum.CorePace.Relaxed>
+  <HH.Enum.CorePace.Standard>Estándar</HH.Enum.CorePace.Standard>
+  <HH.Inn.Day.Best>Quien más gastó: {0}</HH.Inn.Day.Best>
+  <HH.Inn.Day.Done>Hicieron lo que vinieron a hacer ({0}).</HH.Inn.Day.Done>
+  <HH.Inn.Day.FirstLetter>Han llegado tus primeros turistas de un día: {0} de {1}. Solo vinieron por {2} y volverán a casa en unas horas. Los turistas de un día vienen por tus locales y atracciones abiertos; cuantos más y mejores sean, más vendrán. No se te avisará de cada grupo: un mensaje resumen al día te cuenta cómo fue. Cierra o abre un local para orientar a quién viene.</HH.Inn.Day.FirstLetter>
+  <HH.Inn.Day.FirstLetterLabel>Turistas de un día</HH.Inn.Day.FirstLetterLabel>
+  <HH.Inn.Day.Message>Turistas de un día ayer: {0}</HH.Inn.Day.Message>
+  <HH.Inn.Day.NoneCame>ninguno consiguió lo que vino a buscar</HH.Inn.Day.NoneCame>
+  <HH.Inn.Day.OpenOverview>Detalles: página Huéspedes, Turistas de un día.</HH.Inn.Day.OpenOverview>
+  <HH.Inn.Day.Section>Turistas de un día</HH.Inn.Day.Section>
+  <HH.Inn.Day.Skipped>se fueron sin entrar: {0} cerrados, {1} llenos, {2} demasiado caros</HH.Inn.Day.Skipped>
+  <HH.Inn.Day.Summary>{0} grupos ({1}), {2} huéspedes, gastaron {3} de plata, renombre {4}</HH.Inn.Day.Summary>
+  <HH.Inn.Day.Today>hoy</HH.Inn.Day.Today>
+  <HH.Inn.Day.Yesterday>ayer</HH.Inn.Day.Yesterday>
+  <HH.Inn.Forecast.DayFor>visita de un día: {0}</HH.Inn.Forecast.DayFor>
+  <HH.Inn.Leaving.Done>Se van a casa: consiguieron lo que vinieron a buscar</HH.Inn.Leaving.Done>
+  <HH.Inn.Leaving.Nothing>Se van a casa: aquí no hay nada que hacer</HH.Inn.Leaving.Nothing>
+  <HH.Inn.Leaving.Spent>Se van a casa: se acabó el dinero del día</HH.Inn.Leaving.Spent>
+  <HH.Inn.Price.AttractionBed>atracción</HH.Inn.Price.AttractionBed>
+  <HH.Inn.RoomClass.Unusual>estancia poco común</HH.Inn.RoomClass.Unusual>
+  <HH.Pace.Live>Aproximadamente un grupo nuevo de pernocta cada {0} días y visitantes de día cada {1} días (ahora, en este mapa).</HH.Pace.Live>
+  <HH.Pace.LiveNever>Aún no hay huéspedes de pernocta previstos: no hay ninguna cama de huéspedes libre o la posada no ha abierto.</HH.Pace.LiveNever>
+  <HH.Pace.Preview>{0}: pernocta ×{1}, visitantes de día ×{2}, como máximo {3} visitantes de día a la vez.</HH.Pace.Preview>
+  <HH.Setting.core.pace>Ritmo</HH.Setting.core.pace>
+  <HH.Setting.core.pace.Desc>Cuánto movimiento tiene tu posada. Relajado: menos grupos de pernocta y más pequeños, más espaciados, cartas más tranquilas, comercio de día y bajos fondos más calmados. Estándar: un punto intermedio. Ajetreado: el ritmo de pernocta de la 1.3.1. Personalizado: solo cuentan los deslizadores de abajo. Los visitantes y comerciantes enviados por el narrador no se ven afectados.</HH.Setting.core.pace.Desc>
+  <HH.Setting.inn.dayMaxPresent>Máximo de visitantes de día a la vez (ritmo Personalizado)</HH.Setting.inn.dayMaxPresent>
+  <HH.Setting.inn.dayMaxPresent.Desc>Solo con el ritmo Personalizado: el máximo de visitantes de día en un mapa al mismo tiempo. Relajado usa 6, Estándar 9, Ajetreado 12.</HH.Setting.inn.dayMaxPresent.Desc>
+  <HH.UI.Card.Pace>Ritmo</HH.UI.Card.Pace>
 </LanguageData>

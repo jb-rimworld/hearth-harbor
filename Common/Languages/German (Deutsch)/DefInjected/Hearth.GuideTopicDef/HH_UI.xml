@@ -39,4 +39,42 @@
   <HH_Guide_BackRoom.steps.3.label>Warte auf den ersten Bandenbesuch.</HH_Guide_BackRoom.steps.3.label>
   <HH_Guide_BackRoom.steps.4.description>Banden verkaufen ihm ihre Beute und kaufen aus seinem Bestand. Er zahlt aus seiner eigenen Geldkassette.</HH_Guide_BackRoom.steps.4.description>
   <HH_Guide_BackRoom.steps.4.label>Baue einen Hehlertresen.</HH_Guide_BackRoom.steps.4.label>
+  <HH_Guide_Arcade.description>Gäste zahlen pro Spiel an Spielautomaten, deinen eigenen oder denen anderer Mods.</HH_Guide_Arcade.description>
+  <HH_Guide_Arcade.label>Die Spielhalle</HH_Guide_Arcade.label>
+  <HH_Guide_Arcade.steps.0.description>Zwei Spielgebäude machen eine Spielhalle: Spielautomaten, Flipper oder Freizeitgebäude des Spiels und anderer Mods. Personal ist nicht nötig.</HH_Guide_Arcade.steps.0.description>
+  <HH_Guide_Arcade.steps.0.label>Stelle ein Geschäftsschild in einen Raum mit Spielgeräten und wähle Spielhalle.</HH_Guide_Arcade.steps.0.label>
+  <HH_Guide_Arcade.steps.1.description>Ohne Aufsicht läuft die Spielhalle als Selbstbedienung mit Rabatt. Mit Aufsicht zahlen Gäste den vollen Preis und haben mehr Freude daran.</HH_Guide_Arcade.steps.1.description>
+  <HH_Guide_Arcade.steps.1.label>Optional: Lass einen Kolonisten mit der Arbeitsart Bedienen im Raum stehen.</HH_Guide_Arcade.steps.1.label>
+  <HH_Guide_Arcade.steps.2.description>In einer Spielhalle standardmäßig an, anderswo aus. Kolonisten spielen immer kostenlos.</HH_Guide_Arcade.steps.2.description>
+  <HH_Guide_Arcade.steps.2.label>Ändere mit dem Schalter „Für Gäste kostenpflichtig“ an einem Gerät, wer zahlt.</HH_Guide_Arcade.steps.2.label>
+  <HH_Guide_Attractions.description>Sehenswürdigkeiten, die zu deiner Karte passen. Gäste zahlen für den Besuch, Kolonisten genießen sie kostenlos.</HH_Guide_Attractions.description>
+  <HH_Guide_Attractions.label>Attraktionen</HH_Guide_Attractions.label>
+  <HH_Guide_Attractions.steps.0.description>Die Merkmale deiner Karte (Küste, verschneite Winter, Wald, Lava, Höhlen …) entscheiden, was hier gebaut werden kann. Attraktionen, die nicht zur Karte passen, bleiben versteckt.</HH_Guide_Attractions.steps.0.description>
+  <HH_Guide_Attractions.steps.0.label>Öffne die Seite Attraktionen und sieh dir Deine Karte an.</HH_Guide_Attractions.steps.0.label>
+  <HH_Guide_Attractions.steps.1.description>Du findest sie im Reiter Attraktionen des Architektenmenüs. Jede braucht den passenden Boden in der Umgebung, etwa Sand neben schwimmbarem Wasser für einen Strandverleih. Bei einer gesperrten steht, was sie öffnet.</HH_Guide_Attractions.steps.1.description>
+  <HH_Guide_Attractions.steps.1.label>Baue eine Attraktion aus Passt zu deiner Karte.</HH_Guide_Attractions.steps.1.label>
+  <HH_Guide_Attractions.steps.2.description>Öffnungszeiten, Wetter und Jahreszeit zählen. Eine gebaute Attraktion bringt auch Tagesgäste.</HH_Guide_Attractions.steps.2.description>
+  <HH_Guide_Attractions.steps.2.label>Lass einen Gast für einen Besuch zahlen.</HH_Guide_Attractions.steps.2.label>
+  <HH_Guide_DayTourists.description>Besucher, die wegen einer einzigen Sache kommen, ihr Silber ausgeben und am selben Tag wieder gehen. Das Tempo und die Einstellung „Tagesgast-Rate“ bestimmen, wie viele.</HH_Guide_DayTourists.description>
+  <HH_Guide_DayTourists.label>Tagesgäste</HH_Guide_DayTourists.label>
+  <HH_Guide_DayTourists.steps.0.description>Ein Casino, Restaurant, eine Taverne, ein Laden, Spa, Kino oder eine Spielhalle, oder eine beliebige Attraktion. Ein Geschäft, das nicht bereit ist, lockt niemanden an.</HH_Guide_DayTourists.steps.0.description>
+  <HH_Guide_DayTourists.steps.0.label>Gib ihnen einen Grund zu kommen: ein bereites Geschäft oder eine gebaute Attraktion.</HH_Guide_DayTourists.steps.0.label>
+  <HH_Guide_DayTourists.steps.1.description>Jede Gruppe kommt mit einem Ziel. Ist es erledigt, bleibt sie noch ein paar Stunden, legt höchstens einen weiteren Halt ein und geht heim. Die erste Gruppe bekommt einen Brief, spätere einmal am Tag eine Zusammenfassung.</HH_Guide_DayTourists.steps.1.description>
+  <HH_Guide_DayTourists.steps.1.label>Warte auf die ersten Tagesgäste.</HH_Guide_DayTourists.steps.1.label>
+  <HH_Guide_DayTourists.steps.2.description>Die Zeilen Tagesgäste fassen heute und gestern zusammen, mit den Gruppen, die ihren Ort geschlossen, voll oder zu teuer fanden.</HH_Guide_DayTourists.steps.2.description>
+  <HH_Guide_DayTourists.steps.2.label>Sieh auf der Seite Gäste nach, wie es lief.</HH_Guide_DayTourists.steps.2.label>
+  <HH_Guide_PaceUnlocks.description>Wie voll dein Gasthaus wird und wie sich seine Gebäude öffnen. Beides sind Einstellungen, die du jederzeit ändern kannst.</HH_Guide_PaceUnlocks.description>
+  <HH_Guide_PaceUnlocks.label>Tempo und Freischaltungen</HH_Guide_PaceUnlocks.label>
+  <HH_Guide_PaceUnlocks.steps.0.description>Entspannt bringt weniger und kleinere Übernachtungsgruppen, zeitlich gestreut, mit ruhigeren Briefen. Betriebsam ist das Übernachtungstempo von 1.3.1. Die Einstellung steht ganz oben auf der Seite Gasthaus der Mod-Einstellungen.</HH_Guide_PaceUnlocks.steps.0.description>
+  <HH_Guide_PaceUnlocks.steps.0.label>Wähle ein Tempo: Entspannt (Standard), Standard, Betriebsam oder Benutzerdefiniert.</HH_Guide_PaceUnlocks.steps.0.label>
+  <HH_Guide_PaceUnlocks.steps.1.description>Gäste: Gäste zu bewirten öffnet Gebäude Schritt für Schritt. Technologiestufe: Alles, was zur Technologiestufe deiner Kolonie passt, ist sofort offen. Forschung: die Forschungsprojekte von Hearth &amp; Harbor, wie bisher.</HH_Guide_PaceUnlocks.steps.1.description>
+  <HH_Guide_PaceUnlocks.steps.1.label>Wähle einen Freischaltmodus: Gäste (Standard), Technologiestufe oder Forschung.</HH_Guide_PaceUnlocks.steps.1.label>
+  <HH_Guide_PaceUnlocks.steps.2.description>Im Modus Gäste zählt jeder Übernachtungsgast, der in Frieden geht, einen Gästepunkt, jeder Tagesbesucher einen halben. 3 Punkte öffnen Gastwirtschaft und weitere Attraktionen. Die Seite Freischaltungen zeigt, was als Nächstes kommt. In den anderen Modi hakt sich dieser Schritt von selbst ab.</HH_Guide_PaceUnlocks.steps.2.description>
+  <HH_Guide_PaceUnlocks.steps.2.label>Erreiche die erste Freischaltstufe, Erste Stammgäste.</HH_Guide_PaceUnlocks.steps.2.label>
+  <HH_Guide_PaidRestrooms.description>Mit Dubs Bad Hygiene zahlen Gäste für Toiletten, Duschen und Bäder.</HH_Guide_PaidRestrooms.description>
+  <HH_Guide_PaidRestrooms.label>Kostenpflichtige Sanitäranlagen</HH_Guide_PaidRestrooms.label>
+  <HH_Guide_PaidRestrooms.steps.0.description>Gäste zahlen 2 Silber für die Toilette, 4 für eine Dusche und 8 für ein Bad. Bäder von Gästezimmern bleiben kostenlos: Sie sind im Zimmerpreis enthalten. Jede Einrichtung hat ihren eigenen Schalter „Für Gäste kostenpflichtig“.</HH_Guide_PaidRestrooms.steps.0.description>
+  <HH_Guide_PaidRestrooms.steps.0.label>Stelle eine Toilette in einen Geschäftsraum oder in ein kleines Bad, dessen Tür in einen solchen führt.</HH_Guide_PaidRestrooms.steps.0.label>
+  <HH_Guide_PaidRestrooms.steps.1.description>Standardmäßig suchen sie anderswo. Wer dringend muss, benutzt sie trotzdem, kostenlos und unglücklich. Die Gebühren und diese Regel stehen auf der Seite Gasthaus der Mod-Einstellungen.</HH_Guide_PaidRestrooms.steps.1.description>
+  <HH_Guide_PaidRestrooms.steps.1.label>Entscheide, was mit Gästen passiert, die nicht zahlen können.</HH_Guide_PaidRestrooms.steps.1.label>
 </LanguageData>

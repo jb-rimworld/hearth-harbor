@@ -39,4 +39,42 @@
   <HH_Guide_BackRoom.steps.3.label>Дождитесь первого визита банды.</HH_Guide_BackRoom.steps.3.label>
   <HH_Guide_BackRoom.steps.4.description>Банды продают ему добычу и покупают из его запасов. Платит он из своей кассы.</HH_Guide_BackRoom.steps.4.description>
   <HH_Guide_BackRoom.steps.4.label>Постройте прилавок скупщика.</HH_Guide_BackRoom.steps.4.label>
+  <HH_Guide_Arcade.description>Гости платят за каждую игру на игровых автоматах: ваших или из другого мода.</HH_Guide_Arcade.description>
+  <HH_Guide_Arcade.label>Аркада</HH_Guide_Arcade.label>
+  <HH_Guide_Arcade.steps.0.description>Две игровые постройки образуют аркаду: аркадные автоматы, столы для пинбола или развлекательные постройки из игры и из других модов. Персонал не нужен.</HH_Guide_Arcade.steps.0.description>
+  <HH_Guide_Arcade.steps.0.label>Поставьте табличку заведения в комнате с игровыми автоматами и выберите «Аркада».</HH_Guide_Arcade.steps.0.label>
+  <HH_Guide_Arcade.steps.1.description>Без него аркада работает как самообслуживание со скидкой. С ним гости платят полную цену и получают больше удовольствия.</HH_Guide_Arcade.steps.1.description>
+  <HH_Guide_Arcade.steps.1.label>По желанию: пусть в комнате стоит колонист с типом работы «подача».</HH_Guide_Arcade.steps.1.label>
+  <HH_Guide_Arcade.steps.2.description>Внутри аркады включено по умолчанию, в остальных местах выключено. Колонисты всегда играют бесплатно.</HH_Guide_Arcade.steps.2.description>
+  <HH_Guide_Arcade.steps.2.label>Переключателем «Платно для гостей» на автомате меняйте, кто платит.</HH_Guide_Arcade.steps.2.label>
+  <HH_Guide_Attractions.description>Достопримечательности под вашу карту. Гости платят за их посещение, колонисты наслаждаются ими бесплатно.</HH_Guide_Attractions.description>
+  <HH_Guide_Attractions.label>Достопримечательности</HH_Guide_Attractions.label>
+  <HH_Guide_Attractions.steps.0.description>Особенности вашей карты (побережье, снежные зимы, лес, лава, пещеры …) решают, что здесь можно построить. Достопримечательности, не подходящие карте, остаются скрытыми.</HH_Guide_Attractions.steps.0.description>
+  <HH_Guide_Attractions.steps.0.label>Откройте страницу «Достопримечательности» и посмотрите раздел «Ваша карта».</HH_Guide_Attractions.steps.0.label>
+  <HH_Guide_Attractions.steps.1.description>Они находятся на вкладке «Достопримечательности» меню архитектора. Каждой нужна подходящая земля вокруг, например песок рядом с водой для купания у пляжного киоска. Закрытая достопримечательность сообщает, что её открывает.</HH_Guide_Attractions.steps.1.description>
+  <HH_Guide_Attractions.steps.1.label>Постройте достопримечательность из раздела «Подходит вашей карте».</HH_Guide_Attractions.steps.1.label>
+  <HH_Guide_Attractions.steps.2.description>Учитываются часы работы, погода и сезон. Построенная достопримечательность также привлекает дневных туристов.</HH_Guide_Attractions.steps.2.description>
+  <HH_Guide_Attractions.steps.2.label>Дайте гостю заплатить за посещение.</HH_Guide_Attractions.steps.2.label>
+  <HH_Guide_DayTourists.description>Посетители, которые приходят ради одного дела, тратят серебро и в тот же день уходят. Сколько их будет, решают темп и настройка «Частота дневных туристов».</HH_Guide_DayTourists.description>
+  <HH_Guide_DayTourists.label>Дневные туристы</HH_Guide_DayTourists.label>
+  <HH_Guide_DayTourists.steps.0.description>Казино, ресторан, таверна, магазин, спа, кинотеатр или аркада либо любая достопримечательность. Неготовое заведение никого не привлекает.</HH_Guide_DayTourists.steps.0.description>
+  <HH_Guide_DayTourists.steps.0.label>Дайте им повод прийти: готовое заведение или построенную достопримечательность.</HH_Guide_DayTourists.steps.0.label>
+  <HH_Guide_DayTourists.steps.1.description>Каждая группа приходит с одной целью. Когда цель достигнута, она остаётся ещё на несколько часов, делает не больше одной остановки и идёт домой. Первая группа получает письмо, следующие — сводное сообщение раз в день.</HH_Guide_DayTourists.steps.1.description>
+  <HH_Guide_DayTourists.steps.1.label>Дождитесь первых дневных туристов.</HH_Guide_DayTourists.steps.1.label>
+  <HH_Guide_DayTourists.steps.2.description>Строки «Дневные туристы» подводят итог за сегодня и вчера, в том числе по группам, которые нашли своё место закрытым, переполненным или слишком дорогим.</HH_Guide_DayTourists.steps.2.description>
+  <HH_Guide_DayTourists.steps.2.label>Посмотрите, как у них дела, на странице «Гости».</HH_Guide_DayTourists.steps.2.label>
+  <HH_Guide_PaceUnlocks.description>Насколько оживлённой будет ваша гостиница и как открываются её постройки. То и другое — настройки, их можно менять в любой момент.</HH_Guide_PaceUnlocks.description>
+  <HH_Guide_PaceUnlocks.label>Темп и разблокировки</HH_Guide_PaceUnlocks.label>
+  <HH_Guide_PaceUnlocks.steps.0.description>«Спокойный» даёт меньше и меньше ночных групп, с большими интервалами, и более тихие письма. «Оживлённый» — ночной темп версии 1.3.1. Настройка находится вверху страницы «Гостиница и отель» в настройках мода.</HH_Guide_PaceUnlocks.steps.0.description>
+  <HH_Guide_PaceUnlocks.steps.0.label>Выберите темп: «Спокойный» (по умолчанию), «Стандартный», «Оживлённый» или «Свой».</HH_Guide_PaceUnlocks.steps.0.label>
+  <HH_Guide_PaceUnlocks.steps.1.description>«Гости»: приём гостей открывает постройки шаг за шагом. «Технологический уровень»: сразу открыто всё, что подходит технологическому уровню вашей колонии. «Исследования»: исследовательские проекты Hearth &amp; Harbor, как раньше.</HH_Guide_PaceUnlocks.steps.1.description>
+  <HH_Guide_PaceUnlocks.steps.1.label>Выберите режим разблокировки: «Гости» (по умолчанию), «Технологический уровень» или «Исследования».</HH_Guide_PaceUnlocks.steps.1.label>
+  <HH_Guide_PaceUnlocks.steps.2.description>В режиме «Гости» каждый ночной гость, ушедший с миром, приносит одно гостевое очко, каждый дневной посетитель — пол-очка. 3 очка открывают «Трактирное дело» и новые достопримечательности. Страница «Разблокировки» показывает, что будет дальше. В остальных режимах этот шаг отмечается сам.</HH_Guide_PaceUnlocks.steps.2.description>
+  <HH_Guide_PaceUnlocks.steps.2.label>Достигните первой ступени разблокировки, «Первые завсегдатаи».</HH_Guide_PaceUnlocks.steps.2.label>
+  <HH_Guide_PaidRestrooms.description>С Dubs Bad Hygiene гости платят за туалеты, душ и ванны.</HH_Guide_PaidRestrooms.description>
+  <HH_Guide_PaidRestrooms.label>Платные уборные</HH_Guide_PaidRestrooms.label>
+  <HH_Guide_PaidRestrooms.steps.0.description>Гости платят 2 серебра за туалет, 4 за душ и 8 за ванну. Ванные комнаты гостевых номеров остаются бесплатными: они входят в цену номера. У каждого прибора свой переключатель «Платно для гостей».</HH_Guide_PaidRestrooms.steps.0.description>
+  <HH_Guide_PaidRestrooms.steps.0.label>Поставьте туалет в помещении заведения или в маленькой ванной, дверь которой открывается в него.</HH_Guide_PaidRestrooms.steps.0.label>
+  <HH_Guide_PaidRestrooms.steps.1.description>По умолчанию они ищут другое место. Тот, кому совсем невтерпёж, всё равно им воспользуется, бесплатно и недовольный. Сборы и это правило находятся на странице «Гостиница и отель» в настройках мода.</HH_Guide_PaidRestrooms.steps.1.description>
+  <HH_Guide_PaidRestrooms.steps.1.label>Решите, что делать с гостями, которые не могут заплатить.</HH_Guide_PaidRestrooms.steps.1.label>
 </LanguageData>

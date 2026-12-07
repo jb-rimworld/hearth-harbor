@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_AttrGroup_Everywhere.description>观景台、野餐地、篝火圈：任何地图都适用的景点。</HH_AttrGroup_Everywhere.description>
+  <HH_AttrGroup_Everywhere.label>通用</HH_AttrGroup_Everywhere.label>
+  <HH_AttrGroup_Heat.description>沙丘、绿洲、温泉和熔岩：适合炎热地带的景点。</HH_AttrGroup_Heat.description>
+  <HH_AttrGroup_Heat.label>炎热</HH_AttrGroup_Heat.label>
+  <HH_AttrGroup_Shore.description>海滩摊位、游泳区、栈桥：水边的景点。</HH_AttrGroup_Shore.description>
+  <HH_AttrGroup_Shore.label>水岸</HH_AttrGroup_Shore.label>
+  <HH_AttrGroup_Snow.description>雪球场、冰屋、滑雪坡：适合寒冷地图的景点。</HH_AttrGroup_Snow.description>
+  <HH_AttrGroup_Snow.label>冰雪</HH_AttrGroup_Snow.label>
+  <HH_AttrGroup_Underground.description>洞穴与遗迹导览。</HH_AttrGroup_Underground.description>
+  <HH_AttrGroup_Underground.label>地下</HH_AttrGroup_Underground.label>
+  <HH_AttrGroup_Wild.description>步道、观鸟棚、野外站：自然中的景点。</HH_AttrGroup_Wild.description>
+  <HH_AttrGroup_Wild.label>野外</HH_AttrGroup_Wild.label>
+</LanguageData>

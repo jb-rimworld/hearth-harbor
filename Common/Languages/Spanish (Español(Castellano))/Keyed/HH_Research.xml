@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Setting.core.researchMode>Modo de investigación</HH.Setting.core.researchMode>
-  <HH.Setting.core.researchMode.Desc>Completo: los árboles de investigación de Hearth &amp; Harbor y Silverline condicionan sus edificios y funciones. Desactivado: todo está disponible desde el inicio.</HH.Setting.core.researchMode.Desc>
-  <HH.Enum.CoreResearchMode.Full>Completo</HH.Enum.CoreResearchMode.Full>
-  <HH.Enum.CoreResearchMode.Off>Desactivado</HH.Enum.CoreResearchMode.Off>
+  <HH.Setting.core.researchMode>Modo de desbloqueo</HH.Setting.core.researchMode>
+  <HH.Setting.core.researchMode.Desc>Cómo se abren los edificios y funciones de Hearth &amp; Harbor y Silverline. Huéspedes: atender huéspedes los abre paso a paso (sin la Posada, recurre a Nivel tecnológico). Nivel tecnológico: todo lo que encaja con el nivel tecnológico de tu colonia está abierto de inmediato; lo que está por encima aún necesita investigación de ese nivel. Investigación: hacen falta los proyectos de investigación de Hearth &amp; Harbor y Silverline, como antes. Independiente de los preajustes y de la dificultad.</HH.Setting.core.researchMode.Desc>
+  <HH.Enum.CoreResearchMode.Full>Investigación</HH.Enum.CoreResearchMode.Full>
+  <HH.Enum.CoreResearchMode.Off>Nivel tecnológico</HH.Enum.CoreResearchMode.Off>
   <HH.Gate.ModuleOff>Módulo desactivado: {0}</HH.Gate.ModuleOff>
   <HH.Gate.ModuleOffInspect>no hace nada hasta que vuelvas a activar el módulo.</HH.Gate.ModuleOffInspect>
   <HH.Gate.CannotPlace>No disponible: {0} está desactivado en esta partida.</HH.Gate.CannotPlace>
@@ -16,4 +16,62 @@
   <HH.Module.Underworld>Bajos fondos</HH.Module.Underworld>
   <HH.Module.Bank>Banco (Silverline)</HH.Module.Bank>
   <HH.Module.AiFlavour>Ambientación con IA</HH.Module.AiFlavour>
+  <HH.Enum.CoreResearchMode.Guests>Huéspedes</HH.Enum.CoreResearchMode.Guests>
+  <HH.Module.Attractions>Atracciones</HH.Module.Attractions>
+  <HH.UI.Page.Unlocks>Desbloqueos</HH.UI.Page.Unlocks>
+  <HH.Unlock.AfterStep>después de {0}</HH.Unlock.AfterStep>
+  <HH.Unlock.Counter.BankDays>días con cuenta</HH.Unlock.Counter.BankDays>
+  <HH.Unlock.Counter.DayVisitors>visitantes de día</HH.Unlock.Counter.DayVisitors>
+  <HH.Unlock.Counter.GuestPoints>puntos de huésped</HH.Unlock.Counter.GuestPoints>
+  <HH.Unlock.Counter.HostingReady>una cama de huéspedes o un cartel de local</HH.Unlock.Counter.HostingReady>
+  <HH.Unlock.Counter.Overnight>huéspedes de pernocta</HH.Unlock.Counter.Overnight>
+  <HH.Unlock.Counter.Stars>★ renombre</HH.Unlock.Counter.Stars>
+  <HH.Unlock.Counter.Turnover>plata movida por la cuenta</HH.Unlock.Counter.Turnover>
+  <HH.Unlock.Fallback.Hospitality>Hospitality funciona junto con Hearth &amp; Harbor</HH.Unlock.Fallback.Hospitality>
+  <HH.Unlock.Fallback.InnOff>el módulo Posada está desactivado en esta partida</HH.Unlock.Fallback.InnOff>
+  <HH.Unlock.Fallback.NoGuests>los huéspedes de Hearth &amp; Harbor no están instalados</HH.Unlock.Fallback.NoGuests>
+  <HH.Unlock.Gate.Underworld>los bajos fondos están desactivados u ocultos por el nivel de contenido</HH.Unlock.Gate.Underworld>
+  <HH.Unlock.GateClosed>no disponible en esta partida</HH.Unlock.GateClosed>
+  <HH.Unlock.Group.Bank>Banco (Silverline)</HH.Unlock.Group.Bank>
+  <HH.Unlock.Group.Inn>Huéspedes</HH.Unlock.Group.Inn>
+  <HH.Unlock.Letter.Footer>El panel de desbloqueos (pestaña principal, Desbloqueos) muestra lo que viene después.</HH.Unlock.Letter.Footer>
+  <HH.Unlock.Letter.Title>Desbloqueado: {0}</HH.Unlock.Letter.Title>
+  <HH.Unlock.Letter.TitleMany>{0} pasos desbloqueados</HH.Unlock.Letter.TitleMany>
+  <HH.Unlock.Migration.Intro>Hearth &amp; Harbor 1.4 trae un ritmo nuevo para los huéspedes y una forma nueva de desbloquear edificios.</HH.Unlock.Migration.Intro>
+  <HH.Unlock.Migration.IntroBank>Silverline 1.4 trae una forma nueva de desbloquear el banco.</HH.Unlock.Migration.IntroBank>
+  <HH.Unlock.Migration.Kept>No se te ha quitado nada de lo que construiste o investigaste: la investigación terminada sigue terminada, y todos los escalones que tu colonia ya alcanzó están abiertos ({0}).</HH.Unlock.Migration.Kept>
+  <HH.Unlock.Migration.ModeGuests>Modo de desbloqueo: ahora Huéspedes. Atender huéspedes abre los edificios paso a paso, dentro del nivel tecnológico de tu colonia; nada de Hearth &amp; Harbor necesita ya investigación.</HH.Unlock.Migration.ModeGuests>
+  <HH.Unlock.Migration.ModeKept>Modo de desbloqueo: {0} (tu ajuste, conservado).</HH.Unlock.Migration.ModeKept>
+  <HH.Unlock.Migration.ModeNew>Modo de desbloqueo: ahora {0}. Todo lo que encaja con el nivel tecnológico de tu colonia está abierto; nada necesita ya investigación.</HH.Unlock.Migration.ModeNew>
+  <HH.Unlock.Migration.PaceKept>Ritmo: {0} (tu ajuste, conservado).</HH.Unlock.Migration.PaceKept>
+  <HH.Unlock.Migration.PaceNew>Ritmo: ahora {0}. Llegan menos huéspedes a la vez; Ajetreado es el ritmo de la 1.3.</HH.Unlock.Migration.PaceNew>
+  <HH.Unlock.Migration.Title>{0} 1.4</HH.Unlock.Migration.Title>
+  <HH.Unlock.Migration.Where>Cambia ambos en los ajustes del mod (Opciones, Ajustes de mods, Hearth &amp; Harbor). La pestaña Desbloqueos muestra lo que viene después.</HH.Unlock.Migration.Where>
+  <HH.Unlock.Migration.WhereBank>Cámbialo en los ajustes del mod (Opciones, Ajustes de mods, Silverline).</HH.Unlock.Migration.WhereBank>
+  <HH.Unlock.NeedsResearch>Necesita investigación: {0}</HH.Unlock.NeedsResearch>
+  <HH.Unlock.NeedsTech>Necesita alguna investigación de {0}</HH.Unlock.NeedsTech>
+  <HH.Unlock.NextLine>Próximo desbloqueo: {0} – {1}{2}</HH.Unlock.NextLine>
+  <HH.Unlock.NoNeeds>listo</HH.Unlock.NoNeeds>
+  <HH.Unlock.NotYet>Aún sin desbloquear</HH.Unlock.NotYet>
+  <HH.Unlock.Or>o</HH.Unlock.Or>
+  <HH.Unlock.Page.Fallback>Ahora mismo el modo Huéspedes funciona como Nivel tecnológico: {0}.</HH.Unlock.Page.Fallback>
+  <HH.Unlock.Page.Mode>Modo de desbloqueo: {0} (cámbialo en los ajustes del mod).</HH.Unlock.Page.Mode>
+  <HH.Unlock.Page.Sub>En el modo Huéspedes, atender huéspedes abre Hearth &amp; Harbor paso a paso, dentro del nivel tecnológico de tu colonia. Aquí nada necesita investigación.</HH.Unlock.Page.Sub>
+  <HH.Unlock.Page.Tech>nivel tecnológico de la colonia: {0}</HH.Unlock.Page.Tech>
+  <HH.Unlock.Page.Tier>(nivel de atracciones {0})</HH.Unlock.Page.Tier>
+  <HH.Unlock.ShowPanel>Mostrar desbloqueos</HH.Unlock.ShowPanel>
+  <HH.Unlock.Step.B1>Cuenta bancaria</HH.Unlock.Step.B1>
+  <HH.Unlock.Step.B2>Ingresos constantes</HH.Unlock.Step.B2>
+  <HH.Unlock.Step.B3>Solvente</HH.Unlock.Step.B3>
+  <HH.Unlock.Step.B4>Cliente de confianza</HH.Unlock.Step.B4>
+  <HH.Unlock.Step.B5>Cuenta grande</HH.Unlock.Step.B5>
+  <HH.Unlock.Step.M0>Bienvenida</HH.Unlock.Step.M0>
+  <HH.Unlock.Step.M1>Primeros habituales</HH.Unlock.Step.M1>
+  <HH.Unlock.Step.M2>Se corre la voz</HH.Unlock.Step.M2>
+  <HH.Unlock.Step.M3>Revuelo local</HH.Unlock.Step.M3>
+  <HH.Unlock.Step.M4>Casa conocida</HH.Unlock.Step.M4>
+  <HH.Unlock.Step.M5>Destino</HH.Unlock.Step.M5>
+  <HH.Unlock.Step.M6>Famosa</HH.Unlock.Step.M6>
+  <HH.Unlock.Step.Underworld>Contactos turbios</HH.Unlock.Step.Underworld>
+  <HH.Unlock.WhyStep>Se desbloquea en {0}: {1}</HH.Unlock.WhyStep>
 </LanguageData>

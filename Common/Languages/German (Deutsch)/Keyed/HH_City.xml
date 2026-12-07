@@ -3,8 +3,6 @@
   <HH.Tab.City>Stadtleben</HH.Tab.City>
   <HH.City.TabTitle>Stadtleben</HH.City.TabTitle>
   <HH.City.TabResearch>Forschung: Stufe 1 (Kino, Salon, Galerie): {0}; Stufe 2 (Taxi, Sicherheitsdienst): {1}</HH.City.TabResearch>
-  <HH.Enum.CityResearchMode.Full>Vollständig</HH.Enum.CityResearchMode.Full>
-  <HH.Enum.CityResearchMode.Off>Aus (alles verfügbar)</HH.Enum.CityResearchMode.Off>
   <HH.City.ScreenNoPower>Kein Strom: Die Leinwand bleibt dunkel.</HH.City.ScreenNoPower>
   <HH.City.ScreenShowing>Zeigt „{0}“ (noch {1}, {2} Zuschauer)</HH.City.ScreenShowing>
   <HH.City.ScreenIdle>Kein Film läuft.</HH.City.ScreenIdle>

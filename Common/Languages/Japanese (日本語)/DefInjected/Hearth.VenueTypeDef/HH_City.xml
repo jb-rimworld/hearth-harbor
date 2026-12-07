@@ -30,4 +30,14 @@
   <HH_Venue_Salon.modExtensions.0.requirements.2.label>待つ客用の座席</HH_Venue_Salon.modExtensions.0.requirements.2.label>
   <HH_Venue_Salon.modExtensions.0.requirements.3.hint>良い明かりは、日没後の部屋を居心地よくする。</HH_Venue_Salon.modExtensions.0.requirements.3.hint>
   <HH_Venue_Salon.modExtensions.0.requirements.3.label>スタンドライト</HH_Venue_Salon.modExtensions.0.requirements.3.label>
+  <HH_Venue_Arcade.description>ちかちか光る機械が並ぶ部屋。客はアーケード筐体、ピンボールテーブル、他のMODが持ち込むあらゆるものにコインを入れ、運が尽きるか銀が尽きるまで遊びます。スタッフは不要で、給仕の作業タイプを持つ入植者がいれば、料金は高く保たれ、客は上機嫌です。</HH_Venue_Arcade.description>
+  <HH_Venue_Arcade.label>アーケード</HH_Venue_Arcade.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.hint>アーケード筐体、ピンボールテーブル、テレビ、ピアノ: 娯楽リストにある、客が遊べるものなら何でも。必要な台数は、都市生活の設定「必要な機械数」で決まります。</HH_Venue_Arcade.modExtensions.0.requirements.0.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.label>ゲーム機</HH_Venue_Arcade.modExtensions.0.requirements.0.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.hint>電気で動く機械には電力が必要です。なければ暗いままです。</HH_Venue_Arcade.modExtensions.0.requirements.1.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.label>機械用の電力</HH_Venue_Arcade.modExtensions.0.requirements.1.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.hint>順番待ちの客のためのベンチか丸椅子。</HH_Venue_Arcade.modExtensions.0.requirements.2.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.label>座る場所</HH_Venue_Arcade.modExtensions.0.requirements.2.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.hint>ネオンは見映えがいいですが、客は自分の足元も見たいものです。</HH_Venue_Arcade.modExtensions.0.requirements.3.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.label>照明</HH_Venue_Arcade.modExtensions.0.requirements.3.label>
 </LanguageData>

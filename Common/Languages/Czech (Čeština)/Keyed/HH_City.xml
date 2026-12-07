@@ -3,8 +3,6 @@
   <HH.Tab.City>Městský život</HH.Tab.City>
   <HH.City.TabTitle>Městský život</HH.City.TabTitle>
   <HH.City.TabResearch>Výzkum: úroveň 1 (kino, salon, galerie): {0}; úroveň 2 (taxi, ochranka): {1}</HH.City.TabResearch>
-  <HH.Enum.CityResearchMode.Full>Plný</HH.Enum.CityResearchMode.Full>
-  <HH.Enum.CityResearchMode.Off>Vypnuto (vše dostupné)</HH.Enum.CityResearchMode.Off>
   <HH.City.ScreenNoPower>Bez proudu: plátno zůstává tmavé.</HH.City.ScreenNoPower>
   <HH.City.ScreenShowing>Promítá se „{0}“ (zbývá {1}, sleduje {2})</HH.City.ScreenShowing>
   <HH.City.ScreenIdle>Nic se nepromítá.</HH.City.ScreenIdle>

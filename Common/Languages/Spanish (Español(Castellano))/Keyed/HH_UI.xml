@@ -279,8 +279,6 @@
   <HH.Setting.core.picky>Huéspedes exigentes</HH.Setting.core.picky>
   <HH.Setting.core.picky.Desc>Los huéspedes esperan un poco más de cada estancia (expectativas +0,1).</HH.Setting.core.picky.Desc>
   <HH.Setting.core.ironBank>Banco de hierro</HH.Setting.core.ironBank>
-  <HH.Setting.core.noResearchGating>Sin restricciones de investigación</HH.Setting.core.noResearchGating>
-  <HH.Setting.core.noResearchGating.Desc>Todo lo de los árboles de Hearth &amp; Harbor y Silverline está disponible desde el principio.</HH.Setting.core.noResearchGating.Desc>
   <HH.Setting.core.peacefulUnderworld>Bajos fondos pacíficos</HH.Setting.core.peacefulUnderworld>
   <HH.Setting.core.showMath>Enséñame las cuentas</HH.Setting.core.showMath>
   <HH.Setting.core.showMath.Desc>Muestra los ajustes de friki y las fórmulas en todas partes.</HH.Setting.core.showMath.Desc>
@@ -328,4 +326,5 @@
   <HH.UI.Page.Sub.guests>Todos los que se alojan o visitan tu posada. Haz clic en una fila para ir al huésped; haz clic en la celda de trato para cambiarlo.</HH.UI.Page.Sub.guests>
   <HH.UI.Page.Sub.overview>Hoy de un vistazo: huéspedes, recaudación y estado de cada local.</HH.UI.Page.Sub.overview>
   <HH.UI.Page.Sub.underworld>Qué hace cada parte de la trastienda, ofertas que esperan tu respuesta, susurros y recaudación.</HH.UI.Page.Sub.underworld>
+  <HH.UI.ModuleDesc.Attractions>Lugares de interés que encajan con tu mapa: playa, iglú, mirador, aguas termales y más, para huéspedes y colonos.</HH.UI.ModuleDesc.Attractions>
 </LanguageData>

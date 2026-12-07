@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_AttrGroup_Everywhere.description>Aussichtspunkte, Picknickplätze, Feuerkreise: Attraktionen für jede Karte.</HH_AttrGroup_Everywhere.description>
+  <HH_AttrGroup_Everywhere.label>überall</HH_AttrGroup_Everywhere.label>
+  <HH_AttrGroup_Heat.description>Dünen, Oasen, heiße Quellen und Lava: Attraktionen für heißen Boden.</HH_AttrGroup_Heat.description>
+  <HH_AttrGroup_Heat.label>Hitze</HH_AttrGroup_Heat.label>
+  <HH_AttrGroup_Shore.description>Strandverleih, Badebereiche, Stege: Attraktionen am Wasser.</HH_AttrGroup_Shore.description>
+  <HH_AttrGroup_Shore.label>Ufer</HH_AttrGroup_Shore.label>
+  <HH_AttrGroup_Snow.description>Schneeballfelder, Iglus, Pisten: Attraktionen für kalte Karten.</HH_AttrGroup_Snow.description>
+  <HH_AttrGroup_Snow.label>Schnee</HH_AttrGroup_Snow.label>
+  <HH_AttrGroup_Underground.description>Höhlen- und Ruinenführungen.</HH_AttrGroup_Underground.description>
+  <HH_AttrGroup_Underground.label>unter Tage</HH_AttrGroup_Underground.label>
+  <HH_AttrGroup_Wild.description>Pfade, Beobachtungshütten, Feldstationen: Attraktionen in der Natur.</HH_AttrGroup_Wild.description>
+  <HH_AttrGroup_Wild.label>Wildnis</HH_AttrGroup_Wild.label>
+</LanguageData>

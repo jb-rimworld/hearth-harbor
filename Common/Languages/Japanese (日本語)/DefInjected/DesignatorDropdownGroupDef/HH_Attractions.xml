@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_AttrGroup_Everywhere.description>展望台、ピクニック広場、焚き火の輪: どのマップにも作れる名所です。</HH_AttrGroup_Everywhere.description>
+  <HH_AttrGroup_Everywhere.label>どこでも</HH_AttrGroup_Everywhere.label>
+  <HH_AttrGroup_Heat.description>砂丘、オアシス、温泉、溶岩: 暑い土地向けの名所です。</HH_AttrGroup_Heat.description>
+  <HH_AttrGroup_Heat.label>暑熱</HH_AttrGroup_Heat.label>
+  <HH_AttrGroup_Shore.description>ビーチの売店、遊泳場、桟橋: 水辺の名所です。</HH_AttrGroup_Shore.description>
+  <HH_AttrGroup_Shore.label>水辺</HH_AttrGroup_Shore.label>
+  <HH_AttrGroup_Snow.description>雪合戦場、イグルー、ゲレンデ: 寒冷なマップ向けの名所です。</HH_AttrGroup_Snow.description>
+  <HH_AttrGroup_Snow.label>雪</HH_AttrGroup_Snow.label>
+  <HH_AttrGroup_Underground.description>洞窟と遺跡のツアーです。</HH_AttrGroup_Underground.description>
+  <HH_AttrGroup_Underground.label>地下</HH_AttrGroup_Underground.label>
+  <HH_AttrGroup_Wild.description>遊歩道、観察小屋、野外観測所: 自然の中の名所です。</HH_AttrGroup_Wild.description>
+  <HH_AttrGroup_Wild.label>野生</HH_AttrGroup_Wild.label>
+</LanguageData>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.Exhibit.NoAnimals>里面没有驯化动物</HH.Attr.Exhibit.NoAnimals>
+  <HH.Attr.Exhibit.NoPen>牌子周围没有封闭的兽栏</HH.Attr.Exhibit.NoPen>
+  <HH.Attr.Exhibit.Place>需要一个封闭的兽栏或房间（围起来的，不通向地图边缘）。</HH.Attr.Exhibit.Place>
+  <HH.Attr.Review.Everywhere.1>{0}：简单、实在，值得停一停。</HH.Attr.Review.Everywhere.1>
+  <HH.Attr.Review.Everywhere.2>在{0}那里站了好久，一点也不想走。</HH.Attr.Review.Everywhere.2>
+  <HH.Attr.Review.Everywhere.3>没人告诉我{0}会这么好。</HH.Attr.Review.Everywhere.3>
+</LanguageData>

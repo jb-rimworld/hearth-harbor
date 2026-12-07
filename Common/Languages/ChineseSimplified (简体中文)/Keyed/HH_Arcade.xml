@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Arcade.NotWorking>{0}无法运行（没电或已关闭）</HH.Arcade.NotWorking>
+  <HH.Arcade.Paid>向访客收费</HH.Arcade.Paid>
+  <HH.Arcade.PaidDesc>访客使用需付费。在游戏厅内默认开启（浴缸则在水疗馆内）；其他地方默认关闭。殖民者永远不付费。</HH.Arcade.PaidDesc>
+  <HH.Dbh.CannotPay>需要{0}银币。</HH.Dbh.CannotPay>
+  <HH.Dbh.Snippet.Broke.0>付不起洗手间的钱。有些东西应该免费。</HH.Dbh.Snippet.Broke.0>
+  <HH.Dbh.Snippet.Broke.1>身无分文，又内急。服务员把头转开了。谢谢。</HH.Dbh.Snippet.Broke.1>
+  <HH.Dbh.Snippet.Paid.0>上厕所付了{0}银币。我会提这件事的。</HH.Dbh.Snippet.Paid.0>
+  <HH.Dbh.Snippet.Paid.1>收费厕所。{0}银币。这下什么都见识过了。</HH.Dbh.Snippet.Paid.1>
+  <HH.Dbh.Snippet.Paid.2>设施收费{0}银币。不过挺干净。</HH.Dbh.Snippet.Paid.2>
+  <HH.Setting.city.arcadeAttendantBonus>服务员加成</HH.Setting.city.arcadeAttendantBonus>
+  <HH.Setting.city.arcadeAttendantBonus.Desc>游戏厅房间里有服务工作类型的殖民者（服务员）会取消自助折扣，并给访客的满足增益加上这个比例。</HH.Setting.city.arcadeAttendantBonus.Desc>
+  <HH.Setting.city.arcadeBasePrice>游戏厅每局价格</HH.Setting.city.arcadeBasePrice>
+  <HH.Setting.city.arcadeBasePrice.Desc>访客在游戏机上玩一局付多少钱（在机器的品质和电力系数以及场所的价格系数之前）。自动价格保持在2到30银币之间。</HH.Setting.city.arcadeBasePrice.Desc>
+  <HH.Setting.city.arcadeCooldownHours>每位访客两次游戏厅参观之间的间隔小时数</HH.Setting.city.arcadeCooldownHours>
+  <HH.Setting.city.arcadeCooldownHours.Desc>每位访客在这段时间内最多开始一次游戏厅游玩。</HH.Setting.city.arcadeCooldownHours.Desc>
+  <HH.Setting.city.arcadeCulturePrice>游戏厅价格：音乐与宁静</HH.Setting.city.arcadeCulturePrice>
+  <HH.Setting.city.arcadeCulturePrice.Desc>钢琴、太阳系仪和其他安静或高雅消遣的基础价格。</HH.Setting.city.arcadeCulturePrice.Desc>
+  <HH.Setting.city.arcadeMediaPrice>游戏厅价格：屏幕与社交</HH.Setting.city.arcadeMediaPrice>
+  <HH.Setting.city.arcadeMediaPrice.Desc>电视、卡拉OK和其他社交或屏幕类机器的基础价格。</HH.Setting.city.arcadeMediaPrice.Desc>
+  <HH.Setting.city.arcadeMinMachines>所需机器数</HH.Setting.city.arcadeMinMachines>
+  <HH.Setting.city.arcadeMinMachines.Desc>一个房间至少拥有这么多游玩建筑时，才算作游戏厅。</HH.Setting.city.arcadeMinMachines.Desc>
+  <HH.Setting.city.arcadeOnlyPaid>没钱的访客不碰收费机器</HH.Setting.city.arcadeOnlyPaid>
+  <HH.Setting.city.arcadeOnlyPaid.Desc>在收费房间里付不起机器费用的访客，不会免费使用它。</HH.Setting.city.arcadeOnlyPaid.Desc>
+  <HH.Setting.city.arcadeSelfService>游戏厅自助折扣</HH.Setting.city.arcadeSelfService>
+  <HH.Setting.city.arcadeSelfService.Desc>当游戏厅房间里没有服务工作类型的殖民者时的降价幅度。</HH.Setting.city.arcadeSelfService.Desc>
+  <HH.Setting.city.arcadeWeight>访客对游戏厅的兴趣</HH.Setting.city.arcadeWeight>
+  <HH.Setting.city.arcadeWeight.Desc>与其他活动相比，访客想去游戏厅的强烈程度。0 = 永不。</HH.Setting.city.arcadeWeight.Desc>
+  <HH.Setting.compat.dbh.feeBath>泡澡费用</HH.Setting.compat.dbh.feeBath>
+  <HH.Setting.compat.dbh.feeBath.Desc>访客泡一次澡要付多少钱（0 = 免费）。</HH.Setting.compat.dbh.feeBath.Desc>
+  <HH.Setting.compat.dbh.feeScope>收费适用范围</HH.Setting.compat.dbh.feeScope>
+  <HH.Setting.compat.dbh.feeScope.Desc>仅限场所房间：场所房间里的设施，或门通向场所房间的小浴室里的设施。客房的浴室保持免费（已含在房价里）。全部公共：卧室之外的每一件设施。关闭：不收费。建筑自己的“向访客收费”开关优先于此项。</HH.Setting.compat.dbh.feeScope.Desc>
+  <HH.Setting.compat.dbh.feeShower>淋浴费用</HH.Setting.compat.dbh.feeShower>
+  <HH.Setting.compat.dbh.feeShower.Desc>访客淋一次浴要付多少钱（0 = 免费）。</HH.Setting.compat.dbh.feeShower.Desc>
+  <HH.Setting.compat.dbh.feeToilet>厕所费用</HH.Setting.compat.dbh.feeToilet>
+  <HH.Setting.compat.dbh.feeToilet.Desc>访客上一次厕所要付多少钱（0 = 免费）。需要 Dubs Bad Hygiene。</HH.Setting.compat.dbh.feeToilet.Desc>
+  <HH.Setting.compat.dbh.guestNodes>访客使用厕所和淋浴</HH.Setting.compat.dbh.guestNodes>
+  <HH.Setting.compat.dbh.guestNodes.Desc>把 Dubs Bad Hygiene 的如厕和洗浴行为加入住宿访客的日常（否则访客会无视管道设施）。</HH.Setting.compat.dbh.guestNodes.Desc>
+  <HH.Setting.compat.dbh.refuseWhenBroke>付不起钱的访客另寻他处</HH.Setting.compat.dbh.refuseWhenBroke>
+  <HH.Setting.compat.dbh.refuseWhenBroke.Desc>没钱的访客不会使用收费设施。内急的人无论如何都会用，免费，而且闷闷不乐。</HH.Setting.compat.dbh.refuseWhenBroke.Desc>
+  <HH.Setting.wellness.includeForeignTubs>外来浴缸、泳池和桑拿算入水疗</HH.Setting.wellness.includeForeignTubs>
+  <HH.Setting.wellness.includeForeignTubs.Desc>来自其他模组（Dubs Bad Hygiene、Entertaining Ideas ……）的热水浴缸、泳池和桑拿，在水疗场所内会提供给访客，并按水疗自有设施的方式定价。</HH.Setting.wellness.includeForeignTubs.Desc>
+</LanguageData>

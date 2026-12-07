@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Purpose_Arcade.description>来玩你游戏厅里的机器。</HH_Purpose_Arcade.description>
+  <HH_Purpose_Arcade.label>游戏厅</HH_Purpose_Arcade.label>
+  <HH_Purpose_Casino.description>来在赌桌和机器上玩。</HH_Purpose_Casino.description>
+  <HH_Purpose_Casino.label>赌场之夜</HH_Purpose_Casino.label>
+  <HH_Purpose_City.description>来逛逛小镇：公园、打车、什么都来一点。</HH_Purpose_City.description>
+  <HH_Purpose_City.label>小镇一日</HH_Purpose_City.label>
+  <HH_Purpose_Culture.description>来看电影、逛画廊、做造型或上礼拜堂。</HH_Purpose_Culture.description>
+  <HH_Purpose_Culture.label>文化</HH_Purpose_Culture.label>
+  <HH_Purpose_Dine.description>来外出用餐：酒馆、餐厅、高级餐饮。</HH_Purpose_Dine.description>
+  <HH_Purpose_Dine.label>一顿好饭</HH_Purpose_Dine.label>
+  <HH_Purpose_Outdoors.description>来看你地图上的风景：海滩、观景台、温泉之类。</HH_Purpose_Outdoors.description>
+  <HH_Purpose_Outdoors.label>户外</HH_Purpose_Outdoors.label>
+  <HH_Purpose_Shop.description>来逛商店和集市。</HH_Purpose_Shop.description>
+  <HH_Purpose_Shop.label>购物</HH_Purpose_Shop.label>
+  <HH_Purpose_Spa.description>来泡澡、出汗、被人宠一宠。</HH_Purpose_Spa.description>
+  <HH_Purpose_Spa.label>水疗日</HH_Purpose_Spa.label>
+</LanguageData>

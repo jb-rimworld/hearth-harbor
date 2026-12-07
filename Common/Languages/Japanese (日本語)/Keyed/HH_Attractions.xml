@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.AlwaysOpen>常時</HH.Attr.AlwaysOpen>
+  <HH.Attr.Closed.Cold>寒すぎます（{0} &lt; {1}）</HH.Attr.Closed.Cold>
+  <HH.Attr.Closed.Dark>昼間のみ</HH.Attr.Closed.Dark>
+  <HH.Attr.Closed.Hot>暑すぎます（{0} &gt; {1}）</HH.Attr.Closed.Hot>
+  <HH.Attr.Closed.Hours>営業時間外（{0}）</HH.Attr.Closed.Hours>
+  <HH.Attr.Closed.Module>モジュールがオフ</HH.Attr.Closed.Module>
+  <HH.Attr.Closed.Night>夜のみ</HH.Attr.Closed.Night>
+  <HH.Attr.Closed.NoRoom>周囲に空き地がない</HH.Attr.Closed.NoRoom>
+  <HH.Attr.Closed.NoSeat>まだ席が建てられていない</HH.Attr.Closed.NoSeat>
+  <HH.Attr.Closed.NoSwim>届く範囲に安全な水がない</HH.Attr.Closed.NoSwim>
+  <HH.Attr.Closed.Roof>開けた空が必要</HH.Attr.Closed.Roof>
+  <HH.Attr.Closed.Site>敷地の{0}が失われた（{1}/{2}マス）</HH.Attr.Closed.Site>
+  <HH.Attr.Closed.Staff>{0}が勤務していない</HH.Attr.Closed.Staff>
+  <HH.Attr.Closed.Trait>今は{0}が必要</HH.Attr.Closed.Trait>
+  <HH.Attr.Closed.Weather>悪天候（{0}）</HH.Attr.Closed.Weather>
+  <HH.Attr.ClosedBecause>休業中: {0}</HH.Attr.ClosedBecause>
+  <HH.Attr.ColonistsMayUse>入植者の利用可</HH.Attr.ColonistsMayUse>
+  <HH.Attr.ColonistsMayUseDesc>入植者は娯楽として利用できます（無料）。</HH.Attr.ColonistsMayUseDesc>
+  <HH.Attr.Ev.AnimalRich>動物が豊富なバイオーム</HH.Attr.Ev.AnimalRich>
+  <HH.Attr.Ev.Beach>ビーチが{0}マス</HH.Attr.Ev.Beach>
+  <HH.Attr.Ev.Biome>バイオーム: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.CaveTile>洞窟のあるタイル</HH.Attr.Ev.CaveTile>
+  <HH.Attr.Ev.Caves>洞窟が{0}マス</HH.Attr.Ev.Caves>
+  <HH.Attr.Ev.Coastal>沿岸のタイル</HH.Attr.Ev.Coastal>
+  <HH.Attr.Ev.ColdMonths>0℃を下回る月が{0}か月</HH.Attr.Ev.ColdMonths>
+  <HH.Attr.Ev.Hills>丘陵地形</HH.Attr.Ev.Hills>
+  <HH.Attr.Ev.HotMonths>25℃を超える月が{0}か月</HH.Attr.Ev.HotMonths>
+  <HH.Attr.Ev.Landmark>名所: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.MinTemp>最も寒い月は{0}℃</HH.Attr.Ev.MinTemp>
+  <HH.Attr.Ev.Mutator>マップの特徴: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Pens>囲いの中に動物が{0}頭</HH.Attr.Ev.Pens>
+  <HH.Attr.Ev.PlantRich>豊かな植生</HH.Attr.Ev.PlantRich>
+  <HH.Attr.Ev.Snow>積雪あり</HH.Attr.Ev.Snow>
+  <HH.Attr.Ev.Terrain>{1}が{0}マス</HH.Attr.Ev.Terrain>
+  <HH.Attr.Ev.ThickRoof>山の屋根の下が{0}マス</HH.Attr.Ev.ThickRoof>
+  <HH.Attr.Ev.Things>マップ上に{0}</HH.Attr.Ev.Things>
+  <HH.Attr.Ev.Trees>木が{0}本</HH.Attr.Ev.Trees>
+  <HH.Attr.Ev.WarmMonths>15℃を超える月が{0}か月</HH.Attr.Ev.WarmMonths>
+  <HH.Attr.Ev.Wild>野生動物が{0}頭</HH.Attr.Ev.Wild>
+  <HH.Attr.Free>無料</HH.Attr.Free>
+  <HH.Attr.GuestsMayUse>客に開放</HH.Attr.GuestsMayUse>
+  <HH.Attr.GuestsMayUseDesc>客はこの名所を訪れ、その料金を払えます。</HH.Attr.GuestsMayUseDesc>
+  <HH.Attr.Hint>{0}はこのマップに合いそうです{1}。客に喜ばれるでしょう: 名所のページを見てください。</HH.Attr.Hint>
+  <HH.Attr.HoursGizmo>営業時間: {0}</HH.Attr.HoursGizmo>
+  <HH.Attr.HoursGizmoDesc>営業時間を切り替えます: 常時、6～22、8～20、18～6。</HH.Attr.HoursGizmoDesc>
+  <HH.Attr.Inspect>訪問{0}回、銀{1} · 価格{2}</HH.Attr.Inspect>
+  <HH.Attr.Kind.DeepWater>深い水</HH.Attr.Kind.DeepWater>
+  <HH.Attr.Kind.Glow>光る地面</HH.Attr.Kind.Glow>
+  <HH.Attr.Kind.Gravel>砂利</HH.Attr.Kind.Gravel>
+  <HH.Attr.Kind.HotSpring>温泉</HH.Attr.Kind.HotSpring>
+  <HH.Attr.Kind.Ice>氷</HH.Attr.Kind.Ice>
+  <HH.Attr.Kind.Lava>溶岩</HH.Attr.Kind.Lava>
+  <HH.Attr.Kind.Marsh>湿地</HH.Attr.Kind.Marsh>
+  <HH.Attr.Kind.Mud>泥</HH.Attr.Kind.Mud>
+  <HH.Attr.Kind.Ocean>海水</HH.Attr.Kind.Ocean>
+  <HH.Attr.Kind.River>川の水</HH.Attr.Kind.River>
+  <HH.Attr.Kind.Rock>岩</HH.Attr.Kind.Rock>
+  <HH.Attr.Kind.Sand>砂</HH.Attr.Kind.Sand>
+  <HH.Attr.Kind.Soil>土</HH.Attr.Kind.Soil>
+  <HH.Attr.Kind.StillFresh>流れのない淡水</HH.Attr.Kind.StillFresh>
+  <HH.Attr.Kind.SwimSafe>泳げる安全な水</HH.Attr.Kind.SwimSafe>
+  <HH.Attr.Kind.Toxic>有毒な水</HH.Attr.Kind.Toxic>
+  <HH.Attr.Kind.Volcanic>火山性の土地</HH.Attr.Kind.Volcanic>
+  <HH.Attr.Kind.Water>水</HH.Attr.Kind.Water>
+  <HH.Attr.NoBuilding>建物なし</HH.Attr.NoBuilding>
+  <HH.Attr.NoFit>このマップにはもう合いません。</HH.Attr.NoFit>
+  <HH.Attr.Open>営業中</HH.Attr.Open>
+  <HH.Attr.Page.Anywhere>どのマップにも合う</HH.Attr.Page.Anywhere>
+  <HH.Attr.Page.Build>建てる</HH.Attr.Page.Build>
+  <HH.Attr.Page.Built>建築済み</HH.Attr.Page.Built>
+  <HH.Attr.Page.Elsewhere>このマップにはありません（「すべて表示」がオン）</HH.Attr.Page.Elsewhere>
+  <HH.Attr.Page.Fits>あなたのマップに合うもの</HH.Attr.Page.Fits>
+  <HH.Attr.Page.More>ここにはほかにも（{0}）</HH.Attr.Page.More>
+  <HH.Attr.Page.Needs>{0}が必要</HH.Attr.Page.Needs>
+  <HH.Attr.Page.NoFits>合うものはすべて建築済みです。</HH.Attr.Page.NoFits>
+  <HH.Attr.Page.NoTraits>特に変わったところはありません: 一般的な名所はどのマップにも合います。</HH.Attr.Page.NoTraits>
+  <HH.Attr.Page.NoneBuilt>まだ名所が建っていません。</HH.Attr.Page.NoneBuilt>
+  <HH.Attr.Page.NotHere>ここでは提供されません</HH.Attr.Page.NotHere>
+  <HH.Attr.Page.Show>表示</HH.Attr.Page.Show>
+  <HH.Attr.Page.Stats>客の訪問{0}回、入植者の訪問{1}回、銀{2}</HH.Attr.Page.Stats>
+  <HH.Attr.Page.Sub>このマップに合った名所です。客はお金を払って訪れ、入植者は無料で楽しめます。</HH.Attr.Page.Sub>
+  <HH.Attr.Page.Tier>ティア{0}</HH.Attr.Page.Tier>
+  <HH.Attr.Page.Title>名所</HH.Attr.Page.Title>
+  <HH.Attr.Page.Why>ここである理由: {0}</HH.Attr.Page.Why>
+  <HH.Attr.Page.YourMap>あなたのマップ</HH.Attr.Page.YourMap>
+  <HH.Attr.PerHour>/時間</HH.Attr.PerHour>
+  <HH.Attr.Place.NearCore>{1}から{0}マス以内に置く必要があります</HH.Attr.Place.NearCore>
+  <HH.Attr.Place.Need>{2}マス以内に{1}が{0}マス必要です（ここでは{3}）</HH.Attr.Place.Need>
+  <HH.Attr.Place.Roof>開けた空が必要です</HH.Attr.Place.Roof>
+  <HH.Attr.PriceGizmo>価格×{0}</HH.Attr.PriceGizmo>
+  <HH.Attr.PriceGizmoDesc>この名所の価格係数を切り替えます（現在{0}）。</HH.Attr.PriceGizmoDesc>
+  <HH.Attr.Removal>名所: 快適効果を{0}件削除しました。建物はそのまま残ります。</HH.Attr.Removal>
+  <HH.Attr.Report.Sit>{0}でくつろいでいる。</HH.Attr.Report.Sit>
+  <HH.Attr.Report.Swim>{0}で泳いでいる。</HH.Attr.Report.Swim>
+  <HH.Attr.Report.Wander>{0}で楽しんでいる。</HH.Attr.Report.Wander>
+  <HH.Attr.Report.Watch>{0}を楽しんでいる。</HH.Attr.Report.Watch>
+  <HH.Attr.Review.1>{0}が大好きでした。</HH.Attr.Review.1>
+  <HH.Attr.Review.2>{0}が一日のハイライトでした。</HH.Attr.Review.2>
+  <HH.Attr.Review.3>{0}のためだけにまた来たい。</HH.Attr.Review.3>
+  <HH.Attr.Review.Bed>{0}で寝た: 忘れられない。</HH.Attr.Review.Bed>
+  <HH.Attr.StaffOff>{0}が勤務していません</HH.Attr.StaffOff>
+  <HH.Attr.StaffOn>{0}が勤務中: {1}</HH.Attr.StaffOn>
+  <HH.Attr.Swim.Danger>近くに{0}</HH.Attr.Swim.Danger>
+  <HH.Attr.Swim.Hurt>出血中</HH.Attr.Swim.Hurt>
+  <HH.Attr.Theme.Everywhere>どこでも</HH.Attr.Theme.Everywhere>
+  <HH.Attr.Theme.Heat>暑熱</HH.Attr.Theme.Heat>
+  <HH.Attr.Theme.Shore>水辺</HH.Attr.Theme.Shore>
+  <HH.Attr.Theme.Snow>雪</HH.Attr.Theme.Snow>
+  <HH.Attr.Theme.Underground>地下</HH.Attr.Theme.Underground>
+  <HH.Attr.Theme.Wild>野生</HH.Attr.Theme.Wild>
+  <HH.Setting.attr.colonistsUse>入植者が名所を使う</HH.Setting.attr.colonistsUse>
+  <HH.Setting.attr.colonistsUse.Desc>誰もその場所にお金を払っていないとき、入植者は建てた名所を無料の娯楽として使う。</HH.Setting.attr.colonistsUse.Desc>
+  <HH.Setting.attr.cooldownHours>客1人あたりの訪問間隔（時間）</HH.Setting.attr.cooldownHours>
+  <HH.Setting.attr.cooldownHours.Desc>客は、この時間内に同じ名所を訪れるのは最大1回まで。</HH.Setting.attr.cooldownHours.Desc>
+  <HH.Setting.attr.dayTrips>名所が日帰り客を呼ぶ</HH.Setting.attr.dayTrips>
+  <HH.Setting.attr.dayTrips.Desc>建てた名所が日帰り客の来訪理由になる（宿の日帰りペースが必要）。</HH.Setting.attr.dayTrips.Desc>
+  <HH.Setting.attr.desireScale>名所への客の関心</HH.Setting.attr.desireScale>
+  <HH.Setting.attr.desireScale.Desc>客が名所を訪れたがる強さを調整する。0 = 決して訪れない。</HH.Setting.attr.desireScale.Desc>
+  <HH.Setting.attr.hints>マップのヒント</HH.Setting.attr.hints>
+  <HH.Setting.attr.hints.Desc>最初の客が来たあと、マップごとに1回、そのマップに合う名所を挙げるメッセージが届く。</HH.Setting.attr.hints.Desc>
+  <HH.Setting.attr.priceFactor>名所の価格</HH.Setting.attr.priceFactor>
+  <HH.Setting.attr.priceFactor.Desc>すべての名所の価格に掛ける倍率（各名所の建物が独自の係数を持つこともできる）。</HH.Setting.attr.priceFactor.Desc>
+  <HH.Setting.attr.priceTolerance>客の価格許容度（名所）</HH.Setting.attr.priceTolerance>
+  <HH.Setting.attr.priceTolerance.Desc>基準価格と比べて、名所にどこまで支払うことを客が受け入れるか。難易度スライダーに連動する。1 = 標準。</HH.Setting.attr.priceTolerance.Desc>
+  <HH.Setting.attr.researchPerVisit>調査訪問1回あたりの研究</HH.Setting.attr.researchPerVisit>
+  <HH.Setting.attr.researchPerVisit.Desc>客が調査系の名所（研究ステーション、発掘現場）を訪れることで加算される研究ポイント。1日4回の訪問が上限。</HH.Setting.attr.researchPerVisit.Desc>
+  <HH.Setting.attr.showAll>すべての名所を表示</HH.Setting.attr.showAll>
+  <HH.Setting.attr.showAll.Desc>マップに合わない名所も、建築メニューとページに表示する（テストとスクリーンショット用）。</HH.Setting.attr.showAll.Desc>
+  <HH.Setting.attr.weatherMatters>天気と季節が影響する</HH.Setting.attr.weatherMatters>
+  <HH.Setting.attr.weatherMatters.Desc>名所は、ルールに従って雨、寒さ、暑さで閉まる。オフ: 営業時間だけが影響する。</HH.Setting.attr.weatherMatters.Desc>
+  <HH.Tab.Attractions>名所</HH.Tab.Attractions>
+  <HH.Unlock.Counter.AttractionVisits>名所の訪問</HH.Unlock.Counter.AttractionVisits>
+</LanguageData>

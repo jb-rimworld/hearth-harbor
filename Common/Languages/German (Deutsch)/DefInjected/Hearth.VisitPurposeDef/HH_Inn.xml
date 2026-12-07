@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Purpose_Arcade.description>Gekommen, um an den Automaten deiner Spielhalle zu spielen.</HH_Purpose_Arcade.description>
+  <HH_Purpose_Arcade.label>die Spielhalle</HH_Purpose_Arcade.label>
+  <HH_Purpose_Casino.description>Gekommen, um an den Tischen und Automaten zu spielen.</HH_Purpose_Casino.description>
+  <HH_Purpose_Casino.label>Casino-Abend</HH_Purpose_Casino.label>
+  <HH_Purpose_City.description>Gekommen, um durch die Stadt zu bummeln: Park, Taxifahrten, von allem ein bisschen.</HH_Purpose_City.description>
+  <HH_Purpose_City.label>ein Tag in der Stadt</HH_Purpose_City.label>
+  <HH_Purpose_Culture.description>Gekommen für Kino, Galerie, Salon oder Kapelle.</HH_Purpose_Culture.description>
+  <HH_Purpose_Culture.label>Kultur</HH_Purpose_Culture.label>
+  <HH_Purpose_Dine.description>Gekommen, um auswärts zu essen: Taverne, Restaurant, gehobene Küche.</HH_Purpose_Dine.description>
+  <HH_Purpose_Dine.label>ein gutes Essen</HH_Purpose_Dine.label>
+  <HH_Purpose_Outdoors.description>Gekommen für einen Anblick deiner Karte: Strand, Aussichtspunkt, heiße Quelle und Ähnliches.</HH_Purpose_Outdoors.description>
+  <HH_Purpose_Outdoors.label>die Natur</HH_Purpose_Outdoors.label>
+  <HH_Purpose_Shop.description>Gekommen, um in den Läden und auf dem Markt zu stöbern.</HH_Purpose_Shop.description>
+  <HH_Purpose_Shop.label>Einkaufen</HH_Purpose_Shop.label>
+  <HH_Purpose_Spa.description>Gekommen, um zu baden, zu schwitzen und sich verwöhnen zu lassen.</HH_Purpose_Spa.description>
+  <HH_Purpose_Spa.label>ein Spa-Tag</HH_Purpose_Spa.label>
+</LanguageData>

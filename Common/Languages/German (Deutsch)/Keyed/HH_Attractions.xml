@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.AlwaysOpen>immer</HH.Attr.AlwaysOpen>
+  <HH.Attr.Closed.Cold>zu kalt ({0} &lt; {1})</HH.Attr.Closed.Cold>
+  <HH.Attr.Closed.Dark>nur bei Tageslicht</HH.Attr.Closed.Dark>
+  <HH.Attr.Closed.Hot>zu heiß ({0} &gt; {1})</HH.Attr.Closed.Hot>
+  <HH.Attr.Closed.Hours>außerhalb der Öffnungszeiten ({0})</HH.Attr.Closed.Hours>
+  <HH.Attr.Closed.Module>Modul aus</HH.Attr.Closed.Module>
+  <HH.Attr.Closed.Night>nur nachts</HH.Attr.Closed.Night>
+  <HH.Attr.Closed.NoRoom>kein freier Boden ringsum</HH.Attr.Closed.NoRoom>
+  <HH.Attr.Closed.NoSeat>noch kein Sitz gebaut</HH.Attr.Closed.NoSeat>
+  <HH.Attr.Closed.NoSwim>kein sicheres Wasser in Reichweite</HH.Attr.Closed.NoSwim>
+  <HH.Attr.Closed.Roof>braucht freien Himmel</HH.Attr.Closed.Roof>
+  <HH.Attr.Closed.Site>der Ort hat sein {0} verloren ({1}/{2} Felder)</HH.Attr.Closed.Site>
+  <HH.Attr.Closed.Staff>kein {0} im Dienst</HH.Attr.Closed.Staff>
+  <HH.Attr.Closed.Trait>braucht gerade {0}</HH.Attr.Closed.Trait>
+  <HH.Attr.Closed.Weather>schlechtes Wetter ({0})</HH.Attr.Closed.Weather>
+  <HH.Attr.ClosedBecause>Geschlossen: {0}</HH.Attr.ClosedBecause>
+  <HH.Attr.ColonistsMayUse>Kolonisten dürfen nutzen</HH.Attr.ColonistsMayUse>
+  <HH.Attr.ColonistsMayUseDesc>Kolonisten dürfen es zur Erholung nutzen (kostenlos).</HH.Attr.ColonistsMayUseDesc>
+  <HH.Attr.Ev.AnimalRich>ein tierreiches Biom</HH.Attr.Ev.AnimalRich>
+  <HH.Attr.Ev.Beach>{0} Strandfelder</HH.Attr.Ev.Beach>
+  <HH.Attr.Ev.Biome>Biom: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.CaveTile>ein Gebiet mit Höhlen</HH.Attr.Ev.CaveTile>
+  <HH.Attr.Ev.Caves>{0} Höhlenfelder</HH.Attr.Ev.Caves>
+  <HH.Attr.Ev.Coastal>ein Küstengebiet</HH.Attr.Ev.Coastal>
+  <HH.Attr.Ev.ColdMonths>{0} Monate unter 0 °C</HH.Attr.Ev.ColdMonths>
+  <HH.Attr.Ev.Hills>hügeliges Gelände</HH.Attr.Ev.Hills>
+  <HH.Attr.Ev.HotMonths>{0} Monate über 25 °C</HH.Attr.Ev.HotMonths>
+  <HH.Attr.Ev.Landmark>Landmarke: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.MinTemp>kältester Monat {0} °C</HH.Attr.Ev.MinTemp>
+  <HH.Attr.Ev.Mutator>Kartenmerkmal: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Pens>{0} Tiere in Gehegen</HH.Attr.Ev.Pens>
+  <HH.Attr.Ev.PlantRich>üppiger Pflanzenwuchs</HH.Attr.Ev.PlantRich>
+  <HH.Attr.Ev.Snow>Schnee am Boden</HH.Attr.Ev.Snow>
+  <HH.Attr.Ev.Terrain>{0} Felder {1}</HH.Attr.Ev.Terrain>
+  <HH.Attr.Ev.ThickRoof>{0} Felder unter Berg-Dach</HH.Attr.Ev.ThickRoof>
+  <HH.Attr.Ev.Things>{0} auf der Karte</HH.Attr.Ev.Things>
+  <HH.Attr.Ev.Trees>{0} Bäume</HH.Attr.Ev.Trees>
+  <HH.Attr.Ev.WarmMonths>{0} Monate über 15 °C</HH.Attr.Ev.WarmMonths>
+  <HH.Attr.Ev.Wild>{0} Wildtiere</HH.Attr.Ev.Wild>
+  <HH.Attr.Free>gratis</HH.Attr.Free>
+  <HH.Attr.GuestsMayUse>Für Gäste geöffnet</HH.Attr.GuestsMayUse>
+  <HH.Attr.GuestsMayUseDesc>Gäste dürfen diese Attraktion besuchen und dafür zahlen.</HH.Attr.GuestsMayUseDesc>
+  <HH.Attr.Hint>{0} würde zu dieser Karte passen{1}. Gäste würden es lieben: siehe die Seite Attraktionen.</HH.Attr.Hint>
+  <HH.Attr.HoursGizmo>Zeiten: {0}</HH.Attr.HoursGizmo>
+  <HH.Attr.HoursGizmoDesc>Schaltet die Öffnungszeiten durch: immer, 6–22, 8–20, 18–6.</HH.Attr.HoursGizmoDesc>
+  <HH.Attr.Inspect>{0} Besuche, {1} Silber · Preis {2}</HH.Attr.Inspect>
+  <HH.Attr.Kind.DeepWater>tiefes Wasser</HH.Attr.Kind.DeepWater>
+  <HH.Attr.Kind.Glow>leuchtender Boden</HH.Attr.Kind.Glow>
+  <HH.Attr.Kind.Gravel>Kies</HH.Attr.Kind.Gravel>
+  <HH.Attr.Kind.HotSpring>heiße Quelle</HH.Attr.Kind.HotSpring>
+  <HH.Attr.Kind.Ice>Eis</HH.Attr.Kind.Ice>
+  <HH.Attr.Kind.Lava>Lava</HH.Attr.Kind.Lava>
+  <HH.Attr.Kind.Marsh>Sumpf</HH.Attr.Kind.Marsh>
+  <HH.Attr.Kind.Mud>Schlamm</HH.Attr.Kind.Mud>
+  <HH.Attr.Kind.Ocean>Meerwasser</HH.Attr.Kind.Ocean>
+  <HH.Attr.Kind.River>Flusswasser</HH.Attr.Kind.River>
+  <HH.Attr.Kind.Rock>Fels</HH.Attr.Kind.Rock>
+  <HH.Attr.Kind.Sand>Sand</HH.Attr.Kind.Sand>
+  <HH.Attr.Kind.Soil>Erde</HH.Attr.Kind.Soil>
+  <HH.Attr.Kind.StillFresh>stilles Süßwasser</HH.Attr.Kind.StillFresh>
+  <HH.Attr.Kind.SwimSafe>sicheres Badewasser</HH.Attr.Kind.SwimSafe>
+  <HH.Attr.Kind.Toxic>giftiges Wasser</HH.Attr.Kind.Toxic>
+  <HH.Attr.Kind.Volcanic>Vulkanboden</HH.Attr.Kind.Volcanic>
+  <HH.Attr.Kind.Water>Wasser</HH.Attr.Kind.Water>
+  <HH.Attr.NoBuilding>kein Gebäude</HH.Attr.NoBuilding>
+  <HH.Attr.NoFit>Diese Karte passt nicht mehr dazu.</HH.Attr.NoFit>
+  <HH.Attr.Open>Geöffnet</HH.Attr.Open>
+  <HH.Attr.Page.Anywhere>passt auf jede Karte</HH.Attr.Page.Anywhere>
+  <HH.Attr.Page.Build>Bauen</HH.Attr.Page.Build>
+  <HH.Attr.Page.Built>Gebaut</HH.Attr.Page.Built>
+  <HH.Attr.Page.Elsewhere>Nicht auf dieser Karte (alle anzeigen ist an)</HH.Attr.Page.Elsewhere>
+  <HH.Attr.Page.Fits>Passt zu deiner Karte</HH.Attr.Page.Fits>
+  <HH.Attr.Page.More>Mehr hier ({0})</HH.Attr.Page.More>
+  <HH.Attr.Page.Needs>braucht {0}</HH.Attr.Page.Needs>
+  <HH.Attr.Page.NoFits>Alles, was passt, ist gebaut.</HH.Attr.Page.NoFits>
+  <HH.Attr.Page.NoTraits>Hier gibt es nichts Besonderes: Die allgemeinen Attraktionen passen auf jede Karte.</HH.Attr.Page.NoTraits>
+  <HH.Attr.Page.NoneBuilt>Noch keine Attraktion gebaut.</HH.Attr.Page.NoneBuilt>
+  <HH.Attr.Page.NotHere>hier nicht angeboten</HH.Attr.Page.NotHere>
+  <HH.Attr.Page.Show>Anzeigen</HH.Attr.Page.Show>
+  <HH.Attr.Page.Stats>{0} Gastbesuche, {1} Kolonistenbesuche, {2} Silber</HH.Attr.Page.Stats>
+  <HH.Attr.Page.Sub>Sehenswürdigkeiten, die zu dieser Karte passen. Gäste zahlen für den Besuch, Kolonisten genießen sie kostenlos.</HH.Attr.Page.Sub>
+  <HH.Attr.Page.Tier>Stufe {0}</HH.Attr.Page.Tier>
+  <HH.Attr.Page.Title>Attraktionen</HH.Attr.Page.Title>
+  <HH.Attr.Page.Why>Warum hier: {0}</HH.Attr.Page.Why>
+  <HH.Attr.Page.YourMap>Deine Karte</HH.Attr.Page.YourMap>
+  <HH.Attr.PerHour> pro Stunde</HH.Attr.PerHour>
+  <HH.Attr.Place.NearCore>Muss höchstens {0} Felder von einem {1} entfernt stehen</HH.Attr.Place.NearCore>
+  <HH.Attr.Place.Need>Braucht {0} Felder {1} im Umkreis von {2} Feldern ({3} hier)</HH.Attr.Place.Need>
+  <HH.Attr.Place.Roof>Braucht freien Himmel</HH.Attr.Place.Roof>
+  <HH.Attr.PriceGizmo>Preis ×{0}</HH.Attr.PriceGizmo>
+  <HH.Attr.PriceGizmoDesc>Schaltet den Preisfaktor dieser Attraktion durch (jetzt {0}).</HH.Attr.PriceGizmoDesc>
+  <HH.Attr.Removal>Attraktionen: {0} Komforteffekte entfernt; die Gebäude bleiben, wo sie sind.</HH.Attr.Removal>
+  <HH.Attr.Report.Sit>entspannt: {0}.</HH.Attr.Report.Sit>
+  <HH.Attr.Report.Swim>schwimmt: {0}.</HH.Attr.Report.Swim>
+  <HH.Attr.Report.Wander>vergnügt sich: {0}.</HH.Attr.Report.Wander>
+  <HH.Attr.Report.Watch>genießt: {0}.</HH.Attr.Report.Watch>
+  <HH.Attr.Review.1>{0}: einfach toll, ich habe es geliebt.</HH.Attr.Review.1>
+  <HH.Attr.Review.2>Das Beste am Tag: {0}.</HH.Attr.Review.2>
+  <HH.Attr.Review.3>Würde allein wegen dieser Attraktion wiederkommen: {0}.</HH.Attr.Review.3>
+  <HH.Attr.Review.Bed>Geschlafen in: {0}. Unvergesslich.</HH.Attr.Review.Bed>
+  <HH.Attr.StaffOff>Kein {0} im Dienst</HH.Attr.StaffOff>
+  <HH.Attr.StaffOn>{0} im Dienst: {1}</HH.Attr.StaffOn>
+  <HH.Attr.Swim.Danger>{0} in der Nähe</HH.Attr.Swim.Danger>
+  <HH.Attr.Swim.Hurt>blutet</HH.Attr.Swim.Hurt>
+  <HH.Attr.Theme.Everywhere>überall</HH.Attr.Theme.Everywhere>
+  <HH.Attr.Theme.Heat>Hitze</HH.Attr.Theme.Heat>
+  <HH.Attr.Theme.Shore>Ufer</HH.Attr.Theme.Shore>
+  <HH.Attr.Theme.Snow>Schnee</HH.Attr.Theme.Snow>
+  <HH.Attr.Theme.Underground>unter Tage</HH.Attr.Theme.Underground>
+  <HH.Attr.Theme.Wild>Wildnis</HH.Attr.Theme.Wild>
+  <HH.Setting.attr.colonistsUse>Kolonisten nutzen Attraktionen</HH.Setting.attr.colonistsUse>
+  <HH.Setting.attr.colonistsUse.Desc>Kolonisten nutzen gebaute Attraktionen als kostenlose Erholung, wenn niemand für den Ort zahlt.</HH.Setting.attr.colonistsUse.Desc>
+  <HH.Setting.attr.cooldownHours>Stunden zwischen Besuchen pro Gast</HH.Setting.attr.cooldownHours>
+  <HH.Setting.attr.cooldownHours.Desc>Ein Gast besucht dieselbe Attraktion höchstens einmal in dieser Zeit.</HH.Setting.attr.cooldownHours.Desc>
+  <HH.Setting.attr.dayTrips>Attraktionen locken Tagesausflüge an</HH.Setting.attr.dayTrips>
+  <HH.Setting.attr.dayTrips.Desc>Gebaute Attraktionen sind ein Grund für Tagesgäste zu kommen (braucht das Tagesausflugs-Tempo des Gasthauses).</HH.Setting.attr.dayTrips.Desc>
+  <HH.Setting.attr.desireScale>Gästeinteresse an Attraktionen</HH.Setting.attr.desireScale>
+  <HH.Setting.attr.desireScale.Desc>Skaliert, wie stark Gäste Attraktionen besuchen wollen. 0 = nie.</HH.Setting.attr.desireScale.Desc>
+  <HH.Setting.attr.hints>Kartenhinweis</HH.Setting.attr.hints>
+  <HH.Setting.attr.hints.Desc>Eine Nachricht pro Karte, nachdem die ersten Gäste gekommen sind, die eine zur Karte passende Attraktion nennt.</HH.Setting.attr.hints.Desc>
+  <HH.Setting.attr.priceFactor>Attraktionspreise</HH.Setting.attr.priceFactor>
+  <HH.Setting.attr.priceFactor.Desc>Multipliziert den Preis jeder Attraktion (das Gebäude jeder Attraktion kann weiterhin einen eigenen Faktor setzen).</HH.Setting.attr.priceFactor.Desc>
+  <HH.Setting.attr.priceTolerance>Preistoleranz der Gäste (Attraktionen)</HH.Setting.attr.priceTolerance>
+  <HH.Setting.attr.priceTolerance.Desc>Wie viel Gäste für Attraktionen im Vergleich zum Referenzpreis zu zahlen bereit sind. Folgt dem Schwierigkeitsregler; 1 = Standard.</HH.Setting.attr.priceTolerance.Desc>
+  <HH.Setting.attr.researchPerVisit>Forschung pro Studienbesuch</HH.Setting.attr.researchPerVisit>
+  <HH.Setting.attr.researchPerVisit.Desc>Forschungspunkte, die ein Gast durch den Besuch einer Studien-Attraktion (Forschungsstation, Ausgrabungsstätte) beisteuert. Höchstens vier Besuche pro Tag.</HH.Setting.attr.researchPerVisit.Desc>
+  <HH.Setting.attr.showAll>Jede Attraktion anzeigen</HH.Setting.attr.showAll>
+  <HH.Setting.attr.showAll.Desc>Zeigt Attraktionen, die nicht zur Karte passen, im Architektenmenü und auf der Seite an (für Tests und Screenshots).</HH.Setting.attr.showAll.Desc>
+  <HH.Setting.attr.weatherMatters>Wetter und Jahreszeit zählen</HH.Setting.attr.weatherMatters>
+  <HH.Setting.attr.weatherMatters.Desc>Attraktionen schließen bei Regen, Kälte oder Hitze, wie es ihre Regeln vorsehen. Aus: Nur die Öffnungszeiten zählen.</HH.Setting.attr.weatherMatters.Desc>
+  <HH.Tab.Attractions>Attraktionen</HH.Tab.Attractions>
+  <HH.Unlock.Counter.AttractionVisits>Attraktionsbesuche</HH.Unlock.Counter.AttractionVisits>
+</LanguageData>

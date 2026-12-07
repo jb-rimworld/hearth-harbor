@@ -279,8 +279,6 @@
   <HH.Setting.core.picky>Придирчивые гости</HH.Setting.core.picky>
   <HH.Setting.core.picky.Desc>Гости ждут чуть большего от каждого проживания (ожидание +0,1).</HH.Setting.core.picky.Desc>
   <HH.Setting.core.ironBank>Железный банк</HH.Setting.core.ironBank>
-  <HH.Setting.core.noResearchGating>Без ограничений исследований</HH.Setting.core.noResearchGating>
-  <HH.Setting.core.noResearchGating.Desc>Всё из ветвей Hearth &amp; Harbor и Silverline доступно с самого начала.</HH.Setting.core.noResearchGating.Desc>
   <HH.Setting.core.peacefulUnderworld>Мирный преступный мир</HH.Setting.core.peacefulUnderworld>
   <HH.Setting.core.showMath>Покажи мне математику</HH.Setting.core.showMath>
   <HH.Setting.core.showMath.Desc>Показывает технические настройки и формулы везде.</HH.Setting.core.showMath.Desc>
@@ -328,4 +326,5 @@
   <HH.UI.Page.Sub.guests>Все, кто живёт в вашей гостинице или приходит в неё. Щёлкните строку, чтобы перейти к гостю; щёлкните ячейку обращения, чтобы его сменить.</HH.UI.Page.Sub.guests>
   <HH.UI.Page.Sub.overview>Сегодня одним взглядом: гости, выручка и состояние каждого заведения.</HH.UI.Page.Sub.overview>
   <HH.UI.Page.Sub.underworld>Что делает каждая часть задней комнаты, предложения, которые ждут вас, шепотки и выручка.</HH.UI.Page.Sub.underworld>
+  <HH.UI.ModuleDesc.Attractions>Достопримечательности под вашу карту: пляж, иглу, смотровая площадка, горячий источник и многое другое, для гостей и колонистов.</HH.UI.ModuleDesc.Attractions>
 </LanguageData>

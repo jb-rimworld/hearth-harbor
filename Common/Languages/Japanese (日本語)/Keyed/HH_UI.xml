@@ -279,8 +279,6 @@
   <HH.Setting.core.picky>うるさいゲスト</HH.Setting.core.picky>
   <HH.Setting.core.picky.Desc>ゲストは毎回の滞在に少しだけ多くを期待する（期待値 +0.1）。</HH.Setting.core.picky.Desc>
   <HH.Setting.core.ironBank>鉄の銀行</HH.Setting.core.ironBank>
-  <HH.Setting.core.noResearchGating>研究の制限なし</HH.Setting.core.noResearchGating>
-  <HH.Setting.core.noResearchGating.Desc>Hearth &amp; Harbor と Silverline の研究ツリーのすべてが最初から使える。</HH.Setting.core.noResearchGating.Desc>
   <HH.Setting.core.peacefulUnderworld>平和な裏社会</HH.Setting.core.peacefulUnderworld>
   <HH.Setting.core.showMath>計算式を見せる</HH.Setting.core.showMath>
   <HH.Setting.core.showMath.Desc>マニア向け設定と計算式をあらゆる場所に表示する。</HH.Setting.core.showMath.Desc>
@@ -328,4 +326,5 @@
   <HH.UI.Page.Sub.guests>宿に泊まっている、または訪れているすべての人。行をクリックすると客の場所へ移動し、対応の欄をクリックすると対応を変えられます。</HH.UI.Page.Sub.guests>
   <HH.UI.Page.Sub.overview>今日の概要: 客、売上、各施設の状態。</HH.UI.Page.Sub.overview>
   <HH.UI.Page.Sub.underworld>奥の部屋の各部分が何をしているか、あなたの返事を待つ申し出、囁き、売上。</HH.UI.Page.Sub.underworld>
+  <HH.UI.ModuleDesc.Attractions>マップに合う見どころ: ビーチ、イグルー、展望台、温泉など。客にも入植者にも。</HH.UI.ModuleDesc.Attractions>
 </LanguageData>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.Exhibit.NoAnimals>中に飼い慣らした動物がいない</HH.Attr.Exhibit.NoAnimals>
+  <HH.Attr.Exhibit.NoPen>看板の周りに閉じた囲いがない</HH.Attr.Exhibit.NoPen>
+  <HH.Attr.Exhibit.Place>閉じた囲いか部屋が必要です（柵で囲み、マップの端に開いていないこと）。</HH.Attr.Exhibit.Place>
+  <HH.Attr.Review.Everywhere.1>{0}: 素朴で、正直で、立ち寄る価値あり。</HH.Attr.Review.Everywhere.1>
+  <HH.Attr.Review.Everywhere.2>{0}でしばらく立ち尽くして、離れたくなかった。</HH.Attr.Review.Everywhere.2>
+  <HH.Attr.Review.Everywhere.3>{0}がこんなにいいなんて、誰も教えてくれなかった。</HH.Attr.Review.Everywhere.3>
+</LanguageData>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Purpose_Arcade.description>당신의 오락실 기계로 놀러 왔습니다.</HH_Purpose_Arcade.description>
+  <HH_Purpose_Arcade.label>오락실</HH_Purpose_Arcade.label>
+  <HH_Purpose_Casino.description>테이블과 기계를 즐기러 왔습니다.</HH_Purpose_Casino.description>
+  <HH_Purpose_Casino.label>카지노의 밤</HH_Purpose_Casino.label>
+  <HH_Purpose_City.description>시내를 거닐러 왔습니다: 공원, 택시, 이것저것 조금씩.</HH_Purpose_City.description>
+  <HH_Purpose_City.label>시내에서 보내는 하루</HH_Purpose_City.label>
+  <HH_Purpose_Culture.description>영화관, 갤러리, 미용실, 예배당을 보러 왔습니다.</HH_Purpose_Culture.description>
+  <HH_Purpose_Culture.label>문화</HH_Purpose_Culture.label>
+  <HH_Purpose_Dine.description>외식하러 왔습니다: 선술집, 식당, 고급 요리.</HH_Purpose_Dine.description>
+  <HH_Purpose_Dine.label>맛있는 식사</HH_Purpose_Dine.label>
+  <HH_Purpose_Outdoors.description>당신 지도의 볼거리를 보러 왔습니다: 해변, 전망대, 온천 등.</HH_Purpose_Outdoors.description>
+  <HH_Purpose_Outdoors.label>야외</HH_Purpose_Outdoors.label>
+  <HH_Purpose_Shop.description>상점과 장터를 둘러보러 왔습니다.</HH_Purpose_Shop.description>
+  <HH_Purpose_Shop.label>쇼핑</HH_Purpose_Shop.label>
+  <HH_Purpose_Spa.description>몸을 담그고, 땀을 빼고, 대접받으러 왔습니다.</HH_Purpose_Spa.description>
+  <HH_Purpose_Spa.label>스파의 하루</HH_Purpose_Spa.label>
+</LanguageData>

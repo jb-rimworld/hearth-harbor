@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.AlwaysOpen>상시</HH.Attr.AlwaysOpen>
+  <HH.Attr.Closed.Cold>너무 춥다({0} &lt; {1})</HH.Attr.Closed.Cold>
+  <HH.Attr.Closed.Dark>낮에만</HH.Attr.Closed.Dark>
+  <HH.Attr.Closed.Hot>너무 덥다({0} &gt; {1})</HH.Attr.Closed.Hot>
+  <HH.Attr.Closed.Hours>영업 시간 외({0})</HH.Attr.Closed.Hours>
+  <HH.Attr.Closed.Module>모듈 꺼짐</HH.Attr.Closed.Module>
+  <HH.Attr.Closed.Night>밤에만</HH.Attr.Closed.Night>
+  <HH.Attr.Closed.NoRoom>주위에 빈 땅이 없다</HH.Attr.Closed.NoRoom>
+  <HH.Attr.Closed.NoSeat>아직 좌석이 지어지지 않았다</HH.Attr.Closed.NoSeat>
+  <HH.Attr.Closed.NoSwim>닿는 범위에 안전한 물이 없다</HH.Attr.Closed.NoSwim>
+  <HH.Attr.Closed.Roof>트인 하늘이 필요하다</HH.Attr.Closed.Roof>
+  <HH.Attr.Closed.Site>부지에서 {0}이(가) 사라졌다({1}/{2}칸)</HH.Attr.Closed.Site>
+  <HH.Attr.Closed.Staff>근무 중인 {0}이(가) 없다</HH.Attr.Closed.Staff>
+  <HH.Attr.Closed.Trait>지금은 {0}이(가) 필요하다</HH.Attr.Closed.Trait>
+  <HH.Attr.Closed.Weather>날씨가 나쁘다({0})</HH.Attr.Closed.Weather>
+  <HH.Attr.ClosedBecause>영업 종료: {0}</HH.Attr.ClosedBecause>
+  <HH.Attr.ColonistsMayUse>식민지 주민 이용 가능</HH.Attr.ColonistsMayUse>
+  <HH.Attr.ColonistsMayUseDesc>식민지 주민이 여가로 이용할 수 있습니다(무료).</HH.Attr.ColonistsMayUseDesc>
+  <HH.Attr.Ev.AnimalRich>동물이 풍부한 생물군계</HH.Attr.Ev.AnimalRich>
+  <HH.Attr.Ev.Beach>해변 {0}칸</HH.Attr.Ev.Beach>
+  <HH.Attr.Ev.Biome>생물군계: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.CaveTile>동굴이 있는 타일</HH.Attr.Ev.CaveTile>
+  <HH.Attr.Ev.Caves>동굴 {0}칸</HH.Attr.Ev.Caves>
+  <HH.Attr.Ev.Coastal>해안 타일</HH.Attr.Ev.Coastal>
+  <HH.Attr.Ev.ColdMonths>0°C 아래인 달이 {0}개월</HH.Attr.Ev.ColdMonths>
+  <HH.Attr.Ev.Hills>구릉 지형</HH.Attr.Ev.Hills>
+  <HH.Attr.Ev.HotMonths>25°C 넘는 달이 {0}개월</HH.Attr.Ev.HotMonths>
+  <HH.Attr.Ev.Landmark>명소: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.MinTemp>가장 추운 달 {0}°C</HH.Attr.Ev.MinTemp>
+  <HH.Attr.Ev.Mutator>지도 특징: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Pens>우리 안의 동물 {0}마리</HH.Attr.Ev.Pens>
+  <HH.Attr.Ev.PlantRich>풍성한 식생</HH.Attr.Ev.PlantRich>
+  <HH.Attr.Ev.Snow>눈 쌓임</HH.Attr.Ev.Snow>
+  <HH.Attr.Ev.Terrain>{1} {0}칸</HH.Attr.Ev.Terrain>
+  <HH.Attr.Ev.ThickRoof>산 지붕 아래 {0}칸</HH.Attr.Ev.ThickRoof>
+  <HH.Attr.Ev.Things>지도에 {0}</HH.Attr.Ev.Things>
+  <HH.Attr.Ev.Trees>나무 {0}그루</HH.Attr.Ev.Trees>
+  <HH.Attr.Ev.WarmMonths>15°C 넘는 달이 {0}개월</HH.Attr.Ev.WarmMonths>
+  <HH.Attr.Ev.Wild>야생동물 {0}마리</HH.Attr.Ev.Wild>
+  <HH.Attr.Free>무료</HH.Attr.Free>
+  <HH.Attr.GuestsMayUse>손님에게 개방</HH.Attr.GuestsMayUse>
+  <HH.Attr.GuestsMayUseDesc>손님이 이 명소를 방문하고 요금을 낼 수 있습니다.</HH.Attr.GuestsMayUseDesc>
+  <HH.Attr.Hint>{0}이(가) 이 지도에 어울릴 것 같습니다{1}. 손님이 좋아할 겁니다: 명소 페이지를 보세요.</HH.Attr.Hint>
+  <HH.Attr.HoursGizmo>영업 시간: {0}</HH.Attr.HoursGizmo>
+  <HH.Attr.HoursGizmoDesc>영업 시간을 순환합니다: 상시, 6–22, 8–20, 18–6.</HH.Attr.HoursGizmoDesc>
+  <HH.Attr.Inspect>방문 {0}회, 은화 {1} · 가격 {2}</HH.Attr.Inspect>
+  <HH.Attr.Kind.DeepWater>깊은 물</HH.Attr.Kind.DeepWater>
+  <HH.Attr.Kind.Glow>빛나는 땅</HH.Attr.Kind.Glow>
+  <HH.Attr.Kind.Gravel>자갈</HH.Attr.Kind.Gravel>
+  <HH.Attr.Kind.HotSpring>온천</HH.Attr.Kind.HotSpring>
+  <HH.Attr.Kind.Ice>얼음</HH.Attr.Kind.Ice>
+  <HH.Attr.Kind.Lava>용암</HH.Attr.Kind.Lava>
+  <HH.Attr.Kind.Marsh>습지</HH.Attr.Kind.Marsh>
+  <HH.Attr.Kind.Mud>진흙</HH.Attr.Kind.Mud>
+  <HH.Attr.Kind.Ocean>바닷물</HH.Attr.Kind.Ocean>
+  <HH.Attr.Kind.River>강물</HH.Attr.Kind.River>
+  <HH.Attr.Kind.Rock>암석</HH.Attr.Kind.Rock>
+  <HH.Attr.Kind.Sand>모래</HH.Attr.Kind.Sand>
+  <HH.Attr.Kind.Soil>흙</HH.Attr.Kind.Soil>
+  <HH.Attr.Kind.StillFresh>고인 민물</HH.Attr.Kind.StillFresh>
+  <HH.Attr.Kind.SwimSafe>수영해도 안전한 물</HH.Attr.Kind.SwimSafe>
+  <HH.Attr.Kind.Toxic>유독한 물</HH.Attr.Kind.Toxic>
+  <HH.Attr.Kind.Volcanic>화산 지대</HH.Attr.Kind.Volcanic>
+  <HH.Attr.Kind.Water>물</HH.Attr.Kind.Water>
+  <HH.Attr.NoBuilding>건물 없음</HH.Attr.NoBuilding>
+  <HH.Attr.NoFit>이 지도에는 더 이상 맞지 않는다.</HH.Attr.NoFit>
+  <HH.Attr.Open>영업 중</HH.Attr.Open>
+  <HH.Attr.Page.Anywhere>어느 지도에나 어울림</HH.Attr.Page.Anywhere>
+  <HH.Attr.Page.Build>짓기</HH.Attr.Page.Build>
+  <HH.Attr.Page.Built>지음</HH.Attr.Page.Built>
+  <HH.Attr.Page.Elsewhere>이 지도에는 없음('모두 표시' 켜짐)</HH.Attr.Page.Elsewhere>
+  <HH.Attr.Page.Fits>내 지도에 어울리는 것</HH.Attr.Page.Fits>
+  <HH.Attr.Page.More>여기엔 더 있음({0})</HH.Attr.Page.More>
+  <HH.Attr.Page.Needs>{0} 필요</HH.Attr.Page.Needs>
+  <HH.Attr.Page.NoFits>어울리는 것은 모두 지었습니다.</HH.Attr.Page.NoFits>
+  <HH.Attr.Page.NoTraits>특별한 점은 없습니다: 일반 명소는 어느 지도에나 어울립니다.</HH.Attr.Page.NoTraits>
+  <HH.Attr.Page.NoneBuilt>아직 지은 명소가 없습니다.</HH.Attr.Page.NoneBuilt>
+  <HH.Attr.Page.NotHere>이곳에서는 제공되지 않음</HH.Attr.Page.NotHere>
+  <HH.Attr.Page.Show>표시</HH.Attr.Page.Show>
+  <HH.Attr.Page.Stats>손님 방문 {0}회, 식민지 주민 방문 {1}회, 은화 {2}</HH.Attr.Page.Stats>
+  <HH.Attr.Page.Sub>이 지도에 어울리는 명소입니다. 손님은 돈을 내고 방문하고, 식민지 주민은 무료로 즐깁니다.</HH.Attr.Page.Sub>
+  <HH.Attr.Page.Tier>{0}단계</HH.Attr.Page.Tier>
+  <HH.Attr.Page.Title>명소</HH.Attr.Page.Title>
+  <HH.Attr.Page.Why>여기인 이유: {0}</HH.Attr.Page.Why>
+  <HH.Attr.Page.YourMap>내 지도</HH.Attr.Page.YourMap>
+  <HH.Attr.PerHour>/시간</HH.Attr.PerHour>
+  <HH.Attr.Place.NearCore>{1}에서 {0}칸 이내에 있어야 합니다</HH.Attr.Place.NearCore>
+  <HH.Attr.Place.Need>{2}칸 이내에 {1} {0}칸이 필요합니다(여기는 {3})</HH.Attr.Place.Need>
+  <HH.Attr.Place.Roof>트인 하늘이 필요합니다</HH.Attr.Place.Roof>
+  <HH.Attr.PriceGizmo>가격 ×{0}</HH.Attr.PriceGizmo>
+  <HH.Attr.PriceGizmoDesc>이 명소의 가격 배율을 순환합니다(현재 {0}).</HH.Attr.PriceGizmoDesc>
+  <HH.Attr.Removal>명소: 안락 효과 {0}개를 제거했습니다. 건물은 그대로 남습니다.</HH.Attr.Removal>
+  <HH.Attr.Report.Sit>{0}에서 쉬고 있다.</HH.Attr.Report.Sit>
+  <HH.Attr.Report.Swim>{0}에서 헤엄치고 있다.</HH.Attr.Report.Swim>
+  <HH.Attr.Report.Wander>{0}에서 즐기고 있다.</HH.Attr.Report.Wander>
+  <HH.Attr.Report.Watch>{0}을(를) 즐기고 있다.</HH.Attr.Report.Watch>
+  <HH.Attr.Review.1>{0}이(가) 정말 좋았다.</HH.Attr.Review.1>
+  <HH.Attr.Review.2>{0}이(가) 하루 중 최고였다.</HH.Attr.Review.2>
+  <HH.Attr.Review.3>{0}만 보러 또 오고 싶다.</HH.Attr.Review.3>
+  <HH.Attr.Review.Bed>{0}에서 잤다: 잊지 못할 거다.</HH.Attr.Review.Bed>
+  <HH.Attr.StaffOff>근무 중인 {0} 없음</HH.Attr.StaffOff>
+  <HH.Attr.StaffOn>{0} 근무 중: {1}</HH.Attr.StaffOn>
+  <HH.Attr.Swim.Danger>근처에 {0}</HH.Attr.Swim.Danger>
+  <HH.Attr.Swim.Hurt>출혈 중</HH.Attr.Swim.Hurt>
+  <HH.Attr.Theme.Everywhere>어디서나</HH.Attr.Theme.Everywhere>
+  <HH.Attr.Theme.Heat>열기</HH.Attr.Theme.Heat>
+  <HH.Attr.Theme.Shore>물가</HH.Attr.Theme.Shore>
+  <HH.Attr.Theme.Snow>눈</HH.Attr.Theme.Snow>
+  <HH.Attr.Theme.Underground>지하</HH.Attr.Theme.Underground>
+  <HH.Attr.Theme.Wild>야생</HH.Attr.Theme.Wild>
+  <HH.Setting.attr.colonistsUse>식민지 주민의 명소 이용</HH.Setting.attr.colonistsUse>
+  <HH.Setting.attr.colonistsUse.Desc>아무도 그곳에 요금을 내지 않을 때, 식민지 주민이 지어 둔 명소를 무료 여가로 이용합니다.</HH.Setting.attr.colonistsUse.Desc>
+  <HH.Setting.attr.cooldownHours>손님 1인당 방문 간격(시간)</HH.Setting.attr.cooldownHours>
+  <HH.Setting.attr.cooldownHours.Desc>손님은 이 시간 안에 같은 명소를 최대 한 번만 방문합니다.</HH.Setting.attr.cooldownHours.Desc>
+  <HH.Setting.attr.dayTrips>명소가 당일 여행객을 부름</HH.Setting.attr.dayTrips>
+  <HH.Setting.attr.dayTrips.Desc>지어 둔 명소가 당일 방문객이 올 이유가 됩니다(여관의 당일 방문 속도가 필요합니다).</HH.Setting.attr.dayTrips.Desc>
+  <HH.Setting.attr.desireScale>명소에 대한 손님의 관심</HH.Setting.attr.desireScale>
+  <HH.Setting.attr.desireScale.Desc>손님이 명소를 방문하고 싶어 하는 정도를 조절합니다. 0 = 절대 방문하지 않음.</HH.Setting.attr.desireScale.Desc>
+  <HH.Setting.attr.hints>지도 힌트</HH.Setting.attr.hints>
+  <HH.Setting.attr.hints.Desc>첫 손님이 온 뒤 지도마다 한 번, 그 지도에 어울리는 명소를 알려 주는 메시지가 옵니다.</HH.Setting.attr.hints.Desc>
+  <HH.Setting.attr.priceFactor>명소 가격</HH.Setting.attr.priceFactor>
+  <HH.Setting.attr.priceFactor.Desc>모든 명소의 가격에 곱하는 배율입니다(각 명소 건물이 자체 배율을 따로 정할 수도 있습니다).</HH.Setting.attr.priceFactor.Desc>
+  <HH.Setting.attr.priceTolerance>손님의 가격 허용도(명소)</HH.Setting.attr.priceTolerance>
+  <HH.Setting.attr.priceTolerance.Desc>기준 가격과 비교해 손님이 명소에 얼마까지 낼 수 있다고 받아들이는지입니다. 난이도 슬라이더에 따라 달라지며, 1 = 표준입니다.</HH.Setting.attr.priceTolerance.Desc>
+  <HH.Setting.attr.researchPerVisit>조사 방문 1회당 연구</HH.Setting.attr.researchPerVisit>
+  <HH.Setting.attr.researchPerVisit.Desc>손님이 조사형 명소(연구 관측소, 발굴 현장)를 방문해 더해 주는 연구 점수입니다. 하루 방문 4회까지만 인정됩니다.</HH.Setting.attr.researchPerVisit.Desc>
+  <HH.Setting.attr.showAll>모든 명소 표시</HH.Setting.attr.showAll>
+  <HH.Setting.attr.showAll.Desc>지도에 맞지 않는 명소도 건축 메뉴와 페이지에 표시합니다(테스트와 스크린샷용).</HH.Setting.attr.showAll.Desc>
+  <HH.Setting.attr.weatherMatters>날씨와 계절이 영향을 줌</HH.Setting.attr.weatherMatters>
+  <HH.Setting.attr.weatherMatters.Desc>명소는 규칙에 따라 비, 추위, 더위에 문을 닫습니다. 끄면 영업 시간만 영향을 줍니다.</HH.Setting.attr.weatherMatters.Desc>
+  <HH.Tab.Attractions>명소</HH.Tab.Attractions>
+  <HH.Unlock.Counter.AttractionVisits>명소 방문</HH.Unlock.Counter.AttractionVisits>
+</LanguageData>

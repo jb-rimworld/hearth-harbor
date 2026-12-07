@@ -10,4 +10,8 @@
   <HH_TaxiStand.description>Um quadrado de chão pintado, uma placa de sinalização e um interfone. Visitantes que vão embora e preferem não caminhar até a borda do mapa chamam aqui um pequeno transporte e pagam a corrida; alguns visitantes que chegam são deixados no ponto com estilo. Precisa de céu aberto acima para que o táxi possa pousar.</HH_TaxiStand.description>
   <HH_TaxiIncoming.label>táxi (chegando)</HH_TaxiIncoming.label>
   <HH_TaxiLeaving.label>táxi (partindo)</HH_TaxiLeaving.label>
+  <HH_ArcadeCabinet.description>Um gabinete alto com tela brilhante, dois manches e uma entrada de moedas que já viu décadas melhores. Os colonos jogam por diversão; os hóspedes pagam por partida. Precisa de energia.</HH_ArcadeCabinet.description>
+  <HH_ArcadeCabinet.label>arcade</HH_ArcadeCabinet.label>
+  <HH_PinballTable.description>Uma mesa pesada com flippers, bumpers e tampa de vidro. Mais barulhenta do que precisa ser. Os colonos jogam por diversão; os hóspedes pagam por partida. Precisa de energia.</HH_PinballTable.description>
+  <HH_PinballTable.label>mesa de pinball</HH_PinballTable.label>
 </LanguageData>

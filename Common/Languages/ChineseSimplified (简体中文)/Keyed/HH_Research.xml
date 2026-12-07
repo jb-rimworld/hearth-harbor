@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <HH.Setting.core.researchMode>研究模式</HH.Setting.core.researchMode>
-  <HH.Setting.core.researchMode.Desc>完整：Hearth &amp; Harbor 与 Silverline 的研究树会限制其建筑和功能的解锁。关闭：一切从一开始即可使用。</HH.Setting.core.researchMode.Desc>
-  <HH.Enum.CoreResearchMode.Full>完整</HH.Enum.CoreResearchMode.Full>
-  <HH.Enum.CoreResearchMode.Off>关闭</HH.Enum.CoreResearchMode.Off>
+  <HH.Setting.core.researchMode>解锁模式</HH.Setting.core.researchMode>
+  <HH.Setting.core.researchMode.Desc>Hearth &amp; Harbor 和 Silverline 的建筑与功能如何开放。访客：接待访客会逐步解锁它们（没有旅店时退回为科技水平）。科技水平：凡是与你殖民地科技水平相符的立刻开放；高于它的内容仍需该等级的研究。研究：和以前一样，需要 Hearth &amp; Harbor 与 Silverline 的研究项目。与预设和难度无关。</HH.Setting.core.researchMode.Desc>
+  <HH.Enum.CoreResearchMode.Full>研究</HH.Enum.CoreResearchMode.Full>
+  <HH.Enum.CoreResearchMode.Off>科技水平</HH.Enum.CoreResearchMode.Off>
   <HH.Gate.ModuleOff>模块已关闭：{0}</HH.Gate.ModuleOff>
   <HH.Gate.ModuleOffInspect>在模块重新开启之前，这不会产生任何效果。</HH.Gate.ModuleOffInspect>
   <HH.Gate.CannotPlace>不可用：本局游戏中 {0} 已关闭。</HH.Gate.CannotPlace>
@@ -16,4 +16,62 @@
   <HH.Module.Underworld>地下世界</HH.Module.Underworld>
   <HH.Module.Bank>银行（Silverline）</HH.Module.Bank>
   <HH.Module.AiFlavour>AI 风味</HH.Module.AiFlavour>
+  <HH.Enum.CoreResearchMode.Guests>访客</HH.Enum.CoreResearchMode.Guests>
+  <HH.Module.Attractions>景点</HH.Module.Attractions>
+  <HH.UI.Page.Unlocks>解锁</HH.UI.Page.Unlocks>
+  <HH.Unlock.AfterStep>在{0}之后</HH.Unlock.AfterStep>
+  <HH.Unlock.Counter.BankDays>开户天数</HH.Unlock.Counter.BankDays>
+  <HH.Unlock.Counter.DayVisitors>当日游客</HH.Unlock.Counter.DayVisitors>
+  <HH.Unlock.Counter.GuestPoints>访客点数</HH.Unlock.Counter.GuestPoints>
+  <HH.Unlock.Counter.HostingReady>一张访客床或一块场所牌</HH.Unlock.Counter.HostingReady>
+  <HH.Unlock.Counter.Overnight>过夜访客</HH.Unlock.Counter.Overnight>
+  <HH.Unlock.Counter.Stars>★ 声望</HH.Unlock.Counter.Stars>
+  <HH.Unlock.Counter.Turnover>经账户流转的银币</HH.Unlock.Counter.Turnover>
+  <HH.Unlock.Fallback.Hospitality>Hospitality 与 Hearth &amp; Harbor 并行运行</HH.Unlock.Fallback.Hospitality>
+  <HH.Unlock.Fallback.InnOff>本局游戏中旅店模块已关闭</HH.Unlock.Fallback.InnOff>
+  <HH.Unlock.Fallback.NoGuests>未安装 Hearth &amp; Harbor 的访客</HH.Unlock.Fallback.NoGuests>
+  <HH.Unlock.Gate.Underworld>地下世界已被关闭，或被内容等级隐藏</HH.Unlock.Gate.Underworld>
+  <HH.Unlock.GateClosed>本局游戏中不可用</HH.Unlock.GateClosed>
+  <HH.Unlock.Group.Bank>银行（Silverline）</HH.Unlock.Group.Bank>
+  <HH.Unlock.Group.Inn>访客</HH.Unlock.Group.Inn>
+  <HH.Unlock.Letter.Footer>解锁面板（主标签页，解锁）会显示接下来是什么。</HH.Unlock.Letter.Footer>
+  <HH.Unlock.Letter.Title>已解锁：{0}</HH.Unlock.Letter.Title>
+  <HH.Unlock.Letter.TitleMany>已解锁{0}个阶段</HH.Unlock.Letter.TitleMany>
+  <HH.Unlock.Migration.Intro>Hearth &amp; Harbor 1.4 为访客带来了新的节奏，也带来了新的建筑解锁方式。</HH.Unlock.Migration.Intro>
+  <HH.Unlock.Migration.IntroBank>Silverline 1.4 带来了新的银行解锁方式。</HH.Unlock.Migration.IntroBank>
+  <HH.Unlock.Migration.Kept>你建造或研究的东西一样都没少：已完成的研究保持完成，你的殖民地已经达到的每一个阶段都已开放（{0}）。</HH.Unlock.Migration.Kept>
+  <HH.Unlock.Migration.ModeGuests>解锁模式：现在是访客。接待访客会在你殖民地科技水平范围内逐步解锁建筑；Hearth &amp; Harbor 的任何内容都不再需要研究。</HH.Unlock.Migration.ModeGuests>
+  <HH.Unlock.Migration.ModeKept>解锁模式：{0}（你的设置，已保留）。</HH.Unlock.Migration.ModeKept>
+  <HH.Unlock.Migration.ModeNew>解锁模式：现在是{0}。凡是与你殖民地科技水平相符的都已开放；不再需要任何研究。</HH.Unlock.Migration.ModeNew>
+  <HH.Unlock.Migration.PaceKept>节奏：{0}（你的设置，已保留）。</HH.Unlock.Migration.PaceKept>
+  <HH.Unlock.Migration.PaceNew>节奏：现在是{0}。每次到达的访客更少；繁忙是1.3版的节奏。</HH.Unlock.Migration.PaceNew>
+  <HH.Unlock.Migration.Title>{0} 1.4</HH.Unlock.Migration.Title>
+  <HH.Unlock.Migration.Where>两项都可以在模组设置中更改（选项，模组设置，Hearth &amp; Harbor）。解锁标签页会显示接下来是什么。</HH.Unlock.Migration.Where>
+  <HH.Unlock.Migration.WhereBank>可以在模组设置中更改（选项，模组设置，Silverline）。</HH.Unlock.Migration.WhereBank>
+  <HH.Unlock.NeedsResearch>需要研究：{0}</HH.Unlock.NeedsResearch>
+  <HH.Unlock.NeedsTech>需要任意{0}研究</HH.Unlock.NeedsTech>
+  <HH.Unlock.NextLine>下一个解锁：{0} – {1}{2}</HH.Unlock.NextLine>
+  <HH.Unlock.NoNeeds>已就绪</HH.Unlock.NoNeeds>
+  <HH.Unlock.NotYet>尚未解锁</HH.Unlock.NotYet>
+  <HH.Unlock.Or>或</HH.Unlock.Or>
+  <HH.Unlock.Page.Fallback>目前访客模式的效果与科技水平相同：{0}。</HH.Unlock.Page.Fallback>
+  <HH.Unlock.Page.Mode>解锁模式：{0}（可在模组设置中更改）。</HH.Unlock.Page.Mode>
+  <HH.Unlock.Page.Sub>在访客模式下，接待访客会在你殖民地科技水平范围内逐步开放 Hearth &amp; Harbor。这里的任何内容都不需要研究。</HH.Unlock.Page.Sub>
+  <HH.Unlock.Page.Tech>殖民地科技水平：{0}</HH.Unlock.Page.Tech>
+  <HH.Unlock.Page.Tier>（景点等级{0}）</HH.Unlock.Page.Tier>
+  <HH.Unlock.ShowPanel>显示解锁</HH.Unlock.ShowPanel>
+  <HH.Unlock.Step.B1>银行账户</HH.Unlock.Step.B1>
+  <HH.Unlock.Step.B2>稳定存款</HH.Unlock.Step.B2>
+  <HH.Unlock.Step.B3>信誉良好</HH.Unlock.Step.B3>
+  <HH.Unlock.Step.B4>可信客户</HH.Unlock.Step.B4>
+  <HH.Unlock.Step.B5>大额账户</HH.Unlock.Step.B5>
+  <HH.Unlock.Step.M0>欢迎</HH.Unlock.Step.M0>
+  <HH.Unlock.Step.M1>首批常客</HH.Unlock.Step.M1>
+  <HH.Unlock.Step.M2>口碑传开</HH.Unlock.Step.M2>
+  <HH.Unlock.Step.M3>本地热议</HH.Unlock.Step.M3>
+  <HH.Unlock.Step.M4>名店</HH.Unlock.Step.M4>
+  <HH.Unlock.Step.M5>目的地</HH.Unlock.Step.M5>
+  <HH.Unlock.Step.M6>声名远扬</HH.Unlock.Step.M6>
+  <HH.Unlock.Step.Underworld>灰色关系</HH.Unlock.Step.Underworld>
+  <HH.Unlock.WhyStep>在{0}解锁：{1}</HH.Unlock.WhyStep>
 </LanguageData>

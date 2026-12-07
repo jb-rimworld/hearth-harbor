@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Arcade.NotWorking>{0} nefunguje (proud nebo vypnuto)</HH.Arcade.NotWorking>
+  <HH.Arcade.Paid>Placeno pro hosty</HH.Arcade.Paid>
+  <HH.Arcade.PaidDesc>Hosté za použití platí. Ve výchozím stavu zapnuto v herně (u van v lázních); jinde vypnuto. Kolonisté nikdy neplatí.</HH.Arcade.PaidDesc>
+  <HH.Dbh.CannotPay>Stojí {0} stříbra.</HH.Dbh.CannotPay>
+  <HH.Dbh.Snippet.Broke.0>Na záchod jsem neměl. Některé věci by měly být zdarma.</HH.Dbh.Snippet.Broke.0>
+  <HH.Dbh.Snippet.Broke.1>Bez mincí a v nouzi. Obsluha se podívala jinam. Děkuji.</HH.Dbh.Snippet.Broke.1>
+  <HH.Dbh.Snippet.Paid.0>Za záchod jsem zaplatil {0} stříbra. Zmíním se o tom.</HH.Dbh.Snippet.Paid.0>
+  <HH.Dbh.Snippet.Paid.1>Placený záchod. {0} stříbra. Teď jsem viděl všechno.</HH.Dbh.Snippet.Paid.1>
+  <HH.Dbh.Snippet.Paid.2>Zařízení stálo {0} stříbra. Ale čisté bylo.</HH.Dbh.Snippet.Paid.2>
+  <HH.Setting.city.arcadeAttendantBonus>Bonus obsluhy</HH.Setting.city.arcadeAttendantBonus>
+  <HH.Setting.city.arcadeAttendantBonus.Desc>Kolonista s pracovním typem Obsluha v místnosti herny (obsluha) ruší slevu za samoobsluhu a přidává tento podíl k uspokojení hosta.</HH.Setting.city.arcadeAttendantBonus.Desc>
+  <HH.Setting.city.arcadeBasePrice>Cena herny za hru</HH.Setting.city.arcadeBasePrice>
+  <HH.Setting.city.arcadeBasePrice.Desc>Kolik host zaplatí za jednu hru na automatu (před započtením kvality automatu, faktoru proudu a cenového faktoru podniku). Automatická cena zůstává mezi 2 a 30 stříbra.</HH.Setting.city.arcadeBasePrice.Desc>
+  <HH.Setting.city.arcadeCooldownHours>Hodin mezi návštěvami herny na hosta</HH.Setting.city.arcadeCooldownHours>
+  <HH.Setting.city.arcadeCooldownHours.Desc>Host začne nejvýš jedno sezení v herně za tuto dobu.</HH.Setting.city.arcadeCooldownHours.Desc>
+  <HH.Setting.city.arcadeCulturePrice>Cena herny: hudba a klid</HH.Setting.city.arcadeCulturePrice>
+  <HH.Setting.city.arcadeCulturePrice.Desc>Základní cena pro piana, orrery a jiné klidné či kulturní zábavy.</HH.Setting.city.arcadeCulturePrice.Desc>
+  <HH.Setting.city.arcadeMediaPrice>Cena herny: obrazovky a společnost</HH.Setting.city.arcadeMediaPrice>
+  <HH.Setting.city.arcadeMediaPrice.Desc>Základní cena pro televize, karaoke a jiné společenské nebo obrazovkové automaty.</HH.Setting.city.arcadeMediaPrice.Desc>
+  <HH.Setting.city.arcadeMinMachines>Potřebné automaty</HH.Setting.city.arcadeMinMachines>
+  <HH.Setting.city.arcadeMinMachines.Desc>Místnost se počítá jako herna, když obsahuje alespoň tolik herních budov.</HH.Setting.city.arcadeMinMachines.Desc>
+  <HH.Setting.city.arcadeOnlyPaid>Hosté bez peněz se vyhýbají placeným automatům</HH.Setting.city.arcadeOnlyPaid>
+  <HH.Setting.city.arcadeOnlyPaid.Desc>Host, který nemůže zaplatit za automat v placené místnosti, ho nepoužívá zdarma.</HH.Setting.city.arcadeOnlyPaid.Desc>
+  <HH.Setting.city.arcadeSelfService>Sleva za samoobsluhu v herně</HH.Setting.city.arcadeSelfService>
+  <HH.Setting.city.arcadeSelfService.Desc>Snížení ceny, když v herně není kolonista s pracovním typem Obsluha.</HH.Setting.city.arcadeSelfService.Desc>
+  <HH.Setting.city.arcadeWeight>Zájem hostů o hernu</HH.Setting.city.arcadeWeight>
+  <HH.Setting.city.arcadeWeight.Desc>Jak moc chtějí hosté hernu oproti jiným aktivitám. 0 = nikdy.</HH.Setting.city.arcadeWeight.Desc>
+  <HH.Setting.compat.dbh.feeBath>Poplatek za koupel</HH.Setting.compat.dbh.feeBath>
+  <HH.Setting.compat.dbh.feeBath.Desc>Kolik host zaplatí za jednu koupel (0 = zdarma).</HH.Setting.compat.dbh.feeBath.Desc>
+  <HH.Setting.compat.dbh.feeScope>Kde se poplatky uplatňují</HH.Setting.compat.dbh.feeScope>
+  <HH.Setting.compat.dbh.feeScope.Desc>Jen podnikové místnosti: zařízení v podnikové místnosti nebo v malé koupelně, jejíž dveře se do ní otevírají. Koupelny hostovských pokojů zůstávají zdarma (jsou v ceně pokoje). Vše veřejné: každé zařízení mimo ložnici. Vypnuto: žádné poplatky. Vlastní přepínač „Placeno pro hosty“ u budovy má přednost.</HH.Setting.compat.dbh.feeScope.Desc>
+  <HH.Setting.compat.dbh.feeShower>Poplatek za sprchu</HH.Setting.compat.dbh.feeShower>
+  <HH.Setting.compat.dbh.feeShower.Desc>Kolik host zaplatí za jednu sprchu (0 = zdarma).</HH.Setting.compat.dbh.feeShower.Desc>
+  <HH.Setting.compat.dbh.feeToilet>Poplatek za záchod</HH.Setting.compat.dbh.feeToilet>
+  <HH.Setting.compat.dbh.feeToilet.Desc>Kolik host zaplatí za jednu návštěvu záchodu (0 = zdarma). Vyžaduje Dubs Bad Hygiene.</HH.Setting.compat.dbh.feeToilet.Desc>
+  <HH.Setting.compat.dbh.guestNodes>Hosté používají záchody a sprchy</HH.Setting.compat.dbh.guestNodes>
+  <HH.Setting.compat.dbh.guestNodes.Desc>Přidá chování záchodů a mytí z Dubs Bad Hygiene k tomu, co dělá ubytovaný host (jinak hosté instalaci ignorují).</HH.Setting.compat.dbh.guestNodes.Desc>
+  <HH.Setting.compat.dbh.refuseWhenBroke>Hosté bez peněz hledají jinde</HH.Setting.compat.dbh.refuseWhenBroke>
+  <HH.Setting.compat.dbh.refuseWhenBroke.Desc>Host bez peněz nepoužije placené zařízení. Kdo to akutně potřebuje, použije ho stejně, zdarma a nešťastný.</HH.Setting.compat.dbh.refuseWhenBroke.Desc>
+  <HH.Setting.wellness.includeForeignTubs>Cizí vany, bazény a sauny se počítají v lázních</HH.Setting.wellness.includeForeignTubs>
+  <HH.Setting.wellness.includeForeignTubs.Desc>Vířivky, bazény a sauny z jiných modů (Dubs Bad Hygiene, Entertaining Ideas ...) uvnitř podniku Lázně se nabízejí hostům a oceňují se jako vlastní zařízení lázní.</HH.Setting.wellness.includeForeignTubs.Desc>
+</LanguageData>

@@ -279,8 +279,6 @@
   <HH.Setting.core.picky>까다로운 손님</HH.Setting.core.picky>
   <HH.Setting.core.picky.Desc>손님은 매 체류마다 조금 더 많은 것을 기대합니다 (기대치 +0.1).</HH.Setting.core.picky.Desc>
   <HH.Setting.core.ironBank>철의 은행</HH.Setting.core.ironBank>
-  <HH.Setting.core.noResearchGating>연구 잠금 없음</HH.Setting.core.noResearchGating>
-  <HH.Setting.core.noResearchGating.Desc>Hearth &amp; Harbor와 Silverline 연구 트리의 모든 항목을 처음부터 쓸 수 있습니다.</HH.Setting.core.noResearchGating.Desc>
   <HH.Setting.core.peacefulUnderworld>평화로운 지하세계</HH.Setting.core.peacefulUnderworld>
   <HH.Setting.core.showMath>계산 과정을 보여 주세요</HH.Setting.core.showMath>
   <HH.Setting.core.showMath.Desc>어디서든 너드용 설정과 공식을 보여 줍니다.</HH.Setting.core.showMath.Desc>
@@ -328,4 +326,5 @@
   <HH.UI.Page.Sub.guests>여관에 묵거나 방문 중인 모든 사람. 줄을 누르면 손님에게 이동하고, 응대 칸을 누르면 바꿀 수 있습니다.</HH.UI.Page.Sub.guests>
   <HH.UI.Page.Sub.overview>오늘 한눈에: 손님, 수입, 그리고 모든 시설의 상태.</HH.UI.Page.Sub.overview>
   <HH.UI.Page.Sub.underworld>뒷방의 각 부분이 무엇을 하는지, 기다리는 제안, 속삭임, 수입을 보여줍니다.</HH.UI.Page.Sub.underworld>
+  <HH.UI.ModuleDesc.Attractions>지도에 어울리는 볼거리: 해변, 이글루, 전망대, 온천 등. 손님과 식민지 주민 모두를 위한 것입니다.</HH.UI.ModuleDesc.Attractions>
 </LanguageData>

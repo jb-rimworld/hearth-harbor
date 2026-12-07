@@ -30,4 +30,14 @@
   <HH_Venue_Salon.modExtensions.0.requirements.2.label>des sièges pour les invités en attente</HH_Venue_Salon.modExtensions.0.requirements.2.label>
   <HH_Venue_Salon.modExtensions.0.requirements.3.hint>Une bonne lumière rend une pièce accueillante après la tombée de la nuit.</HH_Venue_Salon.modExtensions.0.requirements.3.hint>
   <HH_Venue_Salon.modExtensions.0.requirements.3.label>un lampadaire</HH_Venue_Salon.modExtensions.0.requirements.3.label>
+  <HH_Venue_Arcade.description>Une salle pleine de machines clignotantes. Les invités glissent des pièces dans des bornes d'arcade, des flippers et tout ce que d'autres mods apportent à la fête, et jouent jusqu'à épuisement de leur chance ou de leur argent. Aucun personnel n'est nécessaire ; un colon ayant le type de travail Service dans les parages maintient les prix et la bonne humeur des invités.</HH_Venue_Arcade.description>
+  <HH_Venue_Arcade.label>salle d'arcade</HH_Venue_Arcade.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.hint>Bornes d'arcade, flippers, télévisions, pianos : tout ce qui figure dans la liste des loisirs et auquel les invités peuvent jouer. Le réglage Vie urbaine « Machines requises » fixe leur nombre.</HH_Venue_Arcade.modExtensions.0.requirements.0.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.label>machines de jeu</HH_Venue_Arcade.modExtensions.0.requirements.0.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.hint>Les machines électriques ont besoin de courant. Sans lui, elles restent éteintes.</HH_Venue_Arcade.modExtensions.0.requirements.1.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.label>du courant pour les machines</HH_Venue_Arcade.modExtensions.0.requirements.1.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.hint>Un banc ou un tabouret pour les invités qui attendent leur tour.</HH_Venue_Arcade.modExtensions.0.requirements.2.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.label>un endroit où s'asseoir</HH_Venue_Arcade.modExtensions.0.requirements.2.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.hint>Le néon fait de l'effet, mais les invités aiment aussi voir leurs pieds.</HH_Venue_Arcade.modExtensions.0.requirements.3.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.label>une lampe</HH_Venue_Arcade.modExtensions.0.requirements.3.label>
 </LanguageData>

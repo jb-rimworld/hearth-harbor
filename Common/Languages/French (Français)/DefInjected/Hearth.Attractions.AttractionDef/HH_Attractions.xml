@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Attr_AnimalExhibit.description>Un panneau dans un enclos clôturé (ou dans n'importe quelle pièce fermée) fait des animaux apprivoisés de la colonie une attraction. Les invités regardent depuis n'importe quel endroit situé à moins de quatre cases et offrant une vue dégagée ; les clôtures ne gênent pas. Quatre unités d'argent, plus deux par espèce présente, jusqu'à six espèces. Un enclos vide n'est pas une exposition.</HH_Attr_AnimalExhibit.description>
+  <HH_Attr_AnimalExhibit.label>exposition d'animaux</HH_Attr_AnimalExhibit.label>
+  <HH_Attr_AnimalExhibit.pitch>Vos animaux apprivoisés derrière une clôture : quatre d'argent plus deux par espèce.</HH_Attr_AnimalExhibit.pitch>
+  <HH_Attr_BeachStand.description>Un stand rayé sur le sable qui loue des transats et des parasols. Les invités se prélassent au soleil au bord de l'eau pour quelques pièces d'argent ; les colons s'y faufilent gratuitement. Nécessite une plage : du sable à côté d'une eau où l'on peut nager en toute sécurité.</HH_Attr_BeachStand.description>
+  <HH_Attr_BeachStand.label>stand de plage</HH_Attr_BeachStand.label>
+  <HH_Attr_BeachStand.pitch>Des transats sur votre plage : les invités paient pour bronzer.</HH_Attr_BeachStand.pitch>
+  <HH_Attr_BogBoardwalk.description>Des planches sur pilotis à travers la boue et le marais, pour que les invités voient le marécage sans en faire partie. Ils flânent de poteau en poteau en comptant les grenouilles. Proposée dans les biomes marécageux et sur les cartes dominées par le marais et la boue, où elle remplace le sentier nature ; les poteaux et les planches se dressent sur la boue et le marais.</HH_Attr_BogBoardwalk.description>
+  <HH_Attr_BogBoardwalk.label>passerelle de marais</HH_Attr_BogBoardwalk.label>
+  <HH_Attr_BogBoardwalk.pitch>Des planches au-dessus du marais : voir le marécage, garder ses bottes.</HH_Attr_BogBoardwalk.pitch>
+  <HH_Attr_CanopyWalk.description>Une tour en bois et un pont de corde qui traverse la cime des arbres, bien au-dessus de tout ce qui mord. Les invités le franchissent en chancelant, les deux mains sur la corde et l'air ravi. Proposé dans les jungles et les forêts d'au moins 200 arbres ; la tour a besoin d'arbres à proximité.</HH_Attr_CanopyWalk.description>
+  <HH_Attr_CanopyWalk.label>parcours dans la canopée</HH_Attr_CanopyWalk.label>
+  <HH_Attr_CanopyWalk.pitch>Un pont de corde à travers la cime des arbres.</HH_Attr_CanopyWalk.pitch>
+  <HH_Attr_CaveTour.description>Un râtelier de lanternes à l'entrée de la grotte, des casques accrochés à des patères et un guide qui a beaucoup d'opinions sur les stalactites. Les invités défilent dans les grottes une lanterne à la main ; quelques poteaux à lanterne ici et là les gardent de bonne humeur. Un colon de service comme guide (accueil) augmente le prix de 40 %. Proposée sur les cartes avec des grottes ; le râtelier se dresse sous la montagne.</HH_Attr_CaveTour.description>
+  <HH_Attr_CaveTour.label>visite de grotte</HH_Attr_CaveTour.label>
+  <HH_Attr_CaveTour.pitch>Une balade guidée à la lanterne à travers les grottes.</HH_Attr_CaveTour.pitch>
+  <HH_Attr_CaveTour.staff.label>guide</HH_Attr_CaveTour.staff.label>
+  <HH_Attr_DuneBoarding.description>Un râtelier de planches cirées au pied d'une grande dune. Les invités grimpent, glissent sur le ventre, secouent le sable et en redemandent. Nécessite beaucoup de sable ; fermé quand il est trop chaud pour y toucher.</HH_Attr_DuneBoarding.description>
+  <HH_Attr_DuneBoarding.label>sandboard sur dune</HH_Attr_DuneBoarding.label>
+  <HH_Attr_DuneBoarding.pitch>Des sandboards et une dune : monter, glisser, recommencer.</HH_Attr_DuneBoarding.pitch>
+  <HH_Attr_FireRing.description>Un cercle de pierres avec un feu au milieu et des rondins pour s'asseoir. Ouvert uniquement le soir et la nuit : les invités se rassemblent, fixent les flammes et racontent des histoires à dormir debout. Le feu brûle tant que le cercle existe, car personne n'a jamais été prié d'apporter du bois.</HH_Attr_FireRing.description>
+  <HH_Attr_FireRing.label>cercle de feu</HH_Attr_FireRing.label>
+  <HH_Attr_FireRing.pitch>Un feu du soir avec des bancs de rondins : histoires, mensonges, quatre d'argent.</HH_Attr_FireRing.pitch>
+  <HH_Attr_FishingPier.description>Un ponton de planches avec des cannes appuyées à la rambarde et un seau d'appâts. Les invités restent plantés là, une canne à la main, à attendre. Six d'argent pour l'attente, et pour le poisson occasionnel. À construire sur la rive ; de l'eau libre doit se trouver à portée.</HH_Attr_FishingPier.description>
+  <HH_Attr_FishingPier.label>ponton de pêche</HH_Attr_FishingPier.label>
+  <HH_Attr_FishingPier.pitch>Des cannes, des appâts et un ponton tranquille : six d'argent pour l'attente.</HH_Attr_FishingPier.pitch>
+  <HH_Attr_GlowWalk.description>Des poteaux à lanterne le long d'un sentier à travers les plantes lumineuses, ouvert à la nuit tombée quand toute la forêt s'illumine. Les invités flottent de lanterne en lanterne, la bouche entrouverte. Proposé dans la forêt luminescente, où il remplace le sentier nature.</HH_Attr_GlowWalk.description>
+  <HH_Attr_GlowWalk.label>sentier lumineux</HH_Attr_GlowWalk.label>
+  <HH_Attr_GlowWalk.pitch>Des poteaux à lanterne à travers la forêt luminescente, à la nuit tombée.</HH_Attr_GlowWalk.pitch>
+  <HH_Attr_GuestIgloo.description>Un vrai igloo en blocs de neige avec un lit de fourrure à l'intérieur : un lit d'invité avec une histoire. Il garde le dormeur au chaud jusqu'à -40 degrés, personne n'y attrape un rhume, et les invités paient un supplément pour ce séjour insolite. Utilisez-le comme n'importe quel lit d'invité (l'interrupteur de l'auberge fonctionne) ; les colons peuvent aussi y dormir.</HH_Attr_GuestIgloo.description>
+  <HH_Attr_GuestIgloo.label>igloo d'invités</HH_Attr_GuestIgloo.label>
+  <HH_Attr_GuestIgloo.pitch>Un lit d'invité en neige : chaud, étrange, et qui vaut un supplément.</HH_Attr_GuestIgloo.pitch>
+  <HH_Attr_HotSpringBath.description>Un bain carrelé à côté d'une source chaude naturelle. À côté d'un geyser de vapeur, la maison de bains aménage son propre bassin chaud. Les invités s'y trempent par tous les temps, en ressortent roses et paient sans se plaindre ; il n'y a pas de température minimale.</HH_Attr_HotSpringBath.description>
+  <HH_Attr_HotSpringBath.label>bain de source chaude</HH_Attr_HotSpringBath.label>
+  <HH_Attr_HotSpringBath.pitch>Se tremper dans l'eau chaude, quel que soit le temps.</HH_Attr_HotSpringBath.pitch>
+  <HH_Attr_KiteMeadow.description>Un stand qui loue des cerfs-volants et un bout de champ dégagé où rien ne gêne. Les invités courent, la ficelle à la main et un cerf-volant qui danse au-dessus d'eux, et le cerf-volant gagne toujours. Proposée sur les prairies et sur les terres fertiles ouvertes sans forêt ; ouverte en plein jour.</HH_Attr_KiteMeadow.description>
+  <HH_Attr_KiteMeadow.label>prairie aux cerfs-volants</HH_Attr_KiteMeadow.label>
+  <HH_Attr_KiteMeadow.pitch>Des cerfs-volants loués au-dessus d'un champ ouvert : les invités courent, les cerfs-volants gagnent.</HH_Attr_KiteMeadow.pitch>
+  <HH_Attr_LavaDeck.description>Un bunker de basalte avec une fente de vision rougeoyante, construit à une distance respectueuse de la roche en fusion. Les invités fixent la lueur, sentent leurs sourcils chauffer et paient bien pour la vue. Nécessite de la lave ou beaucoup de sol volcanique à proximité.</HH_Attr_LavaDeck.description>
+  <HH_Attr_LavaDeck.label>terrasse de lave</HH_Attr_LavaDeck.label>
+  <HH_Attr_LavaDeck.pitch>Observer la lave depuis un bunker très sûr.</HH_Attr_LavaDeck.pitch>
+  <HH_Attr_MudBath.description>Une fosse de boue chaude bordée de bois. Les invités y entrent, deviennent silencieux, en ressortent et reparaissent avec un teint éclatant et une odeur légèrement suspecte. Proposé dans les zones humides, sur les sols volcaniques et là où la terre est chaude.</HH_Attr_MudBath.description>
+  <HH_Attr_MudBath.label>bain de boue</HH_Attr_MudBath.label>
+  <HH_Attr_MudBath.pitch>Une fosse de boue chaude : un spa à creuser soi-même.</HH_Attr_MudBath.pitch>
+  <HH_Attr_NatureTrail.description>Une boucle balisée à travers la verdure : un poteau de départ, des marques peintes le long du chemin. Les invités flânent de panneau en panneau, respirent à pleins poumons et se sentent mieux. Convient aux forêts, aux jungles et aux prairies ; les marais et la forêt luminescente ont leurs propres sentiers.</HH_Attr_NatureTrail.description>
+  <HH_Attr_NatureTrail.label>sentier nature</HH_Attr_NatureTrail.label>
+  <HH_Attr_NatureTrail.pitch>Une boucle balisée à travers la verdure.</HH_Attr_NatureTrail.pitch>
+  <HH_Attr_OasisShade.description>Un grand auvent rayé sur quatre poteaux avec des chaises longues dessous : le seul endroit à des lieues à la ronde où le soleil ne gagne pas. Les invités s'allongent à l'ombre et paient pour ce privilège. Proposée dans les déserts, les broussailles arides et partout où les étés sont brûlants.</HH_Attr_OasisShade.description>
+  <HH_Attr_OasisShade.label>ombre d'oasis</HH_Attr_OasisShade.label>
+  <HH_Attr_OasisShade.pitch>Un coin d'ombre pour attendre que le soleil passe.</HH_Attr_OasisShade.pitch>
+  <HH_Attr_Overlook.description>Une plate-forme de bois surélevée avec une rambarde et la plus belle vue de la carte. Les invités s'arrêtent, regardent, respirent profondément et glissent une pièce dans la longue-vue. Convient à toutes les cartes.</HH_Attr_Overlook.description>
+  <HH_Attr_Overlook.label>belvédère</HH_Attr_Overlook.label>
+  <HH_Attr_Overlook.pitch>Une plate-forme avec vue : les invités s'arrêtent, regardent et soupirent d'aise.</HH_Attr_Overlook.pitch>
+  <HH_Attr_PhotoSpot.description>Un panneau peint avec des trous pour les visages : se placer derrière, sourire, clic. Gratuit, et les photos font leur chemin jusqu'à la maison et font un peu monter la renommée de la colonie. Le flash est inclus.</HH_Attr_PhotoSpot.description>
+  <HH_Attr_PhotoSpot.label>coin photo</HH_Attr_PhotoSpot.label>
+  <HH_Attr_PhotoSpot.pitch>Un panneau à trous pour les visages : gratuit, et les photos font circuler votre nom.</HH_Attr_PhotoSpot.pitch>
+  <HH_Attr_PicnicGrounds.description>Une table en planches avec une nappe à carreaux et une couverture dans l'herbe. Les invités n'apportent rien et paient cinq d'argent pour le privilège de manger dehors. Convient à toute carte disposant d'un coin de terrain dégagé.</HH_Attr_PicnicGrounds.description>
+  <HH_Attr_PicnicGrounds.label>aire de pique-nique</HH_Attr_PicnicGrounds.label>
+  <HH_Attr_PicnicGrounds.pitch>Une table et une couverture : les invités mangent dehors et appellent ça des vacances.</HH_Attr_PicnicGrounds.pitch>
+  <HH_Attr_PolarPlunge.description>Une cabane de réchauffement avec un trou creusé dans la glace juste à côté. Les invités y courent, hurlent, ressortent en courant et s'assoient près du poêle avec une couverture et le visage écarlate. Les colons s'y mettent aussi, gratuitement et pour des raisons. Fonctionne sur la glace (pas besoin d'eau libre) et sur les cartes enneigées avec un lac ; ouvert tant qu'il fait vraiment froid.</HH_Attr_PolarPlunge.description>
+  <HH_Attr_PolarPlunge.label>bain polaire</HH_Attr_PolarPlunge.label>
+  <HH_Attr_PolarPlunge.pitch>Sauter dans le trou de glace, puis se réchauffer dans la cabane.</HH_Attr_PolarPlunge.pitch>
+  <HH_Attr_ResearchStation.description>Une station de terrain avec une table à spécimens, des bocaux et un bloc-notes pour tout ce qui rampe ou fleurit. Les invités paient pour aider ; chaque visite terminée fait avancer un peu votre recherche en cours (15 points par défaut, quelques visites par jour, 0 la désactive dans les réglages). Les colons étudient gratuitement. Convient aux forêts, aux jungles, aux zones humides, aux terres luminescentes et aux cartes riches en faune.</HH_Attr_ResearchStation.description>
+  <HH_Attr_ResearchStation.label>station de recherche</HH_Attr_ResearchStation.label>
+  <HH_Attr_ResearchStation.pitch>Une station de terrain : les invités étudient, votre recherche avance.</HH_Attr_ResearchStation.pitch>
+  <HH_Attr_RuinTour.description>Un pupitre de guide au bord des vieux murs et une plaque d'information d'une précision pleine d'assurance. Les invités suivent un guide à travers les ruines, hochent la tête devant chaque mur et demandent si quelque chose y vit encore. Un colon de service comme guide (accueil) augmente le prix de 40 %. Proposée sur les cartes avec d'anciennes ruines ; le pupitre peut se dresser sous un toit en ruine.</HH_Attr_RuinTour.description>
+  <HH_Attr_RuinTour.label>visite des ruines</HH_Attr_RuinTour.label>
+  <HH_Attr_RuinTour.pitch>Une balade guidée à travers les anciennes ruines.</HH_Attr_RuinTour.pitch>
+  <HH_Attr_RuinTour.staff.label>guide</HH_Attr_RuinTour.staff.label>
+  <HH_Attr_SkiSlope.description>Un chalet de ski au pied d'une piste et un pylône de remontée tout en haut. Les invités montent, dévalent la pente dans un nuage de poudreuse et paient à l'heure. Nécessite des hivers enneigés et des montagnes ou de grandes collines ; ouverte seulement tant qu'il y a de la neige et qu'il ne fait pas un froid de canard.</HH_Attr_SkiSlope.description>
+  <HH_Attr_SkiSlope.label>piste de ski</HH_Attr_SkiSlope.label>
+  <HH_Attr_SkiSlope.pitch>Du ski contre de l'argent : une piste, un chalet et une remontée.</HH_Attr_SkiSlope.pitch>
+  <HH_Attr_SnowballField.description>Un petit mur de neige tassée et un tableau d'affichage : tout ce qu'il faut pour une bataille de boules de neige. Les invités courent, se baissent et lancent tant qu'il y a de la neige au sol ; les colons se joignent à eux gratuitement. Proposé sur les cartes aux hivers enneigés, ouvert tant qu'il y a de la neige.</HH_Attr_SnowballField.description>
+  <HH_Attr_SnowballField.label>terrain de boules de neige</HH_Attr_SnowballField.label>
+  <HH_Attr_SnowballField.pitch>Des batailles de boules de neige tant qu'il y a de la neige au sol.</HH_Attr_SnowballField.pitch>
+  <HH_Attr_Stargazing.description>Une plate-forme sombre avec un télescope en laiton sous un ciel que rien n'obstrue. Ouverte la nuit, proposée là où l'air est sec ou froid et où les étoiles semblent proches. Les invités restent debout, disent « oh » et demandent laquelle est Mars.</HH_Attr_Stargazing.description>
+  <HH_Attr_Stargazing.label>observation des étoiles</HH_Attr_Stargazing.label>
+  <HH_Attr_Stargazing.pitch>Le ciel nocturne depuis une plate-forme et un télescope : six d'argent le coup d'œil.</HH_Attr_Stargazing.pitch>
+  <HH_Attr_SwimArea.description>Une tour de sauveteur et une ligne de bouées délimitent un tronçon d'eau peu profonde et sûr. Les invités nagent entre les bouées quand il fait assez chaud (18 °C et plus) ; avec un colon de service dans la tour, ils paient plus. Tout le monde sort de l'eau immédiatement quand un prédateur ou un pillard s'approche.</HH_Attr_SwimArea.description>
+  <HH_Attr_SwimArea.label>zone de baignade</HH_Attr_SwimArea.label>
+  <HH_Attr_SwimArea.pitch>Baignade sûre sur votre rivage, seulement les jours doux.</HH_Attr_SwimArea.pitch>
+  <HH_Attr_SwimArea.staff.label>sauveteur</HH_Attr_SwimArea.staff.label>
+  <HH_Attr_TreehouseSuite.description>Un lit double sur une plate-forme feuillue perchée dans les arbres, accessible par une échelle de corde. Les invités pour la nuit paient 50 % de supplément pour le séjour et s'en souviennent avec plaisir ; la plate-forme protège de la pluie et personne ne compte cela comme dormir dehors. Proposée dans les forêts et les jungles, et le lit a besoin d'arbres à proximité.</HH_Attr_TreehouseSuite.description>
+  <HH_Attr_TreehouseSuite.label>suite dans les arbres</HH_Attr_TreehouseSuite.label>
+  <HH_Attr_TreehouseSuite.pitch>Un lit dans la cime des arbres : des nuits haut de gamme, personne ne dort dehors.</HH_Attr_TreehouseSuite.pitch>
+  <HH_Attr_WildlifeHide.description>Une cabane basse en bois avec un toit de gazon et une fente d'observation, et une mangeoire pour attirer les voisins. Les invités restent immobiles, chuchotent et s'extasient devant un moineau. Convient aux cartes pleines d'animaux, d'arbres, d'herbe ou de broussailles sèches ; ouvert en plein jour, qu'il pleuve ou non.</HH_Attr_WildlifeHide.description>
+  <HH_Attr_WildlifeHide.label>affût d'observation</HH_Attr_WildlifeHide.label>
+  <HH_Attr_WildlifeHide.pitch>Un affût avec une mangeoire : les invités chuchotent aux moineaux.</HH_Attr_WildlifeHide.pitch>
+</LanguageData>

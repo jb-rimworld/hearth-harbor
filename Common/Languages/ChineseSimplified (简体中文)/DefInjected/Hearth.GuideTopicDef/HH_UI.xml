@@ -39,4 +39,42 @@
   <HH_Guide_BackRoom.steps.3.label>等待第一次帮派来访。</HH_Guide_BackRoom.steps.3.label>
   <HH_Guide_BackRoom.steps.4.description>帮派把赃物卖给它，也从它的存货里买东西。它用自己的现金箱付款。</HH_Guide_BackRoom.steps.4.description>
   <HH_Guide_BackRoom.steps.4.label>建一个销赃柜台。</HH_Guide_BackRoom.steps.4.label>
+  <HH_Guide_Arcade.description>访客在游戏机上按次付费，机器可以是你自己的，也可以来自其他模组。</HH_Guide_Arcade.description>
+  <HH_Guide_Arcade.label>游戏厅</HH_Guide_Arcade.label>
+  <HH_Guide_Arcade.steps.0.description>两件游玩建筑就能组成一间游戏厅：街机柜、弹珠台，或者游戏本体和其他模组的娱乐建筑。不需要员工。</HH_Guide_Arcade.steps.0.description>
+  <HH_Guide_Arcade.steps.0.label>在有游戏机的房间里放一块场所牌，选择游戏厅。</HH_Guide_Arcade.steps.0.label>
+  <HH_Guide_Arcade.steps.1.description>没有人时，游戏厅以折扣价自助运行。有人时，访客付全价，也玩得更开心。</HH_Guide_Arcade.steps.1.description>
+  <HH_Guide_Arcade.steps.1.label>可选：让一名有服务工作类型的殖民者站在房间里。</HH_Guide_Arcade.steps.1.label>
+  <HH_Guide_Arcade.steps.2.description>在游戏厅内默认开启，其他地方默认关闭。殖民者永远免费玩。</HH_Guide_Arcade.steps.2.description>
+  <HH_Guide_Arcade.steps.2.label>用机器上的“向访客收费”开关来改变由谁付钱。</HH_Guide_Arcade.steps.2.label>
+  <HH_Guide_Attractions.description>适合你地图的景观。访客付费参观，殖民者免费享受。</HH_Guide_Attractions.description>
+  <HH_Guide_Attractions.label>景点</HH_Guide_Attractions.label>
+  <HH_Guide_Attractions.steps.0.description>你地图的特征（海岸、多雪冬季、森林、熔岩、洞穴……）决定了这里能建什么。不适合地图的景点会保持隐藏。</HH_Guide_Attractions.steps.0.description>
+  <HH_Guide_Attractions.steps.0.label>打开景点页面，看看你的地图。</HH_Guide_Attractions.steps.0.label>
+  <HH_Guide_Attractions.steps.1.description>它们在建造菜单的景点标签页里。每一个都需要周围有合适的地面，比如海滩摊位需要紧挨着可游泳之水的沙地。上锁的会告诉你什么能解锁它。</HH_Guide_Attractions.steps.1.description>
+  <HH_Guide_Attractions.steps.1.label>从适合你的地图一栏里建一个景点。</HH_Guide_Attractions.steps.1.label>
+  <HH_Guide_Attractions.steps.2.description>营业时间、天气和季节都有影响。建好的景点也会带来当日游客。</HH_Guide_Attractions.steps.2.description>
+  <HH_Guide_Attractions.steps.2.label>让一位访客付费参观一次。</HH_Guide_Attractions.steps.2.label>
+  <HH_Guide_DayTourists.description>只为一件事而来的游客，花掉银币，当天就走。人数由节奏和“当日游客频率”设置决定。</HH_Guide_DayTourists.description>
+  <HH_Guide_DayTourists.label>当日游客</HH_Guide_DayTourists.label>
+  <HH_Guide_DayTourists.steps.0.description>赌场、餐厅、酒馆、商店、水疗馆、电影院或游戏厅，或者任何一个景点。没准备好的场所一个人也招不来。</HH_Guide_DayTourists.steps.0.description>
+  <HH_Guide_DayTourists.steps.0.label>给他们一个来的理由：一个准备就绪的场所，或一个建好的景点。</HH_Guide_DayTourists.steps.0.label>
+  <HH_Guide_DayTourists.steps.1.description>每一批游客都只为一个目的而来。办完事后他们再多留几个小时，最多再去一个地方，然后回家。第一批会收到一封信，之后的每天一条汇总消息。</HH_Guide_DayTourists.steps.1.description>
+  <HH_Guide_DayTourists.steps.1.label>等待第一批当日游客。</HH_Guide_DayTourists.steps.1.label>
+  <HH_Guide_DayTourists.steps.2.description>当日游客各行汇总了今天和昨天的情况，包括发现目的地关门、爆满或太贵的那些批次。</HH_Guide_DayTourists.steps.2.description>
+  <HH_Guide_DayTourists.steps.2.label>在访客页面看看他们的表现。</HH_Guide_DayTourists.steps.2.label>
+  <HH_Guide_PaceUnlocks.description>你的旅店有多忙，以及它的建筑如何解锁。两者都是设置，随时可以更改。</HH_Guide_PaceUnlocks.description>
+  <HH_Guide_PaceUnlocks.label>节奏与解锁</HH_Guide_PaceUnlocks.label>
+  <HH_Guide_PaceUnlocks.steps.0.description>轻松模式带来更少、更小的过夜团体，间隔更宽，来信也更安静。繁忙模式是1.3.1版的过夜节奏。该设置位于模组设置的旅店页面顶部。</HH_Guide_PaceUnlocks.steps.0.description>
+  <HH_Guide_PaceUnlocks.steps.0.label>选择节奏：轻松（默认）、标准、繁忙或自定义。</HH_Guide_PaceUnlocks.steps.0.label>
+  <HH_Guide_PaceUnlocks.steps.1.description>访客：接待访客会逐步解锁建筑。科技水平：凡是与你殖民地科技水平相符的立刻开放。研究：与以前一样，使用 Hearth &amp; Harbor 的研究项目。</HH_Guide_PaceUnlocks.steps.1.description>
+  <HH_Guide_PaceUnlocks.steps.1.label>选择解锁模式：访客（默认）、科技水平或研究。</HH_Guide_PaceUnlocks.steps.1.label>
+  <HH_Guide_PaceUnlocks.steps.2.description>在访客模式下，每位平安离开的过夜访客计一个访客点，每位当日游客计半个点。3点解锁旅店经营和更多景点。解锁页面会显示接下来是什么。在其他模式下，这一步会自动打勾。</HH_Guide_PaceUnlocks.steps.2.description>
+  <HH_Guide_PaceUnlocks.steps.2.label>达到第一个解锁阶段：首批常客。</HH_Guide_PaceUnlocks.steps.2.label>
+  <HH_Guide_PaidRestrooms.description>有了 Dubs Bad Hygiene，访客要为厕所、淋浴和浴缸付费。</HH_Guide_PaidRestrooms.description>
+  <HH_Guide_PaidRestrooms.label>收费洗手间</HH_Guide_PaidRestrooms.label>
+  <HH_Guide_PaidRestrooms.steps.0.description>访客上厕所付2银币，淋浴4银币，泡澡8银币。客房的浴室保持免费：已含在房价里。每件设施都有自己的“向访客收费”开关。</HH_Guide_PaidRestrooms.steps.0.description>
+  <HH_Guide_PaidRestrooms.steps.0.label>在场所房间里放一个马桶，或者放在一间小浴室里，且这间浴室的门通向场所房间。</HH_Guide_PaidRestrooms.steps.0.label>
+  <HH_Guide_PaidRestrooms.steps.1.description>默认情况下他们会去别处找。内急的人无论如何都会用，免费，而且闷闷不乐。费用和这条规则在模组设置的旅店页面。</HH_Guide_PaidRestrooms.steps.1.description>
+  <HH_Guide_PaidRestrooms.steps.1.label>决定付不起钱的访客会怎么样。</HH_Guide_PaidRestrooms.steps.1.label>
 </LanguageData>

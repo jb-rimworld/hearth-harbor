@@ -30,4 +30,14 @@
   <HH_Venue_Salon.modExtensions.0.requirements.2.label>sedadla pro čekající hosty</HH_Venue_Salon.modExtensions.0.requirements.2.label>
   <HH_Venue_Salon.modExtensions.0.requirements.3.hint>Dobré světlo dělá z místnosti po setmění příjemné místo.</HH_Venue_Salon.modExtensions.0.requirements.3.hint>
   <HH_Venue_Salon.modExtensions.0.requirements.3.label>stojací lampa</HH_Venue_Salon.modExtensions.0.requirements.3.label>
+  <HH_Venue_Arcade.description>Místnost plná blikajících automatů. Hosté hází mince do skříní, pinballových stolů a čehokoli, co přinesou jiné mody, a hrají, dokud jim nedojde štěstí nebo stříbro. Personál není nutný; kolonista s pracovním typem Obsluha poblíž udržuje ceny nahoře a hosty spokojené.</HH_Venue_Arcade.description>
+  <HH_Venue_Arcade.label>herna</HH_Venue_Arcade.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.hint>Arkádové automaty, pinballové stoly, televize, piana: cokoli ze seznamu zábav, co mohou hosté hrát. Kolik jich je třeba, určuje nastavení Městského života „Potřebné automaty“.</HH_Venue_Arcade.modExtensions.0.requirements.0.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.0.label>herní automaty</HH_Venue_Arcade.modExtensions.0.requirements.0.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.hint>Elektrické automaty potřebují proud. Bez něj zůstanou tmavé.</HH_Venue_Arcade.modExtensions.0.requirements.1.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.1.label>proud pro automaty</HH_Venue_Arcade.modExtensions.0.requirements.1.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.hint>Lavice nebo stolička pro hosty čekající na řadu.</HH_Venue_Arcade.modExtensions.0.requirements.2.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.2.label>kde sedět</HH_Venue_Arcade.modExtensions.0.requirements.2.label>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.hint>Neon vypadá dobře, ale hosté taky rádi vidí na své nohy.</HH_Venue_Arcade.modExtensions.0.requirements.3.hint>
+  <HH_Venue_Arcade.modExtensions.0.requirements.3.label>lampa</HH_Venue_Arcade.modExtensions.0.requirements.3.label>
 </LanguageData>

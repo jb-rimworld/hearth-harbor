@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Purpose_Arcade.description>Venus jouer sur les machines de votre salle d'arcade.</HH_Purpose_Arcade.description>
+  <HH_Purpose_Arcade.label>la salle d'arcade</HH_Purpose_Arcade.label>
+  <HH_Purpose_Casino.description>Venus jouer aux tables et aux machines.</HH_Purpose_Casino.description>
+  <HH_Purpose_Casino.label>soirée casino</HH_Purpose_Casino.label>
+  <HH_Purpose_City.description>Venus se promener en ville : parc, courses en taxi, un peu de tout.</HH_Purpose_City.description>
+  <HH_Purpose_City.label>une journée en ville</HH_Purpose_City.label>
+  <HH_Purpose_Culture.description>Venus pour le cinéma, la galerie, le salon ou la chapelle.</HH_Purpose_Culture.description>
+  <HH_Purpose_Culture.label>culture</HH_Purpose_Culture.label>
+  <HH_Purpose_Dine.description>Venus manger au restaurant : taverne, restaurant, haute gastronomie.</HH_Purpose_Dine.description>
+  <HH_Purpose_Dine.label>un bon repas</HH_Purpose_Dine.label>
+  <HH_Purpose_Outdoors.description>Venus pour un site de votre carte : plage, belvédère, source chaude et autres.</HH_Purpose_Outdoors.description>
+  <HH_Purpose_Outdoors.label>la nature</HH_Purpose_Outdoors.label>
+  <HH_Purpose_Shop.description>Venus faire un tour dans les boutiques et au marché.</HH_Purpose_Shop.description>
+  <HH_Purpose_Shop.label>les achats</HH_Purpose_Shop.label>
+  <HH_Purpose_Spa.description>Venus se tremper, transpirer et se faire chouchouter.</HH_Purpose_Spa.description>
+  <HH_Purpose_Spa.label>une journée au spa</HH_Purpose_Spa.label>
+</LanguageData>

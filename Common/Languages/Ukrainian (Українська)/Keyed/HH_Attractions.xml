@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH.Attr.AlwaysOpen>завжди</HH.Attr.AlwaysOpen>
+  <HH.Attr.Closed.Cold>надто холодно ({0} &lt; {1})</HH.Attr.Closed.Cold>
+  <HH.Attr.Closed.Dark>лише за денного світла</HH.Attr.Closed.Dark>
+  <HH.Attr.Closed.Hot>надто спекотно ({0} &gt; {1})</HH.Attr.Closed.Hot>
+  <HH.Attr.Closed.Hours>поза годинами роботи ({0})</HH.Attr.Closed.Hours>
+  <HH.Attr.Closed.Module>модуль вимкнено</HH.Attr.Closed.Module>
+  <HH.Attr.Closed.Night>лише вночі</HH.Attr.Closed.Night>
+  <HH.Attr.Closed.NoRoom>немає вільної землі довкола</HH.Attr.Closed.NoRoom>
+  <HH.Attr.Closed.NoSeat>місця для сидіння ще не збудовано</HH.Attr.Closed.NoSeat>
+  <HH.Attr.Closed.NoSwim>немає безпечної води поблизу</HH.Attr.Closed.NoSwim>
+  <HH.Attr.Closed.Roof>потрібне відкрите небо</HH.Attr.Closed.Roof>
+  <HH.Attr.Closed.Site>ділянка втратила: {0} ({1}/{2} клітинок)</HH.Attr.Closed.Site>
+  <HH.Attr.Closed.Staff>немає чергового: {0}</HH.Attr.Closed.Staff>
+  <HH.Attr.Closed.Trait>зараз потрібно: {0}</HH.Attr.Closed.Trait>
+  <HH.Attr.Closed.Weather>погана погода ({0})</HH.Attr.Closed.Weather>
+  <HH.Attr.ClosedBecause>Зачинено: {0}</HH.Attr.ClosedBecause>
+  <HH.Attr.ColonistsMayUse>Колоністи можуть користуватися</HH.Attr.ColonistsMayUse>
+  <HH.Attr.ColonistsMayUseDesc>Колоністи можуть користуватися цим для відпочинку (безкоштовно).</HH.Attr.ColonistsMayUseDesc>
+  <HH.Attr.Ev.AnimalRich>біом, багатий на тварин</HH.Attr.Ev.AnimalRich>
+  <HH.Attr.Ev.Beach>клітинок пляжу: {0}</HH.Attr.Ev.Beach>
+  <HH.Attr.Ev.Biome>біом: {0}</HH.Attr.Ev.Biome>
+  <HH.Attr.Ev.CaveTile>тайл із печерами</HH.Attr.Ev.CaveTile>
+  <HH.Attr.Ev.Caves>клітинок печер: {0}</HH.Attr.Ev.Caves>
+  <HH.Attr.Ev.Coastal>прибережний тайл</HH.Attr.Ev.Coastal>
+  <HH.Attr.Ev.ColdMonths>місяців нижче 0 °C: {0}</HH.Attr.Ev.ColdMonths>
+  <HH.Attr.Ev.Hills>горбиста місцевість</HH.Attr.Ev.Hills>
+  <HH.Attr.Ev.HotMonths>місяців вище 25 °C: {0}</HH.Attr.Ev.HotMonths>
+  <HH.Attr.Ev.Landmark>орієнтир: {0}</HH.Attr.Ev.Landmark>
+  <HH.Attr.Ev.MinTemp>найхолодніший місяць: {0} °C</HH.Attr.Ev.MinTemp>
+  <HH.Attr.Ev.Mutator>особливість карти: {0}</HH.Attr.Ev.Mutator>
+  <HH.Attr.Ev.Pens>тварин у загонах: {0}</HH.Attr.Ev.Pens>
+  <HH.Attr.Ev.PlantRich>буйна рослинність</HH.Attr.Ev.PlantRich>
+  <HH.Attr.Ev.Snow>сніг на землі</HH.Attr.Ev.Snow>
+  <HH.Attr.Ev.Terrain>{1}: {0} клітинок</HH.Attr.Ev.Terrain>
+  <HH.Attr.Ev.ThickRoof>клітинок під гірським дахом: {0}</HH.Attr.Ev.ThickRoof>
+  <HH.Attr.Ev.Things>{0} на карті</HH.Attr.Ev.Things>
+  <HH.Attr.Ev.Trees>дерев: {0}</HH.Attr.Ev.Trees>
+  <HH.Attr.Ev.WarmMonths>місяців вище 15 °C: {0}</HH.Attr.Ev.WarmMonths>
+  <HH.Attr.Ev.Wild>диких тварин: {0}</HH.Attr.Ev.Wild>
+  <HH.Attr.Free>безкоштовно</HH.Attr.Free>
+  <HH.Attr.GuestsMayUse>Відкрито для гостей</HH.Attr.GuestsMayUse>
+  <HH.Attr.GuestsMayUseDesc>Гості можуть відвідувати цю атракцію та платити за неї.</HH.Attr.GuestsMayUseDesc>
+  <HH.Attr.Hint>На цій карті пасувала б така атракція: {0}{1}. Гостям вона дуже сподобалася б: див. сторінку «Атракції».</HH.Attr.Hint>
+  <HH.Attr.HoursGizmo>Години: {0}</HH.Attr.HoursGizmo>
+  <HH.Attr.HoursGizmoDesc>Перемикає години роботи: завжди, 6–22, 8–20, 18–6.</HH.Attr.HoursGizmoDesc>
+  <HH.Attr.Inspect>відвідувань: {0}, срібла: {1} · ціна {2}</HH.Attr.Inspect>
+  <HH.Attr.Kind.DeepWater>глибока вода</HH.Attr.Kind.DeepWater>
+  <HH.Attr.Kind.Glow>сяюча земля</HH.Attr.Kind.Glow>
+  <HH.Attr.Kind.Gravel>гравій</HH.Attr.Kind.Gravel>
+  <HH.Attr.Kind.HotSpring>гаряче джерело</HH.Attr.Kind.HotSpring>
+  <HH.Attr.Kind.Ice>лід</HH.Attr.Kind.Ice>
+  <HH.Attr.Kind.Lava>лава</HH.Attr.Kind.Lava>
+  <HH.Attr.Kind.Marsh>болото</HH.Attr.Kind.Marsh>
+  <HH.Attr.Kind.Mud>багнюка</HH.Attr.Kind.Mud>
+  <HH.Attr.Kind.Ocean>морська вода</HH.Attr.Kind.Ocean>
+  <HH.Attr.Kind.River>річкова вода</HH.Attr.Kind.River>
+  <HH.Attr.Kind.Rock>камінь</HH.Attr.Kind.Rock>
+  <HH.Attr.Kind.Sand>пісок</HH.Attr.Kind.Sand>
+  <HH.Attr.Kind.Soil>ґрунт</HH.Attr.Kind.Soil>
+  <HH.Attr.Kind.StillFresh>стояча прісна вода</HH.Attr.Kind.StillFresh>
+  <HH.Attr.Kind.SwimSafe>безпечна для купання вода</HH.Attr.Kind.SwimSafe>
+  <HH.Attr.Kind.Toxic>токсична вода</HH.Attr.Kind.Toxic>
+  <HH.Attr.Kind.Volcanic>вулканічна земля</HH.Attr.Kind.Volcanic>
+  <HH.Attr.Kind.Water>вода</HH.Attr.Kind.Water>
+  <HH.Attr.NoBuilding>немає споруди</HH.Attr.NoBuilding>
+  <HH.Attr.NoFit>Ця карта їй більше не підходить.</HH.Attr.NoFit>
+  <HH.Attr.Open>Відкрито</HH.Attr.Open>
+  <HH.Attr.Page.Anywhere>підходить для будь-якої карти</HH.Attr.Page.Anywhere>
+  <HH.Attr.Page.Build>Збудувати</HH.Attr.Page.Build>
+  <HH.Attr.Page.Built>Збудовано</HH.Attr.Page.Built>
+  <HH.Attr.Page.Elsewhere>Не на цій карті (увімкнено показ усіх)</HH.Attr.Page.Elsewhere>
+  <HH.Attr.Page.Fits>Підходить вашій карті</HH.Attr.Page.Fits>
+  <HH.Attr.Page.More>Ще тут ({0})</HH.Attr.Page.More>
+  <HH.Attr.Page.Needs>потрібно: {0}</HH.Attr.Page.Needs>
+  <HH.Attr.Page.NoFits>Усе, що підходить, збудовано.</HH.Attr.Page.NoFits>
+  <HH.Attr.Page.NoTraits>Нічого особливого: загальні атракції підходять для будь-якої карти.</HH.Attr.Page.NoTraits>
+  <HH.Attr.Page.NoneBuilt>Жодної атракції ще не збудовано.</HH.Attr.Page.NoneBuilt>
+  <HH.Attr.Page.NotHere>тут не пропонується</HH.Attr.Page.NotHere>
+  <HH.Attr.Page.Show>Показувати</HH.Attr.Page.Show>
+  <HH.Attr.Page.Stats>відвідувань гостей: {0}, відвідувань колоністів: {1}, срібла: {2}</HH.Attr.Page.Stats>
+  <HH.Attr.Page.Sub>Атракції під цю карту. Гості платять за їх відвідування, колоністи насолоджуються ними безкоштовно.</HH.Attr.Page.Sub>
+  <HH.Attr.Page.Tier>рівень {0}</HH.Attr.Page.Tier>
+  <HH.Attr.Page.Title>Атракції</HH.Attr.Page.Title>
+  <HH.Attr.Page.Why>Чому тут: {0}</HH.Attr.Page.Why>
+  <HH.Attr.Page.YourMap>Ваша карта</HH.Attr.Page.YourMap>
+  <HH.Attr.PerHour> на годину</HH.Attr.PerHour>
+  <HH.Attr.Place.NearCore>Має стояти в межах {0} клітинок від: {1}</HH.Attr.Place.NearCore>
+  <HH.Attr.Place.Need>Потрібно {0} клітинок ({1}) в межах {2} клітинок (тут {3})</HH.Attr.Place.Need>
+  <HH.Attr.Place.Roof>Потрібне відкрите небо</HH.Attr.Place.Roof>
+  <HH.Attr.PriceGizmo>Ціна ×{0}</HH.Attr.PriceGizmo>
+  <HH.Attr.PriceGizmoDesc>Перемикає коефіцієнт ціни цієї атракції (зараз {0}).</HH.Attr.PriceGizmoDesc>
+  <HH.Attr.Removal>Атракції: знято ефектів комфорту: {0}; споруди лишаються на місцях.</HH.Attr.Removal>
+  <HH.Attr.Report.Sit>відпочиває тут: {0}.</HH.Attr.Report.Sit>
+  <HH.Attr.Report.Swim>купається: {0}.</HH.Attr.Report.Swim>
+  <HH.Attr.Report.Wander>розважається: {0}.</HH.Attr.Report.Wander>
+  <HH.Attr.Report.Watch>милується: {0}.</HH.Attr.Report.Watch>
+  <HH.Attr.Review.1>Дуже сподобалося: {0}.</HH.Attr.Review.1>
+  <HH.Attr.Review.2>{0} — найкраще, що було за день.</HH.Attr.Review.2>
+  <HH.Attr.Review.3>Повернуся ще раз, хоча б заради «{0}».</HH.Attr.Review.3>
+  <HH.Attr.Review.Bed>Ночував у «{0}»: незабутньо.</HH.Attr.Review.Bed>
+  <HH.Attr.StaffOff>Немає чергового: {0}</HH.Attr.StaffOff>
+  <HH.Attr.StaffOn>{0} на посту: {1}</HH.Attr.StaffOn>
+  <HH.Attr.Swim.Danger>поруч: {0}</HH.Attr.Swim.Danger>
+  <HH.Attr.Swim.Hurt>стікає кров'ю</HH.Attr.Swim.Hurt>
+  <HH.Attr.Theme.Everywhere>усюди</HH.Attr.Theme.Everywhere>
+  <HH.Attr.Theme.Heat>спека</HH.Attr.Theme.Heat>
+  <HH.Attr.Theme.Shore>берег</HH.Attr.Theme.Shore>
+  <HH.Attr.Theme.Snow>сніг</HH.Attr.Theme.Snow>
+  <HH.Attr.Theme.Underground>під землею</HH.Attr.Theme.Underground>
+  <HH.Attr.Theme.Wild>дика природа</HH.Attr.Theme.Wild>
+  <HH.Setting.attr.colonistsUse>Колоністи користуються атракціями</HH.Setting.attr.colonistsUse>
+  <HH.Setting.attr.colonistsUse.Desc>Колоністи використовують збудовані атракції як безкоштовний відпочинок, якщо за місце ніхто не платить.</HH.Setting.attr.colonistsUse.Desc>
+  <HH.Setting.attr.cooldownHours>Годин між візитами на гостя</HH.Setting.attr.cooldownHours>
+  <HH.Setting.attr.cooldownHours.Desc>Гість відвідує одну й ту саму атракцію не частіше одного разу за цей час.</HH.Setting.attr.cooldownHours.Desc>
+  <HH.Setting.attr.dayTrips>Атракції приваблюють денні поїздки</HH.Setting.attr.dayTrips>
+  <HH.Setting.attr.dayTrips.Desc>Збудовані атракції стають приводом для денних туристів приїхати (потрібен темп корчми з денними поїздками).</HH.Setting.attr.dayTrips.Desc>
+  <HH.Setting.attr.desireScale>Інтерес гостей до атракцій</HH.Setting.attr.desireScale>
+  <HH.Setting.attr.desireScale.Desc>Визначає, наскільки сильно гості хочуть відвідувати атракції. 0 = ніколи.</HH.Setting.attr.desireScale.Desc>
+  <HH.Setting.attr.hints>Підказка щодо карти</HH.Setting.attr.hints>
+  <HH.Setting.attr.hints.Desc>Одне повідомлення на карту, після приходу перших гостей, із назвою атракції, що пасує цій карті.</HH.Setting.attr.hints.Desc>
+  <HH.Setting.attr.priceFactor>Ціни атракцій</HH.Setting.attr.priceFactor>
+  <HH.Setting.attr.priceFactor.Desc>Множить ціну кожної атракції (споруда кожної з них усе одно може задати свій коефіцієнт).</HH.Setting.attr.priceFactor.Desc>
+  <HH.Setting.attr.priceTolerance>Цінова терпимість гостей (атракції)</HH.Setting.attr.priceTolerance>
+  <HH.Setting.attr.priceTolerance.Desc>Скільки гості готові платити за атракції порівняно з еталонною ціною. Слідує за повзунком складності; 1 = стандарт.</HH.Setting.attr.priceTolerance.Desc>
+  <HH.Setting.attr.researchPerVisit>Дослідження за навчальний візит</HH.Setting.attr.researchPerVisit>
+  <HH.Setting.attr.researchPerVisit.Desc>Очки дослідження, які гість додає, відвідавши дослідницьку атракцію (дослідницька станція, розкоп). Не більше чотирьох візитів на день.</HH.Setting.attr.researchPerVisit.Desc>
+  <HH.Setting.attr.showAll>Показувати всі атракції</HH.Setting.attr.showAll>
+  <HH.Setting.attr.showAll.Desc>Показує атракції, що не підходять карті, в меню архітектора та на сторінці (для тестів і скриншотів).</HH.Setting.attr.showAll.Desc>
+  <HH.Setting.attr.weatherMatters>Погода й сезон мають значення</HH.Setting.attr.weatherMatters>
+  <HH.Setting.attr.weatherMatters.Desc>Атракції зачиняються в дощ, холод чи спеку згідно зі своїми правилами. Вимкнено: враховуються лише години роботи.</HH.Setting.attr.weatherMatters.Desc>
+  <HH.Tab.Attractions>Атракції</HH.Tab.Attractions>
+  <HH.Unlock.Counter.AttractionVisits>відвідувань атракцій</HH.Unlock.Counter.AttractionVisits>
+</LanguageData>

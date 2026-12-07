@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HH_Trait_Beach.description>Sand direkt neben Wasser, in dem man sicher schwimmen kann.</HH_Trait_Beach.description>
+  <HH_Trait_Beach.label>Strand</HH_Trait_Beach.label>
+  <HH_Trait_BogLand.description>Ein Sumpfbiom oder Sumpf und Schlamm auf etwa 15 Prozent des Landes (rund 7000 Felder): Bohlen auf Pfählen schlagen hier einen Pfad.</HH_Trait_BogLand.description>
+  <HH_Trait_BogLand.evidence>{0} Felder Sumpf und Schlamm</HH_Trait_BogLand.evidence>
+  <HH_Trait_BogLand.label>Moorland</HH_Trait_BogLand.label>
+  <HH_Trait_Cave.description>Natürliche Höhlen: offener Boden unter dem Berg.</HH_Trait_Cave.description>
+  <HH_Trait_Cave.label>Höhlen</HH_Trait_Cave.label>
+  <HH_Trait_ClearSky.description>Trockene Luft und kaum Wolken: Die Sterne sind hier nah.</HH_Trait_ClearSky.description>
+  <HH_Trait_ClearSky.label>klarer Himmel</HH_Trait_ClearSky.label>
+  <HH_Trait_Coast.description>Das Meer gehört zu dieser Karte.</HH_Trait_Coast.description>
+  <HH_Trait_Coast.label>Küste</HH_Trait_Coast.label>
+  <HH_Trait_ColdSwim.description>Verschneite Winter und Wasser zum Schwimmen: Hier wartet ein Eisloch darauf, gebaut zu werden.</HH_Trait_ColdSwim.description>
+  <HH_Trait_ColdSwim.label>Kaltwasserbaden</HH_Trait_ColdSwim.label>
+  <HH_Trait_DenseForest.description>Ein Wald mit mindestens 200 Bäumen: dicht genug für einen Spaziergang durch die Baumkronen.</HH_Trait_DenseForest.description>
+  <HH_Trait_DenseForest.evidence>{0} Bäume</HH_Trait_DenseForest.evidence>
+  <HH_Trait_DenseForest.label>dichter Wald</HH_Trait_DenseForest.label>
+  <HH_Trait_Desert.description>Trockenes Land, Dünen und Sand.</HH_Trait_Desert.description>
+  <HH_Trait_Desert.label>Wüste</HH_Trait_Desert.label>
+  <HH_Trait_Forest.description>Viele Bäume auf der Karte.</HH_Trait_Forest.description>
+  <HH_Trait_Forest.label>Wald</HH_Trait_Forest.label>
+  <HH_Trait_Glow.description>Leuchtende Pflanzen und leuchtender Boden erhellen die Nacht.</HH_Trait_Glow.description>
+  <HH_Trait_Glow.label>leuchtendes Land</HH_Trait_Glow.label>
+  <HH_Trait_GlowForest.description>Das Biom Leuchtwald: Der ganze Wald erstrahlt nach Einbruch der Dunkelheit.</HH_Trait_GlowForest.description>
+  <HH_Trait_GlowForest.label>Leuchtwald</HH_Trait_GlowForest.label>
+  <HH_Trait_Grassland.description>Offenes Gras bis zum Horizont.</HH_Trait_Grassland.description>
+  <HH_Trait_Grassland.label>Grasland</HH_Trait_Grassland.label>
+  <HH_Trait_Hills.description>Ein hügeliges Gebiet mit Hängen, die den Aufstieg wert sind.</HH_Trait_Hills.description>
+  <HH_Trait_Hills.label>große Hügel</HH_Trait_Hills.label>
+  <HH_Trait_Hot.description>Mindestens vier Monate im Jahr liegt der Durchschnitt über 25 °C.</HH_Trait_Hot.description>
+  <HH_Trait_Hot.label>heißes Klima</HH_Trait_Hot.label>
+  <HH_Trait_HotSpring.description>Heißes Wasser aus der Erde: Thermalquellen-Gelände oder ein Dampfgeysir.</HH_Trait_HotSpring.description>
+  <HH_Trait_HotSpring.label>heiße Quelle</HH_Trait_HotSpring.label>
+  <HH_Trait_Ice.description>Eis unter den Füßen: ein Eisschild, Meereis oder gefrorener Boden.</HH_Trait_Ice.description>
+  <HH_Trait_Ice.label>Eis</HH_Trait_Ice.label>
+  <HH_Trait_Jungle.description>Heiß, feucht und grün bis in die Baumwipfel.</HH_Trait_Jungle.description>
+  <HH_Trait_Jungle.label>Dschungel</HH_Trait_Jungle.label>
+  <HH_Trait_Lake.description>Stilles Süßwasser: ein See oder ein Teich.</HH_Trait_Lake.description>
+  <HH_Trait_Lake.label>See</HH_Trait_Lake.label>
+  <HH_Trait_Landmark.description>Dieses Gebiet ist eine benannte Landmarke.</HH_Trait_Landmark.description>
+  <HH_Trait_Landmark.label>Landmarke</HH_Trait_Landmark.label>
+  <HH_Trait_Lava.description>Geschmolzenes Gestein auf der Karte. Spektakulär, aus sicherer Entfernung.</HH_Trait_Lava.description>
+  <HH_Trait_Lava.label>Lava</HH_Trait_Lava.label>
+  <HH_Trait_Mountain.description>Berge auf der Karte: Fels unter einem dicken Dach oder ein bergiges Gebiet.</HH_Trait_Mountain.description>
+  <HH_Trait_Mountain.label>Berg</HH_Trait_Mountain.label>
+  <HH_Trait_OpenLand.description>Weiter offener Boden ohne Wald, Sumpf oder Dschungel: Platz zum Rennen mit einem Drachen.</HH_Trait_OpenLand.description>
+  <HH_Trait_OpenLand.evidence>{0} Felder fruchtbarer Boden</HH_Trait_OpenLand.evidence>
+  <HH_Trait_OpenLand.label>offenes fruchtbares Land</HH_Trait_OpenLand.label>
+  <HH_Trait_Pen.description>Tiere der Kolonie in einem Gehege: eine Ausstellung, die nur darauf wartet, zu passieren.</HH_Trait_Pen.description>
+  <HH_Trait_Pen.label>Tiergehege</HH_Trait_Pen.label>
+  <HH_Trait_River.description>Ein Fluss durchzieht die Karte.</HH_Trait_River.description>
+  <HH_Trait_River.label>Fluss</HH_Trait_River.label>
+  <HH_Trait_Ruins.description>Alte Bauwerke aus früheren Zeiten: eine Führung wert.</HH_Trait_Ruins.description>
+  <HH_Trait_Ruins.label>uralte Ruinen</HH_Trait_Ruins.label>
+  <HH_Trait_Shrubland.description>Trockenes Buschland unter weitem Himmel.</HH_Trait_Shrubland.description>
+  <HH_Trait_Shrubland.label>Buschland</HH_Trait_Shrubland.label>
+  <HH_Trait_SnowNow.description>Gerade liegt genug Schnee auf der Karte für Schneeballschlachten und Schlittenfahrten.</HH_Trait_SnowNow.description>
+  <HH_Trait_SnowNow.label>Schnee am Boden</HH_Trait_SnowNow.label>
+  <HH_Trait_Space.description>Eine Orbital- oder Weltraumkarte: keine Attraktionen im Freien.</HH_Trait_Space.description>
+  <HH_Trait_Space.label>Weltraum</HH_Trait_Space.label>
+  <HH_Trait_SwimWater.description>Flaches, sauberes Wasser, in dem man schwimmen kann (nicht giftig, kein Sumpf, nicht tief).</HH_Trait_SwimWater.description>
+  <HH_Trait_SwimWater.label>Badewasser</HH_Trait_SwimWater.label>
+  <HH_Trait_Volcanic.description>Erkaltete Lava und Vulkangestein.</HH_Trait_Volcanic.description>
+  <HH_Trait_Volcanic.label>Vulkanboden</HH_Trait_Volcanic.label>
+  <HH_Trait_Wetland.description>Sumpf, Schlamm und Schilf.</HH_Trait_Wetland.description>
+  <HH_Trait_Wetland.label>Feuchtgebiet</HH_Trait_Wetland.label>
+  <HH_Trait_Wildlife.description>Viele Wildtiere zum Beobachten.</HH_Trait_Wildlife.description>
+  <HH_Trait_Wildlife.label>Tierwelt</HH_Trait_Wildlife.label>
+  <HH_Trait_WinterSnow.description>Mindestens drei Monate im Jahr unter dem Gefrierpunkt: Jedes Jahr kommt Schnee.</HH_Trait_WinterSnow.description>
+  <HH_Trait_WinterSnow.label>verschneite Winter</HH_Trait_WinterSnow.label>
+</LanguageData>
