@@ -165,3 +165,15 @@ Also: `AttrTestKit.Colonist`, `PaintKind`, `TerrainFor`, `Spawn`, `SpotFor`, `Po
 `FindTile(biomes, coast, out biome)` + `GenerateMap(tile)` + `RemoveMap(map, home)` for biome checks. Wrap guest suites in
 `GuestTestKit.WithoutGuestBrain(...)`. The kit does not paint `Lava`, `Toxic` or `DeepWater`; set those up in the suite.
 Every check text is English; restore everything you change.
+
+## Wild and Underground notes (1.4.0)
+
+Hooks added without touching the engine (`Source/Hearth/Attractions/Ext_Wild.cs`, `Ext_Underground.cs`):
+
+- `AttractionKite` (DefModExtension on an AttractionDef): every visitor of the site gets a kite fleck above the pawn (`fleck`, `interval`, `scale`, `height`). Used by the kite meadow.
+- `AttractionNeedsTrees` + `PlaceWorker_TreesNear` (on a building def): the core or bed needs `min` trees within `radius` cells (canopy tower, treehouse bed).
+- `PlaceWorker_UnderRock`: the core must stand under a natural roof (cave tour).
+- Theme review lines: keys `HH.Attr.Review.<Theme>.1..3` in a NEW Keyed file `HH_Attr_<Theme>.xml`; `WildKit.ThemeReview` picks them for Wild and Underground (add a theme there to give it its own lines).
+- A trail that another attraction replaces lists it in `hiddenWhenOffered` (nature trail: bog boardwalk, glow walk). A trait made only of `<all>` conditions plus `<requires>` holds on its own (dense forest = forest + 200 trees).
+- Buildings that carry coloured art use `costList` only (no stuff), otherwise the stuff tint muddies the colours. A bed built on `BasicBedBase` clears `stuffCategories` and `researchPrerequisites` with `Inherit="False"`.
+- Bog buildings (`terrainAffordanceNeeded` Bridgeable) are the only ones that may stand on mud and marsh.

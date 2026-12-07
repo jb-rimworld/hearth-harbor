@@ -1,5 +1,799 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- 1.4.0 Attractions, theme Wild: AttractionDefs and their buildings (the wave 3 content agent for Wild owns this file).
-       The folder Attractions belongs to the Attractions module (ModuleGate): everything here hides while the module is off. -->
+  <!-- 1.4.0 Attractions, theme Wild: AttractionDefs and their buildings (the wave 3 content agent for Wild + Underground owns this file).
+       The folder Attractions belongs to the Attractions module (ModuleGate): everything here hides while the module is off.
+       How to add one: docs/AUTHORING_ATTRACTIONS.md. Buildings use a fixed cost list, no stuff: the green and rope art must not be tinted brown.
+       Trails are mutually exclusive per map (PLAN 6.4): Wetland shows the bog boardwalk, Glow land the glow walk, instead of the nature trail. -->
+
+  <!-- ===== Map traits of this theme (the core traits file is not ours) ===== -->
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_DenseForest</defName>
+    <label>dense forest</label>
+    <description>A forest with at least 200 trees: thick enough for a walk through the canopy.</description>
+    <order>56</order>
+    <requires><li>HH_Trait_Forest</li></requires>
+    <all><li><counter>Trees</counter><min>200</min></li></all>
+    <evidence>{0} trees</evidence>
+  </Hearth.Attractions.MapTraitDef>
+
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_OpenLand</defName>
+    <label>open fertile land</label>
+    <description>Wide open soil without forest, marsh or jungle: room to run with a kite.</description>
+    <order>57</order>
+    <excludes><li>HH_Trait_Forest</li><li>HH_Trait_Jungle</li><li>HH_Trait_Wetland</li><li>HH_Trait_Ice</li></excludes>
+    <all><li><counter>Terrain</counter><kinds><li>Soil</li></kinds><min>12000</min></li></all>
+    <evidence>{0} cells of fertile soil</evidence>
+  </Hearth.Attractions.MapTraitDef>
+
+  <!-- ===== #9 Wildlife hide ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_WildlifeHide</defName>
+    <label>wildlife hide</label>
+    <description>A low timber hut with a turf roof and a slit to look through, and a bird feeder to make the neighbours drop by. Guests sit still, whisper, and get overexcited about a sparrow. Fits maps full of animals, trees, grass or dry scrub; open by daylight, rain or not.</description>
+    <pitch>A hide with a bird feeder: guests whisper at sparrows.</pitch>
+    <theme>Wild</theme>
+    <tier>B</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>10</order>
+    <offeredWhenAny>
+      <li>HH_Trait_Wildlife</li>
+      <li>HH_Trait_Forest</li>
+      <li>HH_Trait_Grassland</li>
+      <li>HH_Trait_Shrubland</li>
+    </offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_ObservationHide</li>
+      <li>HH_Attr_BirdFeeder</li>
+    </buildings>
+    <site><radius>7</radius></site>
+    <openWhen>
+      <noRain>false</noRain>
+      <daylightOnly>true</daylightOnly>
+      <minOutdoorTemp>-15</minOutdoorTemp>
+    </openWhen>
+    <visit>
+      <mode>Watch</mode>
+      <ticks>1200~2000</ticks>
+      <capacity>4</capacity>
+      <satisfaction>0.05</satisfaction>
+      <scenery>0.04</scenery>
+    </visit>
+    <price><silver>10</silver></price>
+    <desire>0.55</desire>
+    <dayTripWeight>0.9</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_ObservationHide</defName>
+    <label>observation hide</label>
+    <description>A low timber hut with a turf roof and a narrow slit to look through. The core of a wildlife hide: guests gather around it and keep very quiet.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/ObservationHide</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,2)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>70</WoodLog></costList>
+    <statBases><WorkToBuild>1600</WorkToBuild><MaxHitPoints>140</MaxHitPoints><Flammability>1</Flammability><Beauty>3</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>100</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_BirdFeeder</defName>
+    <label>bird feeder</label>
+    <description>A little gabled house on a post with a dish of seeds. The birds find it within the hour, and so do the guests (place it near the hide).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/BirdFeeder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.15</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>15</WoodLog></costList>
+    <statBases><WorkToBuild>300</WorkToBuild><MaxHitPoints>40</MaxHitPoints><Flammability>1</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>101</uiOrder>
+  </ThingDef>
+
+  <!-- ===== #10 Nature trail ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_NatureTrail</defName>
+    <label>nature trail</label>
+    <description>A signposted loop through the green: a trail post where it starts, painted markers along the way. Guests stroll from sign to sign, breathe in and feel better about everything. Fits forests, jungles and grassland; wetlands and glowing land get their own trails instead.</description>
+    <pitch>A signposted loop through the green.</pitch>
+    <theme>Wild</theme>
+    <tier>B</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>20</order>
+    <offeredWhenAny>
+      <li>HH_Trait_Forest</li>
+      <li>HH_Trait_Grassland</li>
+      <li>HH_Trait_Jungle</li>
+    </offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <hiddenWhenOffered>
+      <li>HH_Attr_BogBoardwalk</li>
+      <li>HH_Attr_GlowWalk</li>
+    </hiddenWhenOffered>
+    <buildings>
+      <li>HH_Attr_TrailPost</li>
+      <li>HH_Attr_TrailMarker</li>
+    </buildings>
+    <site><radius>9</radius></site>
+    <openWhen><daylightOnly>true</daylightOnly></openWhen>
+    <visit>
+      <mode>Wander</mode>
+      <ticks>1500~2500</ticks>
+      <capacity>6</capacity>
+      <stops>4</stops>
+      <stopTicks>180~360</stopTicks>
+      <satisfaction>0.05</satisfaction>
+      <scenery>0.05</scenery>
+      <faceCore>false</faceCore>
+      <hungerNudge>0.06</hungerNudge>
+    </visit>
+    <price><silver>5</silver></price>
+    <desire>0.5</desire>
+    <dayTripWeight>1</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_TrailPost</defName>
+    <label>trail post</label>
+    <description>A sturdy signpost with an arrow board where a nature trail begins. The core of a nature trail: guests set off from here and come back here.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/TrailPost</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>25</WoodLog></costList>
+    <statBases><WorkToBuild>400</WorkToBuild><MaxHitPoints>60</MaxHitPoints><Flammability>1</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>110</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_TrailMarker</defName>
+    <label>trail marker</label>
+    <description>A small cairn with a painted blaze on the top stone. The walk passes every marker (place them near the trail post).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/TrailMarker</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>10</costStuffCount>
+    <statBases><WorkToBuild>150</WorkToBuild><MaxHitPoints>60</MaxHitPoints><Flammability>0</Flammability><Beauty>1</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>111</uiOrder>
+  </ThingDef>
+
+  <!-- ===== #11 Research station ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_ResearchStation</defName>
+    <label>research station</label>
+    <description>A field station with a specimen table, jars, and a clipboard for everything that crawls or blooms. Guests pay to help out; each completed visit adds a little to your current research (15 points by default, a few visits a day, 0 turns it off in the settings). Colonists study for free. Fits forests, jungles, wetlands, glowing land and wildlife-rich maps.</description>
+    <pitch>A field station: guests study, your research gets a nudge.</pitch>
+    <theme>Wild</theme>
+    <tier>C</tier>
+    <techLevel>Medieval</techLevel>
+    <order>30</order>
+    <offeredWhenAny>
+      <li>HH_Trait_Forest</li>
+      <li>HH_Trait_Jungle</li>
+      <li>HH_Trait_Wetland</li>
+      <li>HH_Trait_Glow</li>
+      <li>HH_Trait_Wildlife</li>
+    </offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_FieldStation</li>
+      <li>HH_Attr_SpecimenTable</li>
+    </buildings>
+    <site><radius>6</radius></site>
+    <openWhen>
+      <noRain>false</noRain>
+      <daylightOnly>true</daylightOnly>
+    </openWhen>
+    <visit>
+      <mode>Interact</mode>
+      <ticks>1500~2200</ticks>
+      <capacity>3</capacity>
+      <satisfaction>0.06</satisfaction>
+      <scenery>0.01</scenery>
+      <study>true</study>
+    </visit>
+    <price><silver>10</silver></price>
+    <desire>0.5</desire>
+    <dayTripWeight>0.8</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_FieldStation</defName>
+    <label>field station</label>
+    <description>A canvas-roofed station with a counter, a clipboard and a lot of labelled jars. The core of a research station: guests step up to the counter and become, briefly, scientists.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/FieldStation</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(3,2)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>90</WoodLog><Cloth>30</Cloth></costList>
+    <statBases><WorkToBuild>2400</WorkToBuild><MaxHitPoints>160</MaxHitPoints><Flammability>1</Flammability><Beauty>3</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>120</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_SpecimenTable</defName>
+    <label>specimen table</label>
+    <description>A table of pinned butterflies, pressed leaves and jars with something alive in them. An add-on of the research station (place it near the field station).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/SpecimenTable</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>35</WoodLog></costList>
+    <statBases><WorkToBuild>700</WorkToBuild><MaxHitPoints>70</MaxHitPoints><Flammability>1</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>121</uiOrder>
+  </ThingDef>
+
+  <!-- ===== #12 Canopy walk ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_CanopyWalk</defName>
+    <label>canopy walk</label>
+    <description>A timber tower and a rope bridge that crosses the treetops, a long way above anything that bites. Guests wobble across with both hands on the rope and a look of pure joy. Offered in jungles and in forests of at least 200 trees; the tower needs trees close by.</description>
+    <pitch>A rope bridge through the treetops.</pitch>
+    <theme>Wild</theme>
+    <tier>C</tier>
+    <techLevel>Medieval</techLevel>
+    <order>40</order>
+    <offeredWhenAny>
+      <li>HH_Trait_Jungle</li>
+      <li>HH_Trait_DenseForest</li>
+    </offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_BridgeTower</li>
+      <li>HH_Attr_RopeBridge</li>
+    </buildings>
+    <site><radius>8</radius></site>
+    <openWhen>
+      <daylightOnly>true</daylightOnly>
+      <minOutdoorTemp>0</minOutdoorTemp>
+      <maxOutdoorTemp>42</maxOutdoorTemp>
+    </openWhen>
+    <visit>
+      <mode>Wander</mode>
+      <ticks>1500~2400</ticks>
+      <capacity>5</capacity>
+      <stops>4</stops>
+      <stopTicks>200~380</stopTicks>
+      <satisfaction>0.06</satisfaction>
+      <scenery>0.06</scenery>
+      <faceCore>false</faceCore>
+      <hungerNudge>0.04</hungerNudge>
+    </visit>
+    <price><silver>12</silver></price>
+    <desire>0.65</desire>
+    <dayTripWeight>1.1</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_BridgeTower</defName>
+    <label>rope bridge tower</label>
+    <description>A stout timber platform with a rope winch and a lantern, built between the trees. The core of a canopy walk; it needs at least five trees within eight cells.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/BridgeTower</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,2)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>80</WoodLog><Cloth>20</Cloth></costList>
+    <statBases><WorkToBuild>2000</WorkToBuild><MaxHitPoints>150</MaxHitPoints><Flammability>1</Flammability><Beauty>4</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>130</uiOrder>
+    <placeWorkers><li>Hearth.Attractions.PlaceWorker_TreesNear</li></placeWorkers>
+    <modExtensions><li Class="Hearth.Attractions.AttractionNeedsTrees"><radius>8</radius><min>5</min></li></modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_RopeBridge</defName>
+    <label>rope bridge</label>
+    <description>Planks between two ropes, a few steps long and swaying by design. The walk crosses it (place it near the tower).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/RopeBridge</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,2)</size>
+    <rotatable>true</rotatable>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+    <fillPercent>0</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>30</WoodLog><Cloth>10</Cloth></costList>
+    <statBases><WorkToBuild>600</WorkToBuild><MaxHitPoints>80</MaxHitPoints><Flammability>1</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>131</uiOrder>
+  </ThingDef>
+
+  <!-- ===== #13 Treehouse suite (bed attraction, tier C) ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_TreehouseSuite</defName>
+    <label>treehouse suite</label>
+    <description>A double bed on a leafy platform up in the trees, reached by a rope ladder. Overnight guests pay a premium of 50 % for the stay and remember it fondly; the platform keeps the rain off and nobody counts it as sleeping outside. Offered in forests and jungles, and the bed needs trees close by.</description>
+    <pitch>A bed in the treetops: premium nights, nobody sleeps rough.</pitch>
+    <theme>Wild</theme>
+    <tier>C</tier>
+    <techLevel>Medieval</techLevel>
+    <order>50</order>
+    <offeredWhenAny>
+      <li>HH_Trait_Forest</li>
+      <li>HH_Trait_Jungle</li>
+    </offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_TreehouseBed</li>
+      <li>HH_Attr_RopeLadder</li>
+    </buildings>
+    <site><radius>6</radius></site>
+    <visit>
+      <mode>Bed</mode>
+      <capacity>2</capacity>
+      <satisfaction>0.07</satisfaction>
+      <scenery>0.05</scenery>
+    </visit>
+    <price><silver>0</silver><per>Free</per></price>
+    <desire>0.6</desire>
+    <dayTripWeight>0</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BasicBedBase">
+    <defName>HH_Attr_TreehouseBed</defName>
+    <label>treehouse bed</label>
+    <description>A double bed on a plank platform among the branches, with a quilt the colour of leaves. Guests pay 50 % more for a night here. While someone sleeps in it, the rain stays outside (no soaking wet, no sleeping rough) and the leaves take the edge off both heat and cold. Needs three trees within five cells.</description>
+    <graphicData>
+      <texPath>Things/HH/Attractions/TreehouseBed</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <damageData><rect>(0,0.05,2,1.95)</rect></damageData>
+    </graphicData>
+    <stuffCategories Inherit="False" />
+    <researchPrerequisites Inherit="False" />
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>2600</WorkToBuild>
+      <Mass>60</Mass>
+      <Beauty>5</Beauty>
+      <Comfort>0.78</Comfort>
+      <BedRestEffectiveness>1</BedRestEffectiveness>
+    </statBases>
+    <size>(2,2)</size>
+    <costList><WoodLog>90</WoodLog><Cloth>40</Cloth></costList>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <leaveResourcesWhenKilled>True</leaveResourcesWhenKilled>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>140</uiOrder>
+    <placeWorkers><li>Hearth.Attractions.PlaceWorker_TreesNear</li></placeWorkers>
+    <modExtensions>
+      <li Class="Hearth.Attractions.AttractionNeedsTrees"><radius>5</radius><min>3</min></li>
+      <li Class="Hearth.Attractions.AttractionBedExtension">
+        <priceFactor>1.5</priceFactor>
+        <classKey>Treehouse</classKey>
+        <classLabel>treehouse stay</classLabel>
+        <classMult>2.6</classMult>
+        <ignoreOutdoors>true</ignoreOutdoors>
+        <roomScore>70</roomScore>
+        <satisfaction>0.07</satisfaction>
+        <coldComfortOffset>-4</coldComfortOffset>
+        <heatComfortOffset>4</heatComfortOffset>
+        <rainShelter>true</rainShelter>
+        <blockedMemories><li>SleptOutside</li><li>SoakingWet</li></blockedMemories>
+        <attraction>HH_Attr_TreehouseSuite</attraction>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_RopeLadder</defName>
+    <label>rope ladder</label>
+    <description>A rope ladder with wooden rungs that leads up to the treehouse. Purely decorative, and very much expected (place it near the bed).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/RopeLadder</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+    <fillPercent>0</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>10</WoodLog><Cloth>8</Cloth></costList>
+    <statBases><WorkToBuild>250</WorkToBuild><MaxHitPoints>40</MaxHitPoints><Flammability>1</Flammability><Beauty>1</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>141</uiOrder>
+  </ThingDef>
+
+  <!-- ===== #14 Kite meadow (a kite is flown above every guest: Ext_Wild.cs; the flecks make it visible) ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_KiteMeadow</defName>
+    <label>kite meadow</label>
+    <description>A stall that rents out kites and a stretch of open field with nothing in the way. Guests run with a string in their hand and a kite bobbing above them, and the kite always wins. Offered on grassland and on open fertile land without forest; open by daylight.</description>
+    <pitch>Rented kites over open ground: guests run, kites win.</pitch>
+    <theme>Wild</theme>
+    <tier>B</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>60</order>
+    <offeredWhenAny>
+      <li>HH_Trait_Grassland</li>
+      <li>HH_Trait_OpenLand</li>
+    </offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_KiteStall</li>
+      <li>HH_Attr_KitePole</li>
+    </buildings>
+    <site>
+      <radius>9</radius>
+      <need><li><kinds><li>Soil</li></kinds><min>40</min></li></need>
+    </site>
+    <openWhen>
+      <daylightOnly>true</daylightOnly>
+      <minOutdoorTemp>2</minOutdoorTemp>
+    </openWhen>
+    <visit>
+      <mode>Wander</mode>
+      <ticks>1500~2400</ticks>
+      <capacity>6</capacity>
+      <stops>4</stops>
+      <stopTicks>240~420</stopTicks>
+      <satisfaction>0.05</satisfaction>
+      <scenery>0.03</scenery>
+      <faceCore>false</faceCore>
+      <hungerNudge>0.05</hungerNudge>
+    </visit>
+    <price><silver>4</silver></price>
+    <desire>0.5</desire>
+    <dayTripWeight>0.9</dayTripWeight>
+    <modExtensions>
+      <li Class="Hearth.Attractions.AttractionKite"><fleck>HH_Kite</fleck></li>
+    </modExtensions>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_KiteStall</defName>
+    <label>kite stall</label>
+    <description>A little stall with kites hanging on a rack and spools of string on the counter. The core of a kite meadow: guests rent a kite here and take it for a run.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/KiteStall</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>35</WoodLog><Cloth>25</Cloth></costList>
+    <statBases><WorkToBuild>600</WorkToBuild><MaxHitPoints>70</MaxHitPoints><Flammability>1</Flammability><Beauty>3</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>150</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_KitePole</defName>
+    <label>windsock pole</label>
+    <description>A tall pole with a striped windsock that tells everyone where the wind is today. The kite meadow's walk loops past it (place it near the kite stall).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/KitePole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.1</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>12</WoodLog><Cloth>10</Cloth></costList>
+    <statBases><WorkToBuild>250</WorkToBuild><MaxHitPoints>40</MaxHitPoints><Flammability>1</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>151</uiOrder>
+  </ThingDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>HH_Kite</defName>
+    <graphicData>
+      <texPath>Things/HH/Attractions/Kite</texPath>
+      <shaderType>Mote</shaderType>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.5</solidTime>
+    <fadeOutTime>0.15</fadeOutTime>
+  </FleckDef>
+
+  <!-- ===== #21 Bog boardwalk (replaces the nature trail on wetland maps) ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_BogBoardwalk</defName>
+    <label>bog boardwalk</label>
+    <description>Planks on pilings across the mud and marsh, so guests can see the swamp without becoming part of it. They stroll from post to post and count frogs. Offered on wetlands, where it takes the place of the nature trail; the posts and planks stand on mud and marsh.</description>
+    <pitch>Planks over the marsh: see the swamp, keep your boots.</pitch>
+    <theme>Wild</theme>
+    <tier>B</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>70</order>
+    <offeredWhen><li>HH_Trait_Wetland</li></offeredWhen>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_BoardwalkPost</li>
+      <li>HH_Attr_BoardwalkPlank</li>
+    </buildings>
+    <site>
+      <radius>8</radius>
+      <need><li><kinds><li>Marsh</li><li>Mud</li></kinds><min>10</min></li></need>
+    </site>
+    <openWhen><minOutdoorTemp>-5</minOutdoorTemp></openWhen>
+    <visit>
+      <mode>Wander</mode>
+      <ticks>1500~2400</ticks>
+      <capacity>6</capacity>
+      <stops>4</stops>
+      <stopTicks>200~380</stopTicks>
+      <satisfaction>0.05</satisfaction>
+      <scenery>0.04</scenery>
+      <faceCore>false</faceCore>
+      <hygieneNudge>-0.05</hygieneNudge>
+    </visit>
+    <price><silver>5</silver></price>
+    <desire>0.5</desire>
+    <dayTripWeight>0.8</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_BoardwalkPost</defName>
+    <label>boardwalk post</label>
+    <description>A tarred piling with a rope loop and a bright flag, driven into the mud. The core of a bog boardwalk.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/BoardwalkPost</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>20</WoodLog></costList>
+    <statBases><WorkToBuild>400</WorkToBuild><MaxHitPoints>70</MaxHitPoints><Flammability>0.8</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Bridgeable</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>160</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_BoardwalkPlank</defName>
+    <label>boardwalk planks</label>
+    <description>A section of planks laid on the mud or marsh. The walk follows them (place them near the boardwalk post).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/BoardwalkPlank</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>12</WoodLog></costList>
+    <statBases><WorkToBuild>200</WorkToBuild><MaxHitPoints>50</MaxHitPoints><Flammability>0.8</Flammability><Beauty>1</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Bridgeable</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>161</uiOrder>
+  </ThingDef>
+
+  <!-- ===== #25 Glow walk (replaces the nature trail on glowing land) ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_GlowWalk</defName>
+    <label>glow walk</label>
+    <description>Lantern posts along a path through the glowing plants, open after dark when the whole forest lights up. Guests drift from lantern to lantern with their mouths a little open. Offered on glowing land, where it takes the place of the nature trail.</description>
+    <pitch>Lantern posts through the glowing forest, after dark.</pitch>
+    <theme>Wild</theme>
+    <tier>B</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>80</order>
+    <offeredWhen><li>HH_Trait_Glow</li></offeredWhen>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_GlowPost</li>
+      <li>HH_Attr_GlowLantern</li>
+    </buildings>
+    <site><radius>8</radius></site>
+    <openWhen>
+      <nightOnly>true</nightOnly>
+      <noRain>false</noRain>
+      <minOutdoorTemp>-10</minOutdoorTemp>
+    </openWhen>
+    <visit>
+      <mode>Wander</mode>
+      <ticks>1500~2400</ticks>
+      <capacity>6</capacity>
+      <stops>4</stops>
+      <stopTicks>240~420</stopTicks>
+      <satisfaction>0.06</satisfaction>
+      <scenery>0.06</scenery>
+      <faceCore>false</faceCore>
+    </visit>
+    <price><silver>8</silver></price>
+    <desire>0.6</desire>
+    <dayTripWeight>0.8</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_GlowPost</defName>
+    <label>lantern trail post</label>
+    <description>A wooden post with an arm and a glass lantern that burns green-gold. The core of a glow walk: the path starts and ends at its light.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/GlowPost</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>25</WoodLog><Steel>5</Steel></costList>
+    <statBases><WorkToBuild>500</WorkToBuild><MaxHitPoints>60</MaxHitPoints><Flammability>0.8</Flammability><Beauty>3</Beauty><Mass>15</Mass></statBases>
+    <comps>
+      <li Class="CompProperties_Glower"><glowRadius>6</glowRadius><glowColor>(150,235,185,0)</glowColor></li>
+    </comps>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>170</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_GlowLantern</defName>
+    <label>glow lantern</label>
+    <description>A glass jar on a low stand with something luminous inside. The walk stops at every one (place them near the lantern trail post).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/GlowLantern</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.1</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>8</WoodLog><Steel>4</Steel></costList>
+    <statBases><WorkToBuild>250</WorkToBuild><MaxHitPoints>30</MaxHitPoints><Flammability>0.5</Flammability><Beauty>3</Beauty><Mass>15</Mass></statBases>
+    <comps>
+      <li Class="CompProperties_Glower"><glowRadius>5</glowRadius><glowColor>(140,230,200,0)</glowColor></li>
+    </comps>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Wild</designatorDropdown>
+    <uiOrder>171</uiOrder>
+  </ThingDef>
 </Defs>
