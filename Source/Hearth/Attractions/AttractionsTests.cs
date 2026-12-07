@@ -1450,6 +1450,7 @@ namespace Hearth.Attractions
                         if (site == null) { t.Check(false, d.defName + ": no site could be built"); continue; }
                         d.visit.ticks = new IntRange(400, 400);
                         if (d.staff != null) d.staff.required = false;
+                        site.Comp.openHour = 0; site.Comp.closeHour = 24;   // themes with opening hours (Snow, Heat, Shore) must not make this suite depend on the time of day
                         bool open = AttractionCatalog.OpenNow(site, out string why);
                         var c = AttrTestKit.Colonist(t, plot);
                         var run = new AttrVisitRun();

@@ -102,12 +102,13 @@ namespace Hearth.Attractions
                 var k = TerrainClassifier.Of(c.GetTerrain(map));
                 for (int i = 0; i < s.need.Count; i++) if ((s.need[i].Mask & k) != 0) { counts[i]++; if (needCells.Count < 400) needCells.Add(c); }
                 if (!c.Standable(map) || c.Fogged(map)) continue;
-                if ((k & TerrainKind.SwimSafe) != 0) { if (swimCells.Count < 200) swimCells.Add(c); continue; }
+                if ((k & (TerrainKind.SwimSafe | TerrainKind.HotSpring)) != 0) { if (swimCells.Count < 200) swimCells.Add(c); continue; }
                 if ((k & (TerrainKind.Water | TerrainKind.Lava)) != 0) continue;
                 if (c.GetEdifice(map) != null) continue;
                 if (landCells.Count < 200) landCells.Add(c);
             }
             siteOk = true; siteProblem = null;
+            if (PlaceWorker_AttractionSite.NearThing(map, parent.Position, s)) for (int i = 0; i < s.need.Count; i++) counts[i] = Math.Max(counts[i], s.need[i].min);
             for (int i = 0; i < s.need.Count; i++)
                 if (counts[i] < s.need[i].min)
                 {
@@ -221,9 +222,18 @@ namespace Hearth.Attractions
             return Guard.Run(ModuleId.Attractions, "PlaceWorker.Visible", () => AttractionCatalog.ShowInArchitect(a, map), true);
         }
 
+        /// <summary>The site's <c>orNear</c> thing (steam geyser) stands within its radius: the terrain needs count as met.</summary>
+        public static bool NearThing(Map map, IntVec3 center, AttractionSite s)
+        {
+            if (s?.orNear == null) return false;
+            foreach (var t in map.listerThings.ThingsOfDef(s.orNear)) if (t.Position.InHorDistOf(center, s.nearRadius)) return true;
+            return false;
+        }
+
         public static int CountNeed(Map map, IntVec3 center, AttractionDef a, int needIndex)
         {
             var n = a.site.need[needIndex]; int cnt = 0;
+            if (NearThing(map, center, a.site)) return n.min;
             foreach (var c in GenRadial.RadialCellsAround(center, Mathf.Clamp(a.site.radius, 1, 15), true))
                 if (c.InBounds(map) && (TerrainClassifier.Of(c.GetTerrain(map)) & n.Mask) != 0) cnt++;
             return cnt;

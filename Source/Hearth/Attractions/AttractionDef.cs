@@ -127,6 +127,9 @@ namespace Hearth.Attractions
         public List<SiteNeed> need = new List<SiteNeed>();
         /// <summary>The core must stand under the open sky.</summary>
         public bool unroofed = true;
+        /// <summary>The needs also count as met while this thing (a vanilla steam geyser) stands within <see cref="nearRadius"/> cells of the core (hot spring bath).</summary>
+        public ThingDef orNear;
+        public int nearRadius = 6;
     }
 
     /// <summary>At least <see cref="min"/> cells of any of <see cref="kinds"/> within the site radius (reachable from the core).</summary>

@@ -103,9 +103,9 @@
     <defName>HH_Trait_Hot</defName>
     <iconPath>UI/HH/Attractions/Trait_Hot</iconPath>
     <label>hot climate</label>
-    <description>At least three months of the year average above 25 °C.</description>
+    <description>At least four months of the year average above 25 °C.</description>
     <order>33</order>
-    <any><li><counter>HotMonths</counter><min>3</min></li></any>
+    <any><li><counter>HotMonths</counter><min>4</min></li></any>
   </Hearth.Attractions.MapTraitDef>
 
   <Hearth.Attractions.MapTraitDef>

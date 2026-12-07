@@ -4,7 +4,16 @@
        package put the sample(s) here). The folder Attractions belongs to the Attractions module (ModuleGate): everything here hides while the
        module is off. How to add one: docs/AUTHORING_ATTRACTIONS.md. -->
 
-  <!-- ===== #15 Snowball field (sample) ===== -->
+  <!-- ===== #15 Snowball field ===== -->
+  <!-- Snow + water at once: PolarPlunge works on a snowy map with a lake as well as on ice (PLAN §6.4). -->
+  <Hearth.Attractions.MapTraitDef>
+    <defName>HH_Trait_ColdSwim</defName>
+    <label>cold-water swimming</label>
+    <description>Snowy winters and water to swim in: a plunge hole waiting to happen.</description>
+    <hidden>true</hidden>
+    <requires><li>HH_Trait_WinterSnow</li><li>HH_Trait_SwimWater</li></requires>
+  </Hearth.Attractions.MapTraitDef>
+
   <Hearth.Attractions.AttractionDef>
     <defName>HH_Attr_SnowballField</defName>
     <label>snowball field</label>
@@ -96,4 +105,229 @@
     <designatorDropdown>HH_AttrGroup_Snow</designatorDropdown>
     <uiOrder>101</uiOrder>
   </ThingDef>
+
+
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_PolarPlunge</defName>
+    <label>polar plunge</label>
+    <description>A warm-up hut with a hole cut into the ice next to it. Guests run in, scream, run out and sit by the stove with a blanket and a very red face. Colonists do it too, for free and for reasons. Works on ice (no open water needed) and on snowy maps with a lake; open while it is properly cold.</description>
+    <pitch>Jump into the ice hole, then warm up in the hut.</pitch>
+    <theme>Snow</theme>
+    <tier>C</tier>
+    <techLevel>Medieval</techLevel>
+    <order>20</order>
+    <offeredWhenAny><li>HH_Trait_Ice</li><li>HH_Trait_ColdSwim</li></offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings><li>HH_Attr_WarmUpHut</li><li>HH_Attr_PlungeHole</li></buildings>
+    <site><radius>6</radius><need><li><kinds><li>Ice</li><li>SwimSafe</li></kinds><min>3</min></li></need></site>
+    <openWhen><minOutdoorTemp>-40</minOutdoorTemp><maxOutdoorTemp>6</maxOutdoorTemp><hours>7~21</hours></openWhen>
+    <visit><mode>Interact</mode><ticks>900~1400</ticks><capacity>3</capacity><satisfaction>0.07</satisfaction><scenery>0.02</scenery><hungerNudge>0.05</hungerNudge><hygieneNudge>0.1</hygieneNudge></visit>
+    <price><silver>10</silver></price>
+    <desire>0.55</desire>
+    <dayTripWeight>1</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_GuestIgloo</defName>
+    <label>guest igloo</label>
+    <description>A real igloo of snow blocks with a fur bed inside: a guest bed with a story. It keeps the sleeper warm down to -40 degrees, nobody wakes up with a cold in it, and guests pay a premium for the unusual stay. Use it like any guest bed (the Inn toggle works); colonists may sleep in it too.</description>
+    <pitch>A guest bed made of snow: warm, strange, and worth a premium.</pitch>
+    <theme>Snow</theme>
+    <tier>C</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>30</order>
+    <offeredWhenAny><li>HH_Trait_Ice</li><li>HH_Trait_WinterSnow</li></offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings><li>HH_Attr_GuestIglooBed</li></buildings>
+    <site><radius>3</radius><unroofed>false</unroofed></site>
+    <openWhen></openWhen>
+    <visit><mode>Bed</mode><ticks>2500~2500</ticks><capacity>2</capacity><satisfaction>0.06</satisfaction></visit>
+    <price><silver>0</silver><per>Free</per></price>
+    <desire>0.5</desire>
+    <dayTripWeight>0</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_SkiSlope</defName>
+    <label>ski slope</label>
+    <description>A ski hut at the foot of a slope and a lift pylon at the top. Guests ride up, whoosh down in a cloud of powder and pay by the hour. Needs snowy winters and mountains or big hills; open only while snow lies and it is not bitterly cold.</description>
+    <pitch>Skiing for money: a slope, a hut and a lift.</pitch>
+    <theme>Snow</theme>
+    <tier>D</tier>
+    <techLevel>Industrial</techLevel>
+    <order>40</order>
+    <offeredWhen><li>HH_Trait_WinterSnow</li></offeredWhen>
+    <offeredWhenAny><li>HH_Trait_Mountain</li><li>HH_Trait_Hills</li></offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings><li>HH_Attr_SkiHut</li><li>HH_Attr_LiftPylon</li></buildings>
+    <site><radius>11</radius></site>
+    <openWhen><minOutdoorTemp>-30</minOutdoorTemp><hours>8~18</hours><needsTrait><li>HH_Trait_SnowNow</li></needsTrait></openWhen>
+    <visit><mode>Wander</mode><ticks>3000~5000</ticks><capacity>6</capacity><stops>4</stops><stopTicks>60~140</stopTicks><satisfaction>0.08</satisfaction><scenery>0.03</scenery><faceCore>false</faceCore><hungerNudge>0.08</hungerNudge></visit>
+    <price><silver>20</silver><per>Hour</per></price>
+    <desire>0.65</desire>
+    <dayTripWeight>1.3</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_WarmUpHut</defName>
+    <label>warm-up hut</label>
+    <description>A tiny timber hut with a stove for the half-frozen. The core of a polar plunge: put the plunge hole next to it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/WarmUpHut</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,2)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>60</costStuffCount>
+    
+    <statBases><WorkToBuild>1500</WorkToBuild><MaxHitPoints>120</MaxHitPoints><Flammability>0.6</Flammability><Beauty>3</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Snow</designatorDropdown>
+    <uiOrder>110</uiOrder>
+    
+    
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_PlungeHole</defName>
+    <label>plunge hole</label>
+    <description>A square hole in the ice with a ladder. Don't think about it, just jump. Place it near the warm-up hut, on ice or the lake shore.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/PlungeHole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.1</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    
+    <costList><WoodLog>10</WoodLog></costList>
+    <statBases><WorkToBuild>300</WorkToBuild><MaxHitPoints>60</MaxHitPoints><Flammability>0</Flammability><Beauty>1</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Snow</designatorDropdown>
+    <uiOrder>111</uiOrder>
+    
+    
+  </ThingDef>
+
+  <ThingDef ParentName="BedBase">
+    <defName>HH_Attr_GuestIglooBed</defName>
+    <label>guest igloo</label>
+    <description>A dome of snow blocks around a fur bed for two. Warm enough for any weather, unusual enough to be an attraction. Mark it as a guest bed like any other bed.</description>
+    <graphicData>
+      <texPath>Things/HH/Attractions/GuestIgloo</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <rotatable>true</rotatable>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>42</pathCost>
+    <techLevel>Neolithic</techLevel>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>60</costStuffCount>
+    <costList><Cloth>15</Cloth></costList>
+    <statBases>
+      <WorkToBuild>1800</WorkToBuild><MaxHitPoints>220</MaxHitPoints><Flammability>0.1</Flammability><Comfort>0.8</Comfort>
+      <Beauty>3</Beauty><Mass>40</Mass><BedRestEffectiveness>1</BedRestEffectiveness><ImmunityGainSpeedFactor>1.05</ImmunityGainSpeedFactor><SurgerySuccessChanceFactor>1</SurgerySuccessChanceFactor>
+    </statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <building>
+      <bed_showSleeperBody>true</bed_showSleeperBody>
+      <bed_healPerDay>4</bed_healPerDay>
+      <bed_humanlike>true</bed_humanlike>
+    </building>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Snow</designatorDropdown>
+    <uiOrder>120</uiOrder>
+    <modExtensions>
+      <li Class="Hearth.Attractions.AttractionBedExtension">
+        <priceFactor>1.4</priceFactor>
+        <satisfaction>0.06</satisfaction>
+        <coldComfortOffset>-40</coldComfortOffset>
+        <blockedMemories><li>SleptOutside</li><li>SleptInCold</li></blockedMemories>
+        <attraction>HH_Attr_GuestIgloo</attraction>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_SkiHut</defName>
+    <label>ski hut</label>
+    <description>A red-roofed hut that rents out skis and sells hot chocolate in theory. The core of a ski slope; put the lift pylon uphill.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/SkiHut</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,2)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>70</costStuffCount>
+    <costList><Steel>10</Steel></costList>
+    <statBases><WorkToBuild>1800</WorkToBuild><MaxHitPoints>150</MaxHitPoints><Flammability>0.6</Flammability><Beauty>3</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Snow</designatorDropdown>
+    <uiOrder>130</uiOrder>
+    
+    
+      <modExtensions>
+      <li Class="Hearth.Attractions.AttrTrailExtension"><color>(0.95,0.97,1.0,1)</color><everyTicks>8</everyTicks><scale>0.9</scale></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_LiftPylon</defName>
+    <label>lift pylon</label>
+    <description>A steel pylon with a cable wheel and a chair. Guests walk to it, ride in spirit and ski back down. Place it within the slope's reach of the ski hut.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/LiftPylon</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    
+    <costList><Steel>40</Steel></costList>
+    <statBases><WorkToBuild>600</WorkToBuild><MaxHitPoints>200</MaxHitPoints><Flammability>0</Flammability><Beauty>1</Beauty><Mass>30</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Snow</designatorDropdown>
+    <uiOrder>131</uiOrder>
+    
+    
+  </ThingDef>
+
 </Defs>
