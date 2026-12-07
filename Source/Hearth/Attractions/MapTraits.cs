@@ -111,6 +111,14 @@ namespace Hearth.Attractions
         static bool Tag(TerrainDef t, string tag) => t.tags != null && t.tags.Contains(tag);
         static bool Name(string n, string w) => n.IndexOf(w, StringComparison.OrdinalIgnoreCase) >= 0;
 
+        /// <summary>Sand by category, tag or a name with "sand" in it; never sandstone (Sandstone_Rough, TileSandstone … are rock).</summary>
+        static bool IsSand(TerrainDef t, string n)
+        {
+            if (t.categoryType == TerrainDef.TerrainCategoryType.Sand || Tag(t, "Sand")) return true;
+            if (n.Equals("Sand", StringComparison.OrdinalIgnoreCase) || n.Equals("SoftSand", StringComparison.OrdinalIgnoreCase)) return true;
+            return Name(n, "sand") && !Name(n, "stone");
+        }
+
         public static TerrainKind Classify(TerrainDef t, Dictionary<string, TerrainKind> force, HashSet<string> deny, List<(string w, TerrainKind k)> words)
         {
             string n = t.defName ?? "";
@@ -152,7 +160,7 @@ namespace Hearth.Attractions
             }
             // ---- land ----
             if (Tag(t, "Ice") || (Name(n, "ice") && !Name(n, "price") && !Name(n, "slice"))) k |= TerrainKind.Ice;
-            if (Name(n, "sand") || t.categoryType == TerrainDef.TerrainCategoryType.Sand) k |= TerrainKind.Sand;
+            if (IsSand(t, n)) k |= TerrainKind.Sand;
             if (Tag(t, "Mud") || Name(n, "mud")) k |= TerrainKind.Mud;
             if (Name(n, "marshy") || Name(n, "bog")) k |= TerrainKind.Marsh;
             if (Name(n, "gravel")) k |= TerrainKind.Gravel;
@@ -172,7 +180,7 @@ namespace Hearth.Attractions
         /// <summary>Sand cells within 3 cells of swim-safe water.</summary>
         Beach,
         ThickRoof,
-        /// <summary>Walkable cells under a thick roof (natural caves).</summary>
+        /// <summary>Walkable cells under a thick roof, not next to the colony's buildings (natural caves, not mined rooms).</summary>
         CaveCells,
         Trees,
         WildAnimals,
@@ -262,6 +270,8 @@ namespace Hearth.Attractions
     {
         public int MapId;
         public int[] Kinds = new int[32];
+        /// <summary>Cells per distinct combination of kinds (key = the flags), so a condition can count the union of kinds and subtract exactly.</summary>
+        public readonly Dictionary<int, int> Combos = new Dictionary<int, int>();
         public int Beach, ThickRoof, CaveCells, Trees, Cells;
         public int ColdMonths, WarmMonths, HotMonths; public float MinMonthTemp;
         public readonly Dictionary<ThingDef, int> Things = new Dictionary<ThingDef, int>();
@@ -269,6 +279,8 @@ namespace Hearth.Attractions
         public bool Complete;
         // chunked work
         internal int nextRow; internal int[] grid; internal int startedTick;
+        /// <summary>Cells next to the colony's buildings (mined rooms and tunnels are not natural caves); null once the scan is done.</summary>
+        internal bool[] claimed;
         // trait cache
         internal readonly Dictionary<MapTraitDef, TraitResult> results = new Dictionary<MapTraitDef, TraitResult>();
         internal int resultsTick = -99999;
@@ -293,6 +305,8 @@ namespace Hearth.Attractions
     {
         static readonly Dictionary<int, MapScan> scans = new Dictionary<int, MapScan>();
         static readonly Dictionary<int, MapScan> pending = new Dictionary<int, MapScan>();
+        /// <summary>Cells around a colony building that do not count as natural caves.</summary>
+        public const int ClaimRadius = 3;
         public const int RescanTicks = 60000, RowsPerStep = 24, DynamicTicks = 2500;
         static List<MapTraitDef> traits;
         static readonly HashSet<ThingDef> watchedThings = new HashSet<ThingDef>();
@@ -357,6 +371,14 @@ namespace Hearth.Attractions
         {
             var _ = All;
             s.grid = new int[map.cellIndices.NumGridCells];
+            s.claimed = new bool[s.grid.Length];
+            try
+            {
+                foreach (var b in map.listerBuildings.allBuildingsColonist)
+                    foreach (var c in GenAdj.OccupiedRect(b.Position, b.Rotation, b.def.size).ExpandedBy(ClaimRadius).ClipInsideMap(map))
+                        s.claimed[map.cellIndices.CellToIndex(c)] = true;
+            }
+            catch (Exception e) { HLog.Once("attr.scan.claimed", LogLevel.Warn, "Attractions", "Could not mark the colony's cells: " + e.Message); }
             s.nextRow = 0; s.startedTick = Find.TickManager?.TicksGame ?? 0;
             s.Cells = map.cellIndices.NumGridCells;
             // world facts (cheap)
@@ -388,12 +410,17 @@ namespace Hearth.Attractions
                     if (t != null && !t.natural) { var u = tg.UnderTerrainAt(i); if (u != null) t = u; }
                     var k = TerrainClassifier.Of(t);
                     s.grid[i] = (int)k;
-                    if (k != TerrainKind.None) { int v = (int)k; for (int b = 0; v != 0 && b < 32; b++, v >>= 1) if ((v & 1) != 0) s.Kinds[b]++; }
+                    if (k != TerrainKind.None)
+                    {
+                        int v = (int)k; for (int b = 0; v != 0 && b < 32; b++, v >>= 1) if ((v & 1) != 0) s.Kinds[b]++;
+                        s.Combos.TryGetValue((int)k, out int cn); s.Combos[(int)k] = cn + 1;
+                    }
                     var roof = rg.RoofAt(i);
                     if (roof != null && roof.isThickRoof)
                     {
                         s.ThickRoof++;
-                        if (c.Walkable(map)) s.CaveCells++;
+                        // natural caves only: what the colony mined out keeps its mountain roof, but its rooms and tunnels are full of its buildings
+                        if (!s.claimed[i] && c.Walkable(map)) s.CaveCells++;
                     }
                 }
             s.nextRow = end;
@@ -417,7 +444,7 @@ namespace Hearth.Attractions
             foreach (var p in map.listerThings.ThingsInGroup(ThingRequestGroup.Plant)) if (p.def.plant != null && p.def.plant.IsTree) s.Trees++;
             s.Things.Clear();
             foreach (var d in watchedThings) { int n = map.listerThings.ThingsOfDef(d).Count; if (n > 0) s.Things[d] = n; }
-            s.grid = null; s.Complete = true; s.DoneTick = Find.TickManager?.TicksGame ?? 0;
+            s.grid = null; s.claimed = null; s.Complete = true; s.DoneTick = Find.TickManager?.TicksGame ?? 0;
             ScansDone++;
             return true;
         }
@@ -454,10 +481,9 @@ namespace Hearth.Attractions
             {
                 case TraitCounter.Terrain:
                 {
-                    // the per-bit counts cannot answer "a and not b": with a not-mask, count one bit only (good enough for sand-not-ice)
-                    var m = c.Mask; int sum = 0;
-                    foreach (var b in TerrainKinds.Bits) if ((m & b) != 0) sum = Math.Max(sum, s.Count(b));
-                    if (c.NotMask != TerrainKind.None) foreach (var b in TerrainKinds.Bits) if ((c.NotMask & b) != 0) sum = Math.Max(0, sum - s.Count(b));
+                    // cells with any of the kinds and none of the not-kinds: the union over the per-combination counts (not the largest single kind)
+                    int m = (int)c.Mask, nm = (int)c.NotMask, sum = 0;
+                    foreach (var kv in s.Combos) if ((kv.Key & m) != 0 && (kv.Key & nm) == 0) sum += kv.Value;
                     return sum;
                 }
                 case TraitCounter.Beach: return s.Beach;

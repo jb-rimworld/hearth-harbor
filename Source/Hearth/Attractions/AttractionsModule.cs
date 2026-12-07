@@ -91,6 +91,7 @@ namespace Hearth.Attractions
             MapTraits.Clear();
             AttractionCatalog.ClearCache();
             AttrPatches.Clear();
+            CompAttractionBed.Spawned.Clear();   // beds of the game before (a static set; leaving to the menu despawns nothing)
             AttractionsPage.Invalidate();
             AttrPatches.InvalidateTab();
         }
@@ -108,7 +109,7 @@ namespace Hearth.Attractions
             if (CompAttractionBed.Spawned.Count == 0) return;
             foreach (var c in CompAttractionBed.Spawned.ToList())
             {
-                if (c.parent == null || !c.parent.Spawned || c.parent.Destroyed) { CompAttractionBed.Spawned.Remove(c); continue; }
+                if (c.parent == null || !c.parent.Spawned || c.parent.Destroyed || c.parent.Map == null || !Find.Maps.Contains(c.parent.Map)) { CompAttractionBed.Spawned.Remove(c); continue; }
                 c.Refresh();
             }
         }
