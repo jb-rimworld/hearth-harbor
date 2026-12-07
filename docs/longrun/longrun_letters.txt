@@ -1,0 +1,18 @@
+HH letter day 0.2: [SL_ClawbackNotice] Welcome to Clawback Mutual: Roof Over Your Head (from ClaimLetters.Send)
+HH letter day 0.2: [SL_ClawbackNotice] Welcome to Clawback Mutual: Rim Health Plan (from ClaimLetters.Send)
+HH letter day 0.2: [SL_ClawbackNotice] Welcome to Clawback Mutual: Legal Shield (from ClaimLetters.Send)
+HH letter day 1.3: [NeutralEvent] Guests: Notus (from GuestArrival.Announce)
+HH letter day 2.0: [PositiveEvent] Guests left: Notus (from DepartureReport.Send)
+HH letter day 2.1: [PositiveEvent] Day tourists (from DayTours.AnnounceDay)
+HH letter day 3.0: [PositiveEvent] 4 steps unlocked (from UnlockLadder.SendLetter)
+HH letter day 5.0: [PositiveEvent] Unlocked: Word gets around (from UnlockLadder.SendLetter)
+HH letter day 5.3: [SL_ClaimPossible] Claim possible: Roof Over Your Head (from ClaimLetters.OpportunityPossible)
+HH letter day 7.0: [PositiveEvent] Guests left: The Broken Imperium (from DepartureReport.Send)
+HH letter day 7.0: [PositiveEvent] Unlocked: Local buzz (from UnlockLadder.SendLetter)
+HH letter day 8.4: [PositiveEvent] Unlocked: Shady connections (from UnlockLadder.SendLetter)
+HH letter day 9.1: [PositiveEvent] Guests left: Tribe of Reibortox (from DepartureReport.Send)
+HH letter day 10.0: [PositiveEvent] 2 steps unlocked (from UnlockLadder.SendLetter)
+HH letter day 13.1: [PositiveEvent] Guests left: Notus (from DepartureReport.Send)
+other letter x1: PositiveEvent New lovers
+other letter x4: NegativeEvent Zzztt...
+other letter x1: NeutralEvent Disturbing vision
