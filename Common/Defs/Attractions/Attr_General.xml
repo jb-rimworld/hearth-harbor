@@ -84,4 +84,409 @@
     <designatorDropdown>HH_AttrGroup_Everywhere</designatorDropdown>
     <uiOrder>101</uiOrder>
   </ThingDef>
+
+  <!-- ===== picnic grounds ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_PicnicGrounds</defName>
+    <label>picnic grounds</label>
+    <description>A plank table with a checked cloth and a blanket on the grass. Guests bring nothing and pay five silver for the privilege of eating outside. Fits any map with a patch of open ground.</description>
+    <pitch>A table and a blanket: guests eat outside and call it a holiday.</pitch>
+    <theme>Everywhere</theme>
+    <tier>A</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>20</order>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_PicnicTable</li>
+      <li>HH_Attr_PicnicBlanket</li>
+    </buildings>
+    <site><radius>6</radius></site>
+    <openWhen><minOutdoorTemp>8</minOutdoorTemp><maxOutdoorTemp>38</maxOutdoorTemp></openWhen>
+    <visit>
+      <mode>Sit</mode>
+      <ticks>1500~2400</ticks>
+      <capacity>6</capacity>
+      <satisfaction>0.04</satisfaction>
+      <scenery>0.04</scenery>
+
+    </visit>
+    <price><silver>5</silver></price>
+    <desire>0.5</desire>
+    <dayTripWeight>0.8</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <!-- ===== fire ring ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_FireRing</defName>
+    <label>fire ring</label>
+    <description>A circle of stones with a fire in the middle and logs to sit on. Open in the evening and at night only: guests gather round, stare into the flames and tell lies. The fire is lit whenever the ring stands, because nobody has ever been asked to bring wood.</description>
+    <pitch>An evening fire with log benches: stories, lies, four silver.</pitch>
+    <theme>Everywhere</theme>
+    <tier>A</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>30</order>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_FireRingStones</li>
+      <li>HH_Attr_LogBench</li>
+    </buildings>
+    <site><radius>6</radius></site>
+    <openWhen><nightOnly>true</nightOnly></openWhen>
+    <visit>
+      <mode>Sit</mode>
+      <ticks>1800~2800</ticks>
+      <capacity>8</capacity>
+      <satisfaction>0.05</satisfaction>
+      <scenery>0.02</scenery>
+    </visit>
+    <price><silver>4</silver></price>
+    <desire>0.5</desire>
+    <dayTripWeight>0.8</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <!-- ===== photo spot ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_PhotoSpot</defName>
+    <label>photo spot</label>
+    <description>A painted board with holes for faces: stand behind it, smile, click. Free to use, and the photos make their way home and raise the colony's renown a little. The flash is included.</description>
+    <pitch>A face-in-the-hole board: free, and the photos spread your name.</pitch>
+    <theme>Everywhere</theme>
+    <tier>A</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>40</order>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_PhotoBackdrop</li>
+    </buildings>
+    <site><radius>5</radius></site>
+    <openWhen><daylightOnly>true</daylightOnly></openWhen>
+    <visit>
+      <mode>Watch</mode>
+      <ticks>400~800</ticks>
+      <capacity>3</capacity>
+      <satisfaction>0.05</satisfaction>
+      <scenery>0.03</scenery>
+      <thought>HH_Attr_VacationPhoto</thought>
+      <finishFleck>HH_PhotoFlash</finishFleck>
+    </visit>
+    <price><silver>0</silver><per>Free</per></price>
+    <desire>0.45</desire>
+    <dayTripWeight>0.6</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <!-- ===== animal exhibit ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_AnimalExhibit</defName>
+    <label>animal exhibit</label>
+    <description>A sign inside a fenced pen (or any closed room) makes the colony's tame animals an attraction. Guests watch from anywhere within four cells that has a view; fences do not block it. Four silver, plus two for every species in there, up to six species. Empty pens are not exhibits.</description>
+    <pitch>Your tame animals behind a fence: four silver plus two a species.</pitch>
+    <theme>Everywhere</theme>
+    <tier>B</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>50</order>
+    <offeredWhen><li>HH_Trait_Pen</li></offeredWhen>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_ExhibitSign</li>
+      <li>HH_Attr_ViewingRail</li>
+    </buildings>
+    <site>
+      <radius>4</radius>
+      <unroofed>false</unroofed>
+      <!-- Lava with min 0 is never checked and never painted by the test kit: it only tells attr.coverage that this attraction needs its own pen
+           (suite attr.everywhere.exhibit). The real rule is the closed room around the sign (Ext_General.cs). -->
+      <need><li><kinds><li>Lava</li></kinds><min>0</min></li></need>
+    </site>
+    <openWhen><hours>6~22</hours></openWhen>
+    <visit>
+      <mode>Watch</mode>
+      <ticks>900~1600</ticks>
+      <capacity>8</capacity>
+      <satisfaction>0.04</satisfaction>
+      <scenery>0.01</scenery>
+    </visit>
+    <price><silver>4</silver></price>
+    <desire>0.55</desire>
+    <dayTripWeight>0.8</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <!-- ===== stargazing ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_Stargazing</defName>
+    <label>stargazing</label>
+    <description>A dark platform with a brass telescope under a sky with nothing in the way. Open at night, offered where the air is dry or cold and the stars are close. Guests stand around, say "ooh" and ask which one is Mars.</description>
+    <pitch>Night skies from a platform and a telescope: six silver a look.</pitch>
+    <theme>Everywhere</theme>
+    <tier>C</tier>
+    <techLevel>Medieval</techLevel>
+    <order>60</order>
+    <offeredWhenAny><li>HH_Trait_ClearSky</li><li>HH_Trait_Desert</li><li>HH_Trait_Ice</li></offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_StarPlatform</li>
+      <li>HH_Attr_BrassTelescope</li>
+    </buildings>
+    <site><radius>6</radius></site>
+    <openWhen><nightOnly>true</nightOnly></openWhen>
+    <visit>
+      <mode>Watch</mode>
+      <ticks>1500~2500</ticks>
+      <capacity>6</capacity>
+      <satisfaction>0.06</satisfaction>
+      <scenery>0.02</scenery>
+    </visit>
+    <price><silver>6</silver></price>
+    <desire>0.55</desire>
+    <dayTripWeight>0.9</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_PicnicTable</defName>
+    <label>picnic table</label>
+    <description>A plank table with a bench on each side and a checked cloth. The core of the picnic grounds.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/PicnicTable</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>50</costStuffCount>
+    <statBases><WorkToBuild>700</WorkToBuild><MaxHitPoints>80</MaxHitPoints><Flammability>1</Flammability><Comfort>0.6</Comfort><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Everywhere</designatorDropdown>
+    <uiOrder>120</uiOrder>
+    <building><isSittable>true</isSittable></building>
+    <defaultPlacingRot>South</defaultPlacingRot>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_PicnicBlanket</defName>
+    <label>picnic blanket</label>
+    <description>A checked blanket with a basket on it. A seat of the picnic grounds (place it near the table).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/PicnicBlanket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>Standable</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><Cloth>25</Cloth></costList>
+    <statBases><WorkToBuild>300</WorkToBuild><MaxHitPoints>30</MaxHitPoints><Flammability>1</Flammability><Comfort>0.55</Comfort><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Everywhere</designatorDropdown>
+    <uiOrder>121</uiOrder>
+    <building><isSittable>true</isSittable></building>
+    <defaultPlacingRot>South</defaultPlacingRot>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_FireRingStones</defName>
+    <label>fire ring</label>
+    <description>A ring of stones around a fire that never seems to burn down. The core of a fire ring; build log benches around it.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/FireRing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(3,3)</size>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.1</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>25</WoodLog></costList>
+    <statBases><WorkToBuild>900</WorkToBuild><MaxHitPoints>150</MaxHitPoints><Flammability>0</Flammability><Beauty>4</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Everywhere</designatorDropdown>
+    <uiOrder>130</uiOrder>
+    <comps>
+      <li Class="CompProperties_Glower"><glowRadius>9</glowRadius><glowColor>(252,187,113,0)</glowColor></li>
+      <li Class="CompProperties_FireOverlay"><fireSize>1</fireSize><offset>(0,0,0.1)</offset></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_LogBench</defName>
+    <label>log bench</label>
+    <description>A split log on its side, good for four elbows and a lot of stories. A seat of the fire ring (place it near the ring).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/LogBench</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><WoodLog>20</WoodLog></costList>
+    <statBases><WorkToBuild>350</WorkToBuild><MaxHitPoints>60</MaxHitPoints><Flammability>1</Flammability><Comfort>0.5</Comfort><Beauty>1</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Everywhere</designatorDropdown>
+    <uiOrder>131</uiOrder>
+    <building><isSittable>true</isSittable></building>
+    <defaultPlacingRot>South</defaultPlacingRot>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_PhotoBackdrop</defName>
+    <label>photo backdrop</label>
+    <description>A painted board with a beach scene and two holes for faces. The core of a photo spot.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/PhotoBackdrop</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>40</costStuffCount>
+    <statBases><WorkToBuild>800</WorkToBuild><MaxHitPoints>70</MaxHitPoints><Flammability>1</Flammability><Beauty>3</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Everywhere</designatorDropdown>
+    <uiOrder>140</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_ExhibitSign</defName>
+    <label>exhibit sign</label>
+    <description>A signboard with a paw print on it. Put it inside a fenced pen or any closed room with tame animals: that is the exhibit.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/ExhibitSign</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>15</costStuffCount>
+    <statBases><WorkToBuild>300</WorkToBuild><MaxHitPoints>40</MaxHitPoints><Flammability>1</Flammability><Beauty>1</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Everywhere</designatorDropdown>
+    <uiOrder>150</uiOrder>
+    <placeWorkers><li>Hearth.Attractions.PlaceWorker_ExhibitSign</li></placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_ViewingRail</defName>
+    <label>viewing rail</label>
+    <description>A wooden rail at the right height for leaning on and pointing. An add-on of the animal exhibit.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/ViewingRail</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>12</costStuffCount>
+    <statBases><WorkToBuild>250</WorkToBuild><MaxHitPoints>50</MaxHitPoints><Flammability>1</Flammability><Beauty>1</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Everywhere</designatorDropdown>
+    <uiOrder>151</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_StarPlatform</defName>
+    <label>star platform</label>
+    <description>A dark wooden platform with a brass star in the floor and a rail around it. The core of stargazing.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/StarPlatform</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(2,2)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>80</costStuffCount>
+    <statBases><WorkToBuild>1600</WorkToBuild><MaxHitPoints>140</MaxHitPoints><Flammability>1</Flammability><Beauty>3</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Everywhere</designatorDropdown>
+    <uiOrder>160</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_BrassTelescope</defName>
+    <label>brass telescope</label>
+    <description>A big brass telescope on a tripod. An add-on of stargazing.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/BrassTelescope</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><Steel>30</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <statBases><WorkToBuild>1000</WorkToBuild><MaxHitPoints>70</MaxHitPoints><Flammability>0.2</Flammability><Beauty>3</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Everywhere</designatorDropdown>
+    <uiOrder>161</uiOrder>
+  </ThingDef>
 </Defs>

@@ -219,4 +219,88 @@
     <designatorDropdown>HH_AttrGroup_Shore</designatorDropdown>
     <uiOrder>111</uiOrder>
   </ThingDef>
+
+  <!-- ===== fishing pier ===== -->
+  <Hearth.Attractions.AttractionDef>
+    <defName>HH_Attr_FishingPier</defName>
+    <label>fishing pier</label>
+    <description>A plank pier with rods leaning on the rail and a bucket of bait. Guests stand about, hold a rod and wait. Six silver for the wait, and for the odd fish. Build it on the shore; it needs open water within reach.</description>
+    <pitch>Rods, bait and a quiet jetty: six silver for the wait.</pitch>
+    <theme>Shore</theme>
+    <tier>B</tier>
+    <techLevel>Neolithic</techLevel>
+    <order>15</order>
+    <offeredWhenAny><li>HH_Trait_Coast</li><li>HH_Trait_Lake</li><li>HH_Trait_River</li></offeredWhenAny>
+    <notWhen><li>HH_Trait_Space</li></notWhen>
+    <buildings>
+      <li>HH_Attr_FishingPierCore</li>
+      <li>HH_Attr_BaitBucket</li>
+    </buildings>
+    <site><radius>6</radius><need><li><kinds><li>Water</li></kinds><min>10</min></li></need></site>
+    <openWhen><minOutdoorTemp>-5</minOutdoorTemp></openWhen>
+    <visit>
+      <mode>Interact</mode>
+      <ticks>1800~3000</ticks>
+      <capacity>4</capacity>
+      <satisfaction>0.05</satisfaction>
+      <scenery>0.03</scenery>
+      <hungerNudge>0.03</hungerNudge>
+    </visit>
+    <price><silver>6</silver></price>
+    <desire>0.5</desire>
+    <dayTripWeight>0.9</dayTripWeight>
+  </Hearth.Attractions.AttractionDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_FishingPierCore</defName>
+    <label>fishing pier</label>
+    <description>A short plank pier with posts, a rope and a rod rack. The core of a fishing pier: build it at the shore, close to open water.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/FishingPier</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(3,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <stuffCategories><li>Woody</li><li>Stony</li><li>Metallic</li></stuffCategories>
+    <costStuffCount>60</costStuffCount>
+    <statBases><WorkToBuild>1200</WorkToBuild><MaxHitPoints>100</MaxHitPoints><Flammability>1</Flammability><Beauty>2</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Shore</designatorDropdown>
+    <uiOrder>120</uiOrder>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HH_Attr_BaitBucket</defName>
+    <label>bait bucket</label>
+    <description>A bucket with bait in it and, sometimes, a fish. An add-on of the fishing pier.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/HH/Attractions/BaitBucket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <passability>Standable</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.1</fillPercent>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsJoy</li></thingCategories>
+    <costList><Steel>10</Steel></costList>
+    <statBases><WorkToBuild>200</WorkToBuild><MaxHitPoints>30</MaxHitPoints><Flammability>0.1</Flammability><Beauty>1</Beauty><Mass>15</Mass></statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>HH_Attractions</designationCategory>
+    <designatorDropdown>HH_AttrGroup_Shore</designatorDropdown>
+    <uiOrder>121</uiOrder>
+  </ThingDef>
 </Defs>

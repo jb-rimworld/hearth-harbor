@@ -73,3 +73,37 @@ def buoy_line(view, cells, masked):
         c.circle(x, 64, 12, P["red_l"] if k % 2 == 0 else P["canvas_a"], sw=2.8)
     c.raw('<path d="M8 86 Q32 80 56 86 T104 86" fill="none" stroke="#e8f3ef" stroke-width="3" opacity=".7"/>')
     return c
+
+
+# ------------------------------------------------------------------ #28 Fishing pier
+@tex("Things/HH/Attractions/FishingPier", "multi", (3, 1), doc="Fishing pier core: plank jetty with mooring posts, a coiled rope and a rod rack, 3x1")
+def fishing_pier(view, cells, masked):
+    c = canvas_for_(cells, view, masked)
+    f = slab(c, view, P["wood_l"], apron=22, m=None)
+    n = 12
+    for k in range(1, n):                                                      # planks across the walkway
+        c.line(*f.pt(k * f.w / n, 3), *f.pt(k * f.w / n, f.h - 3), dark(P["wood_l"], .3), 2.4)
+    for xx in (14, f.w - 14):                                                  # mooring posts
+        for yy in (8, f.h - 8):
+            px, py = f.pt(xx, yy)
+            c.circle(px, py, 9, P["wood_d"], sw=2.8)
+            c.dot(px, py, 3, P["wood"])
+    px, py = f.pt(f.w * .46, f.h * .5)                                         # coiled rope
+    c.circle(px, py, 15, P["cream"], sw=2.8); c.circle(px, py, 7, P["wood_l"], sw=2.2, hl=False)
+    for k, col in enumerate((P["sea_l"], P["canvas_b"])):                      # two rods leaning on the rail
+        a = f.pt(f.w * (.70 + .07 * k), f.h * .22); b = f.pt(f.w * (.82 + .07 * k), f.h * .78)
+        c.line(*a, *b, OUT, 5); c.line(*a, *b, col, 2.4)
+    c.circle(*f.pt(f.w * .93, f.h * .5), 8, P["sea"], sw=2.4)                  # a buoy at the end
+    return c
+
+
+@tex("Things/HH/Attractions/BaitBucket", "single", (1, 1), doc="Fishing pier add-on: a bucket of bait and a fresh catch, 1x1")
+def bait_bucket(view, cells, masked):
+    c = Canvas(1, 1)
+    c.ellipse(64, 108, 36, 10, P["stone"], sw=0, hl=False, sh=False)
+    c.poly([(30, 50), (98, 50), (90, 104), (38, 104)], P["steel"], sw=3.2)     # bucket
+    c.ellipse(64, 50, 34, 12, P["sea"], sw=3)                                  # water
+    c.pline([(32, 50), (64, 14), (96, 50)], OUT, 5); c.pline([(32, 50), (64, 14), (96, 50)], P["iron"], 2.4)
+    c.ellipse(52, 52, 12, 5, P["fish"], sw=2.2); c.poly([(62, 52), (72, 47), (72, 57)], P["fish"], sw=2)   # fish in it
+    c.line(40, 70, 88, 70, dark(P["steel"], .3), 2.4); c.line(42, 86, 86, 86, dark(P["steel"], .3), 2.4)
+    return c
