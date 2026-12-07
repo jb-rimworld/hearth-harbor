@@ -369,7 +369,7 @@ namespace Hearth.Attractions
             r.Job = AttractionActivity.MakeJob(s, p);
             if (r.Job == null)
             {
-                Verse.Log.Message($"[HHTEST] attr visit: no job for {p.LabelShort} at {p.Position} (spawned {p.Spawned}, reach core {p.Spawned && p.CanReach(s.Core, PathEndMode.Touch, Danger.Some)}, core {s.Core.Position}, land {s.Comp.LandCells.Count}, dist {p.Position.DistanceTo(s.Core.Position):0}, mode {s.Def.visit.mode}, faction {p.Faction?.def.defName})");
+                Verse.Log.Message($"[HHTEST] attr visit: no job for {p.LabelShort} at {p.Position} (spawned {p.Spawned}, reach core {p.Spawned && p.CanReach(s.Core, PathEndMode.Touch, Danger.Some)}, core {s.Core.Position}, land {s.Comp.LandCells.Count}, dist {p.Position.DistanceTo(s.Core.Position):0}, mode {s.Def.visit.mode}, faction {p.Faction?.def.defName}, seats {s.Comp.Seats.Count}{(s.Comp.Seats.Count > 0 ? $" [first {s.Comp.Seats[0].Position} spawned {s.Comp.Seats[0].Spawned} allowed {s.Comp.Seats[0].Position.InAllowedArea(p)} reserve {p.CanReserveSittableOrSpot(s.Comp.Seats[0].Position)} reach {p.CanReach(s.Comp.Seats[0], PathEndMode.OnCell, Danger.Some)}]" : "")}, area {p.playerSettings?.EffectiveAreaRestrictionInPawnCurrentMap?.Label ?? "none"})");
                 yield break;
             }
             p.jobs.StartJob(r.Job, JobCondition.InterruptForced);
@@ -1880,6 +1880,7 @@ namespace Hearth.Attractions
             finally
             {
                 foreach (var e in extra) if (e != null && !e.Destroyed) e.Destroy();
+                if (col?.playerSettings != null) col.playerSettings.AreaRestrictionInPawnCurrentMap = null;   // the colonist is shared with the other suites
                 area?.Delete();
                 plot?.Clear();
                 map.regionAndRoomUpdater.RebuildAllRegionsAndRooms();
